@@ -33,13 +33,13 @@
     },
     {
       "path": "/blogs/",
-      "contentHash": "ca982b09c48893c1bb2b8c3d2b4dd8fea26733b3a03223cfdf6331dbccefcc57",
-      "lastmod": "2026-11-21T13:44:04+00:00"
+      "contentHash": "0dec005f2a41311257b039f793d84ce89620d5bd006d78a1600ed562deb59495",
+      "lastmod": "2026-11-29T17:40:39+00:00"
     },
     {
       "path": "/blogs/balancing-sport-and-school/",
-      "contentHash": "1d48c7e3c8f297accfea5c11310d56f4440737f83e87d4e57edcf3712b3de370",
-      "lastmod": "2026-11-21T07:27:27+00:00"
+      "contentHash": "8fb93d083b90a359ec2d5e7c46c0cef4f93a5acc00d95b33e70377adb37ceb07",
+      "lastmod": "2026-11-21T13:44:04+00:00"
     },
     {
       "path": "/blogs/basketball-coaching-sarjapur-road-chandapura-bangalore/",
@@ -72,6 +72,11 @@
       "lastmod": "2026-11-21T07:27:27+00:00"
     },
     {
+      "path": "/blogs/evening-and-weekend-sports-classes-bangalore/",
+      "contentHash": "76622a10b9ec87053f08ad2fadbcd2a6fa929e0273bfb3a702ad7624e980b335",
+      "lastmod": "2026-11-29T17:40:39+00:00"
+    },
+    {
       "path": "/blogs/first-basketball-session/",
       "contentHash": "2e7255c40e47846d16cdab7a6d5ca439f5a80f2397b65557b9eb848c8382bafb",
       "lastmod": "2026-11-21T07:27:27+00:00"
@@ -83,8 +88,8 @@
     },
     {
       "path": "/blogs/first-football-session/",
-      "contentHash": "cec6ce0860b01018fd4feb6969d71cb47ab5f9ef35e5f876baa5e098e9249c92",
-      "lastmod": "2026-11-21T07:27:27+00:00"
+      "contentHash": "6cea15eeb218cdf1ea626aad31cb597a6d57e67f765af3f1120251b6edab5024",
+      "lastmod": "2026-11-21T13:44:04+00:00"
     },
     {
       "path": "/blogs/football-coaching-by-age-5-to-14-bangalore/",
@@ -115,6 +120,11 @@
       "path": "/blogs/kids-fitness-programmes-bangalore/",
       "contentHash": "947500400f422ff7776af786077d97574dbe0a68e1bdbed1a436f001ea614066",
       "lastmod": "2026-11-21T07:27:27+00:00"
+    },
+    {
+      "path": "/blogs/kids-football-kit-and-boots-guide-bangalore/",
+      "contentHash": "370aac968d0e6177c520e9a1c9fd5545e4d29cb5d726a8077e0019bec2b26dc8",
+      "lastmod": "2026-11-29T17:40:39+00:00"
     },
     {
       "path": "/blogs/letsaimit-parent-reviews-and-feedback/",
