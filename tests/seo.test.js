@@ -20,6 +20,7 @@ test("the public inventory is explicit and search permission belongs to producti
     "/blogs/football-or-basketball-for-beginners/",
     "/blogs/football-coaching-by-age-5-to-14-bangalore/",
     "/blogs/football-coaching-sarjapur-road-chandapura-bangalore/",
+    "/blogs/basketball-coaching-sarjapur-road-chandapura-bangalore/",
     "/blogs/girls-football-coaching-bangalore/",
     "/blogs/kids-fitness-programmes-bangalore/",
     "/blogs/football-dribbling-drills-for-kids/",
@@ -100,7 +101,7 @@ test("FAQ and external reading references reflect visible content without claimi
 });
 
 test("local articles carry their complete public bodies and real publisher attribution", () => {
-  assert.equal(articles.length, 19);
+  assert.equal(articles.length, 20);
   for (const article of articles) {
     const meta = PAGE_META[article.page];
     assert.equal(meta.path, article.path);
@@ -113,7 +114,7 @@ test("local articles carry their complete public bodies and real publisher attri
     assert.equal(story.url, origin + article.path);
     assert.equal(story.headline, article.title);
     assert.equal(story.datePublished, article.publishedAt);
-    assert.match(article.publishedAt, /^2026-11-(?:20|21)$/);
+    assert.match(article.publishedAt, /^2026-11-(?:20|21|29)$/);
     assert.equal(story.dateModified, "2026-11-21T09:30:00+00:00");
     assert.equal(story.author["@id"], origin + "/#organization");
     assert.deepEqual(story.author, story.publisher);
@@ -162,6 +163,7 @@ test("all 10 search-query universe categories have truthful schema, FAQs and zer
   const queryGuides = [
     "blog-football-coaching-by-age-5-to-14-bangalore",
     "blog-football-coaching-sarjapur-road-chandapura-bangalore",
+    "blog-basketball-coaching-sarjapur-road-chandapura-bangalore",
     "blog-girls-football-coaching-bangalore",
     "blog-kids-fitness-programmes-bangalore",
     "blog-football-dribbling-drills-for-kids",

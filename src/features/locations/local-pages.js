@@ -83,6 +83,7 @@ export const localPages = [
       { path: '/blogs/girls-football-coaching-bangalore/', label: 'Girls’ football coaching in Bangalore' },
       { path: '/blogs/kids-fitness-programmes-bangalore/', label: 'Kids’ fitness & physical fitness programs' },
       { path: '/blogs/choosing-basketball-coaching-bengaluru/', label: 'Choosing a basketball academy or coaching in Bangalore' },
+      { path: '/blogs/basketball-coaching-sarjapur-road-chandapura-bangalore/', label: 'Basketball coaching near Sarjapur Road & Chandapura' },
       { path: '/blogs/football-or-basketball-for-beginners/', label: 'Football or basketball for a beginner?' },
       { path: '/blogs/letsaimit-parent-reviews-and-feedback/', label: 'LetsAimIt reviews & parent feedback' },
       { path: paths.bellezea, label: 'Coaching at Nambiar Bellezea (near Chandapura)' },
@@ -247,6 +248,7 @@ export const localPages = [
     ],
     links: [
       { path: '/blogs/choosing-basketball-coaching-bengaluru/', label: 'Choosing a basketball academy or coaching in Bangalore' },
+      { path: '/blogs/basketball-coaching-sarjapur-road-chandapura-bangalore/', label: 'Basketball coaching near Sarjapur Road & Chandapura' },
       { path: '/blogs/first-basketball-session/', label: 'Before and after a first basketball session' },
       { path: '/blogs/beginner-basketball-skills/', label: 'Dribbling, passing, footwork and shooting explained' },
       { path: paths.bellezea, label: 'Basketball at Nambiar Bellezea' },
@@ -309,6 +311,7 @@ export const localPages = [
     ],
     links: [
       { path: '/blogs/football-coaching-sarjapur-road-chandapura-bangalore/', label: 'Kids’ football coaching near Chandapura & Sarjapur Road' },
+      { path: '/blogs/basketball-coaching-sarjapur-road-chandapura-bangalore/', label: 'Kids’ basketball coaching near Chandapura & Sarjapur Road' },
       { path: '/blogs/choosing-football-coaching-bengaluru/#compare-your-society-options', label: 'What to check before joining society football' },
       { path: '/blogs/choosing-basketball-coaching-bengaluru/', label: 'Questions to ask about basketball coaching' },
       { path: '/blogs/society-sports-coaching-checklist/', label: 'Gated community coaching checklist' },
@@ -376,6 +379,7 @@ export const localPages = [
     ],
     links: [
       { path: '/blogs/football-coaching-sarjapur-road-chandapura-bangalore/', label: 'Kids’ football coaching near Sarjapur Road & Chandapura' },
+      { path: '/blogs/basketball-coaching-sarjapur-road-chandapura-bangalore/', label: 'Kids’ basketball coaching near Sarjapur Road & Chandapura' },
       { path: '/blogs/choosing-football-coaching-bengaluru/#compare-your-society-options', label: 'What to check before joining society football' },
       { path: '/blogs/choosing-basketball-coaching-bengaluru/', label: 'Questions to ask about basketball coaching' },
       { path: '/blogs/society-sports-coaching-checklist/', label: 'Gated community coaching checklist' },
