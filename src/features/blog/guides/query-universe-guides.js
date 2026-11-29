@@ -198,12 +198,114 @@ export const queryUniverseGuides = [
     reading: [
       { label: 'Coaching at Nambiar Ellegenza (off Sarjapur Road)', url: '/bengaluru/nambiar-ellegenza/' },
       { label: 'Coaching at Nambiar Bellezea (Chandapura–Dommasandra Road)', url: '/bengaluru/nambiar-bellezea/' },
+      { label: 'Kids’ basketball coaching near Sarjapur Road & Chandapura', url: '/blogs/basketball-coaching-sarjapur-road-chandapura-bangalore/' },
       { label: 'All Bengaluru coaching locations and sports', url: '/bengaluru/' },
       { label: 'Start football coaching in your gated community', url: '/societies/' },
       { label: 'Nambiar Builders: Bellezea location reference', url: 'https://nambiarbuilders.com/faq/' },
       { label: 'Nambiar Builders: Ellegenza location reference', url: 'https://ellegenza.nambiarbuilders.com/' },
     ],
-    related: ['choosing-football-coaching-bengaluru', 'society-sports-coaching-checklist', 'football-coaching-by-age-5-to-14-bangalore'],
+    related: ['choosing-football-coaching-bengaluru', 'basketball-coaching-sarjapur-road-chandapura-bangalore', 'society-sports-coaching-checklist'],
+  },
+  {
+    id: 'basketball-coaching-sarjapur-road-chandapura-bangalore',
+    page: 'blog-basketball-coaching-sarjapur-road-chandapura-bangalore',
+    path: '/blogs/basketball-coaching-sarjapur-road-chandapura-bangalore/',
+    title: 'Basketball Coaching Near Sarjapur Road & Chandapura',
+    description: 'Looking for kids’ basketball coaching near Sarjapur Road or Chandapura in Bangalore? Explore LetsAimIt’s sessions at Nambiar Ellegenza and Nambiar Bellezea.',
+    summary: 'How LetsAimIt runs twice-weekly kids’ basketball coaching for ages 5–14 at Nambiar Ellegenza (off Sarjapur Road) and Nambiar Bellezea (near Chandapura).',
+    category: 'Community sport',
+    publishedAt: '2026-11-29',
+    author: 'LetsAimIt team',
+    image: {
+      file: 'editorial-basketball-skills.png',
+      illustration: true,
+      alt: 'Illustrated beginner basketball fundamentals: dribbling, passing, footwork and shooting',
+      caption: 'An editorial illustration for this guide, rather than a photograph of a LetsAimIt court.',
+    },
+    intro: 'Families searching for kids’ basketball coaching near Sarjapur Road, basketball classes near Chandapura, or “kids basketball classes near me” in South-East Bengaluru (Bangalore) can explore LetsAimIt’s two active residential community locations: Nambiar Ellegenza (Muthanallur Road, Gopasandra, off Sarjapur Road) and Nambiar Bellezea (Narayanaghatta, Chandapura–Dommasandra Road, near Muthanallur Circle, Bengaluru 560099). Both welcome girls and boys aged 5–14 for twice-weekly 45–60 minute sessions with a confirmed free first trial.',
+    sections: [
+      {
+        id: 'basketball-near-sarjapur-road',
+        heading: 'Where does LetsAimIt run kids’ basketball coaching near Sarjapur Road?',
+        image: {
+          file: 'image1.jpeg',
+          alt: 'Nambiar Ellegenza community clubhouse in Muthanallur and Gopasandra off Sarjapur Road, Bengaluru',
+          caption: 'Nambiar Ellegenza in the Muthanallur / Gopasandra neighbourhood, off Sarjapur Road.',
+        },
+        paragraphs: [
+          'For families around Sarjapur Road, Muthanallur, Gopasandra and Dommasandra, LetsAimIt runs community basketball coaching inside Nambiar Ellegenza on Muthanallur Road, Gopasandra, off Sarjapur Road in Bengaluru. Both girls and boys aged 5–14 are welcome, whether they are bouncing a basketball for the first time or already playing at school.',
+          'Because Nambiar Ellegenza is a gated residential community rather than a walk-in commercial arena, families should request a free first session online first and confirm batch days, court meeting point and visitor-entry arrangements before travelling.',
+        ],
+      },
+      {
+        id: 'basketball-near-chandapura',
+        heading: 'Where can families find kids’ basketball classes near Chandapura?',
+        paragraphs: [
+          'For families living near Chandapura, Narayanaghatta, Muthanallur Circle, Bommasandra and Chandapura–Dommasandra Road, LetsAimIt offers basketball coaching at Nambiar Bellezea—located at Narayanaghatta Village, Chandapura–Dommasandra Road, near Muthanallur Circle, Bengaluru 560099.',
+          'Sessions at Bellezea follow the same twice-weekly, 45–60 minute rhythm as Ellegenza, combining warm-up, core basketball skills, age-appropriate fitness and group play. If your family lives outside Bellezea, mention your neighbourhood in the trial request so the team can confirm access rules and an age-matched group upfront.',
+        ],
+        table: {
+          caption: 'Active LetsAimIt basketball coaching communities near Sarjapur Road and Chandapura, Bengaluru',
+          headers: ['Community', 'Official locality reference', 'Nearby neighbourhoods', 'What to confirm before visiting'],
+          rows: [
+            ['Nambiar Ellegenza', 'Muthanallur Road, Gopasandra, off Sarjapur Road, Bengaluru', 'Sarjapur Road, Muthanallur, Gopasandra, Dommasandra', 'Batch days/times, basketball court meeting point and community access'],
+            ['Nambiar Bellezea', 'Narayanaghatta Village, Chandapura–Dommasandra Road, near Muthanallur Circle, Bengaluru 560099', 'Chandapura, Narayanaghatta, Muthanallur Circle, Bommasandra', 'Batch days/times, basketball court meeting point and community access'],
+          ],
+        },
+      },
+      {
+        id: 'what-children-learn-and-transparency',
+        heading: 'What do kids aged 5–14 learn in community basketball sessions?',
+        paragraphs: [
+          'Every LetsAimIt basketball session follows three clear parts: warm up, learn a skill and play together, with movement and fitness woven into drills. Beginners focus on comfortable ball handling, basic dribbling with both hands, chest and bounce passing, balanced footwork, stopping safely and simple shooting form before moving into small-sided team play.',
+          'We also keep coaching credentials transparent for parents comparing academies in Bangalore. Founder Dhiraj Mishra’s displayed U.S. Soccer Grassroots and Safe Soccer Cleared certificates on our Coach page cover football specifically rather than basketball. When requesting your child’s free basketball trial, ask directly about the instructor leading your community’s basketball batch, the current age mix and what ball size or equipment is provided at the court.',
+        ],
+        bullets: [
+          'Two 45–60 minute sessions per week designed around school-evening routines.',
+          'Inclusive mixed batches welcoming girls and boys aged 5–14, including complete beginners.',
+          'Comfortable sports clothes, grip-friendly trainers and a water bottle are the core essentials—ask before buying a basketball.',
+          'Agreed monthly fee quote and exact batch timings confirmed directly before paid enrolment.',
+        ],
+      },
+      {
+        id: 'book-free-basketball-trial',
+        heading: 'How do you book a free basketball trial near Sarjapur Road or Chandapura?',
+        paragraphs: [
+          'Open the LetsAimIt trial form, select Basketball, choose Nambiar Ellegenza or Nambiar Bellezea, and share your child’s age and previous playing experience. Wait for confirmation of the batch timing, court meeting point and community entry before travelling. If you live in another apartment or villa society along Sarjapur Road or Chandapura, your resident committee can also submit a society enquiry to explore starting basketball and football coaching inside your own community.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'Where does LetsAimIt offer kids’ basketball coaching near Sarjapur Road?',
+        answer: 'LetsAimIt offers kids’ basketball coaching for ages 5–14 at Nambiar Ellegenza on Muthanallur Road, Gopasandra, off Sarjapur Road, Bengaluru. Request a free trial first to confirm batch timings, meeting point and community entry.',
+      },
+      {
+        question: 'Are there kids’ basketball classes near Chandapura or Muthanallur Circle?',
+        answer: 'Yes. LetsAimIt runs twice-weekly basketball coaching for ages 5–14 at Nambiar Bellezea in Narayanaghatta, on Chandapura–Dommasandra Road near Muthanallur Circle (Bengaluru 560099). Confirm group availability and visitor entry before arriving.',
+      },
+      {
+        question: 'Can a complete beginner or a 5-year-old join basketball coaching at LetsAimIt?',
+        answer: 'Yes. Both girls and boys aged 5–14—including complete beginners—are welcome. Share your child’s age and experience when requesting a free trial so the team can suggest a suitable batch.',
+      },
+      {
+        question: 'Do parents need to buy a basketball before the first trial session?',
+        answer: 'No. Pack comfortable sports clothes, trainers and a water bottle, and confirm with the coach what court equipment is already provided before buying a basketball or extra gear.',
+      },
+      {
+        question: 'Can another gated community near Sarjapur Road or Chandapura start LetsAimIt basketball coaching?',
+        answer: 'Yes. Residential society committees in Bengaluru can submit a society enquiry on the LetsAimIt Societies page to discuss court availability, age groups and weekly football or basketball coaching.',
+      },
+    ],
+    reading: [
+      { label: 'Kids’ basketball coaching in Bangalore (Bengaluru)', url: '/bengaluru/basketball-coaching/' },
+      { label: 'Choosing a basketball academy or coaching in Bangalore', url: '/blogs/choosing-basketball-coaching-bengaluru/' },
+      { label: 'Beginner basketball skills: dribbling, passing and footwork', url: '/blogs/beginner-basketball-skills/' },
+      { label: 'Coaching at Nambiar Ellegenza (off Sarjapur Road)', url: '/bengaluru/nambiar-ellegenza/' },
+      { label: 'Coaching at Nambiar Bellezea (Chandapura–Dommasandra Road)', url: '/bengaluru/nambiar-bellezea/' },
+      { label: 'Start basketball or football coaching in your society', url: '/societies/' },
+    ],
+    related: ['choosing-basketball-coaching-bengaluru', 'beginner-basketball-skills', 'football-coaching-sarjapur-road-chandapura-bangalore'],
   },
   {
     id: 'girls-football-coaching-bangalore',
