@@ -76,6 +76,7 @@ const originalArticles = [
       },
     ],
     reading: [
+      { label: 'Kids’ football boots, shin guards and kit guide for Bangalore', url: '/blogs/kids-football-kit-and-boots-guide-bangalore/' },
       { label: 'LetsAimIt programme details and trial information', url: '/programme/' },
       { label: 'Coach Dhiraj: Why I started coaching — original LinkedIn post', url: 'https://www.linkedin.com/posts/dhiraj-mishra-20274717_pebl-youthfitness-fitnessforkids-activity-7452423881862168576-EEtb' },
     ],

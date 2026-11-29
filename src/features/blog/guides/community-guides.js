@@ -221,6 +221,7 @@ export const communityGuides = [
     ],
     reading: [
       { label: 'School football and PE consultancy in Bangalore', url: '/schools/' },
+      { label: 'Evening and weekend kids’ sports classes in Bangalore', url: '/blogs/evening-and-weekend-sports-classes-bangalore/' },
       { label: 'Kids’ fitness and physical fitness programs in Bangalore', url: '/blogs/kids-fitness-programmes-bangalore/' },
       { label: 'Check the current programme and request a trial', url: '/programme/' },
       { label: 'Choose a Bengaluru coaching community', url: '/bengaluru/' },

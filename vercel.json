@@ -239,6 +239,16 @@
       "source": "/blogs/letsaimit-parent-reviews-and-feedback",
       "destination": "/blogs/letsaimit-parent-reviews-and-feedback/",
       "permanent": true
+    },
+    {
+      "source": "/blogs/kids-football-kit-and-boots-guide-bangalore",
+      "destination": "/blogs/kids-football-kit-and-boots-guide-bangalore/",
+      "permanent": true
+    },
+    {
+      "source": "/blogs/evening-and-weekend-sports-classes-bangalore",
+      "destination": "/blogs/evening-and-weekend-sports-classes-bangalore/",
+      "permanent": true
     }
   ],
   "headers": [

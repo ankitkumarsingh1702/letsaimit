@@ -662,4 +662,212 @@ export const queryUniverseGuides = [
     ],
     related: ['choosing-football-coaching-bengaluru', 'understanding-your-childs-practice-progress', 'questions-about-training-preparation'],
   },
+  {
+    id: 'kids-football-kit-and-boots-guide-bangalore',
+    page: 'blog-kids-football-kit-and-boots-guide-bangalore',
+    path: '/blogs/kids-football-kit-and-boots-guide-bangalore/',
+    title: 'Kids’ Football Boots, Shin Guards & Kit Guide',
+    description: 'Choosing kids’ football shoes, shin guards, ball size and kit in Bangalore? Learn what suits turf and covered community courts before your first free trial.',
+    summary: 'How parents in Bangalore can pick safe footwear, shin guards, youth ball sizes and essentials without overbuying before a first football trial.',
+    category: 'Getting started',
+    publishedAt: '2026-11-29',
+    author: 'LetsAimIt team',
+    image: {
+      file: 'image2.jpeg',
+      alt: 'Children training in football kit on the covered community court at Nambiar Ellegenza in Bengaluru',
+      caption: 'Kids’ football coaching on the covered community court at Nambiar Ellegenza, Bengaluru.',
+    },
+    intro: 'Parents preparing for kids’ football coaching in Bangalore (Bengaluru) often wonder whether to buy studded cleats, turf shoes, shin guards or a football before the very first class. Start simple: match footwear to the actual playing surface, pack shin guards and a clearly labelled water bottle, and confirm venue specifics with the coach first. At LetsAimIt (ages 5–14 at Nambiar Ellegenza and Nambiar Bellezea), the first session is free after confirmation so families can inspect the court before buying extra gear.',
+    sections: [
+      {
+        id: 'match-footwear-to-the-surface',
+        heading: 'Which football shoes are safest for Bangalore turfs and society courts?',
+        paragraphs: [
+          'The biggest kit mistake families make is buying long firm-ground grass studs for an artificial turf or hard multi-sport residential court. Long studs on synthetic turf or smooth concrete can feel unstable, strain young ankles and wear down quickly. Always ask the coach what surface your child’s batch uses before shopping.',
+          'For a confirmed free first trial, well-fitting sports trainers with clean grip are often enough unless the coach advises otherwise. Once your child enjoys regular twice-weekly football coaching, choose footwear matched specifically to that surface—and avoid metal screw-in studs in youth community football.',
+        ],
+        table: {
+          caption: 'Practical footwear reference for kids’ football surfaces in Bengaluru (always confirm your venue surface with the coach)',
+          headers: ['Playing surface', 'Recommended kids’ footwear', 'What to avoid'],
+          rows: [
+            ['Artificial turf / covered community turf', 'Turf shoes (TF) with short dense rubber nubs or grippy trainers', 'Long hard-grass studs (FG) or metal studs'],
+            ['Hard multi-sport / concrete court', 'Flat non-marking indoor/court sports trainers (IC)', 'Any raised plastic or metal studs'],
+            ['Natural grass pitch', 'Moulded youth cleats (FG/MG) fitted comfortably with socks', 'Oversized boots bought “to grow into” or metal studs'],
+            ['First confirmed free trial', 'Comfortable athletic trainers + football socks if already owned', 'Expensive brand-new boots worn untested on day one'],
+          ],
+        },
+      },
+      {
+        id: 'shin-guards-and-socks-fit',
+        heading: 'How should kids’ shin guards and football socks fit?',
+        image: {
+          file: 'ellegenza-young-players.jpg',
+          alt: 'Young players in kit and shin guards at a Nambiar Ellegenza community football event in Bengaluru',
+          caption: 'Community football players at Nambiar Ellegenza, Bengaluru.',
+        },
+        paragraphs: [
+          'Shin guards protect young players from accidental knocks during dribbling games and small-sided matches. They should sit comfortably between the ankle bone and just below the knee—never digging into the bend of the knee or sliding down onto the foot.',
+          'Always wear long football socks pulled completely over the shin guards so the edges stay secure. For younger beginners aged 5–8, lightweight slip-in shin guards with soft ankle sleeves or elastic straps stay in place without constant readjustment during a 45–60 minute session.',
+        ],
+        bullets: [
+          'Check shin-guard sizing by your child’s height rather than age label alone.',
+          'Let your child jog in socks and shin guards at home for five minutes so nothing pinches on session day.',
+          'Pack breathable lightweight shorts and a T-shirt suited to Bengaluru’s warm afternoons and breezy evenings.',
+          'Avoid watches, chains, loose bracelets or hard hair accessories on the court.',
+        ],
+      },
+      {
+        id: 'youth-football-ball-sizes',
+        heading: 'What football size do kids aged 5–14 use for practice?',
+        paragraphs: [
+          'If your child wants a ball for short home dribbling practice between sessions, pick an age-appropriate size instead of an adult Size 5 ball. An oversized, heavy football makes young children lean back and kick with their toes instead of developing clean control.',
+          'Standard youth guidelines (such as U.S. Soccer’s grassroots framework) use Size 3 for ages 5–8, Size 4 for ages 9–12, and Size 5 from age 13 onward. Before buying a ball for coaching sessions, ask whether balls are already supplied on court at your community.',
+        ],
+        bullets: [
+          'Ages 5–8: Size 3 football — lighter and easier for small feet to trap and dribble.',
+          'Ages 9–12: Size 4 football — builds clean inside-of-foot passing and controlled shooting.',
+          'Ages 13–14: Size 5 football — full youth match size once strength and balance mature.',
+        ],
+      },
+      {
+        id: 'trial-day-kit-checklist',
+        heading: 'What should you pack for a free LetsAimIt trial in Bengaluru?',
+        paragraphs: [
+          'Keep the trial bag light so your child can carry and recognise their own belongings: breathable sports clothes, trainers or surface-appropriate football shoes, shin guards with long socks, and a clearly labelled water bottle. Wait for your trial confirmation from LetsAimIt first, and confirm court surface and meeting point at Nambiar Ellegenza (off Sarjapur Road) or Nambiar Bellezea (near Chandapura) directly with the coach.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'Do kids need studded football boots for their first trial session in Bangalore?',
+        answer: 'Usually no. Comfortable, grippy athletic trainers are fine for most first trials unless the coach asks for specific footwear. Confirm whether your batch plays on artificial turf, a multi-sport court or grass before buying turf (TF) or moulded shoes.',
+      },
+      {
+        question: 'Are shin guards required for kids’ football coaching at LetsAimIt?',
+        answer: 'LetsAimIt recommends shin guards with long football socks alongside comfortable sports clothes, water and surface-appropriate footwear for football sessions. Confirm exact trial-day kit expectations with the coach when booking.',
+      },
+      {
+        question: 'Which football size should I buy for a 6-year-old or 10-year-old?',
+        answer: 'Under standard youth football guidelines, Size 3 suits ages 5–8, Size 4 suits ages 9–12, and Size 5 is used from age 13 onward. Ask your coach first if balls are already provided during coaching sessions.',
+      },
+      {
+        question: 'Should parents buy football shoes one size bigger so kids can grow into them?',
+        answer: 'No. Oversized football shoes make children trip during turns, reduce ball control and cause heel blisters. Choose a snug, comfortable fit with about a thumb’s width of toe room while wearing football socks.',
+      },
+      {
+        question: 'Where does LetsAimIt run kids’ football coaching in Bangalore?',
+        answer: 'LetsAimIt currently coaches girls and boys aged 5–14 at Nambiar Ellegenza (Muthanallur Road, Gopasandra, off Sarjapur Road) and Nambiar Bellezea (Narayanaghatta, Chandapura–Dommasandra Road, near Muthanallur Circle, Bengaluru 560099).',
+      },
+    ],
+    reading: [
+      { label: 'Kids’ football coaching in Bangalore (Bengaluru)', url: '/bengaluru/football-coaching/' },
+      { label: 'Your child’s first football session: a parent’s guide', url: '/blogs/first-football-session/' },
+      { label: 'Football classes for 5-year-olds & ages 7–12 in Bangalore', url: '/blogs/football-coaching-by-age-5-to-14-bangalore/' },
+      { label: 'Football coaching near Sarjapur Road & Chandapura', url: '/blogs/football-coaching-sarjapur-road-chandapura-bangalore/' },
+      { label: 'Evening and weekend kids’ sports classes in Bangalore', url: '/blogs/evening-and-weekend-sports-classes-bangalore/' },
+    ],
+    related: ['first-football-session', 'football-coaching-by-age-5-to-14-bangalore', 'evening-and-weekend-sports-classes-bangalore'],
+  },
+  {
+    id: 'evening-and-weekend-sports-classes-bangalore',
+    page: 'blog-evening-and-weekend-sports-classes-bangalore',
+    path: '/blogs/evening-and-weekend-sports-classes-bangalore/',
+    title: 'Evening & Weekend Kids’ Sports Classes in Bangalore',
+    description: 'Comparing evening and weekend kids’ football or basketball classes in Bangalore? See how twice-weekly 45–60 minute sessions fit families near Sarjapur Road.',
+    summary: 'How Bangalore parents can choose between weekday evening and weekend kids’ football or basketball schedules without traffic stress or burnout.',
+    category: 'For parents',
+    publishedAt: '2026-11-29',
+    author: 'LetsAimIt team',
+    image: {
+      file: 'Evening_Sessions.jpg',
+      alt: 'Young players taking part in an evening football coaching session with Coach Dhiraj in Frisco, Texas',
+      caption: 'An evening youth football session from Coach Dhiraj’s coaching in Frisco, Texas.',
+    },
+    intro: 'Working parents searching for weekend football coaching in Bangalore, evening sports classes near Sarjapur Road, or sustainable after-school routines face the same challenge: fitting regular outdoor play around Bengaluru traffic, homework and family rest. LetsAimIt runs structured community football, basketball and fitness coaching for ages 5–14 at Nambiar Ellegenza (off Sarjapur Road) and Nambiar Bellezea (near Chandapura) twice each week for 45–60 minutes, with exact batch days and times confirmed directly before your free first trial.',
+    sections: [
+      {
+        id: 'evening-vs-weekend-tradeoffs',
+        heading: 'Weekday evening vs. weekend kids’ sports classes: what works better in Bangalore?',
+        paragraphs: [
+          'Neither weekday evening batches nor weekend-only classes are automatically better for every family—the winning schedule is the one your child can attend calmly week after week without rushing dinner or skipping sleep. In South-East Bengaluru, door-to-court travel time often matters more than the start clock alone.',
+          'Weekday evening sessions close to home give children an active screen-free reset right after school and keep weekends free for family outings. Weekend sessions can suit families with long school-bus hours or late parent workdays, though cramming two back-to-back sessions into Saturday and Sunday leaves five inactive days between practices.',
+        ],
+        table: {
+          caption: 'How Bangalore parents typically weigh weekday evening vs. weekend sports routines',
+          headers: ['Factor', 'Weekday evening sessions (close to home)', 'Weekend sessions'],
+          rows: [
+            ['Bengaluru traffic & commute', 'Works best inside or near your residential society to avoid peak road delays', 'Roads can be calmer in the morning, though longer drives still add fatigue'],
+            ['Skill retention & fitness', 'Spreads activity evenly across the school week with recovery days in between', 'Needs informal mid-week play so skills stay fresh between weekends'],
+            ['Schoolwork & sleep buffer', 'Requires a simple snack, quick kit change and clear homework window', 'Protects school-night bedtime when weekday buses arrive late'],
+            ['Family travel flexibility', 'Leaves Saturday and Sunday open for family visits and free play', 'More likely to be missed during weekend trips or school events'],
+          ],
+        },
+      },
+      {
+        id: 'why-twice-weekly-works-for-ages-5-to-14',
+        heading: 'Why are two 45–60 minute sessions per week ideal for ages 5–14?',
+        image: {
+          file: 'ellegenza-team-lineup.jpg',
+          alt: 'Young football players gathered together at a Nambiar Ellegenza community football event in Bengaluru',
+          caption: 'Young players at a Nambiar Ellegenza community football event in Bengaluru.',
+        },
+        paragraphs: [
+          'Young children build coordination, ball comfort and stamina through steady repetition—not exhausting marathon drills once a month. Two focused 45–60 minute sessions each week strike a healthy balance: frequent enough that skills carry over from one session to the next, while leaving five days for homework, rest, friendships and unstructured play.',
+          'Each LetsAimIt session follows a predictable three-part structure—warm up, learn a skill and play together—with age-appropriate movement and fitness built in. That steady rhythm helps both 5-year-old beginners and 12-year-old returning players look forward to class instead of burning out.',
+        ],
+      },
+      {
+        id: 'how-letsaimit-confirms-batch-timings',
+        heading: 'How can families check current batch days and timings at LetsAimIt?',
+        paragraphs: [
+          'Because LetsAimIt runs inside residential communities—currently Nambiar Ellegenza (Muthanallur Road, Gopasandra, off Sarjapur Road) and Nambiar Bellezea (Narayanaghatta, Chandapura–Dommasandra Road, near Muthanallur Circle, Bengaluru 560099)—batch days and start times depend on the community, sport (football or basketball) and age group.',
+          'Rather than publishing generic timetables that may be out of date, LetsAimIt confirms the actual available batch days, start times, court meeting point and community entry rules directly when you submit a free trial request. That way you can test the exact routine before paying any monthly fee.',
+        ],
+        bullets: [
+          'Verify total door-to-door time including society gate check-in and collection.',
+          'Ask what happens during heavy Bengaluru rain or school exam weeks.',
+          'Keep one simple kit bag packed the night before so sessions never feel frantic.',
+          'Use the confirmed free first trial to check your child’s energy level afterwards.',
+        ],
+      },
+      {
+        id: 'bring-coaching-to-your-own-society',
+        heading: 'What if evening traffic makes travelling to another community hard?',
+        paragraphs: [
+          'If your family lives in an apartment or villa community along Sarjapur Road, Chandapura, Dommasandra or elsewhere in Bengaluru that has a suitable court or play area, your resident committee can submit a society enquiry on LetsAimIt’s Societies page. Bringing structured coaching inside your own gate turns a 45-minute commute into a two-minute walk.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'Does LetsAimIt publish fixed evening or weekend batch timings online?',
+        answer: 'No. Batch days and start times vary by community (Nambiar Ellegenza or Nambiar Bellezea), sport and age group. Share your child’s age and preferred community in a free trial request so the coach can confirm current available batches.',
+      },
+      {
+        question: 'How many days a week does LetsAimIt kids’ coaching run?',
+        answer: 'LetsAimIt runs two structured sessions each week, lasting 45–60 minutes per session, for girls and boys aged 5–14 in football or basketball with integrated fitness.',
+      },
+      {
+        question: 'How do parents balance weekday evening sports with homework in Bangalore?',
+        answer: 'Choose a venue close to home to minimise traffic time, pack sports kit and water beforehand, give a light snack 30–45 minutes before play, and keep twice-weekly 45–60 minute sessions rather than overloading every weekday.',
+      },
+      {
+        question: 'Can my child try a session first to see if the batch timing suits our family?',
+        answer: 'Yes. The first session at LetsAimIt is free once confirmed, letting both parent and child experience the batch timing, travel logistics and coaching style before deciding on monthly enrolment.',
+      },
+      {
+        question: 'Can our gated community start weekday evening or weekend coaching with LetsAimIt?',
+        answer: 'Yes. Society committees across Bengaluru can submit a society enquiry on the LetsAimIt Societies page to discuss court availability, interested age groups and a realistic twice-weekly schedule.',
+      },
+    ],
+    reading: [
+      { label: 'After-school sports programs and school routine in Bangalore', url: '/blogs/balancing-sport-and-school/' },
+      { label: 'Kids’ football boots, shin guards and kit guide', url: '/blogs/kids-football-kit-and-boots-guide-bangalore/' },
+      { label: 'Football coaching near Sarjapur Road & Chandapura', url: '/blogs/football-coaching-sarjapur-road-chandapura-bangalore/' },
+      { label: 'Basketball coaching near Sarjapur Road & Chandapura', url: '/blogs/basketball-coaching-sarjapur-road-chandapura-bangalore/' },
+      { label: 'Start coaching inside your gated community', url: '/societies/' },
+      { label: 'Explore the LetsAimIt programme and free trial', url: '/programme/' },
+    ],
+    related: ['balancing-sport-and-school', 'kids-football-kit-and-boots-guide-bangalore', 'society-sports-coaching-checklist'],
+  },
 ];
