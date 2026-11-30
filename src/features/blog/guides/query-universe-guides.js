@@ -870,4 +870,205 @@ export const queryUniverseGuides = [
     ],
     related: ['balancing-sport-and-school', 'kids-football-kit-and-boots-guide-bangalore', 'society-sports-coaching-checklist'],
   },
+  {
+    id: 'football-coaching-fees-and-free-trial-bangalore',
+    page: 'blog-football-coaching-fees-and-free-trial-bangalore',
+    path: '/blogs/football-coaching-fees-and-free-trial-bangalore/',
+    title: 'Kids’ Football Coaching Fees & Free Trial in Bangalore',
+    description: 'Comparing kids’ football coaching fees and free trial options in Bangalore? Learn what drives monthly costs, what to ask before paying, and LetsAimIt’s policy.',
+    summary: 'How Bangalore parents can evaluate monthly coaching fees, hidden extras, refund rules and free trials transparently before enrolling.',
+    category: 'Choosing coaching',
+    publishedAt: '2026-11-30',
+    author: 'LetsAimIt team',
+    image: {
+      file: 'Coach_Goalie_conversation_before_the_game.jpg',
+      alt: 'Coach Dhiraj talking calmly with a young goalkeeper before a youth football match in Frisco, Texas',
+      caption: 'Coach Dhiraj speaking with a young player before a game in Frisco, Texas.',
+    },
+    intro: 'Parents comparing kids’ football coaching fees in Bangalore (Bengaluru) often discover that advertised monthly prices tell only half the story: registration charges, mandatory jerseys, quarterly lock-ins, travel costs and missed-session policies can vary widely across academies. At LetsAimIt (ages 5–14 at Nambiar Ellegenza off Sarjapur Road and Nambiar Bellezea near Chandapura), the first session is free after confirmation, there is no automatic debit, and the agreed monthly fee is confirmed directly with parents before paid enrolment.',
+    sections: [
+      {
+        id: 'what-drives-coaching-fees-in-bangalore',
+        heading: 'Why do kids’ football coaching fees vary so much across Bangalore?',
+        paragraphs: [
+          'Across Bengaluru, monthly fees depend heavily on whether a programme rents commercial city turfs, runs large multi-branch franchises, or operates inside residential communities. Commercial arena rent, transport time, mandatory uniform kits and tournament entry fees often sit outside a headline monthly number.',
+          'Before comparing two quotes side by side, calculate the true monthly cost per attended session—including door-to-court travel time and any separate admission or annual kit charges. A lower headline fee across town can easily cost more in fuel, traffic fatigue and missed classes than structured coaching inside or near your society.',
+        ],
+        table: {
+          caption: 'Checklist for comparing kids’ football coaching fees, trials and refund policies in Bangalore',
+          headers: ['Fee or policy item', 'What to verify before paying', 'How LetsAimIt handles it'],
+          rows: [
+            ['First trial session', 'Is a trial genuinely free and confirmed before you travel?', 'First session is free once your sport, community and batch are confirmed'],
+            ['Monthly fee clarity', 'Is the exact monthly amount agreed before enrolment, with no surprise add-ons?', 'Agreed monthly fee is confirmed directly by the team before paid enrolment'],
+            ['Payment & auto-debit', 'Are payments charged manually via invoice or locked into recurring auto-debit?', 'No automatic debit mandate; monthly invoices follow confirmed enrolment terms'],
+            ['Cancellations & refunds', 'Are missed sessions, withdrawals and provider cancellations written down publicly?', 'Published openly on /terms/ and /refunds/ before any family commits'],
+          ],
+        },
+      },
+      {
+        id: 'how-a-free-trial-protects-families',
+        heading: 'What should parents check during a free football trial before paying?',
+        image: {
+          file: 'image3.jpeg',
+          alt: 'Coach and children training on the covered football court at Nambiar Ellegenza off Sarjapur Road, Bengaluru',
+          caption: 'Community football coaching at Nambiar Ellegenza, off Sarjapur Road, Bengaluru.',
+        },
+        paragraphs: [
+          'A confirmed free trial is the single best way to evaluate whether a coaching programme is worth its monthly fee for your child. Watch how the coach organises the warm-up, explains drills, keeps every child active on the ball and responds when a beginner makes a mistake.',
+          'LetsAimIt runs twice-weekly 45–60 minute sessions for girls and boys aged 5–14 at Nambiar Ellegenza (Muthanallur Road, Gopasandra, off Sarjapur Road) and Nambiar Bellezea (Narayanaghatta, Chandapura–Dommasandra Road, near Muthanallur Circle, Bengaluru 560099). Trying a confirmed first session lets both parent and child judge group fit, court surface and routine calmly before any payment is requested.',
+        ],
+        bullets: [
+          'Confirm who will actually coach your child’s regular batch, not just the trial day.',
+          'Ask what the monthly quote covers: sessions per week (2×/week at LetsAimIt), parent attendance/feedback access and any extra events.',
+          'Read the cancellation, missed-session and refund terms before paying the first invoice.',
+          'Check whether you can pause or withdraw cleanly without annual lock-in penalties.',
+        ],
+      },
+      {
+        id: 'questions-about-letsaimit-billing-and-policies',
+        heading: 'How do LetsAimIt enrolment terms, invoices and refunds work?',
+        paragraphs: [
+          'LetsAimIt keeps its coaching policies public so families never have to guess. Free trials carry no fee. When a family chooses to enrol after a trial, the team confirms the agreed monthly coaching fee, batch schedule and start month before issuing a monthly payment link—with no automatic recurring card or UPI debit.',
+          'Enrolled families also receive access to the private LetsAimIt Parent Tracker to view saved attendance, practice records and weekly coach feedback, alongside clear written terms on /terms/ and /refunds/.',
+        ],
+      },
+      {
+        id: 'book-your-confirmed-free-trial',
+        heading: 'How do you request a free trial and fee quote near Sarjapur Road or Chandapura?',
+        paragraphs: [
+          'Submit a trial request on the LetsAimIt Programme page with your child’s age (5–14), chosen sport (football or basketball) and community (Nambiar Ellegenza or Nambiar Bellezea). The team will confirm a suitable batch, meeting point, community entry arrangements and current monthly fee quote before you decide to enrol.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'Does LetsAimIt publish a fixed public monthly fee table online?',
+        answer: 'No. Because coaching runs across specific residential communities and age groups, LetsAimIt confirms the exact agreed monthly coaching fee directly with parents before paid enrolment. Your first trial session is free once confirmed.',
+      },
+      {
+        question: 'Is there any automatic debit or annual lock-in at LetsAimIt?',
+        answer: 'No. LetsAimIt does not use automatic debit mandates. Enrolment terms, monthly billing timing, missed-session rules and refund policies are published openly on /terms/ and /refunds/.',
+      },
+      {
+        question: 'Are trials free for both football and basketball in Bangalore?',
+        answer: 'Yes. The first session is free after confirmation for both football and basketball coaching (ages 5–14) at Nambiar Ellegenza and Nambiar Bellezea.',
+      },
+      {
+        question: 'What hidden fees should parents watch for when comparing football academies in Bangalore?',
+        answer: 'Check for separate admission or registration fees, mandatory branded kits, quarterly or annual lock-in contracts, rain-cancellation policies and travel costs during peak Bengaluru traffic.',
+      },
+      {
+        question: 'Where can parents read LetsAimIt’s cancellation and refund policy?',
+        answer: 'The full coaching fees, cancellations and refund policy is publicly viewable anytime at letsaimit.com/refunds/, alongside programme terms at letsaimit.com/terms/.',
+      },
+    ],
+    reading: [
+      { label: 'Coaching fees, cancellations and refund policy', url: '/refunds/' },
+      { label: 'Sports coaching programme terms for parents', url: '/terms/' },
+      { label: 'Choosing a football academy or coaching in Bangalore', url: '/blogs/choosing-football-coaching-bengaluru/' },
+      { label: 'Explore the LetsAimIt programme and free trial', url: '/programme/' },
+      { label: 'Warm-up and injury prevention for kids’ football', url: '/blogs/warm-up-and-injury-prevention-kids-football-bangalore/' },
+    ],
+    related: ['choosing-football-coaching-bengaluru', 'warm-up-and-injury-prevention-kids-football-bangalore', 'letsaimit-parent-reviews-and-feedback'],
+  },
+  {
+    id: 'warm-up-and-injury-prevention-kids-football-bangalore',
+    page: 'blog-warm-up-and-injury-prevention-kids-football-bangalore',
+    path: '/blogs/warm-up-and-injury-prevention-kids-football-bangalore/',
+    title: 'Warm-Up & Injury Prevention for Kids’ Football',
+    description: 'Learn how dynamic warm-ups, hydration, surface-matched shoes and rest protect kids aged 5–14 during football coaching in Bangalore’s climate.',
+    summary: 'Practical dynamic warm-up habits, Bengaluru heat hydration, footwear safety and recovery checks for young footballers aged 5–14.',
+    category: 'Coaching and care',
+    publishedAt: '2026-11-30',
+    author: 'LetsAimIt team',
+    image: {
+      file: 'Initial_days_of_kids_training.jpg',
+      alt: 'Children warming up and running together during Coach Dhiraj’s youth football training in Frisco, Texas',
+      caption: 'Dynamic group movement during Coach Dhiraj’s football sessions in Frisco, Texas.',
+    },
+    intro: 'Safe kids’ football coaching in Bangalore (Bengaluru) starts long before the first shot on goal: a structured dynamic warm-up, steady water breaks, surface-matched footwear and realistic recovery between sessions protect growing knees and ankles far better than intense drills alone. At LetsAimIt (ages 5–14 at Nambiar Ellegenza and Nambiar Bellezea), every 45–60 minute session follows a clear three-part rhythm—warm up, learn a skill and play together—under U.S. Soccer Safe Soccer Cleared leadership.',
+    sections: [
+      {
+        id: 'why-dynamic-warm-ups-beat-cold-sprinting',
+        heading: 'Why should kids do a dynamic warm-up instead of cold sprinting?',
+        paragraphs: [
+          'Children arriving straight from school desks or a car ride have stiff hips, ankles and hamstrings. Jumping immediately into full-speed sprints or hard kicking increases the risk of muscle pulls and awkward landings. A 6–10 minute dynamic warm-up gradually raises heart rate, wakes up balance and prepares joints through playful movement.',
+          'Rather than long static stretches while muscles are cold, good youth sessions use light jogging, skipping, side shuffles, gentle leg swings, quick-stop balance cues and soft ball touches before moving into skill practice and small-sided play.',
+        ],
+        table: {
+          caption: 'Safe warm-up, hydration and recovery checklist for kids’ football aged 5–14',
+          headers: ['Phase', 'Simple child-friendly habit', 'Why it helps growing players'],
+          rows: [
+            ['1. Arrival & activation (3–4 min)', 'Light jog, skipping, arm circles and playful tag movement', 'Gently warms muscles and wakes up coordination after school'],
+            ['2. Mobility & balance (3–4 min)', 'Side shuffles, gentle lunges, hop-and-stick landings, toe taps', 'Builds ankle stability and knee control for quick turns'],
+            ['3. Hydration & heat pacing', 'Short water breaks every 15–20 minutes in warm Bengaluru weather', 'Prevents fatigue-driven stumbles and midday/afternoon overheating'],
+            ['4. Cool-down & home recovery', 'Easy walk, calm breathing, water, snack and full night’s sleep', 'Supports healthy growth between twice-weekly sessions'],
+          ],
+        },
+      },
+      {
+        id: 'bengaluru-heat-monsoon-and-surface-safety',
+        heading: 'How can Bangalore parents manage heat, rain and court surfaces safely?',
+        image: {
+          file: 'ellegenza-match-action.jpg',
+          alt: 'Young football players moving safely across the court during Ellegenza Match Day in Bengaluru',
+          caption: 'Youth players during Ellegenza Match Day in Bengaluru.',
+        },
+        paragraphs: [
+          'Bengaluru’s weather shifts quickly between warm sunny afternoons, sudden pre-monsoon showers and cool evenings. Send your child with a clearly labelled water bottle, breathable cotton-blend or sports T-shirt, properly fitted shin guards under long socks and shoes matched to the playing surface (turf shoes or flat court trainers rather than long grass studs on artificial turf).',
+          'After rain, wet courts and turf become slick—confirm with the coach whether a session is shifted or adjusted rather than rushing onto slippery ground. Never send a child to train when they have a fever, dizziness or sharp joint pain.',
+        ],
+        bullets: [
+          'Hydrate gradually before class—not by gulping a full bottle two minutes before running.',
+          'Replace worn-out or oversized shoes that let the heel slip during quick stops.',
+          'Watch for recurring heel or knee soreness during growth spurts (ages 8–13) and rest early.',
+          'Note: This guide covers general youth sports preparation, not medical advice—always consult a paediatrician or qualified sports clinician for persistent pain, swelling or injury.',
+        ],
+      },
+      {
+        id: 'safe-coaching-environment-and-credentials',
+        heading: 'How does LetsAimIt support safe youth coaching in Bengaluru?',
+        paragraphs: [
+          'Injury prevention is as much about coaching culture as warm-up drills. Keeping sessions to two manageable 45–60 minute practices per week avoids overuse burnout while still building agility, stamina and ball confidence. Founder Coach Dhiraj Mishra’s U.S. Soccer Grassroots 4v4, 9v9, 11v11 licences and Safe Soccer Cleared certificate are displayed publicly on /coach/ so parents can verify safeguarding and coaching background before booking a free trial.',
+        ],
+      },
+      {
+        id: 'check-safety-habits-at-your-free-trial',
+        heading: 'What safety habits should parents watch for during a free trial?',
+        paragraphs: [
+          'When you attend a confirmed free first session at Nambiar Ellegenza (off Sarjapur Road) or Nambiar Bellezea (near Chandapura), observe the whole flow: does the group begin with a calm warm-up, take regular water breaks, separate chaotic collisions during games and end smoothly? Asking practical safety questions upfront helps your child build healthy, lifelong movement habits.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'Should kids do static stretching before football coaching?',
+        answer: 'Dynamic movement warm-ups—light jogging, skipping, side shuffles, balance stops and easy ball touches—are generally better than long static stretches before running. Save gentle relaxed stretching for after activity when muscles are warm.',
+      },
+      {
+        question: 'How much water should a child bring to football coaching in Bangalore?',
+        answer: 'Send a clearly labelled 500 ml to 750 ml water bottle for a 45–60 minute session, and encourage small sips before class and during coach-led water breaks—especially on warm Bengaluru afternoons.',
+      },
+      {
+        question: 'Can wearing the wrong football boots cause ankle or knee discomfort in kids?',
+        answer: 'Yes. Wearing long firm-ground grass studs on artificial turf or hard community courts, or buying oversized shoes to grow into, reduces stability during turns. Always match footwear to the actual surface and confirm with the coach.',
+      },
+      {
+        question: 'How does LetsAimIt structure warm-ups in its kids’ sessions?',
+        answer: 'Every LetsAimIt session (45–60 minutes, twice weekly for ages 5–14) follows a three-part structure: warm up, learn a skill and play together, with age-appropriate movement and fitness built in.',
+      },
+      {
+        question: 'What should parents do if their child complains of heel or knee pain after football?',
+        answer: 'Pause high-impact running, rest the joint, inform the coach and consult a paediatrician or sports clinician if pain persists, swells or causes limping. General coaching guides cannot diagnose sports injuries.',
+      },
+    ],
+    reading: [
+      { label: 'Kids’ football boots, shin guards and kit guide', url: '/blogs/kids-football-kit-and-boots-guide-bangalore/' },
+      { label: 'Kids’ fitness and physical fitness programs in Bangalore', url: '/blogs/kids-fitness-programmes-bangalore/' },
+      { label: 'Questions to ask before a child’s sports session', url: '/blogs/questions-about-training-preparation/' },
+      { label: 'Meet Coach Dhiraj and inspect his Safe Soccer Cleared certificate', url: '/coach/' },
+      { label: 'Kids’ football coaching fees and free trial in Bangalore', url: '/blogs/football-coaching-fees-and-free-trial-bangalore/' },
+    ],
+    related: ['kids-football-kit-and-boots-guide-bangalore', 'kids-fitness-programmes-bangalore', 'questions-about-training-preparation'],
+  },
 ];
