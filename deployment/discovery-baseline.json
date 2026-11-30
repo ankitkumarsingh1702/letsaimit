@@ -33,8 +33,8 @@
     },
     {
       "path": "/blogs/",
-      "contentHash": "0dec005f2a41311257b039f793d84ce89620d5bd006d78a1600ed562deb59495",
-      "lastmod": "2026-11-29T17:40:39+00:00"
+      "contentHash": "094ad6ba69832a55d04f7321657dd55f8b7e2949b2927c3ded2528bf22e15cfd",
+      "lastmod": "2026-11-29T18:16:17+00:00"
     },
     {
       "path": "/blogs/balancing-sport-and-school/",
@@ -63,8 +63,8 @@
     },
     {
       "path": "/blogs/choosing-football-coaching-bengaluru/",
-      "contentHash": "93a2ab330df54382968c489182f4233a4b6c404c3a8a8bfb8865e2423ba77212",
-      "lastmod": "2026-11-21T07:27:27+00:00"
+      "contentHash": "79145bbe8ee8e3a55e10044d7e8057240d1e98c2f3672fc183a7837f8af11487",
+      "lastmod": "2026-11-29T18:16:17+00:00"
     },
     {
       "path": "/blogs/encouragement-without-pressure/",
@@ -95,6 +95,11 @@
       "path": "/blogs/football-coaching-by-age-5-to-14-bangalore/",
       "contentHash": "3e017674a724bed809a6bf57ef717b1a3e57e4dcaecc93a42120cdb577f284c3",
       "lastmod": "2026-11-21T07:27:27+00:00"
+    },
+    {
+      "path": "/blogs/football-coaching-fees-and-free-trial-bangalore/",
+      "contentHash": "c54ef9950a6f22041cb6f351ad78e16802b599d4eb0c8669bf15a64b97199956",
+      "lastmod": "2026-11-29T18:16:17+00:00"
     },
     {
       "path": "/blogs/football-coaching-sarjapur-road-chandapura-bangalore/",
@@ -145,6 +150,11 @@
       "path": "/blogs/understanding-your-childs-practice-progress/",
       "contentHash": "52fa60900d0cbf22a5b9037785b45664832947714d87d1092eda6c80e961fbb8",
       "lastmod": "2026-11-21T07:27:27+00:00"
+    },
+    {
+      "path": "/blogs/warm-up-and-injury-prevention-kids-football-bangalore/",
+      "contentHash": "1ec4dfa7700248c57a324b2b7635deb14d34b3d7a3a8aef87e54314439f4fcca",
+      "lastmod": "2026-11-29T18:16:17+00:00"
     },
     {
       "path": "/coach/",

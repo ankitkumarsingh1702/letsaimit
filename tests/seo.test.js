@@ -27,6 +27,8 @@ test("the public inventory is explicit and search permission belongs to producti
     "/blogs/letsaimit-parent-reviews-and-feedback/",
     "/blogs/kids-football-kit-and-boots-guide-bangalore/",
     "/blogs/evening-and-weekend-sports-classes-bangalore/",
+    "/blogs/football-coaching-fees-and-free-trial-bangalore/",
+    "/blogs/warm-up-and-injury-prevention-kids-football-bangalore/",
     "/blogs/first-basketball-session/",
     "/blogs/beginner-basketball-skills/", "/blogs/beginner-football-rules-and-skills/",
     "/blogs/society-sports-coaching-checklist/", "/blogs/understanding-your-childs-practice-progress/",
@@ -103,7 +105,7 @@ test("FAQ and external reading references reflect visible content without claimi
 });
 
 test("local articles carry their complete public bodies and real publisher attribution", () => {
-  assert.equal(articles.length, 22);
+  assert.equal(articles.length, 24);
   for (const article of articles) {
     const meta = PAGE_META[article.page];
     assert.equal(meta.path, article.path);
@@ -116,7 +118,7 @@ test("local articles carry their complete public bodies and real publisher attri
     assert.equal(story.url, origin + article.path);
     assert.equal(story.headline, article.title);
     assert.equal(story.datePublished, article.publishedAt);
-    assert.match(article.publishedAt, /^2026-11-(?:20|21|29)$/);
+    assert.match(article.publishedAt, /^2026-11-(?:20|21|29|30)$/);
     assert.equal(story.dateModified, "2026-11-21T09:30:00+00:00");
     assert.equal(story.author["@id"], origin + "/#organization");
     assert.deepEqual(story.author, story.publisher);
@@ -172,6 +174,8 @@ test("all 10 search-query universe categories have truthful schema, FAQs and zer
     "blog-letsaimit-parent-reviews-and-feedback",
     "blog-kids-football-kit-and-boots-guide-bangalore",
     "blog-evening-and-weekend-sports-classes-bangalore",
+    "blog-football-coaching-fees-and-free-trial-bangalore",
+    "blog-warm-up-and-injury-prevention-kids-football-bangalore",
   ];
   for (const page of queryGuides) {
     const graph = buildPageGraph(page, { origin })["@graph"];

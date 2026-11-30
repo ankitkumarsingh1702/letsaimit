@@ -105,6 +105,7 @@ export const choosingGuides = [
     ],
     reading: [
       { label: 'Kids’ football coaching in Bangalore (Bengaluru) and trial request', url: '/bengaluru/football-coaching/' },
+      { label: 'Kids’ football coaching fees and free trial in Bangalore', url: '/blogs/football-coaching-fees-and-free-trial-bangalore/' },
       { label: 'Meet Coach Dhiraj and inspect the displayed credentials', url: '/coach/' },
       { label: 'The current LetsAimIt programme', url: '/programme/' },
       { label: 'Nambiar Bellezea coaching and location details', url: '/bengaluru/nambiar-bellezea/' },

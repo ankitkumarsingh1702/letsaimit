@@ -249,6 +249,16 @@
       "source": "/blogs/evening-and-weekend-sports-classes-bangalore",
       "destination": "/blogs/evening-and-weekend-sports-classes-bangalore/",
       "permanent": true
+    },
+    {
+      "source": "/blogs/football-coaching-fees-and-free-trial-bangalore",
+      "destination": "/blogs/football-coaching-fees-and-free-trial-bangalore/",
+      "permanent": true
+    },
+    {
+      "source": "/blogs/warm-up-and-injury-prevention-kids-football-bangalore",
+      "destination": "/blogs/warm-up-and-injury-prevention-kids-football-bangalore/",
+      "permanent": true
     }
   ],
   "headers": [

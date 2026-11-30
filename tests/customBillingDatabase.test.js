@@ -174,7 +174,7 @@ test('parent reminder slots and month-end admin snapshots are grouped, bounded a
   const r3=await submit(form('enrol',terms,'Other parent child'),other);await approve(r3,100000);
   const a1=await accountFor(r1.id),a2=await accountFor(r2.id),a3=await accountFor(r3.id);
   const i1=(await invoiceFor(r1.id))[0],i2=(await invoiceFor(r2.id))[0],i3=(await invoiceFor(r3.id))[0];
-  const day=(await db.query("select (now() at time zone 'Asia/Kolkata')::date::text d")).rows[0].d;
+  const day=(await db.query("select least((now() at time zone 'Asia/Kolkata')::date,((date_trunc('month',now() at time zone 'Asia/Kolkata')+interval '1 month')::date-2))::text d")).rows[0].d;
   const at=hour=>`${day}T${hour}:00:00+05:30`;
   const pendingIds=[];
   for(const [index,i]of [i1,i2,i3].entries()){
