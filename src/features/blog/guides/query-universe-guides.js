@@ -1071,4 +1071,206 @@ export const queryUniverseGuides = [
     ],
     related: ['kids-football-kit-and-boots-guide-bangalore', 'kids-fitness-programmes-bangalore', 'questions-about-training-preparation'],
   },
+  {
+    id: 'girls-basketball-coaching-bangalore',
+    page: 'blog-girls-basketball-coaching-bangalore',
+    path: '/blogs/girls-basketball-coaching-bangalore/',
+    title: 'Girls’ Basketball Coaching in Bangalore: Parent Guide',
+    description: 'Looking for girls’ basketball coaching in Bangalore? Learn how LetsAimIt welcomes girls and boys aged 5–14 at Nambiar Ellegenza and Bellezea with free trials.',
+    summary: 'What parents of girls aged 5–14 should check when choosing basketball coaching in Bengaluru, and how LetsAimIt runs inclusive community batches.',
+    category: 'Choosing coaching',
+    publishedAt: '2026-12-01',
+    author: 'LetsAimIt team',
+    image: {
+      file: 'editorial-basketball-start.png',
+      illustration: true,
+      alt: 'Illustrated steps for starting youth basketball: meet the coach, practise skills and play together',
+      caption: 'An editorial illustration for this guide, rather than a photograph of a LetsAimIt basketball court.',
+    },
+    intro: 'Parents searching for girls’ basketball coaching in Bangalore or “basketball classes for girls near me” around Sarjapur Road and Chandapura want a welcoming court where their daughter gets equal touches, clear demonstrations and patient feedback from day one. LetsAimIt welcomes both girls and boys aged 5–14 into inclusive mixed (co-ed) community basketball sessions at Nambiar Ellegenza (off Sarjapur Road) and Nambiar Bellezea (near Chandapura), running twice weekly for 45–60 minutes with a confirmed free first trial.',
+    sections: [
+      {
+        id: 'how-letsaimit-welcomes-girls-in-basketball',
+        heading: 'How does LetsAimIt welcome girls into basketball coaching in Bangalore?',
+        paragraphs: [
+          'LetsAimIt’s community basketball batches at Nambiar Ellegenza (Muthanallur Road, Gopasandra, off Sarjapur Road) and Nambiar Bellezea (Narayanaghatta, Chandapura–Dommasandra Road, near Muthanallur Circle, Bengaluru 560099) are open to both girls and boys aged 5–14, including complete beginners who have never dribbled a basketball before.',
+          'We state our current setup plainly so parents can decide with full clarity: LetsAimIt currently runs inclusive mixed residential community batches rather than a separate girls-only competitive league squad. Before attending your daughter’s confirmed free trial, ask about the current age spread and player mix in that community batch so she arrives feeling comfortable and prepared.',
+        ],
+      },
+      {
+        id: 'what-parents-should-check-for-girls-basketball',
+        heading: 'What should parents check when comparing girls’ basketball classes in Bengaluru?',
+        image: {
+          file: 'image1.jpeg',
+          alt: 'Nambiar Ellegenza community clubhouse in Muthanallur and Gopasandra off Sarjapur Road, Bengaluru',
+          caption: 'Nambiar Ellegenza in the Muthanallur / Gopasandra neighbourhood, off Sarjapur Road.',
+        },
+        paragraphs: [
+          'Whether your daughter joins a co-ed residential community programme or a dedicated girls-only basketball academy in Bangalore, the day-to-day coaching environment matters most. Observe a complete trial session and notice whether beginners are included actively in passing drills, ball-handling games and small-sided play rather than waiting on the sidelines.',
+        ],
+        table: {
+          caption: 'Parent checklist for evaluating girls’ basketball coaching in Bangalore (ages 5–14)',
+          headers: ['What to check', 'Why it matters for young girls', 'How to verify at a free trial'],
+          rows: [
+            ['Equal ball time & passing', 'Confidence grows fastest when every child dribbles, receives passes and takes shots', 'Watch whether the coach actively involves quieter or first-time players in drills'],
+            ['Age-appropriate ball & tasks', 'Heavy adult balls and high baskets can frustrate 5–9 year old beginners', 'Ask what ball sizes and court adjustments are used for your daughter’s age group'],
+            ['Basketball instructor clarity', 'Parents deserve clear facts on who actually coaches the basketball batch', 'Ask directly about the basketball instructor—Coach Dhiraj’s displayed U.S. Soccer certificates cover football specifically'],
+            ['Respectful tone & safeguarding', 'Encouraging cues build lasting enjoyment without harsh sideline pressure', 'Observe coach feedback during mistakes and check parent arrival/collection rules'],
+          ],
+        },
+      },
+      {
+        id: 'core-skills-girls-learn-in-beginner-basketball',
+        heading: 'What skills do beginners aged 5–14 learn first in community basketball?',
+        paragraphs: [
+          'Every LetsAimIt basketball session follows a clear three-part rhythm: warm up, learn a skill and play together, with movement and fitness woven in naturally. New players start with comfortable ball familiarity, stationary and moving dribbling with both hands, crisp chest and bounce passes, balanced jump-stops, footwork pivots and simple layup or shooting form before joining team games.',
+          'You do not need to buy a basketball before your daughter’s first session. Pack comfortable breathable sports clothes, non-slip court trainers and a water bottle, and confirm with the coach what court equipment is already provided.',
+        ],
+        bullets: [
+          'Two manageable 45–60 minute sessions per week designed around school routines.',
+          'Complete beginners aged 5–14 are matched by age and experience.',
+          'Parents confirm exact batch days, court meeting point, community entry and monthly fee before paid enrolment.',
+          'No automatic debit; public terms and refund policies are readable anytime on /terms/ and /refunds/.',
+        ],
+      },
+      {
+        id: 'booking-a-free-girls-basketball-trial',
+        heading: 'How can families book a free basketball trial near Sarjapur Road or Chandapura?',
+        paragraphs: [
+          'Submit a trial request on the LetsAimIt Basketball Coaching page, choose Nambiar Ellegenza or Nambiar Bellezea, and share your daughter’s age and any previous experience. Mention if you are visiting from a nearby society so the team can confirm visitor entry, batch mix and timing before you travel.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'Are girls welcome in LetsAimIt basketball coaching in Bangalore?',
+        answer: 'Yes. LetsAimIt welcomes both girls and boys aged 5–14 in inclusive mixed community basketball batches at Nambiar Ellegenza (off Sarjapur Road) and Nambiar Bellezea (near Chandapura).',
+      },
+      {
+        question: 'Does LetsAimIt run a separate girls-only basketball batch in Bengaluru?',
+        answer: 'Currently, LetsAimIt runs inclusive mixed (co-ed) community batches rather than a separate girls-only league squad. Ask the team about the current age and player mix in your chosen community before attending a confirmed free trial.',
+      },
+      {
+        question: 'Can a 6- or 10-year-old girl who has never played basketball join?',
+        answer: 'Yes. Complete beginners across ages 5–14 are welcome. Share your daughter’s age and experience in the trial request so the team can match a suitable beginner-friendly group.',
+      },
+      {
+        question: 'Who teaches the basketball batch at LetsAimIt?',
+        answer: 'LetsAimIt is transparent that founder Coach Dhiraj Mishra’s displayed U.S. Soccer licences on /coach/ cover football specifically. Ask directly about the instructor leading your community’s basketball batch when confirming your free trial.',
+      },
+      {
+        question: 'What should my daughter bring to her first basketball trial?',
+        answer: 'Pack comfortable sports clothes, grippy athletic trainers and a clearly labelled water bottle. Confirm with the coach whether basketballs are already provided at the court before buying extra gear.',
+      },
+    ],
+    reading: [
+      { label: 'Kids’ basketball coaching in Bangalore (Bengaluru)', url: '/bengaluru/basketball-coaching/' },
+      { label: 'Basketball coaching near Sarjapur Road & Chandapura', url: '/blogs/basketball-coaching-sarjapur-road-chandapura-bangalore/' },
+      { label: 'Girls’ football coaching in Bangalore: parent guide (5–14)', url: '/blogs/girls-football-coaching-bangalore/' },
+      { label: 'Choosing a basketball academy or coaching in Bangalore', url: '/blogs/choosing-basketball-coaching-bengaluru/' },
+      { label: 'Beginner basketball skills: a parent’s guide to practice', url: '/blogs/beginner-basketball-skills/' },
+    ],
+    related: ['basketball-coaching-sarjapur-road-chandapura-bangalore', 'girls-football-coaching-bangalore', 'choosing-basketball-coaching-bengaluru'],
+  },
+  {
+    id: 'kids-football-passing-and-first-touch-drills',
+    page: 'blog-kids-football-passing-and-first-touch-drills',
+    path: '/blogs/kids-football-passing-and-first-touch-drills/',
+    title: 'Kids’ Football Passing & First-Touch Drills at Home',
+    description: 'Help children aged 5–14 build clean inside-of-foot passing and a calm first touch with 5 safe home drills, plus structured football coaching in Bangalore.',
+    summary: 'Five simple 10–15 minute passing and receiving drills parents and young footballers can try safely in small spaces between weekly sessions.',
+    category: 'Learning the game',
+    publishedAt: '2026-12-01',
+    author: 'LetsAimIt team',
+    image: {
+      file: 'Evening_Classes_for_5th_Graders.jpg',
+      alt: 'Fifth-grade youth football players practising passing and movement with Coach Dhiraj in Frisco, Texas',
+      caption: 'Fifth-grade players working on passing and movement with Coach Dhiraj in Frisco, Texas.',
+    },
+    intro: 'Passing accurately and controlling a moving ball with a calm first touch turn frantic chasing into real team football. For children aged 5–14, just 10–15 minutes of playful low-space practice alongside structured coaching builds clean habits quickly. In Bengaluru (Bangalore), LetsAimIt teaches passing, first touch and small-sided teamwork twice weekly at Nambiar Ellegenza (off Sarjapur Road) and Nambiar Bellezea (near Chandapura), led by U.S. Soccer licensed coach Dhiraj Mishra.',
+    sections: [
+      {
+        id: 'three-fundamentals-of-passing-and-control',
+        heading: 'What are the three basics of a clean youth football pass and first touch?',
+        paragraphs: [
+          'Young beginners often poke the ball with their toes because it feels quick, or try to trap a pass by stomping down on top of the ball. Instead of long technical speeches, three simple visual cues help kids aged 5–14 improve right away.',
+          'First, place the non-kicking ("plant") foot beside the ball pointing straight toward the target. Second, lock the ankle slightly and push smoothly through the middle of the ball using the wide flat inside of the foot. Third, when receiving a pass, cushion the ball gently with the inside of the foot so it settles a half-step in front—ready for the next move rather than bouncing three metres away.',
+        ],
+        bullets: [
+          'Plant foot points where you want the pass to travel.',
+          'Inside of the foot gives accuracy; save laces for longer kicks later.',
+          'Soft "cushion" touch absorbs speed instead of kicking the ball straight back out of control.',
+          'Use an age-appropriate ball (Size 3 for ages 5–8, Size 4 for ages 9–12, Size 5 for 13+).',
+        ],
+      },
+      {
+        id: 'five-safe-passing-and-first-touch-drills',
+        heading: 'Which 5 passing and first-touch drills work in small Bangalore play spaces?',
+        image: {
+          file: 'ellegenza-coach-huddle.jpg',
+          alt: 'Girls and boys listening to the coach during a Nambiar Ellegenza community football event in Bengaluru',
+          caption: 'Girls and boys learning together during a Nambiar Ellegenza community football event in Bengaluru.',
+        },
+        paragraphs: [
+          'You do not need a full-size stadium pitch to practise passing and receiving. A flat society park corner, marked courtyard or safe low-traffic play patch with 4–6 metres of open space is plenty. Keep sessions playful, stop while your child is still enjoying the ball, and avoid kicking hard near glass windows, parked cars or narrow balconies.',
+        ],
+        table: {
+          caption: 'Five beginner-friendly passing and first-touch drills for ages 5–14 (10–15 minutes total)',
+          headers: ['Drill', 'Best ages', 'Simple setup', 'Key coaching cue'],
+          rows: [
+            ['1. Roll-and-Cushion', '5–7 years', 'Parent rolls ball gently from 3–4 m', 'Meet the ball with the inside of the foot and stop it gently within one step'],
+            ['2. Two-Touch Gate Pass', '6–10 years', 'Two shoes or cones 1.5 m apart as a gate', 'Touch 1 cushions the pass; Touch 2 pushes cleanly through the gate'],
+            ['3. Wall Bounce Rhythm', '7–14 years', 'Smooth safe outdoor practice wall, 3–4 m away', 'Alternate right and left inside-of-foot passes without letting the ball spin away'],
+            ['4. Step-and-Check Shoulder', '9–14 years', 'Parent calls a colour or holds up 1–3 fingers before passing', 'Glance briefly before receiving, then cushion your first touch to the left or right'],
+            ['5. Triangle Give-and-Go', '8–14 years', 'Two cones 3 m apart; pass, jog around cone, receive again', 'Move immediately after passing so passing connects directly to team movement'],
+          ],
+        },
+      },
+      {
+        id: 'connecting-home-touches-to-team-coaching',
+        heading: 'How does structured community coaching turn drills into match awareness?',
+        paragraphs: [
+          'Home drills sharpen foot coordination, while structured group sessions teach when to pass, how to find open space and how to communicate with teammates under real movement. At LetsAimIt, every 45–60 minute session follows a warm-up, skill-learning and play-together sequence so children practise inside-of-foot passing and receiving inside fun small-sided games rather than static lines.',
+          'Parents do not need to coach aggressively from the side—keep home touches brief and positive, and let your child ask the coach one concrete question at their next session.',
+        ],
+      },
+      {
+        id: 'try-a-free-football-session-in-bengaluru',
+        heading: 'How can your child try structured football coaching in Bangalore?',
+        paragraphs: [
+          'Request a confirmed free first session at Nambiar Ellegenza (Muthanallur Road, Gopasandra, off Sarjapur Road) or Nambiar Bellezea (Narayanaghatta, Chandapura–Dommasandra Road, near Muthanallur Circle, Bengaluru 560099). Share your child’s age (5–14) and experience so Coach Dhiraj can suggest a suitable batch before you visit.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'At what age should kids learn football passing and first touch?',
+        answer: 'Children aged 5–6 can start with gentle roll-and-stop ball control and short fun passes, while structured two-touch receiving, spacing and left/right inside-of-foot passing develop naturally from ages 7–14.',
+      },
+      {
+        question: 'Why do beginners poke the football with their toes instead of using the inside of the foot?',
+        answer: 'Toe-poking feels instinctive when children hurry or use a heavy ball. Slowing down with a Size 3 or Size 4 ball and aiming the plant foot beside the ball makes inside-of-foot passing feel easier and far more accurate.',
+      },
+      {
+        question: 'How long should home passing practice last for kids aged 5–14?',
+        answer: 'Ten to fifteen minutes two or three times a week is plenty alongside twice-weekly coaching. Stopping while the child is still having fun builds consistency better than long, tiring drills.',
+      },
+      {
+        question: 'Should my child practise passing with both feet?',
+        answer: 'Yes—gently! Encourage 2–3 passes with the weaker foot in simple wall or partner drills without turning mistakes into criticism. Early comfort with both feet helps dramatically in small-sided games.',
+      },
+      {
+        question: 'Where does LetsAimIt teach kids’ football skills in Bangalore?',
+        answer: 'LetsAimIt runs twice-weekly 45–60 minute football, basketball and fitness coaching for girls and boys aged 5–14 at Nambiar Ellegenza (off Sarjapur Road) and Nambiar Bellezea (near Chandapura), starting with a confirmed free trial.',
+      },
+    ],
+    reading: [
+      { label: 'Football dribbling drills and beginner training for kids', url: '/blogs/football-dribbling-drills-for-kids/' },
+      { label: 'Kids’ football coaching in Bangalore (Bengaluru)', url: '/bengaluru/football-coaching/' },
+      { label: 'Football classes for 5-year-olds & ages 7–12 in Bangalore', url: '/blogs/football-coaching-by-age-5-to-14-bangalore/' },
+      { label: 'Football rules and first skills: a guide for young beginners', url: '/blogs/beginner-football-rules-and-skills/' },
+      { label: 'Meet Coach Dhiraj and inspect his U.S. Soccer licences', url: '/coach/' },
+    ],
+    related: ['football-dribbling-drills-for-kids', 'beginner-football-rules-and-skills', 'football-coaching-by-age-5-to-14-bangalore'],
+  },
 ];

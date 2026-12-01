@@ -259,6 +259,16 @@
       "source": "/blogs/warm-up-and-injury-prevention-kids-football-bangalore",
       "destination": "/blogs/warm-up-and-injury-prevention-kids-football-bangalore/",
       "permanent": true
+    },
+    {
+      "source": "/blogs/girls-basketball-coaching-bangalore",
+      "destination": "/blogs/girls-basketball-coaching-bangalore/",
+      "permanent": true
+    },
+    {
+      "source": "/blogs/kids-football-passing-and-first-touch-drills",
+      "destination": "/blogs/kids-football-passing-and-first-touch-drills/",
+      "permanent": true
     }
   ],
   "headers": [
