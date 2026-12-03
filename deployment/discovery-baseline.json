@@ -33,8 +33,8 @@
     },
     {
       "path": "/blogs/",
-      "contentHash": "ca111db5c4033413917fdcafe7ac36cfb363bb875ff9feafa093a2d5d1d8e510",
-      "lastmod": "2026-11-30T17:20:48+00:00"
+      "contentHash": "11d30d07bf8bc06a82d1af6c6bde2b5cd34a165ee039e3374b8ddd50fc981279",
+      "lastmod": "2026-12-03T15:44:57+00:00"
     },
     {
       "path": "/blogs/balancing-sport-and-school/",
@@ -47,14 +47,19 @@
       "lastmod": "2026-11-21T13:44:04+00:00"
     },
     {
+      "path": "/blogs/basketball-shooting-drills-for-kids-bangalore/",
+      "contentHash": "9c3565815ee3e4d3bffabd784fa648794d8554be421f1d47180d5548022e5247",
+      "lastmod": "2026-12-03T15:44:57+00:00"
+    },
+    {
       "path": "/blogs/beginner-basketball-skills/",
-      "contentHash": "dacd118c8da70dfe90d55e13e5e11fdaf5431eb01a5b328c912d61572de49d83",
-      "lastmod": "2026-11-21T07:27:27+00:00"
+      "contentHash": "298675469ea2908fd6157dbad5e867258bd69e99809f22ebdcd1a3e0c314f2c8",
+      "lastmod": "2026-12-03T15:44:57+00:00"
     },
     {
       "path": "/blogs/beginner-football-rules-and-skills/",
-      "contentHash": "c2819224bb1dc297f000957b70e4556a692378bba5989e341017a7f99cee40d2",
-      "lastmod": "2026-11-21T07:27:27+00:00"
+      "contentHash": "47c61a8ee87d292d023f636858da736850cf0955b63f9f3ac02a4d495817b4cf",
+      "lastmod": "2026-12-03T15:44:57+00:00"
     },
     {
       "path": "/blogs/choosing-basketball-coaching-bengaluru/",
@@ -115,6 +120,11 @@
       "path": "/blogs/football-or-basketball-for-beginners/",
       "contentHash": "2b80b421ad84f14ae640fd0164c00445efe3493935842b36a26a1195c781d13b",
       "lastmod": "2026-11-21T07:27:27+00:00"
+    },
+    {
+      "path": "/blogs/football-positions-for-kids-small-sided-games-bangalore/",
+      "contentHash": "532a6c90389187d8b98b56cae05dcbffb187163d07e618dc9ecd3e91e825d2d7",
+      "lastmod": "2026-12-03T15:44:57+00:00"
     },
     {
       "path": "/blogs/girls-basketball-coaching-bangalore/",
