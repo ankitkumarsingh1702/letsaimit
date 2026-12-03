@@ -772,6 +772,9 @@
 .blog-article-faq details {
   border-top: 1px solid #e8efea;
 }
+.blog-article-faq details[id] {
+  scroll-margin-top: 112px;
+}
 .blog-article-faq details:first-of-type {
   border-top: 0;
 }

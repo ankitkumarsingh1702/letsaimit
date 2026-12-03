@@ -16,7 +16,10 @@ test("the public inventory is explicit and search permission belongs to producti
   assert.deepEqual(PUBLIC_PAGES.map(page => page.path), [
     "/", "/programme/", "/coach/", "/societies/", "/schools/",
     "/events/", "/blogs/",
-    "/blogs/choosing-football-coaching-bengaluru/", "/blogs/choosing-basketball-coaching-bengaluru/",
+    "/blogs/choosing-football-coaching-bengaluru/",
+    "/blogs/football-positions-for-kids-small-sided-games-bangalore/",
+    "/blogs/basketball-shooting-drills-for-kids-bangalore/",
+    "/blogs/choosing-basketball-coaching-bengaluru/",
     "/blogs/football-or-basketball-for-beginners/",
     "/blogs/football-coaching-by-age-5-to-14-bangalore/",
     "/blogs/football-coaching-sarjapur-road-chandapura-bangalore/",
@@ -107,7 +110,7 @@ test("FAQ and external reading references reflect visible content without claimi
 });
 
 test("local articles carry their complete public bodies and real publisher attribution", () => {
-  assert.equal(articles.length, 26);
+  assert.equal(articles.length, 28);
   for (const article of articles) {
     const meta = PAGE_META[article.page];
     assert.equal(meta.path, article.path);
@@ -120,7 +123,8 @@ test("local articles carry their complete public bodies and real publisher attri
     assert.equal(story.url, origin + article.path);
     assert.equal(story.headline, article.title);
     assert.equal(story.datePublished, article.publishedAt);
-    assert.match(article.publishedAt, /^2026-(?:11-(?:20|21|29|30)|12-01)$/);
+    assert.match(article.publishedAt, /^\d{4}-\d{2}-\d{2}$/);
+    assert.equal(new Date(article.publishedAt).toISOString().slice(0, 10), article.publishedAt);
     assert.equal(story.dateModified, "2026-11-21T09:30:00+00:00");
     assert.equal(story.author["@id"], origin + "/#organization");
     assert.deepEqual(story.author, story.publisher);
@@ -144,6 +148,9 @@ test("local articles carry their complete public bodies and real publisher attri
       const faq = graph.find(node => hasType(node, "FAQPage"));
       assert.ok(faq, article.page + " with visible FAQ must include FAQPage");
       assert.deepEqual(faq.mainEntity.map(item => [item.name, item.acceptedAnswer.text]), article.faq.map(item => [item.question, item.answer]));
+      article.faq.forEach((item, index) => {
+        if (item.id) assert.equal(faq.mainEntity[index]['@id'], origin + article.path + '#' + item.id);
+      });
     }
     const org = graph.find(node => hasType(node, "Organization"));
     assert.equal(org.areaServed.alternateName, "Bangalore");
@@ -335,7 +342,7 @@ test("client navigation replaces page schema and metadata without carrying anoth
     syncPageMeta(article.page);
     assert.equal(document.title, article.title + " — LetsAimIt");
     assert.equal(nodes.get('meta[property="og:type"]').attributes.content, "article");
-    assert.equal(nodes.get('meta[property="article:published_time"]').attributes.content, "2026-11-20");
+    assert.equal(nodes.get('meta[property="article:published_time"]').attributes.content, article.publishedAt);
     assert.equal(nodes.get('meta[property="article:author"]').attributes.content, origin + "/");
     assert.equal(nodes.get('link[rel="canonical"]').attributes.href, origin + article.path);
     assert.equal(nodes.get(markdownSelector).attributes.href, origin + article.path.slice(0, -1) + ".md");

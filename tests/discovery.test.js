@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createServer } from 'vite';
-import { buildDiscovery, buildRobots, buildSitemap, contentHash, mainMarkdown, markdownPath, readBaseline, routeOutputFile, sourceLastmod, utcTimestamp, validatePublicDocuments, validateRoutePath } from '../scripts/discovery.mjs';
+import { buildDiscovery, buildRobots, buildSitemap, contentHash, findElements, mainMarkdown, markdownPath, parseHtml, readBaseline, routeOutputFile, sourceLastmod, utcTimestamp, validatePublicDocuments, validateRoutePath } from '../scripts/discovery.mjs';
 
 const origin = 'https://letsaimit.com';
 const lastmod = '2026-11-19T10:00:00+00:00';
@@ -146,7 +146,7 @@ test('the real public route inventory produces complete Markdown and keeps priva
   const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', logLevel: 'error' });
   try {
     const { PUBLIC_PAGES, render, buildPageGraph, isIndexablePage } = await vite.ssrLoadModule('/src/entry-server.jsx');
-    assert.equal(PUBLIC_PAGES.length, 41);
+    assert.equal(PUBLIC_PAGES.length, 43);
     assert.equal(PUBLIC_PAGES.some(page => /\/(?:admin|parent|coach-dashboard|sign-in|register|404)\//.test(page.path)), false);
     const documents = new Map();
     const pages = PUBLIC_PAGES.map(details => {
@@ -160,9 +160,9 @@ test('the real public route inventory produces complete Markdown and keeps priva
         markdownPath: markdownPath(details.path), indexable: isIndexablePage(details.page, origin) };
     });
     const discovery = buildDiscovery({ pages, documents, origin });
-    assert.equal(discovery.manifest.coverage.publicCount, 41);
-    assert.equal(discovery.manifest.coverage.indexableCount, 41);
-    assert.equal(discovery.markdownFiles.length, 41);
+    assert.equal(discovery.manifest.coverage.publicCount, 43);
+    assert.equal(discovery.manifest.coverage.indexableCount, 43);
+    assert.equal(discovery.markdownFiles.length, 43);
     for (const page of pages) {
       assert.match(page.markdown, /(?:^|\n)# /);
       assert.ok(discovery.full.includes(page.markdown.trim().replace(/^(#{1,5}) /gm, '##$1 ')));
@@ -182,7 +182,7 @@ test('the real public route inventory produces complete Markdown and keeps priva
       assert.equal(page.url, origin + article.path);
       assert.ok(page.markdown.includes(article.intro));
       assert.match(page.markdown, /By LetsAimIt team/);
-      assert.match(page.markdown, /(?:(?:20|21|29|30) November|1 December) 2026/);
+      assert.ok(page.markdown.includes(new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(article.publishedAt))));
       for (const section of article.sections) {
         assert.ok(page.markdown.includes(section.heading));
         for (const paragraph of [...section.paragraphs, ...(section.bullets ?? [])]) assert.ok(page.markdown.includes(paragraph));
@@ -196,6 +196,12 @@ test('the real public route inventory produces complete Markdown and keeps priva
       const story = schema.find(node => node['@type'] === 'Article');
       assert.ok(story);
       for (const section of article.sections) for (const paragraph of section.paragraphs) assert.ok(story.articleBody.includes(paragraph));
+      const faqTargets = findElements(parseHtml(render(article.page)), node => node.tag === 'details');
+      for (const item of article.faq ?? []) if (item.id) {
+        assert.equal(faqTargets.filter(node => node.attributes.id === item.id).length, 1, 'FAQ query targets must reach exactly one SSR answer');
+        assert.ok(page.markdown.includes(item.question));
+        assert.ok(page.markdown.includes(item.answer));
+      }
     }
     const { localPages } = await vite.ssrLoadModule('/src/features/locations/local-pages.js');
     for (const content of localPages) {
@@ -217,7 +223,7 @@ test('the real public route inventory produces complete Markdown and keeps priva
       assert.doesNotMatch(page.markdown, /#1|Bengaluru.s best|rated 5|guaranteed results/i);
     }
     assert.doesNotMatch(discovery.full, /Sign in with Google|Keep exploring|Checking your Google account/);
-    assert.equal(discovery.aiCatalog.pages.length, 41);
+    assert.equal(discovery.aiCatalog.pages.length, 43);
     assert.equal(discovery.aiCatalog.pages.some(page => /\/(?:admin|parent|coach-dashboard|sign-in|register|404)\//.test(page.path)), false);
     assert.ok(discovery.llms.includes('Bangalore'));
     assert.ok(discovery.llms.includes('Sarjapur Road'));

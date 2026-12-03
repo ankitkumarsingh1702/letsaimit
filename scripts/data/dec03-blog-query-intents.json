@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 1,
+  "prepared_on": "2026-12-03",
+  "purpose": "32 underlying answer intents per guide; editorial contexts are generated separately, not measured keyword demand.",
+  "articles": [
+    {
+      "blog_id": "football-positions-for-kids-small-sided-games-bangalore",
+      "intents": [
+        {
+          "id": "positions-meaning",
+          "anchor": "what-positions-mean",
+          "questionTemplate": "How can {child} understand football positions{place}?"
+        },
+        {
+          "id": "small-sided-numbers",
+          "anchor": "read-small-sided-formats",
+          "questionTemplate": "What do 3v3, 4v4 and 5v5 football mean for {child}{place}?"
+        },
+        {
+          "id": "first-position-instructions",
+          "anchor": "younger-beginners",
+          "questionTemplate": "What should {child} learn before fixed football positions{place}?"
+        },
+        {
+          "id": "larger-team-formats",
+          "anchor": "larger-sided-games",
+          "questionTemplate": "What changes for {child} between 7v7, 9v9 and 11v11 football{place}?"
+        },
+        {
+          "id": "defender-responsibilities",
+          "anchor": "defender-role",
+          "questionTemplate": "What should {child} understand about playing defender{place}?"
+        },
+        {
+          "id": "midfield-connection",
+          "anchor": "midfielder-role",
+          "questionTemplate": "How can {child} learn the midfielder role in football{place}?"
+        },
+        {
+          "id": "forward-beyond-goals",
+          "anchor": "forward-role",
+          "questionTemplate": "What can {child} contribute as a forward besides scoring{place}?"
+        },
+        {
+          "id": "goalkeeper-introduction",
+          "anchor": "goalkeeper-role",
+          "questionTemplate": "What should a parent ask before {child} plays goalkeeper{place}?"
+        },
+        {
+          "id": "width-and-space",
+          "anchor": "use-width",
+          "questionTemplate": "How can {child} learn to spread out in football{place}?"
+        },
+        {
+          "id": "backward-support",
+          "anchor": "support-behind-the-ball",
+          "questionTemplate": "Why might {child} choose a backwards pass in football{place}?"
+        },
+        {
+          "id": "movement-after-pass",
+          "anchor": "move-after-passing",
+          "questionTemplate": "Where can {child} move after passing a football{place}?"
+        },
+        {
+          "id": "collective-defending",
+          "anchor": "defend-together",
+          "questionTemplate": "How can {child} learn to defend with teammates{place}?"
+        },
+        {
+          "id": "possession-transition",
+          "anchor": "when-possession-changes",
+          "questionTemplate": "What should {child} notice when football possession changes{place}?"
+        },
+        {
+          "id": "role-rotation",
+          "anchor": "rotate-roles",
+          "questionTemplate": "Why should a coach discuss different football roles with {child}{place}?"
+        },
+        {
+          "id": "spacing-learning-games",
+          "anchor": "two-learning-games",
+          "questionTemplate": "Which small-sided games can help {child} understand football space{place}?"
+        },
+        {
+          "id": "local-session-questions",
+          "anchor": "local-trial-and-progress",
+          "questionTemplate": "What can a parent ask about {child}'s football positioning at LetsAimIt{place}?"
+        },
+        {
+          "id": "height-vs-role",
+          "anchor": "faq-height-and-position",
+          "questionTemplate": "Should height decide {child}'s football position{place}?"
+        },
+        {
+          "id": "shirt-number-meaning",
+          "anchor": "faq-shirt-numbers",
+          "questionTemplate": "Does a football shirt number tell {child} where to play{place}?"
+        },
+        {
+          "id": "five-a-side-keeper-count",
+          "anchor": "faq-five-a-side-goalkeeper",
+          "questionTemplate": "Does five-a-side include the goalkeeper when {child} plays football{place}?"
+        },
+        {
+          "id": "small-game-position-names",
+          "anchor": "faq-small-game-positions",
+          "questionTemplate": "Does {child} need 11v11 position names for a 3v3 or 4v4 game{place}?"
+        },
+        {
+          "id": "defender-moving-forward",
+          "anchor": "faq-defender-going-forward",
+          "questionTemplate": "Can {child} go forward while playing defender{place}?"
+        },
+        {
+          "id": "ball-chasing-response",
+          "anchor": "faq-chasing-the-ball",
+          "questionTemplate": "What can help when {child} keeps chasing the football{place}?"
+        },
+        {
+          "id": "preferred-foot-and-side",
+          "anchor": "faq-preferred-foot",
+          "questionTemplate": "Should a preferred foot decide which side {child} plays on{place}?"
+        },
+        {
+          "id": "attacking-direction-confusion",
+          "anchor": "faq-direction-confusion",
+          "questionTemplate": "How can a coach help {child} understand which goal to attack{place}?"
+        },
+        {
+          "id": "offside-rule-confirmation",
+          "anchor": "faq-offside-rule",
+          "questionTemplate": "Which offside rule should a parent confirm before {child} plays small-sided football{place}?"
+        },
+        {
+          "id": "goalkeeper-handling-boundaries",
+          "anchor": "faq-goalkeeper-hands",
+          "questionTemplate": "Can {child} use their hands anywhere while playing goalkeeper{place}?"
+        },
+        {
+          "id": "gender-and-role-explanations",
+          "anchor": "faq-girls-and-boys",
+          "questionTemplate": "Does {child} need different football position explanations in a mixed group{place}?"
+        },
+        {
+          "id": "beginner-experience-gap",
+          "anchor": "faq-older-beginner",
+          "questionTemplate": "How can {child} learn football positioning with no previous team experience{place}?"
+        },
+        {
+          "id": "home-diagram-conversation",
+          "anchor": "faq-home-position-discussion",
+          "questionTemplate": "How can a parent explain football positions to {child} at home{place}?"
+        },
+        {
+          "id": "positional-progress-observations",
+          "anchor": "faq-position-progress",
+          "questionTemplate": "How can a parent notice {child}'s positional progress without counting goals{place}?"
+        },
+        {
+          "id": "repeated-role-review",
+          "anchor": "faq-one-role",
+          "questionTemplate": "What can a parent ask when {child} always gets the same football role{place}?"
+        },
+        {
+          "id": "actual-session-format",
+          "anchor": "faq-confirm-session-format",
+          "questionTemplate": "How can a parent confirm which football format {child} will play at LetsAimIt{place}?"
+        }
+      ]
+    },
+    {
+      "blog_id": "basketball-shooting-drills-for-kids-bangalore",
+      "intents": [
+        {
+          "id": "equipment",
+          "anchor": "choose-ball-and-basket",
+          "questionTemplate": "Which ball and basket should {child} use to learn basketball shooting{place}?"
+        },
+        {
+          "id": "distance",
+          "anchor": "choose-shooting-distance",
+          "questionTemplate": "How close to the basket should {child} start shooting{place}?"
+        },
+        {
+          "id": "stance",
+          "anchor": "balanced-shooting-start",
+          "questionTemplate": "How can {child} find a balanced basketball shooting stance{place}?"
+        },
+        {
+          "id": "hands",
+          "anchor": "shooting-hand-and-guide-hand",
+          "questionTemplate": "How should {child} use the shooting hand and guide hand{place}?"
+        },
+        {
+          "id": "release",
+          "anchor": "smooth-upward-release",
+          "questionTemplate": "How can {child} develop a smooth basketball shooting release{place}?"
+        },
+        {
+          "id": "follow-through",
+          "anchor": "finish-with-follow-through",
+          "questionTemplate": "Why should {child} practise a shooting follow-through{place}?"
+        },
+        {
+          "id": "form-drill",
+          "anchor": "close-range-form-drill",
+          "questionTemplate": "How can {child} try a close-range basketball form-shooting drill{place}?"
+        },
+        {
+          "id": "catch-set-shoot",
+          "anchor": "catch-set-and-shoot",
+          "questionTemplate": "How can {child} practise catching a pass and setting up a basketball shot{place}?"
+        },
+        {
+          "id": "layup-footwork",
+          "anchor": "introduce-layup-footwork",
+          "questionTemplate": "How can {child} learn beginner layup footwork{place}?"
+        },
+        {
+          "id": "both-sides",
+          "anchor": "practise-both-sides",
+          "questionTemplate": "How can {child} practise basketball finishes on both sides of the basket{place}?"
+        },
+        {
+          "id": "cooperative-game",
+          "anchor": "cooperative-shooting-game",
+          "questionTemplate": "What cooperative basketball shooting game can {child} try{place}?"
+        },
+        {
+          "id": "progression",
+          "anchor": "adjust-one-variable",
+          "questionTemplate": "How should basketball shooting practice become more challenging for {child}{place}?"
+        },
+        {
+          "id": "without-hoop",
+          "anchor": "practice-without-a-hoop",
+          "questionTemplate": "What basketball shooting movements can {child} practise without a hoop{place}?"
+        },
+        {
+          "id": "records",
+          "anchor": "record-shooting-attempts",
+          "questionTemplate": "What details should be recorded about basketball shooting attempts by {child}{place}?"
+        },
+        {
+          "id": "feedback",
+          "anchor": "ask-for-shooting-feedback",
+          "questionTemplate": "How can {child} get useful basketball shooting feedback from a coach{place}?"
+        },
+        {
+          "id": "local-session",
+          "anchor": "confirm-bengaluru-basketball-session",
+          "questionTemplate": "How can {child} try community basketball coaching{place}?"
+        },
+        {
+          "id": "readiness",
+          "anchor": "faq-young-beginner",
+          "questionTemplate": "How can a parent judge whether {child} is ready to try basketball shooting{place}?"
+        },
+        {
+          "id": "experience",
+          "anchor": "faq-older-beginner",
+          "questionTemplate": "Does {child} need previous basketball shooting experience before a trial{place}?"
+        },
+        {
+          "id": "reach-rim",
+          "anchor": "faq-cannot-reach-rim",
+          "questionTemplate": "What should a parent do if {child} cannot reach the basketball rim{place}?"
+        },
+        {
+          "id": "flat-shot",
+          "anchor": "faq-flat-shot",
+          "questionTemplate": "What can a parent ask the coach about flat basketball shots by {child}{place}?"
+        },
+        {
+          "id": "sideways-misses",
+          "anchor": "faq-sideways-shot",
+          "questionTemplate": "What can a parent ask the coach when basketball shots by {child} go sideways{place}?"
+        },
+        {
+          "id": "left-handed",
+          "anchor": "faq-left-handed",
+          "questionTemplate": "How should the coach adapt basketball shooting instruction if {child} is left-handed{place}?"
+        },
+        {
+          "id": "jump-shot",
+          "anchor": "faq-jump-shot",
+          "questionTemplate": "Does {child} need to learn a basketball jump shot straight away{place}?"
+        },
+        {
+          "id": "free-throw-distance",
+          "anchor": "faq-free-throw-line",
+          "questionTemplate": "Must {child} start basketball shooting practice at the free-throw line{place}?"
+        },
+        {
+          "id": "three-point-distance",
+          "anchor": "faq-three-point-shots",
+          "questionTemplate": "When should {child} try three-point basketball shots{place}?"
+        },
+        {
+          "id": "attempt-quota",
+          "anchor": "faq-practice-frequency",
+          "questionTemplate": "How many basketball shooting attempts should {child} practise{place}?"
+        },
+        {
+          "id": "wet-court",
+          "anchor": "faq-wet-court",
+          "questionTemplate": "Can {child} continue basketball shooting practice on a wet court{place}?"
+        },
+        {
+          "id": "shared-basket",
+          "anchor": "faq-shared-hoop",
+          "questionTemplate": "How should {child} share a basketball hoop with other players{place}?"
+        },
+        {
+          "id": "video-permission",
+          "anchor": "faq-recording-video",
+          "questionTemplate": "What permission is needed to film basketball shooting practice by {child}{place}?"
+        },
+        {
+          "id": "tracker",
+          "anchor": "faq-shot-counter",
+          "questionTemplate": "Does Parent Tracker automatically count basketball shots by {child}{place}?"
+        },
+        {
+          "id": "course-fee",
+          "anchor": "faq-shooting-class-fee",
+          "questionTemplate": "Is a separate basketball shooting course or fixed fee advertised for {child}{place}?"
+        },
+        {
+          "id": "visitor-access",
+          "anchor": "faq-non-resident-trial",
+          "questionTemplate": "What visitor access should be confirmed before a basketball trial for {child}{place}?"
+        }
+      ]
+    }
+  ]
+}

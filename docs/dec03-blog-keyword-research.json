@@ -1,0 +1,22 @@
+{
+  "observedDate": "2026-12-03",
+  "provider": "Semrush",
+  "report": "phrase_these",
+  "database": "in",
+  "requestedKeywords": [
+    "football positions",
+    "football positions for kids",
+    "football positions explained",
+    "small sided football",
+    "basketball shooting drills",
+    "how to shoot a basketball",
+    "basketball shooting technique",
+    "basketball drills for kids"
+  ],
+  "data": "Keyword;Search Volume;Keyword Difficulty Index;Intent\nfootball positions;14800;67;1\nfootball positions for kids;0;0;\nfootball positions explained;20;0;\nbasketball shooting drills;10;0;\nhow to shoot a basketball;210;31;1\nbasketball shooting technique;30;0;\nbasketball drills for kids;10;0;\n",
+  "limitations": [
+    "Provider India-database keyword estimates, not Bengaluru-only demand or LetsAimIt positions.",
+    "The provider returned seven rows for eight requested phrases. No value inferred for the omitted phrase.",
+    "The 2048 age/location query variants in the editorial plan are unmeasured; their demand/rank values remain null."
+  ]
+}

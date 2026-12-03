@@ -104,7 +104,7 @@ export function BlogArticle({ article }) {
 
           {article.faq?.length > 0 && <section className="blog-article-faq" aria-labelledby="article-faq-title">
             <h2 id="article-faq-title">Common parent questions</h2>
-            {article.faq.map(item => <details key={item.question}>
+            {article.faq.map(item => <details id={item.id || undefined} key={item.question}>
               <summary>{item.question}<span aria-hidden="true">+</span></summary>
               <p>{item.answer}</p>
             </details>)}

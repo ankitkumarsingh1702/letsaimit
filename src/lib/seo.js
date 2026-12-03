@@ -395,7 +395,7 @@ export function buildPageGraph(page, { origin = SITE_ORIGIN, datePublished, date
         "@type": "FAQPage",
         "@id": url + "#article-faq",
         isPartOf: { "@id": pageId },
-        mainEntity: article.faq.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })),
+        mainEntity: article.faq.map(({ id, question, answer }) => ({ "@type": "Question", ...(id ? { "@id": url + "#" + id } : {}), name: question, acceptedAnswer: { "@type": "Answer", text: answer } })),
       };
       graph.push(faq);
       webpage.hasPart = [{ "@id": faq["@id"] }];

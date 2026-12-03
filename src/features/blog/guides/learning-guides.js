@@ -162,6 +162,7 @@ export const learningGuides = [
     ],
     reading: [
       { label: 'Jr. NBA/Jr. WNBA Leagues: How to dribble a basketball', url: 'https://www.jrnbaleagues.com/resources/how-to-dribble-a-basketball/' },
+      { label: 'Basketball shooting drills for kids: technique, short-range practice and parent questions', url: '/blogs/basketball-shooting-drills-for-kids-bangalore/' },
       { label: 'Jr. NBA: Rookie practice plans and fundamental skills', url: 'https://jr.nba.com/basketball-practice-plans/rookie/' },
       { label: 'Jr. NBA: Expert FAQ on learning basketball', url: 'https://jr.nba.com/jr-nba-expert-faq/' },
       { label: 'LetsAimIt basketball programme in Bengaluru', url: '/bengaluru/basketball-coaching/' },
@@ -242,6 +243,7 @@ export const learningGuides = [
     ],
     reading: [
       { label: 'IFAB: General modifications for youth and grassroots football', url: 'https://www.theifab.com/laws/latest/general-modifications/' },
+      { label: 'Football positions for kids and how small-sided games change team roles', url: '/blogs/football-positions-for-kids-small-sided-games-bangalore/' },
       { label: 'IFAB Law 9: Ball in and out of play', url: 'https://www.theifab.com/laws/latest/the-ball-in-and-out-of-play/' },
       { label: 'IFAB Law 10: When a goal is scored', url: 'https://www.theifab.com/laws/latest/determining-the-outcome-of-a-match/' },
       { label: 'IFAB Law 15: Throw-ins', url: 'https://www.theifab.com/laws/latest/the-throw-in/' },

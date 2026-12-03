@@ -269,6 +269,16 @@
       "source": "/blogs/kids-football-passing-and-first-touch-drills",
       "destination": "/blogs/kids-football-passing-and-first-touch-drills/",
       "permanent": true
+    },
+    {
+      "source": "/blogs/football-positions-for-kids-small-sided-games-bangalore",
+      "destination": "/blogs/football-positions-for-kids-small-sided-games-bangalore/",
+      "permanent": true
+    },
+    {
+      "source": "/blogs/basketball-shooting-drills-for-kids-bangalore",
+      "destination": "/blogs/basketball-shooting-drills-for-kids-bangalore/",
+      "permanent": true
     }
   ],
   "headers": [

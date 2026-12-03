@@ -4,9 +4,14 @@ import { choosingGuides } from './guides/choosing-guides.js';
 import { queryUniverseGuides } from './guides/query-universe-guides.js';
 import { learningGuides } from './guides/learning-guides.js';
 import { communityGuides } from './guides/community-guides.js';
+import { footballPositionsGuide } from './guides/football-positions-guide.js';
+import { basketballShootingGuide } from './guides/basketball-shooting-guide.js';
 
 const sourcedGuides = [
-  ...choosingGuides.map(article => ({ ...article, contentSource: 'src/features/blog/guides/choosing-guides.js' })),
+  ...choosingGuides.slice(0, 1).map(article => ({ ...article, contentSource: 'src/features/blog/guides/choosing-guides.js' })),
+  { ...footballPositionsGuide, contentSource: 'src/features/blog/guides/football-positions-guide.js' },
+  { ...basketballShootingGuide, contentSource: 'src/features/blog/guides/basketball-shooting-guide.js' },
+  ...choosingGuides.slice(1).map(article => ({ ...article, contentSource: 'src/features/blog/guides/choosing-guides.js' })),
   ...queryUniverseGuides.map(article => ({ ...article, contentSource: 'src/features/blog/guides/query-universe-guides.js' })),
   ...learningGuides.map(article => ({ ...article, contentSource: 'src/features/blog/guides/learning-guides.js' })),
   ...communityGuides.map(article => ({ ...article, contentSource: 'src/features/blog/guides/community-guides.js' })),
