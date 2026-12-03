@@ -4,7 +4,7 @@ Prepared 3 December 2026. **1,024 query targets per blog; 32 underlying answer i
 
 **Search visibility is not established.** These are planned ways parents may phrase questions, not measured keyword demand, 1,024 independent topics per blog, Google rankings or promises of search inclusion.
 
-Publication record: **pending_release**. URL indexing, organic positions and AI Overview citations require independent observations.
+Publication record: **published**. URL indexing, organic positions and AI Overview citations require independent observations.
 
 The 32 contexts are ages 5–14 in Bengaluru, Nambiar Bellezea or Nambiar Ellegenza, plus generic beginner questions using Bengaluru and Bangalore. They do not establish a separate age batch, confirmed timetable or unrestricted community entry.
 

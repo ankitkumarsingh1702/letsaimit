@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "metadata": {
     "prepared_on": "2026-12-03",
-    "publication_state": "pending_release",
-    "release_source_sha": null,
+    "publication_state": "published",
+    "release_source_sha": "b021b9ad0284e12e9276c43d193ff5d45b08f3e2",
     "editorial_query_variants": 2048,
     "normalized_unique_queries": 2048,
     "underlying_answer_intents": 64,

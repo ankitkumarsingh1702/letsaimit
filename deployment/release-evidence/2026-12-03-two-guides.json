@@ -1,0 +1,514 @@
+{
+  "schemaVersion": 1,
+  "releaseDate": "2026-12-03",
+  "applicationSource": "b021b9ad0284e12e9276c43d193ff5d45b08f3e2",
+  "implementationCommit": "31527b1",
+  "previousSource": "5a27262cdd46544ff3372bf9abc2edcca447fa32",
+  "authorization": "Publish two more blogs on UAT and production and submit discovery notifications.",
+  "content": {
+    "publicPages": 43,
+    "blogGuides": 28,
+    "prerenderedRoutes": 49,
+    "orphans": 0,
+    "newArticles": [
+      {
+        "slug": "football-positions-for-kids-small-sided-games-bangalore",
+        "structuredWordCount": 2606,
+        "sections": 16,
+        "faq": 16,
+        "answerAnchors": 32,
+        "contextualIncomingLinks": 4
+      },
+      {
+        "slug": "basketball-shooting-drills-for-kids-bangalore",
+        "structuredWordCount": 2594,
+        "sections": 16,
+        "faq": 16,
+        "answerAnchors": 32,
+        "contextualIncomingLinks": 4
+      }
+    ],
+    "author": "LetsAimIt team",
+    "images": "Existing verified community photographs for football; explicitly captioned editorial illustrations for basketball. No new media or fabricated event evidence."
+  },
+  "queryCoverage": {
+    "editorialVariants": 2048,
+    "normalizedUnique": 2048,
+    "variantsPerGuide": 1024,
+    "realUnderlyingIntents": 64,
+    "intentsPerGuide": 32,
+    "contextsPerIntent": 32,
+    "verifiedGoogleQueryPositions": 0,
+    "source": "docs/blog-query-targets-2026-12-03.json",
+    "keywordResearch": "docs/dec03-blog-keyword-research.json",
+    "meaning": "Editorial age/location variants mapped to actual answers. These are not 2,048 independent intents, measured popular keywords, ranks or indexed pages."
+  },
+  "automatedChecks": {
+    "nodePassed": 490,
+    "nodeFailed": 0,
+    "pythonIndexingPassed": 13,
+    "assetChecksPassed": 68,
+    "assetBytes": 20506971,
+    "targetBuilds": [
+      "uat",
+      "production"
+    ],
+    "materialHashDateDiffs": 0,
+    "changedMaterialPages": 5,
+    "unchangedMaterialPages": 38
+  },
+  "liveVerification": [
+    {
+      "target": "uat",
+      "origin": "https://uat.letsaimit.com",
+      "sourceSha": "b021b9ad0284e12e9276c43d193ff5d45b08f3e2",
+      "deploymentId": "dpl_5t1D5Lb5ftrqRm9rvAAbfGyr6cg6",
+      "deploymentHostname": "letsaimit-fz80pt7in-ankit-kumar-singhs-projects-390074cd.vercel.app",
+      "providerState": "READY",
+      "observedAt": "2026-12-03T15:52:26.670Z",
+      "summary": {
+        "passed": 3889,
+        "failed": 0,
+        "publicPages": 43,
+        "newArticles": 2,
+        "queryTargets": 2048,
+        "queryTargetsPerBlog": {
+          "football-positions-for-kids-small-sided-games-bangalore": 1024,
+          "basketball-shooting-drills-for-kids-bangalore": 1024
+        },
+        "imageUrls": 30,
+        "requests": 94,
+        "maximumConcurrentRequests": 6,
+        "backendModuleChecked": true
+      },
+      "newArticles": [
+        {
+          "path": "/blogs/football-positions-for-kids-small-sided-games-bangalore/",
+          "sections": 16,
+          "paragraphs": 32,
+          "tableCells": 15,
+          "faq": 16,
+          "anchors": [
+            "what-positions-mean",
+            "read-small-sided-formats",
+            "younger-beginners",
+            "larger-sided-games",
+            "defender-role",
+            "midfielder-role",
+            "forward-role",
+            "goalkeeper-role",
+            "use-width",
+            "support-behind-the-ball",
+            "move-after-passing",
+            "defend-together",
+            "when-possession-changes",
+            "rotate-roles",
+            "two-learning-games",
+            "local-trial-and-progress",
+            "faq-height-and-position",
+            "faq-shirt-numbers",
+            "faq-five-a-side-goalkeeper",
+            "faq-small-game-positions",
+            "faq-defender-going-forward",
+            "faq-chasing-the-ball",
+            "faq-preferred-foot",
+            "faq-direction-confusion",
+            "faq-offside-rule",
+            "faq-goalkeeper-hands",
+            "faq-girls-and-boys",
+            "faq-older-beginner",
+            "faq-home-position-discussion",
+            "faq-position-progress",
+            "faq-one-role",
+            "faq-confirm-session-format"
+          ],
+          "structuredWords": 2606
+        },
+        {
+          "path": "/blogs/basketball-shooting-drills-for-kids-bangalore/",
+          "sections": 16,
+          "paragraphs": 16,
+          "tableCells": 12,
+          "faq": 16,
+          "anchors": [
+            "choose-ball-and-basket",
+            "choose-shooting-distance",
+            "balanced-shooting-start",
+            "shooting-hand-and-guide-hand",
+            "smooth-upward-release",
+            "finish-with-follow-through",
+            "close-range-form-drill",
+            "catch-set-and-shoot",
+            "introduce-layup-footwork",
+            "practise-both-sides",
+            "cooperative-shooting-game",
+            "adjust-one-variable",
+            "practice-without-a-hoop",
+            "record-shooting-attempts",
+            "ask-for-shooting-feedback",
+            "confirm-bengaluru-basketball-session",
+            "faq-young-beginner",
+            "faq-older-beginner",
+            "faq-cannot-reach-rim",
+            "faq-flat-shot",
+            "faq-sideways-shot",
+            "faq-left-handed",
+            "faq-jump-shot",
+            "faq-free-throw-line",
+            "faq-three-point-shots",
+            "faq-practice-frequency",
+            "faq-wet-court",
+            "faq-shared-hoop",
+            "faq-recording-video",
+            "faq-shot-counter",
+            "faq-shooting-class-fee",
+            "faq-non-resident-trial"
+          ],
+          "structuredWords": 2594
+        }
+      ],
+      "limitations": [
+        "Public GET/source comparison only; not a Google indexing, ranking or AI-citation verdict.",
+        "User-Agent GETs check public compatibility; they are not observations of real Google or AI crawler visits.",
+        "No provider deployment state, applied migration, private Auth, database, email delivery or payment journey is inferred.",
+        "The2048 query targets are editorial variants of64intents; passing mappings does not measure their demand or rankings."
+      ]
+    },
+    {
+      "target": "production",
+      "origin": "https://letsaimit.com",
+      "sourceSha": "b021b9ad0284e12e9276c43d193ff5d45b08f3e2",
+      "deploymentId": "dpl_EuUWCuTVAKawoo7Qh1R1rNfLHrHP",
+      "deploymentHostname": "letsaimit-4avkky4kc-ankit-kumar-singhs-projects-390074cd.vercel.app",
+      "providerState": "READY",
+      "observedAt": "2026-12-03T15:55:06.486Z",
+      "summary": {
+        "passed": 3889,
+        "failed": 0,
+        "publicPages": 43,
+        "newArticles": 2,
+        "queryTargets": 2048,
+        "queryTargetsPerBlog": {
+          "football-positions-for-kids-small-sided-games-bangalore": 1024,
+          "basketball-shooting-drills-for-kids-bangalore": 1024
+        },
+        "imageUrls": 30,
+        "requests": 94,
+        "maximumConcurrentRequests": 6,
+        "backendModuleChecked": true
+      },
+      "newArticles": [
+        {
+          "path": "/blogs/football-positions-for-kids-small-sided-games-bangalore/",
+          "sections": 16,
+          "paragraphs": 32,
+          "tableCells": 15,
+          "faq": 16,
+          "anchors": [
+            "what-positions-mean",
+            "read-small-sided-formats",
+            "younger-beginners",
+            "larger-sided-games",
+            "defender-role",
+            "midfielder-role",
+            "forward-role",
+            "goalkeeper-role",
+            "use-width",
+            "support-behind-the-ball",
+            "move-after-passing",
+            "defend-together",
+            "when-possession-changes",
+            "rotate-roles",
+            "two-learning-games",
+            "local-trial-and-progress",
+            "faq-height-and-position",
+            "faq-shirt-numbers",
+            "faq-five-a-side-goalkeeper",
+            "faq-small-game-positions",
+            "faq-defender-going-forward",
+            "faq-chasing-the-ball",
+            "faq-preferred-foot",
+            "faq-direction-confusion",
+            "faq-offside-rule",
+            "faq-goalkeeper-hands",
+            "faq-girls-and-boys",
+            "faq-older-beginner",
+            "faq-home-position-discussion",
+            "faq-position-progress",
+            "faq-one-role",
+            "faq-confirm-session-format"
+          ],
+          "structuredWords": 2606
+        },
+        {
+          "path": "/blogs/basketball-shooting-drills-for-kids-bangalore/",
+          "sections": 16,
+          "paragraphs": 16,
+          "tableCells": 12,
+          "faq": 16,
+          "anchors": [
+            "choose-ball-and-basket",
+            "choose-shooting-distance",
+            "balanced-shooting-start",
+            "shooting-hand-and-guide-hand",
+            "smooth-upward-release",
+            "finish-with-follow-through",
+            "close-range-form-drill",
+            "catch-set-and-shoot",
+            "introduce-layup-footwork",
+            "practise-both-sides",
+            "cooperative-shooting-game",
+            "adjust-one-variable",
+            "practice-without-a-hoop",
+            "record-shooting-attempts",
+            "ask-for-shooting-feedback",
+            "confirm-bengaluru-basketball-session",
+            "faq-young-beginner",
+            "faq-older-beginner",
+            "faq-cannot-reach-rim",
+            "faq-flat-shot",
+            "faq-sideways-shot",
+            "faq-left-handed",
+            "faq-jump-shot",
+            "faq-free-throw-line",
+            "faq-three-point-shots",
+            "faq-practice-frequency",
+            "faq-wet-court",
+            "faq-shared-hoop",
+            "faq-recording-video",
+            "faq-shot-counter",
+            "faq-shooting-class-fee",
+            "faq-non-resident-trial"
+          ],
+          "structuredWords": 2594
+        }
+      ],
+      "limitations": [
+        "Public GET/source comparison only; not a Google indexing, ranking or AI-citation verdict.",
+        "User-Agent GETs check public compatibility; they are not observations of real Google or AI crawler visits.",
+        "No provider deployment state, applied migration, private Auth, database, email delivery or payment journey is inferred.",
+        "The2048 query targets are editorial variants of64intents; passing mappings does not measure their demand or rankings."
+      ]
+    }
+  ],
+  "browserChecks": {
+    "uat": {
+      "mobile": [
+        {
+          "article": "basketball-shooting",
+          "target": "uat",
+          "documentWidth": 390,
+          "faqCount": 16,
+          "font": "\"Plus Jakarta Sans\", Arial, sans-serif",
+          "h1s": 1,
+          "heroLoaded": true,
+          "width": 390
+        },
+        {
+          "article": "football-positions",
+          "target": "uat",
+          "documentWidth": 390,
+          "faqCount": 16,
+          "h1s": 1,
+          "heroLoaded": true,
+          "width": 390
+        }
+      ],
+      "basketballFaqOpen": true,
+      "hubToNewGuide": true,
+      "sectionAnchor": {
+        "hash": "#defender-role",
+        "scrollY": 3517,
+        "top": 110.1015625,
+        "width": 1470
+      },
+      "consoleErrors": 0,
+      "viewportReset": true
+    },
+    "production": {
+      "documentWidth": 390,
+      "faq": 16,
+      "h1": "Football Positions for Kids: Small-Sided Games in Bangalore",
+      "heroLoaded": true,
+      "origin": "https://letsaimit.com",
+      "path": "/blogs/football-positions-for-kids-small-sided-games-bangalore/",
+      "width": 390
+    }
+  },
+  "discovery": {
+    "scriptedSubmission": {
+      "mode": "submit",
+      "origin": "https://letsaimit.com",
+      "urlCount": 43,
+      "liveVerified": true,
+      "issues": [
+        {
+          "stage": "google",
+          "code": "google_access_token_missing"
+        }
+      ],
+      "providers": {
+        "indexNow": {
+          "changed": 5,
+          "unchanged": 38,
+          "accepted": 5,
+          "pending": 0
+        },
+        "googleIndexing": {
+          "eligible": 0,
+          "ineligible": 43,
+          "changed": 0,
+          "accepted": 0,
+          "eligibility": "JobPosting or live BroadcastEvent embedded in VideoObject"
+        },
+        "googleSitemap": {
+          "submitted": false,
+          "unchanged": false
+        }
+      },
+      "meaning": "Provider receipts acknowledge notifications. Search engines determine indexing."
+    },
+    "indexNowReceipts": [
+      {
+        "url": "https://letsaimit.com/blogs/",
+        "contentHash": "11d30d07bf8bc06a82d1af6c6bde2b5cd34a165ee039e3374b8ddd50fc981279",
+        "notifiedAt": "2026-12-03T15:55:56+00:00",
+        "status": 200
+      },
+      {
+        "url": "https://letsaimit.com/blogs/football-positions-for-kids-small-sided-games-bangalore/",
+        "contentHash": "532a6c90389187d8b98b56cae05dcbffb187163d07e618dc9ecd3e91e825d2d7",
+        "notifiedAt": "2026-12-03T15:55:56+00:00",
+        "status": 200
+      },
+      {
+        "url": "https://letsaimit.com/blogs/basketball-shooting-drills-for-kids-bangalore/",
+        "contentHash": "9c3565815ee3e4d3bffabd784fa648794d8554be421f1d47180d5548022e5247",
+        "notifiedAt": "2026-12-03T15:55:56+00:00",
+        "status": 200
+      },
+      {
+        "url": "https://letsaimit.com/blogs/beginner-basketball-skills/",
+        "contentHash": "298675469ea2908fd6157dbad5e867258bd69e99809f22ebdcd1a3e0c314f2c8",
+        "notifiedAt": "2026-12-03T15:55:56+00:00",
+        "status": 200
+      },
+      {
+        "url": "https://letsaimit.com/blogs/beginner-football-rules-and-skills/",
+        "contentHash": "47c61a8ee87d292d023f636858da736850cf0955b63f9f3ac02a4d495817b4cf",
+        "notifiedAt": "2026-12-03T15:55:56+00:00",
+        "status": 200
+      }
+    ],
+    "googleOwnerUI": {
+      "observedAt": "2026-12-03T16:02:08.772Z",
+      "property": "sc-domain:letsaimit.com",
+      "sitemap": {
+        "url": "https://letsaimit.com/sitemap.xml",
+        "servedUrls": 43,
+        "submitted": true,
+        "confirmation": "Sitemap submitted successfully",
+        "discoveredPagesDisplayed": 41
+      },
+      "urls": [
+        {
+          "url": "https://letsaimit.com/blogs/football-positions-for-kids-small-sided-games-bangalore/",
+          "observedAt": "2026-12-03T15:58:56.261Z",
+          "indexStatus": "not_indexed",
+          "reason": "URL is unknown to Google",
+          "lastCrawl": "N/A",
+          "requestStatus": "accepted",
+          "requestConfirmation": "Indexing requested",
+          "requestObservedAt": "2026-12-03T16:00:35.330Z"
+        },
+        {
+          "url": "https://letsaimit.com/blogs/basketball-shooting-drills-for-kids-bangalore/",
+          "observedAt": "2026-12-03T16:01:03.068Z",
+          "indexStatus": "not_indexed",
+          "reason": "URL is unknown to Google",
+          "lastCrawl": "N/A",
+          "requestStatus": "accepted",
+          "requestConfirmation": "Indexing requested",
+          "requestObservedAt": "2026-12-03T16:02:08.772Z"
+        }
+      ]
+    },
+    "meaning": "IndexNow acceptance and Google sitemap/priority-crawl confirmations acknowledge notifications or queueing, not index inclusion."
+  },
+  "sampleSearchObservations": [
+    {
+      "query": "football positions for kids in Bangalore",
+      "observedAt": "2026-12-03T15:58:41.738Z",
+      "scope": "One personalised signed-in Google result page; query includes Bangalore but device/search location is not constrained to Bengaluru. No universal or numeric position is inferred.",
+      "regions": [
+        {
+          "linkCount": 52,
+          "mentionsLetsAimIt": false,
+          "ownLinks": [],
+          "resultHeadings": [
+            "AI Mode reply for football positions for kids in Bangalore",
+            "Football Positions Explained - FC Real Bengaluru",
+            "Sporthood Football Academy",
+            "Bangalore Youth Football League: Home",
+            "Football Academy in Bangalore | 11 Centres",
+            "Best Football Academy in India | Professional Youth Football ...",
+            "Football Academy In Bangalore For Young Players",
+            "7 Popular Football Academies in Bangalore",
+            "Best football training academy in bangalore | Soccer"
+          ],
+          "textLength": 5800
+        }
+      ],
+      "aiOverviewPresent": true,
+      "newBlogLinkObserved": false
+    },
+    {
+      "query": "basketball shooting drills for kids in Bangalore",
+      "observedAt": "2026-12-03T15:59:20.503Z",
+      "scope": "One personalised signed-in Google result page; query includes Bangalore but device/search location is not constrained to Bengaluru. No universal or numeric position is inferred.",
+      "regions": [
+        {
+          "linkCount": 55,
+          "mentionsLetsAimIt": true,
+          "ownLinks": [
+            {
+              "label": "Kids' basketball coaching in Bengaluru (Bangalore). - LetsAimIt\n\nletsaimit.com\nhttps://letsaimit.com › Bengaluru coaching",
+              "url": "https://letsaimit.com/bengaluru/basketball-coaching/"
+            }
+          ],
+          "resultHeadings": [
+            "AI Mode reply for basketball shooting drills for kids in Bangalore",
+            "Young Guns Sports Academy",
+            "Basketball Programmes for Ages 6–17 in Bangalore",
+            "Akanksha Singh Basketball: Basketball Academy, Bengaluru",
+            "Game Theory Basketball Academy",
+            "Structured Basketball Skills Training in Bengaluru - mytribe",
+            "Basketball | CSE",
+            "Kids' basketball coaching in Bengaluru (Bangalore). - LetsAimIt",
+            "Basketball - byss.in"
+          ],
+          "textLength": 8896
+        }
+      ],
+      "aiOverviewPresent": true,
+      "newBlogLinkObserved": false,
+      "existingServicePageObserved": "https://letsaimit.com/bengaluru/basketball-coaching/",
+      "aiCitationAssessment": "Not determined separately from the overall result area"
+    }
+  ],
+  "backendParity": {
+    "backendArtifactDigest": "b6910b43f2c44804fb29eb24bded39f505710eab21e3e6fc39d5fcab8a582b1e",
+    "migrations": 19,
+    "functions": 5,
+    "configurationChanged": false,
+    "uatBackendRef": "nlgfcmywgwibvmbsgkox",
+    "productionBackendRef": "ktsrkjfysdqxangssrbf",
+    "scope": "Source inventory unchanged and compiled public routing checked independently on each target. No database, OAuth, secret, sender or payment changes; no live financial or mail transaction required."
+  },
+  "limitations": [
+    "New blog URL Inspection initially reported not indexed / unknown to Google; both subsequent indexing requests were accepted. No post-request index inclusion is asserted.",
+    "Only two personalised signed-in Google result pages were inspected. Neither new blog was observed; one existing basketball service page appeared. This is not a 2,048-query ranking audit.",
+    "UAT deliberately remains noindex with an empty sitemap. Production discovery includes all 43 public pages.",
+    "Browser screenshots remain in ignored local release-evidence storage. No private browser or credential data is committed."
+  ]
+}
