@@ -17,6 +17,10 @@ test("the public inventory is explicit and search permission belongs to producti
     "/", "/programme/", "/coach/", "/societies/", "/schools/",
     "/events/", "/blogs/",
     "/blogs/choosing-football-coaching-bengaluru/",
+    "/blogs/thank-you-bengaluru-sports-parents-gratitude/",
+    "/blogs/winter-and-holiday-football-camps-bangalore/",
+    "/blogs/kids-football-coaching-electronic-city-dommasandra-bangalore/",
+    "/blogs/screen-free-kids-sports-confidence-bangalore/",
     "/blogs/football-positions-for-kids-small-sided-games-bangalore/",
     "/blogs/basketball-shooting-drills-for-kids-bangalore/",
     "/blogs/choosing-basketball-coaching-bengaluru/",
@@ -110,7 +114,7 @@ test("FAQ and external reading references reflect visible content without claimi
 });
 
 test("local articles carry their complete public bodies and real publisher attribution", () => {
-  assert.equal(articles.length, 28);
+  assert.equal(articles.length, 32);
   for (const article of articles) {
     const meta = PAGE_META[article.page];
     assert.equal(meta.path, article.path);
@@ -187,6 +191,10 @@ test("all 10 search-query universe categories have truthful schema, FAQs and zer
     "blog-warm-up-and-injury-prevention-kids-football-bangalore",
     "blog-girls-basketball-coaching-bangalore",
     "blog-kids-football-passing-and-first-touch-drills",
+    "blog-thank-you-bengaluru-sports-parents-gratitude",
+    "blog-winter-and-holiday-football-camps-bangalore",
+    "blog-kids-football-coaching-electronic-city-dommasandra-bangalore",
+    "blog-screen-free-kids-sports-confidence-bangalore",
   ];
   for (const page of queryGuides) {
     const graph = buildPageGraph(page, { origin })["@graph"];

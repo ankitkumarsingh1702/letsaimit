@@ -33,7 +33,7 @@
     },
     {
       "path": "/blogs/",
-      "contentHash": "11d30d07bf8bc06a82d1af6c6bde2b5cd34a165ee039e3374b8ddd50fc981279",
+      "contentHash": "449c7536df06e69d3966b56d3cc702295201b44a8a8a4e5fe40b8f11d074c345",
       "lastmod": "2026-12-03T15:44:57+00:00"
     },
     {
@@ -142,6 +142,11 @@
       "lastmod": "2026-11-21T07:27:27+00:00"
     },
     {
+      "path": "/blogs/kids-football-coaching-electronic-city-dommasandra-bangalore/",
+      "contentHash": "f2b065c6f9c7935b81b9d8c3c67f9f1270c14f901d8f76dd95f6a6f6295b48fe",
+      "lastmod": "2026-12-03T15:44:57+00:00"
+    },
+    {
       "path": "/blogs/kids-football-kit-and-boots-guide-bangalore/",
       "contentHash": "370aac968d0e6177c520e9a1c9fd5545e4d29cb5d726a8077e0019bec2b26dc8",
       "lastmod": "2026-11-29T17:40:39+00:00"
@@ -162,9 +167,19 @@
       "lastmod": "2026-11-21T07:27:27+00:00"
     },
     {
+      "path": "/blogs/screen-free-kids-sports-confidence-bangalore/",
+      "contentHash": "4cfc8ce60e8b719c90918465a0eaf581a09a3a5e3315d752c6658eaee3cdbfee",
+      "lastmod": "2026-12-03T15:44:57+00:00"
+    },
+    {
       "path": "/blogs/society-sports-coaching-checklist/",
       "contentHash": "bf6f6aecda6c37cb21a060470939a5661fd87f8df79392f5aed5647c99d1fad4",
       "lastmod": "2026-11-21T07:27:27+00:00"
+    },
+    {
+      "path": "/blogs/thank-you-bengaluru-sports-parents-gratitude/",
+      "contentHash": "f9e18f976231faacfd42248f65d0beca9d95ddd4fee400af3d0e9f16a448fa46",
+      "lastmod": "2026-12-03T15:44:57+00:00"
     },
     {
       "path": "/blogs/understanding-your-childs-practice-progress/",
@@ -175,6 +190,11 @@
       "path": "/blogs/warm-up-and-injury-prevention-kids-football-bangalore/",
       "contentHash": "1ec4dfa7700248c57a324b2b7635deb14d34b3d7a3a8aef87e54314439f4fcca",
       "lastmod": "2026-11-29T18:16:17+00:00"
+    },
+    {
+      "path": "/blogs/winter-and-holiday-football-camps-bangalore/",
+      "contentHash": "f3316668bc50d83651afa86a53a548c78e358d1a18fe11168f9ab68d32df9471",
+      "lastmod": "2026-12-03T15:44:57+00:00"
     },
     {
       "path": "/coach/",
