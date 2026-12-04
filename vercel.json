@@ -279,6 +279,26 @@
       "source": "/blogs/basketball-shooting-drills-for-kids-bangalore",
       "destination": "/blogs/basketball-shooting-drills-for-kids-bangalore/",
       "permanent": true
+    },
+    {
+      "source": "/blogs/thank-you-bengaluru-sports-parents-gratitude",
+      "destination": "/blogs/thank-you-bengaluru-sports-parents-gratitude/",
+      "permanent": true
+    },
+    {
+      "source": "/blogs/winter-and-holiday-football-camps-bangalore",
+      "destination": "/blogs/winter-and-holiday-football-camps-bangalore/",
+      "permanent": true
+    },
+    {
+      "source": "/blogs/kids-football-coaching-electronic-city-dommasandra-bangalore",
+      "destination": "/blogs/kids-football-coaching-electronic-city-dommasandra-bangalore/",
+      "permanent": true
+    },
+    {
+      "source": "/blogs/screen-free-kids-sports-confidence-bangalore",
+      "destination": "/blogs/screen-free-kids-sports-confidence-bangalore/",
+      "permanent": true
     }
   ],
   "headers": [
