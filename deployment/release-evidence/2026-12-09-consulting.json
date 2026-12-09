@@ -1,0 +1,174 @@
+{
+  "verifiedAt": "2026-12-09T17:56:01Z",
+  "origin": "https://consulting.letsaimit.com",
+  "branch": "consulting",
+  "pullRequest": "https://github.com/ankitkumarsingh1702/letsaimit/pull/10",
+  "applicationCommit": "6ea134178726e31a81251dd6923b539568dfe968",
+  "deploymentId": "dpl_88k7EzwP2n2waqQp2b1w1yzYYkh6",
+  "deploymentUrl": "https://letsaimit-7n0vjn5ck-ankit-kumar-singhs-projects-390074cd.vercel.app",
+  "vercelProject": "letsaimit",
+  "technicalTarget": "preview",
+  "publicDomain": {
+    "verified": true,
+    "gitBranch": "consulting",
+    "protectionException": "alias-protection-override for consulting.letsaimit.com only",
+    "httpsStatus": 200,
+    "tlsVerified": true
+  },
+  "automated": {
+    "build": "passed",
+    "bodyMarkupEquivalent": true,
+    "preservedAssetsAndStylesheets": 20,
+    "interactionAndHydrationTests": {
+      "passed": 4,
+      "failed": 0
+    }
+  },
+  "publicHttp": {
+    "filesCompared": 22,
+    "filesHashMatched": 22,
+    "nonHtmlAssets200": 21,
+    "canonical": "https://consulting.letsaimit.com/",
+    "removedSportsRoutes404": [
+      "/api/cron/supabase",
+      "/admin/",
+      "/register/"
+    ],
+    "detectedBackendReferencesInJavaScript": false,
+    "vercelDeploymentUrlStillProtected": true
+  },
+  "browser": {
+    "engine": "Chrome",
+    "widths": [
+      1470,
+      390
+    ],
+    "horizontalOverflow": false,
+    "unloadedImages": 0,
+    "capturedConsoleWarningsOrErrors": 0,
+    "verified": [
+      "theme dark/light",
+      "contact anchor navigation",
+      "contact form disclosure and required-field validation",
+      "privacy dialog open/close"
+    ],
+    "emailSent": false,
+    "contactDelivery": "visitor-reviewed mailto draft; composition separately covered by automated tests"
+  },
+  "existingBranchesUnchanged": {
+    "main": "321530a96d20b4f4c5933acee4eac4b1f98953d9",
+    "uat": "321530a96d20b4f4c5933acee4eac4b1f98953d9"
+  },
+  "files": [
+    {
+      "path": "assets/Plus-Jakarta-Sans-OFL.txt",
+      "sha256": "995c7199cab65954f545996326755daee7b63cc6b42b06c13da1f9502ab08a99",
+      "bytes": 4402
+    },
+    {
+      "path": "assets/brands/docusign.png",
+      "sha256": "dbb45b8f18b37478c5e7c995d21cfb0966b2cec870771055e60bc3883ae43b41",
+      "bytes": 1943
+    },
+    {
+      "path": "assets/brands/intuit.png",
+      "sha256": "eeac3ce6d16c664f752543a9af3b7fa2d8f8adac2d16397b5699467d6ab5cfa6",
+      "bytes": 1895
+    },
+    {
+      "path": "assets/brands/linkedin.svg",
+      "sha256": "b1f9ca49adf83cc0c5953d1067f56dc0ba8d46b3262b7078792f19b96cb11bcd",
+      "bytes": 833
+    },
+    {
+      "path": "assets/brands/pebl.png",
+      "sha256": "7a641887a6be0c7a2a30109657b0f3685155becf8b36509beb5fe5867322cc81",
+      "bytes": 21833
+    },
+    {
+      "path": "assets/brands/salesforce-original.svg",
+      "sha256": "29bc87240df68c546f04cb1bf3398b524b7d5e37a2d56f3b102b62f349244703",
+      "bytes": 6663
+    },
+    {
+      "path": "assets/brands/salesforce.ico",
+      "sha256": "92842fc6c2f66b46f69458c14621fc2eca5d6c02d7937f9124fe8a3a9a55bc91",
+      "bytes": 5430
+    },
+    {
+      "path": "assets/brands/slack-original.svg",
+      "sha256": "1f40066b694020057218c46eb2a11982b278d89b2dc8f96a21e4ea04e2b9db3b",
+      "bytes": 2101
+    },
+    {
+      "path": "assets/brands/slack.png",
+      "sha256": "ca3872d0fb85ff9858bcbdc529d6e1db32c029c681c6e723e4f2ecb1c7defea6",
+      "bytes": 702
+    },
+    {
+      "path": "assets/coach-and-player-cutout-eb5374fa-1440.webp",
+      "sha256": "78dd29145d8c5a7e9d23774414d7069199e28eea039d70587d18538214f03c8c",
+      "bytes": 77754
+    },
+    {
+      "path": "assets/lead-to-cash-linework.png",
+      "sha256": "56f8557f1245b605bb99e2b322eeccce24f7cc021fa43a896cc2d5276cace1c7",
+      "bytes": 1081363
+    },
+    {
+      "path": "assets/letsaimit-favicon.svg",
+      "sha256": "bdd861ae70a9058e8dba86b7c4699ef3f9e726980e83f723bd880f077527c5fb",
+      "bytes": 16116
+    },
+    {
+      "path": "assets/letsaimit-logo.webp",
+      "sha256": "68d728fe9de21896a40d22c56ebdf591740bb3862eac61ecfdfc51a87184e0ab",
+      "bytes": 37962
+    },
+    {
+      "path": "assets/plus-jakarta-sans-variable.woff2",
+      "sha256": "3a1828fb9fb7c3d864aa97d4160bfdd8b4107e9755abb6a8a927287007350bbf",
+      "bytes": 47556
+    },
+    {
+      "path": "assets/v3/dhiraj-coaching.webp",
+      "sha256": "6b0599ea8a12eef90e2af6d22a6e12674e78a3575798c0fbe14ab30a876df33a",
+      "bytes": 196722
+    },
+    {
+      "path": "assets/v3/dhiraj-portrait.webp",
+      "sha256": "8502a6b44b264a8ea9436c3578d6fb471ca697e5bab7879eae5bf2927abe5de7",
+      "bytes": 20180
+    },
+    {
+      "path": "assets/v3/dhiraj-strategy.webp",
+      "sha256": "5f21f733d323eb4495b95f95ed6c361977b9b1f7c9ce7464b3b84e7e9eff2c66",
+      "bytes": 90406
+    },
+    {
+      "path": "assets/v3/migration-art.webp",
+      "sha256": "5b1ddf12810181d90ae8fa45d2dad03fb5fcfa98c1323bc3cc1855e735d660f1",
+      "bytes": 94154
+    },
+    {
+      "path": "assets/v3/quote-art.webp",
+      "sha256": "425ade67a83e870383b47e6d787eebe504bf9014b46d8f4e3afc72bf34a75214",
+      "bytes": 96844
+    },
+    {
+      "path": "index.html",
+      "sha256": "8ebaca024317ef54f38032ac4cffdbeffbf454b1c41321292738a4a7d123f314",
+      "bytes": 28781
+    },
+    {
+      "path": "react-assets/index-aP6eKGV7.js",
+      "sha256": "c0cb5cc11dac99742a3402c487f28db033ad70c2235c93fd05cfe73873035c8f",
+      "bytes": 259908
+    },
+    {
+      "path": "style.css",
+      "sha256": "eec07bfa83faf7babb5c90e56a4d00671bdd5613433057ce634897064cf93710",
+      "bytes": 27537
+    }
+  ]
+}

@@ -1183,6 +1183,24 @@ by the supplied static portfolio. Its contact form prepares a draft in the
 visitor's email app; it does not send email from a server.
 
 GoDaddy CNAME `consulting` already points to
-`a2f49a5ab5ff0800.vercel-dns-017.com.` with TTL 3600. Source preparation is not
-proof of live deployment; domain mapping, final SHA, HTTPS and rendered checks
-will be recorded after deployment.
+`a2f49a5ab5ff0800.vercel-dns-017.com.` with TTL 3600. PR [#10](https://github.com/ankitkumarsingh1702/letsaimit/pull/10) merged the
+portfolio into `consulting` at `6ea134178726e31a81251dd6923b539568dfe968`.
+Vercel deployment `dpl_88k7EzwP2n2waqQp2b1w1yzYYkh6` is READY and the custom
+domain is verified with `gitBranch=consulting`.
+
+**Synced and verified for the separate consulting target:** unauthenticated HTTPS
+returns 200 with a valid certificate, correct canonical, and all 22 files matching
+the local build by SHA-256. All 21 non-HTML assets return 200. A domain-specific
+`alias-protection-override` makes only `consulting.letsaimit.com` public; the
+Vercel deployment URL still redirects to SSO. Root sports health/admin/register
+routes return 404. Build, body/assets preservation and all four interaction /
+hydration tests pass. Chrome at 1470px and 390px showed no horizontal overflow,
+missing images, captured warnings or errors. Theme, contact navigation, form
+disclosure/required validation and privacy dialog worked. Email-draft composition
+was tested with mocked navigation; no email was sent.
+
+`main` and `uat` remain at `321530a96d20b4f4c5933acee4eac4b1f98953d9`.
+This is not a new coaching UAT/production release or a new backend parity claim.
+[Sanitized release evidence](../deployment/release-evidence/2026-12-09-consulting.json)
+records the tested application commit and deployment; later documentation-only
+descendants retain these application bytes.
