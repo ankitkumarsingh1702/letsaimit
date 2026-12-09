@@ -1168,3 +1168,21 @@ local preview. Owner screenshots stay in the ignored local evidence folder.
 | Production deployment | Vercel `letsaimit` deployment `C33ZJqUqsLXkjMfX4SLXNDM3QHci` (`success`, `2026-12-04T15:28:57Z`) from exact tested source `9e3ad4f6ee8be49227a93e591e413e7e1b92da6e`, live on `https://letsaimit.com`. Verified HTTP `200`, `index, follow, max-image-preview:large`, self-canonicals, JSON-LD, Coach Dhiraj & `+91 88688 86074`, Markdown mirrors (`200 OK`), and `308` redirects on all 4 new guides; verified `/sitemap.xml` (`47` URLs, all 4 present), `/llms.txt` (all 4 present), `/.well-known/ai-catalog.json` (`47` pages), `/robots.txt` (`Sitemap:` present), HTTP `200` for `Googlebot`, `Bingbot`, `OAI-SearchBot`, `PerplexityBot` and `GPTBot`, and compiled JS (`/assets/index-CQD0BGlf.js`) targeting Production Supabase `ktsrkjfysdqxangssrbf` only (`has_uat_ref: false`). |
 | Post-deploy discovery & email digest status | `npm run index:submit` (`scripts/force-index.py --submit`) verified all `47` live production URLs (`liveVerified: true`); after one transient HTTP `503`, retry succeeded with **IndexNow accepting `5/5` changed URLs** (`42` unchanged, `pending: 0`). Scripted Google OAuth token remains absent; Google Search Console UI resubmission for the 47-URL sitemap & 4 new URLs remains pending Chrome remote-debugging approval or manual submission. Rendered the 4 December 32-guide React Email digest locally in untracked `emails/out/library-digest.html` (`83,503` bytes, all clipping/spacing/link checks passed) and saved a Gmail preview draft (`r-117104524289434245` in `ankit@hushh.ai`) — **no outbound email sent** pending explicit recipient/audience confirmation. |
 | Backend & parity | `npm run parity:plan` confirmed unchanged `backendArtifactDigest` (`b6910b43f2c44804fb29eb24bded39f505710eab21e3e6fc39d5fcab8a582b1e`; 19 migrations, 5 functions). No database, OAuth, secret, email sender, or billing changes. |
+
+## 9 December 2026 — Consulting portfolio branch deployment
+
+The user supplied the React portfolio ZIP and explicitly authorized publishing it
+to `https://consulting.letsaimit.com` through a dedicated `consulting` branch.
+The imported app lives in `consulting-site/`; its canonical and social URLs use
+the consulting origin. This branch selects its own Vercel build/output settings and omits the root
+coaching health API entry from the consulting deployment.
+The coaching application's `main` and `uat` source, backend/configuration and
+public domains are not release targets for this change. No database migrations,
+OAuth callbacks, credentials, billing activation or mail transport are required
+by the supplied static portfolio. Its contact form prepares a draft in the
+visitor's email app; it does not send email from a server.
+
+GoDaddy CNAME `consulting` already points to
+`a2f49a5ab5ff0800.vercel-dns-017.com.` with TTL 3600. Source preparation is not
+proof of live deployment; domain mapping, final SHA, HTTPS and rendered checks
+will be recorded after deployment.

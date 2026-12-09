@@ -1,0 +1,23 @@
+{
+  "exportDate": "2026-12-09",
+  "baselineSavedSiteVersion": 6,
+  "baselineCommit": "3f945806ecf668e4185477c277fac330a32d2d63",
+  "build": "passed",
+  "preservationVerification": "passed",
+  "automatedTests": {
+    "passed": 4,
+    "failed": 0,
+    "hydrationRecoverableErrors": 0,
+    "hydrationWarnings": 0
+  },
+  "runtime": {
+    "node": "24.22.3",
+    "react": "19.3.1",
+    "vite": "8.4.2",
+    "jsdom": "31.0.1"
+  },
+  "comparisonScope": "Original body markup and byte-identical CSS/assets; interaction and hydration tests in jsdom.",
+  "screenshotPixelComparisonPerformed": false,
+  "liveSiteModified": false,
+  "developmentServer": "passed: HTTP 200, React prerender, original stylesheet"
+}
