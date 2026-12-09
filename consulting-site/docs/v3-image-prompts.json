@@ -1,0 +1,18 @@
+{
+  "method": "Built-in image_gen",
+  "portrait": {
+    "referenced_image_paths": [
+      "/workspace/sites/dhiraj-mishra-advisory/.sites-checkout/dist/assets/v3/dhiraj-coaching.webp"
+    ],
+    "transparent_background": false,
+    "prompt": "Use case: identity-preserve. Asset: small circular portrait for Dhiraj Mishra's professional advisory portfolio. Input image 1 is the edit target and the ONLY identity source: the adult man on the RIGHT wearing sunglasses and an orange sports shirt. Make a clean black-and-white photographic portrait crop of that exact adult man, head and upper chest, looking in the exact same direction with the same expression. Preserve his actual face shape, nose, mouth, hairstyle, age, skin texture and sunglasses EXACTLY; do not invent a different person and do not remove the sunglasses. Remove the child and football background, use a smooth light gray studio background. Replace only the visible sports shirt below his neck with a simple dark charcoal crew-neck shirt, no logo. Soft natural side light, realistic photographic tonal detail, no beauty filter, no synthetic skin. Square composition, entire head with comfortable margin, face centred. This is a modest professional portrait edit, not a new scene. No text, no watermark, no unrelated people."
+  },
+  "migration": {
+    "transparent_background": false,
+    "prompt": "Use case: product-mockup. Asset: bespoke editorial portfolio work cover for enterprise subscription and billing migration. Create a sophisticated photorealistic still life, 3:2 landscape composition: three slim sheets of frosted pale-blue optical glass stacked like a ledger on a light gray paper desk, each with a few very faint finely etched parallel lines, a single thin polished chrome loop connecting the sheets, and a small ivory paper slip tucked between layers. One restrained soft-blue reflection and a tiny warm copper edge detail. The object fills the lower two thirds, generous quiet light gray negative space above. Camera at an elegant shallow overhead angle. Impeccable subtle material texture, realistic soft daylight, shallow grounding shadows, fine edges, tactile restrained industrial design, calm contemporary personal portfolio art direction. This image is a conceptual artwork, not a software screenshot, not a chart. No text, no letters, no numbers, no logos, no people, no plants, no decorative globes, no neon, no heavy gradient background."
+  },
+  "quote": {
+    "transparent_background": false,
+    "prompt": "Use case: product-mockup. Asset: bespoke editorial portfolio work cover for faster quoting and clear commercial agreements. Create a premium photorealistic still life, 3:2 landscape. A small stack of crisp ivory contract papers with very faint gray rules but NO readable text, a single understated coral-red metal paperclip joining two pages, and a beautifully made short cobalt-blue fountain pen resting diagonally on the front page. All arranged on warm light gray paper, camera shallow overhead, soft daylight from upper left, restrained realistic shadows. The physical objects occupy lower right two thirds; leave clean quiet negative space at top and left for a separate HTML title. Fine tactile paper, clean edges, light editorial photography, understated human workbench feeling. No hands, no people, no letters, no numbers, no logo, no UI screen, no charts, no plants, no decorative business icons, no glossy CGI excess. Visual palette ivory, pale gray, a small confident blue pen and one tiny coral detail."
+  }
+}

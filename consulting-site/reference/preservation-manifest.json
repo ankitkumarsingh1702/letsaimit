@@ -1,0 +1,126 @@
+{
+  "exportedAt": "2026-12-09",
+  "publishedUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/",
+  "sourceCommit": "3f945806ecf668e4185477c277fac330a32d2d63",
+  "savedSiteVersion": 6,
+  "assets": [
+    {
+      "path": "assets/Plus-Jakarta-Sans-OFL.txt",
+      "bytes": 4402,
+      "sha256": "995c7199cab65954f545996326755daee7b63cc6b42b06c13da1f9502ab08a99"
+    },
+    {
+      "path": "assets/brands/docusign.png",
+      "bytes": 1943,
+      "sha256": "dbb45b8f18b37478c5e7c995d21cfb0966b2cec870771055e60bc3883ae43b41"
+    },
+    {
+      "path": "assets/brands/intuit.png",
+      "bytes": 1895,
+      "sha256": "eeac3ce6d16c664f752543a9af3b7fa2d8f8adac2d16397b5699467d6ab5cfa6"
+    },
+    {
+      "path": "assets/brands/linkedin.svg",
+      "bytes": 833,
+      "sha256": "b1f9ca49adf83cc0c5953d1067f56dc0ba8d46b3262b7078792f19b96cb11bcd"
+    },
+    {
+      "path": "assets/brands/pebl.png",
+      "bytes": 21833,
+      "sha256": "7a641887a6be0c7a2a30109657b0f3685155becf8b36509beb5fe5867322cc81"
+    },
+    {
+      "path": "assets/brands/salesforce-original.svg",
+      "bytes": 6663,
+      "sha256": "29bc87240df68c546f04cb1bf3398b524b7d5e37a2d56f3b102b62f349244703"
+    },
+    {
+      "path": "assets/brands/salesforce.ico",
+      "bytes": 5430,
+      "sha256": "92842fc6c2f66b46f69458c14621fc2eca5d6c02d7937f9124fe8a3a9a55bc91"
+    },
+    {
+      "path": "assets/brands/slack-original.svg",
+      "bytes": 2101,
+      "sha256": "1f40066b694020057218c46eb2a11982b278d89b2dc8f96a21e4ea04e2b9db3b"
+    },
+    {
+      "path": "assets/brands/slack.png",
+      "bytes": 702,
+      "sha256": "ca3872d0fb85ff9858bcbdc529d6e1db32c029c681c6e723e4f2ecb1c7defea6"
+    },
+    {
+      "path": "assets/coach-and-player-cutout-eb5374fa-1440.webp",
+      "bytes": 77754,
+      "sha256": "78dd29145d8c5a7e9d23774414d7069199e28eea039d70587d18538214f03c8c"
+    },
+    {
+      "path": "assets/lead-to-cash-linework.png",
+      "bytes": 1081363,
+      "sha256": "56f8557f1245b605bb99e2b322eeccce24f7cc021fa43a896cc2d5276cace1c7"
+    },
+    {
+      "path": "assets/letsaimit-favicon.svg",
+      "bytes": 16116,
+      "sha256": "bdd861ae70a9058e8dba86b7c4699ef3f9e726980e83f723bd880f077527c5fb"
+    },
+    {
+      "path": "assets/letsaimit-logo.webp",
+      "bytes": 37962,
+      "sha256": "68d728fe9de21896a40d22c56ebdf591740bb3862eac61ecfdfc51a87184e0ab"
+    },
+    {
+      "path": "assets/plus-jakarta-sans-variable.woff2",
+      "bytes": 47556,
+      "sha256": "3a1828fb9fb7c3d864aa97d4160bfdd8b4107e9755abb6a8a927287007350bbf"
+    },
+    {
+      "path": "assets/v3/dhiraj-coaching.webp",
+      "bytes": 196722,
+      "sha256": "6b0599ea8a12eef90e2af6d22a6e12674e78a3575798c0fbe14ab30a876df33a"
+    },
+    {
+      "path": "assets/v3/dhiraj-portrait.webp",
+      "bytes": 20180,
+      "sha256": "8502a6b44b264a8ea9436c3578d6fb471ca697e5bab7879eae5bf2927abe5de7"
+    },
+    {
+      "path": "assets/v3/dhiraj-strategy.webp",
+      "bytes": 90406,
+      "sha256": "5f21f733d323eb4495b95f95ed6c361977b9b1f7c9ce7464b3b84e7e9eff2c66"
+    },
+    {
+      "path": "assets/v3/migration-art.webp",
+      "bytes": 94154,
+      "sha256": "5b1ddf12810181d90ae8fa45d2dad03fb5fcfa98c1323bc3cc1855e735d660f1"
+    },
+    {
+      "path": "assets/v3/quote-art.webp",
+      "bytes": 96844,
+      "sha256": "425ade67a83e870383b47e6d787eebe504bf9014b46d8f4e3afc72bf34a75214"
+    },
+    {
+      "path": "style.css",
+      "bytes": 27537,
+      "sha256": "eec07bfa83faf7babb5c90e56a4d00671bdd5613433057ce634897064cf93710"
+    }
+  ],
+  "videoElements": 0,
+  "reactComponents": [
+    "SiteHeader",
+    "Footer",
+    "Hero",
+    "WorkStrip",
+    "CompanyHistory",
+    "About",
+    "Experience",
+    "RevenueLeaks",
+    "Services",
+    "Results",
+    "Personio",
+    "Engagements",
+    "Recommendations",
+    "Contact",
+    "PrivacyDialog"
+  ]
+}
