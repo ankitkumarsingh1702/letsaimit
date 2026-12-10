@@ -149,6 +149,13 @@ function HandoffResult({ url }) {
     </div>
   );
 }
+function completeSocietySubmission({ saved, handoffUrl, onReset, onClose, onNotify }) {
+  onReset?.();
+  onClose?.();
+  onNotify?.({ mode: "society", saved: Boolean(saved), handoffUrl: handoffUrl || "" });
+  return true;
+}
+
 function ContactDialog({ kind, onClose, onRegistrationSaved }) {
   const dialogRef = React.useRef(null);
   const headingRef = React.useRef(null);
@@ -186,8 +193,23 @@ function ContactDialog({ kind, onClose, onRegistrationSaved }) {
     headingRef.current?.focus({ preventScroll: true });
   }, [societyStep]);
   React.useEffect(() => () => document.body.classList.remove("form-open"), []);
-  function completeParentRegistration(savedMode, userId) {
+  function closeImmediately() {
+    if (dialogRef.current?.open) dialogRef.current.close();
+    document.body.classList.remove("form-open");
     onClose();
+  }
+  function resetSocietyForm() {
+    setDrafts(previous => ({ ...previous, society: createInitialDrafts().society }));
+    setConsent(false);
+    setSocietyStep(1);
+    setErrors({});
+    setSaveError("");
+    setHandoffUrl("");
+    setStatus("idle");
+    delete submissionIds.current.society;
+  }
+  function completeParentRegistration(savedMode, userId) {
+    closeImmediately();
     onRegistrationSaved?.({ mode: savedMode, userId });
   }
 
@@ -220,6 +242,13 @@ function ContactDialog({ kind, onClose, onRegistrationSaved }) {
     if (!leadCaptureConfigured) {
       trackEvent("whatsapp_click");
       window.open(url, "_blank", "noopener,noreferrer");
+      completeSocietySubmission({
+        saved: false,
+        handoffUrl: url,
+        onReset: resetSocietyForm,
+        onClose: closeImmediately,
+        onNotify: onRegistrationSaved,
+      });
       return;
     }
     setStatus("saving");
@@ -227,7 +256,15 @@ function ContactDialog({ kind, onClose, onRegistrationSaved }) {
     const generation = requestGeneration.current;
     try {
       await saveLead("society", drafts.society, { agreed: true }, id);
-      if (requestGeneration.current === generation) setStatus("saved");
+      if (requestGeneration.current === generation) {
+        completeSocietySubmission({
+          saved: true,
+          handoffUrl: url,
+          onReset: resetSocietyForm,
+          onClose: closeImmediately,
+          onNotify: onRegistrationSaved,
+        });
+      }
     } catch (error) { if (requestGeneration.current === generation) { setSaveError(error.message); setStatus("error"); } }
   }
   function fieldProps(name) {
@@ -285,5 +322,5 @@ function ContactDialog({ kind, onClose, onRegistrationSaved }) {
     </div>
   </dialog>;
 }
-export { FormArrow, CloseIcon, TextField, FormSidebar, HandoffResult, ContactDialog };
+export { FormArrow, CloseIcon, TextField, FormSidebar, HandoffResult, completeSocietySubmission, ContactDialog };
 export default ContactDialog;

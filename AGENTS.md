@@ -67,6 +67,15 @@ may supply presentation changes; preserve working backend integrations when
 the ZIP contains older or demo code. Release work does not authorize extra
 product processing or AI stages.
 
+## Modal and dialog lifecycle
+
+For any modal, `<dialog>`, or drawer work, follow the project-local
+[modal-lifecycle](.agents/skills/modal-lifecycle/SKILL.md) skill. Every form,
+registration, enquiry, or action modal must automatically reset its form state
+and close upon confirmed submission/save, surfacing confirmation via a
+non-blocking post-close status notice while staying open with the user's draft
+intact on validation errors, server failures, or conflicts.
+
 For automation work, start with
 [deployment/automations.json](deployment/automations.json). It maps email
 senders, workers, schedules, delivery gates and other automated workflows.
