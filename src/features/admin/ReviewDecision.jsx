@@ -5,7 +5,7 @@ import { formatMoney } from "../billing/billingData.js";
 import { DEFAULT_MONTHLY_FEE_PAISE, monthlyFeeInput, parseMonthlyFeeInput } from "../billing/fee-model.js";
 
 /** Navigation never approves. An enrolment fee is explicit and saved with its review revision. */
-export default function ReviewDecision({ row, initialDecision, canReview, onReview, onBusyChange }) {
+export default function ReviewDecision({ row, initialDecision, canReview, onReview, onBusyChange, onCompleted }) {
   const enrol = row.formType === "enrol";
   const hasQuoteConsent = row.billing?.consentGiven === true && row.billing?.pricingModel === "custom_quote";
   const needsConsent = enrol && !hasQuoteConsent;
@@ -39,7 +39,10 @@ export default function ReviewDecision({ row, initialDecision, canReview, onRevi
       const result = await onReview(draft.id, choice, draft.expectedRevision, choice === "accepted" && enrol ? amountPaise : null);
       if (sequence.current !== ticket) return;
       if (!result?.ok) setError(result?.error || "Couldn’t confirm. Refresh the request.");
-      else setDraft(null);
+      else {
+        setDraft(null);
+        onCompleted?.(result);
+      }
     } catch {
       if (sequence.current === ticket) setError("Couldn’t confirm. Check your connection and retry.");
     } finally {

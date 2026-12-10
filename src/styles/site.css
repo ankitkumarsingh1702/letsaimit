@@ -2738,8 +2738,13 @@ body.form-open {
   position: relative;
 }
 .fm-select-wrap select {
+  -webkit-appearance: none;
   appearance: none;
+  background-image: none;
   padding-right: 35px;
+}
+.fm-select-wrap select::picker-icon {
+  display: none;
 }
 .fm-select-wrap > svg {
   pointer-events: none;

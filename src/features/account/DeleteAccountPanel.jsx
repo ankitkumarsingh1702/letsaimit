@@ -41,6 +41,8 @@ export function DeleteAccountConfirmation({ auth, identity, onClose }) {
       if (!alive.current || currentAuth.current.user?.id !== identity.id) return;
       if (saved?.ok !== true || !["deleted", "deleting"].includes(saved.status) || saved.deletedUserId !== identity.id) throw new Error("invalid_deletion_receipt");
       setResult(saved.status);
+      if (dialog.current?.open) dialog.current.close();
+      onClose();
     } catch (cause) {
       if (alive.current && currentAuth.current.user?.id === identity.id) setError(accountDeletionErrorMessage(cause));
     } finally {

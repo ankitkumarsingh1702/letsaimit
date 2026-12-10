@@ -266,10 +266,19 @@ export default function RequestDetail({
       const result = await onSave(row.id, submittedDraft, currentEdit.revision);
       if (saveSequenceRef.current !== requestSequence) return;
       if (result?.ok && result.row?.id === row.id) {
-        setEdit(draftOf(result.row));
+        const savedDraft = draftOf(result.row);
+        setEdit(savedDraft);
         setSavedMessage("Changes saved.");
         setConflictLatest(null);
         setConfirmDiscard(false);
+        onDraftChangeRef.current?.(row.id, {
+          state: "clean",
+          draft: { ...savedDraft.values },
+          expectedRevision: savedDraft.revision,
+          error: null,
+        });
+        if (dialogRef.current?.open) dialogRef.current.close();
+        onClose?.();
       } else {
         setError(errorMessage(result?.error));
         if (result?.code === "conflict" && result.latest) setConflictLatest(result.latest);
@@ -407,7 +416,7 @@ export default function RequestDetail({
               )}
             </section>
 
-            {onReview && <ReviewDecision key={row.id} row={row} initialDecision={initialDecision} canReview={canEdit && !dirty && !saving} onReview={onReview} onBusyChange={setReviewBusy} />}
+            {onReview && <ReviewDecision key={row.id} row={row} initialDecision={initialDecision} canReview={canEdit && !dirty && !saving} onReview={onReview} onBusyChange={setReviewBusy} onCompleted={() => { if (dialogRef.current?.open) dialogRef.current.close(); onClose?.(); }} />}
 
             <section className="adm-detail-section adm-detail-follow-up" aria-labelledby={`${prefix}-follow-up-title`}>
               <div className="adm-detail-section-heading">
