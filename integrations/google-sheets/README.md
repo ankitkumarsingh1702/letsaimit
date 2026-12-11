@@ -1,14 +1,19 @@
 # Legacy Google Sheets intake: society and school only
 
+The current website saves school and society enquiries to Supabase through
+`submit_enquiry`, with consent version `2026-12-11`. It does not call this Apps
+Script package or use `VITE_LEAD_ENDPOINT`. This directory documents the historical
+integration; changing the website does not alter published Google endpoints or
+their existing records.
+
 This Apps Script package accepts **society and school enquiries only**. Parent trial and enrolment requests belong on the [canonical LetsAimIt website](https://letsaimit.com/), where Google sign-in is required before final submission. This package contains no credentials, response exports or customer records.
 
 `trial`, `enrol` and `enroll` requests now return `PARENT_REGISTRATION_RETIRED` with the canonical website address and Google sign-in requirement. This happens before configuration lookup, duplicate-receipt lookup or a Sheet write, including retries of old parent submission IDs. A GET never saves or returns responses.
 
-## Current callers and retired routes
+## Website callers and historical routes
 
 - `src/features/registration/ParentRegistration.jsx` uses the Supabase registration flow through `saveRegistration`. It must not fall back to this anonymous endpoint or a native Google Form for a final parent save.
-- `src/components/ContactDialog.jsx` reaches `saveLead` only through its society form; its parent forms are separate `ParentRegistration` components.
-- `src/features/schools/SchoolEnquiry.js` uses `saveLead` for school enquiries.
+- `src/components/ContactDialog.jsx` and `src/features/schools/SchoolEnquiry.js` now use `saveLead` as a wrapper around native Supabase enquiry submission. They do not reach this package. Parent forms remain separate `ParentRegistration` components.
 - `setupRegistrationForms()` now creates or reuses native forms for `society` and `school` only. Direct parent-mode calls to the native configuration helper also reject with the retirement error.
 
 Historical Trial and Enrolment tab metadata remains solely for existing-workbook compatibility and cross-type submission-ID checks. `setupLeadSheet()` preserves its four-tab layout and existing records; only Societies and Schools accept new web-app writes. Retiring a route does not delete historical responses.
