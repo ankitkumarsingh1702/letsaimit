@@ -1,0 +1,3 @@
+# Center-axis guidance
+
+For #leaks only, center the 24px desktop / 22px phone heading and short intro on the complete six-card grid’s bounding box, not one row. Use Plus Jakarta Sans; keep the intro narrow (around 42ch), centered, with generous space before the highest card. Preserve desktop zigzag rhythm, balanced outer margins, and six distinct paper pain-point cards. On phones, center a two-column grid and reduce alternate-card offsets so the composition stays within the viewport. Keep every card’s title and paragraph left-aligned, with note text 16px desktop / 14px phone and comfortable line height. Retain warm textured paper, subtle shadows, and restrained connectors. Leave Work Experience untouched.

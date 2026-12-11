@@ -1,0 +1,261 @@
+{
+  "exportedAt": "2026-12-11",
+  "sourceCommit": "0bfdf5d76c4c3cbd595de97677e16af97befcb93",
+  "savedSiteVersion": 25,
+  "assets": [
+    {
+      "path": "assets/Plus-Jakarta-Sans-OFL.txt",
+      "bytes": 4402,
+      "sha256": "995c7199cab65954f545996326755daee7b63cc6b42b06c13da1f9502ab08a99"
+    },
+    {
+      "path": "assets/brands/bristlecone.png",
+      "bytes": 12890,
+      "sha256": "636d39072551961b2ce3cfbedd099f337c85960a7f6cd256863168225f233de7"
+    },
+    {
+      "path": "assets/brands/cisco-original.svg",
+      "bytes": 2975,
+      "sha256": "9c75f09f52976bf7e6dd9e4a4f9dd31a1655ab7420b6414e035c51cb6dbac477"
+    },
+    {
+      "path": "assets/brands/docusign.png",
+      "bytes": 1943,
+      "sha256": "dbb45b8f18b37478c5e7c995d21cfb0966b2cec870771055e60bc3883ae43b41"
+    },
+    {
+      "path": "assets/brands/gotransverse-dark.svg",
+      "bytes": 7431,
+      "sha256": "8828b06e4295a7c70e1c286470a5f6cc83c6d2e9a7a98140bb907497697ed8d0"
+    },
+    {
+      "path": "assets/brands/gotransverse.svg",
+      "bytes": 7468,
+      "sha256": "5e59e36326e17c0014cb18baebff166cf133b79e68bba1ac97376d90d4b82361"
+    },
+    {
+      "path": "assets/brands/intuit.png",
+      "bytes": 1895,
+      "sha256": "eeac3ce6d16c664f752543a9af3b7fa2d8f8adac2d16397b5699467d6ab5cfa6"
+    },
+    {
+      "path": "assets/brands/kt-dark.png",
+      "bytes": 4543,
+      "sha256": "f0e738eea199ec1378136368105e9f0581112212744c6dd7d66792d05ddf0fc4"
+    },
+    {
+      "path": "assets/brands/kt-standard.png",
+      "bytes": 5448,
+      "sha256": "98061b5c773e3b116de14e4b1f5cd073a7387f3d0e2ce2f18d07a1f8c3f054b7"
+    },
+    {
+      "path": "assets/brands/linkedin.svg",
+      "bytes": 833,
+      "sha256": "b1f9ca49adf83cc0c5953d1067f56dc0ba8d46b3262b7078792f19b96cb11bcd"
+    },
+    {
+      "path": "assets/brands/pebl.png",
+      "bytes": 21833,
+      "sha256": "7a641887a6be0c7a2a30109657b0f3685155becf8b36509beb5fe5867322cc81"
+    },
+    {
+      "path": "assets/brands/personio.svg",
+      "bytes": 5009,
+      "sha256": "c47c34238499f2207c1d19a1d4718bceef3db046dff71d9d84acdcf8bf54829c"
+    },
+    {
+      "path": "assets/brands/rackspace.png",
+      "bytes": 15962,
+      "sha256": "508f52d2a075606d523469f3b86f96eaa45178561e6fb7fcbc188be30d7fc5a1"
+    },
+    {
+      "path": "assets/brands/salesforce-original.svg",
+      "bytes": 6663,
+      "sha256": "29bc87240df68c546f04cb1bf3398b524b7d5e37a2d56f3b102b62f349244703"
+    },
+    {
+      "path": "assets/brands/salesforce.ico",
+      "bytes": 5430,
+      "sha256": "92842fc6c2f66b46f69458c14621fc2eca5d6c02d7937f9124fe8a3a9a55bc91"
+    },
+    {
+      "path": "assets/brands/slack-original.svg",
+      "bytes": 2101,
+      "sha256": "1f40066b694020057218c46eb2a11982b278d89b2dc8f96a21e4ea04e2b9db3b"
+    },
+    {
+      "path": "assets/brands/slack.png",
+      "bytes": 702,
+      "sha256": "ca3872d0fb85ff9858bcbdc529d6e1db32c029c681c6e723e4f2ecb1c7defea6"
+    },
+    {
+      "path": "assets/brands/webex-dark.png",
+      "bytes": 156229,
+      "sha256": "3cbddcc826fe5c693f97342a8f8a78b6d337dc4853edb04353ffc073d3da1355"
+    },
+    {
+      "path": "assets/brands/webex.png",
+      "bytes": 141917,
+      "sha256": "9cdfb85058e1ffcf1c032e210169ba0fdcf09bcb062fd5e0e07a615d28f79ede"
+    },
+    {
+      "path": "assets/brands/wipro.svg",
+      "bytes": 3658,
+      "sha256": "d4fc0dbea083610e2cb180fd56f33847ebea80fd0906eb545236f24895dee391"
+    },
+    {
+      "path": "assets/coach-and-player-cutout-eb5374fa-1440.webp",
+      "bytes": 77754,
+      "sha256": "78dd29145d8c5a7e9d23774414d7069199e28eea039d70587d18538214f03c8c"
+    },
+    {
+      "path": "assets/collage/evening-session.webp",
+      "bytes": 95858,
+      "sha256": "2d4f3e96c9b90c9f42e8d87c5869eadd1ff825c73e2dc8f1bc5b030b84b740cd"
+    },
+    {
+      "path": "assets/collage/families-after-game.webp",
+      "bytes": 107986,
+      "sha256": "8126f48c433624bd811942b04d304411169bfd9479a98b843813811bceb9f02f"
+    },
+    {
+      "path": "assets/collage/team-after-game.webp",
+      "bytes": 121048,
+      "sha256": "d4a8315a69309f3cb34d960a8e92edaa62cf3ec94bdcb4057299c40780d09ea7"
+    },
+    {
+      "path": "assets/collage/training-session.webp",
+      "bytes": 151212,
+      "sha256": "1b20f2beda60633153a38690a9385074842f634b7f6451cbd43f4931815a012f"
+    },
+    {
+      "path": "assets/dhiraj-profile-476b6bb5.jpg",
+      "bytes": 128213,
+      "sha256": "476b6bb5adf86ac54f1a67319ba27e6905b0b8f4e2b5c3d9f26ee6f6c070ccf0"
+    },
+    {
+      "path": "assets/lead-to-cash-linework.png",
+      "bytes": 1081363,
+      "sha256": "56f8557f1245b605bb99e2b322eeccce24f7cc021fa43a896cc2d5276cace1c7"
+    },
+    {
+      "path": "assets/letsaimit-favicon.svg",
+      "bytes": 16116,
+      "sha256": "bdd861ae70a9058e8dba86b7c4699ef3f9e726980e83f723bd880f077527c5fb"
+    },
+    {
+      "path": "assets/letsaimit-logo.webp",
+      "bytes": 37962,
+      "sha256": "68d728fe9de21896a40d22c56ebdf591740bb3862eac61ecfdfc51a87184e0ab"
+    },
+    {
+      "path": "assets/plus-jakarta-sans-variable.woff2",
+      "bytes": 47556,
+      "sha256": "3a1828fb9fb7c3d864aa97d4160bfdd8b4107e9755abb6a8a927287007350bbf"
+    },
+    {
+      "path": "assets/v3/dhiraj-coaching.webp",
+      "bytes": 196722,
+      "sha256": "6b0599ea8a12eef90e2af6d22a6e12674e78a3575798c0fbe14ab30a876df33a"
+    },
+    {
+      "path": "assets/v3/dhiraj-portrait.webp",
+      "bytes": 20180,
+      "sha256": "8502a6b44b264a8ea9436c3578d6fb471ca697e5bab7879eae5bf2927abe5de7"
+    },
+    {
+      "path": "assets/v3/dhiraj-strategy.webp",
+      "bytes": 90406,
+      "sha256": "5f21f733d323eb4495b95f95ed6c361977b9b1f7c9ce7464b3b84e7e9eff2c66"
+    },
+    {
+      "path": "assets/v3/migration-art.webp",
+      "bytes": 94154,
+      "sha256": "5b1ddf12810181d90ae8fa45d2dad03fb5fcfa98c1323bc3cc1855e735d660f1"
+    },
+    {
+      "path": "assets/v3/quote-art.webp",
+      "bytes": 96844,
+      "sha256": "425ade67a83e870383b47e6d787eebe504bf9014b46d8f4e3afc72bf34a75214"
+    },
+    {
+      "path": "assets/work-strip/connected-revenue-studio.webp",
+      "bytes": 82446,
+      "sha256": "936147fbc1d7615a6c7163e7420815972a235592944dfc79786142faab235786"
+    },
+    {
+      "path": "assets/work-strip/workflow-laptop.webp",
+      "bytes": 39074,
+      "sha256": "83813a8aa16241eaeea0fceab4d9509338571d76f14ffa899eaaefb08eb34c2c"
+    },
+    {
+      "path": "editorial.css",
+      "bytes": 14608,
+      "sha256": "88c7801d37c9e47a69c32a56ba8b16f38e12e578e54176a77ba5ff10dfa3dafd"
+    },
+    {
+      "path": "experience-editorial.css",
+      "bytes": 6200,
+      "sha256": "982d31b9c56a801d043051d55580f35d9c49de1f7e2f0e1e0be95da8f37ebaf5"
+    },
+    {
+      "path": "experience-gallery.css",
+      "bytes": 11921,
+      "sha256": "d935bbb3997d2dbb1c8b2a5436550b69beffba22da6310d9028d63442587faad"
+    },
+    {
+      "path": "revenue-notes.css",
+      "bytes": 7652,
+      "sha256": "d8262bd56db7666360ae3e11c8372b4ee9c883286512cdd7e94379514641c2d9"
+    },
+    {
+      "path": "section-headings.css",
+      "bytes": 1801,
+      "sha256": "9b0266af2eee2c674295bd9577ec2ba292409f4a9b7fd9dfe5f923e6d239249b"
+    },
+    {
+      "path": "style.css",
+      "bytes": 58715,
+      "sha256": "7e7bee3981fcf48a4cb66cb816010138ca34149409d261b1af474f934cd2cc00"
+    },
+    {
+      "path": "services-editorial.css",
+      "bytes": 14922,
+      "sha256": "17ec015685f7017bbe8d1b61e4d67f1fe025e26c86acf83af6db2cfa83d5f83c"
+    },
+    {
+      "path": "results-editorial.css",
+      "bytes": 5170,
+      "sha256": "40a1c795c720ccfa8cf5d2517f1192044a379ff29b3e7b803da35bdd1c869701"
+    }
+  ],
+  "videoElements": 0,
+  "reactComponents": [
+    "SiteHeader",
+    "Footer",
+    "Hero",
+    "WorkStrip",
+    "Experience",
+    "RevenueLeaks",
+    "Services",
+    "Results",
+    "Engagements",
+    "Recommendations",
+    "Contact",
+    "PrivacyDialog",
+    "SectionTitle"
+  ],
+  "releaseState": "published",
+  "projectId": "appgprj_6b19481175a081919ddf0e10f46ce43d",
+  "publishedUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site",
+  "verifiedSectionUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#proof",
+  "revisionBaselineVersion": 24,
+  "revisionBaselineCommit": "e9fd682f180dd6f0f05d1e68fb8ebfdd245a9c4f",
+  "savedSiteVersionId": "appgprj_6b19481175a081919ddf0e10f46ce43d~appgver_44bac8e5bfdc8191b1604f00bb048ae6",
+  "deploymentId": "appgdep_6b1bf1f66ae881919b87cfa80a965d04",
+  "publishedAt": "2026-12-11T12:52:21.985890+00:00",
+  "verifiedSectionUrls": [
+    "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#proof",
+    "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#services"
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-10",
+  "scope": "About photo collage only",
+  "baselineCommit": "54150a373e710a523e7fa15f7e73d5237c9d7b00",
+  "method": "CUA native scrolling and rendered DOM measurements; responsive frames with 19px scrollbar reservation; post-publication full-page screenshots at 1440px and 390px. No Safari or physical-device claim.",
+  "normalFontViewports": [
+    {
+      "requestedWidth": 320,
+      "actualInnerWidth": 320,
+      "documentClientWidth": 301,
+      "height": 720,
+      "fieldWidth": 285.234375,
+      "fieldHeight": 331.66015625,
+      "allSixImagesLoaded": true,
+      "allImagesInsideBounds": true,
+      "documentHorizontalOverflow": false
+    },
+    {
+      "requestedWidth": 390,
+      "actualInnerWidth": 390,
+      "documentClientWidth": 371,
+      "height": 843,
+      "fieldWidth": 347.265625,
+      "fieldHeight": 403.7890625,
+      "allSixImagesLoaded": true,
+      "allImagesInsideBounds": true,
+      "documentHorizontalOverflow": false
+    },
+    {
+      "requestedWidth": 430,
+      "actualInnerWidth": 430,
+      "documentClientWidth": 411,
+      "height": 932,
+      "fieldWidth": 387.265625,
+      "fieldHeight": 450.29296875,
+      "allSixImagesLoaded": true,
+      "allImagesInsideBounds": true,
+      "documentHorizontalOverflow": false
+    },
+    {
+      "requestedWidth": 600,
+      "actualInnerWidth": 600,
+      "documentClientWidth": 581,
+      "height": 900,
+      "fieldWidth": 501.2109375,
+      "fieldHeight": 352.94921875,
+      "allSixImagesLoaded": true,
+      "allImagesInsideBounds": true,
+      "documentHorizontalOverflow": false
+    },
+    {
+      "requestedWidth": 768,
+      "actualInnerWidth": 767,
+      "documentClientWidth": 748,
+      "height": 1000,
+      "fieldWidth": 647.98828125,
+      "fieldHeight": 456.328125,
+      "allSixImagesLoaded": true,
+      "allImagesInsideBounds": true,
+      "documentHorizontalOverflow": false
+    },
+    {
+      "requestedWidth": 1440,
+      "actualInnerWidth": 1440,
+      "documentClientWidth": 1421,
+      "height": 900,
+      "fieldWidth": 760,
+      "fieldHeight": 535.1953125,
+      "allSixImagesLoaded": true,
+      "allImagesInsideBounds": true,
+      "documentHorizontalOverflow": false
+    }
+  ],
+  "typography": {
+    "family": "Plus Jakarta Sans",
+    "captionSizePx": 14,
+    "captionWeight": 400,
+    "phoneHeadingPx": 22,
+    "desktopHeadingPx": 24
+  },
+  "desktopNativeScroll": {
+    "observedProgress": [
+      0.188,
+      0.609,
+      0.946
+    ],
+    "transformsChanged": true,
+    "documentHorizontalOverflow": false
+  },
+  "phoneEntry": {
+    "viewportWidth": 390,
+    "observedProgress": 0.081,
+    "allImagesInsideBounds": true
+  },
+  "reducedMotion": {
+    "method": "Preference-query change injected by the local test fixture; real OS setting unchanged",
+    "mode": "still",
+    "progressAttributeRemoved": true,
+    "transformOffsetsCleared": true,
+    "allImagesInsideBounds": true
+  },
+  "withoutJavaScript": {
+    "viewportWidth": 1440,
+    "finalCssCompositionVisible": true,
+    "allSixImagesLoaded": true,
+    "documentHorizontalOverflow": false
+  },
+  "darkAppearance": {
+    "viewportWidth": 1440,
+    "fieldBackground": "rgba(0, 0, 0, 0)",
+    "allImagesInsideBounds": true,
+    "documentHorizontalOverflow": false
+  },
+  "largeText": {
+    "viewportWidth": 390,
+    "rootFontPercent": 200,
+    "captionSizePx": 28,
+    "collageImagesInsideBounds": true,
+    "captionBoundsInsidePage": true,
+    "documentHorizontalOverflow": true,
+    "note": "The preexisting hero heading can overflow at200% root text size. This focused revision preserves the approved hero; its new collage fits."
+  },
+  "referenceLimit": "Superlocal live browser failed to load; a fresh full-page capture and primary public source were inspected. Exact live scroll playback unverified.",
+  "reviewAgents": {
+    "leads": 2,
+    "designSpecialists": 12,
+    "qualitySpecialists": 18,
+    "total": 32
+  },
+  "automatedTests": {
+    "passed": 6,
+    "failed": 0
+  },
+  "reactParity": {
+    "bodyEquivalent": true,
+    "byteIdenticalAssetsAndStylesheets": 25
+  },
+  "temporaryQaExcludedFromPublication": true,
+  "postPublicationVisualReview": {
+    "date": "2026-12-10",
+    "publishedVersion": 10,
+    "desktopWidth": 1440,
+    "phoneWidth": 390,
+    "method": "Fresh full-page Firecrawl captures, inspected as whole-page overviews and at native-size About crops. Captures are internal inspection evidence, not included as deliverable assets.",
+    "observed": [
+      "All six circular photographs loaded.",
+      "The About collage is centered with clear separation from adjacent sections.",
+      "Captions, source link, photo crops and blue paper texture remain legible at both captured widths."
+    ],
+    "limitation": "Still captures validate appearance; native-scroll behavior was separately checked through CUA. Exact Superlocal live playback was not verified."
+  }
+}

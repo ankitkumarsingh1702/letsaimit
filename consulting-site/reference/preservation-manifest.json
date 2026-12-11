@@ -1,8 +1,7 @@
 {
-  "exportedAt": "2026-12-09",
-  "publishedUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/",
-  "sourceCommit": "3f945806ecf668e4185477c277fac330a32d2d63",
-  "savedSiteVersion": 6,
+  "exportedAt": "2026-12-11",
+  "sourceCommit": "4bc4e62934ee4f169821f70a4fb288aceff19ec1",
+  "savedSiteVersion": 28,
   "assets": [
     {
       "path": "assets/Plus-Jakarta-Sans-OFL.txt",
@@ -10,14 +9,44 @@
       "sha256": "995c7199cab65954f545996326755daee7b63cc6b42b06c13da1f9502ab08a99"
     },
     {
+      "path": "assets/brands/bristlecone.png",
+      "bytes": 12890,
+      "sha256": "636d39072551961b2ce3cfbedd099f337c85960a7f6cd256863168225f233de7"
+    },
+    {
+      "path": "assets/brands/cisco-original.svg",
+      "bytes": 2975,
+      "sha256": "9c75f09f52976bf7e6dd9e4a4f9dd31a1655ab7420b6414e035c51cb6dbac477"
+    },
+    {
       "path": "assets/brands/docusign.png",
       "bytes": 1943,
       "sha256": "dbb45b8f18b37478c5e7c995d21cfb0966b2cec870771055e60bc3883ae43b41"
     },
     {
+      "path": "assets/brands/gotransverse-dark.svg",
+      "bytes": 7431,
+      "sha256": "8828b06e4295a7c70e1c286470a5f6cc83c6d2e9a7a98140bb907497697ed8d0"
+    },
+    {
+      "path": "assets/brands/gotransverse.svg",
+      "bytes": 7468,
+      "sha256": "5e59e36326e17c0014cb18baebff166cf133b79e68bba1ac97376d90d4b82361"
+    },
+    {
       "path": "assets/brands/intuit.png",
       "bytes": 1895,
       "sha256": "eeac3ce6d16c664f752543a9af3b7fa2d8f8adac2d16397b5699467d6ab5cfa6"
+    },
+    {
+      "path": "assets/brands/kt-dark.png",
+      "bytes": 4543,
+      "sha256": "f0e738eea199ec1378136368105e9f0581112212744c6dd7d66792d05ddf0fc4"
+    },
+    {
+      "path": "assets/brands/kt-standard.png",
+      "bytes": 5448,
+      "sha256": "98061b5c773e3b116de14e4b1f5cd073a7387f3d0e2ce2f18d07a1f8c3f054b7"
     },
     {
       "path": "assets/brands/linkedin.svg",
@@ -28,6 +57,16 @@
       "path": "assets/brands/pebl.png",
       "bytes": 21833,
       "sha256": "7a641887a6be0c7a2a30109657b0f3685155becf8b36509beb5fe5867322cc81"
+    },
+    {
+      "path": "assets/brands/personio.svg",
+      "bytes": 5009,
+      "sha256": "c47c34238499f2207c1d19a1d4718bceef3db046dff71d9d84acdcf8bf54829c"
+    },
+    {
+      "path": "assets/brands/rackspace.png",
+      "bytes": 15962,
+      "sha256": "508f52d2a075606d523469f3b86f96eaa45178561e6fb7fcbc188be30d7fc5a1"
     },
     {
       "path": "assets/brands/salesforce-original.svg",
@@ -50,9 +89,49 @@
       "sha256": "ca3872d0fb85ff9858bcbdc529d6e1db32c029c681c6e723e4f2ecb1c7defea6"
     },
     {
+      "path": "assets/brands/webex-dark.png",
+      "bytes": 156229,
+      "sha256": "3cbddcc826fe5c693f97342a8f8a78b6d337dc4853edb04353ffc073d3da1355"
+    },
+    {
+      "path": "assets/brands/webex.png",
+      "bytes": 141917,
+      "sha256": "9cdfb85058e1ffcf1c032e210169ba0fdcf09bcb062fd5e0e07a615d28f79ede"
+    },
+    {
+      "path": "assets/brands/wipro.svg",
+      "bytes": 3658,
+      "sha256": "d4fc0dbea083610e2cb180fd56f33847ebea80fd0906eb545236f24895dee391"
+    },
+    {
       "path": "assets/coach-and-player-cutout-eb5374fa-1440.webp",
       "bytes": 77754,
       "sha256": "78dd29145d8c5a7e9d23774414d7069199e28eea039d70587d18538214f03c8c"
+    },
+    {
+      "path": "assets/collage/evening-session.webp",
+      "bytes": 95858,
+      "sha256": "2d4f3e96c9b90c9f42e8d87c5869eadd1ff825c73e2dc8f1bc5b030b84b740cd"
+    },
+    {
+      "path": "assets/collage/families-after-game.webp",
+      "bytes": 107986,
+      "sha256": "8126f48c433624bd811942b04d304411169bfd9479a98b843813811bceb9f02f"
+    },
+    {
+      "path": "assets/collage/team-after-game.webp",
+      "bytes": 121048,
+      "sha256": "d4a8315a69309f3cb34d960a8e92edaa62cf3ec94bdcb4057299c40780d09ea7"
+    },
+    {
+      "path": "assets/collage/training-session.webp",
+      "bytes": 151212,
+      "sha256": "1b20f2beda60633153a38690a9385074842f634b7f6451cbd43f4931815a012f"
+    },
+    {
+      "path": "assets/dhiraj-profile-476b6bb5.jpg",
+      "bytes": 128213,
+      "sha256": "476b6bb5adf86ac54f1a67319ba27e6905b0b8f4e2b5c3d9f26ee6f6c070ccf0"
     },
     {
       "path": "assets/lead-to-cash-linework.png",
@@ -100,9 +179,64 @@
       "sha256": "425ade67a83e870383b47e6d787eebe504bf9014b46d8f4e3afc72bf34a75214"
     },
     {
+      "path": "assets/work-strip/connected-revenue-studio.webp",
+      "bytes": 82446,
+      "sha256": "936147fbc1d7615a6c7163e7420815972a235592944dfc79786142faab235786"
+    },
+    {
+      "path": "assets/work-strip/workflow-laptop.webp",
+      "bytes": 39074,
+      "sha256": "83813a8aa16241eaeea0fceab4d9509338571d76f14ffa899eaaefb08eb34c2c"
+    },
+    {
+      "path": "editorial.css",
+      "bytes": 14608,
+      "sha256": "88c7801d37c9e47a69c32a56ba8b16f38e12e578e54176a77ba5ff10dfa3dafd"
+    },
+    {
+      "path": "experience-editorial.css",
+      "bytes": 6200,
+      "sha256": "982d31b9c56a801d043051d55580f35d9c49de1f7e2f0e1e0be95da8f37ebaf5"
+    },
+    {
+      "path": "experience-gallery.css",
+      "bytes": 11921,
+      "sha256": "d935bbb3997d2dbb1c8b2a5436550b69beffba22da6310d9028d63442587faad"
+    },
+    {
+      "path": "revenue-notes.css",
+      "bytes": 7652,
+      "sha256": "d8262bd56db7666360ae3e11c8372b4ee9c883286512cdd7e94379514641c2d9"
+    },
+    {
+      "path": "section-headings.css",
+      "bytes": 1801,
+      "sha256": "9b0266af2eee2c674295bd9577ec2ba292409f4a9b7fd9dfe5f923e6d239249b"
+    },
+    {
       "path": "style.css",
-      "bytes": 27537,
-      "sha256": "eec07bfa83faf7babb5c90e56a4d00671bdd5613433057ce634897064cf93710"
+      "bytes": 58715,
+      "sha256": "7e7bee3981fcf48a4cb66cb816010138ca34149409d261b1af474f934cd2cc00"
+    },
+    {
+      "path": "services-editorial.css",
+      "bytes": 14922,
+      "sha256": "17ec015685f7017bbe8d1b61e4d67f1fe025e26c86acf83af6db2cfa83d5f83c"
+    },
+    {
+      "path": "results-editorial.css",
+      "bytes": 5170,
+      "sha256": "40a1c795c720ccfa8cf5d2517f1192044a379ff29b3e7b803da35bdd1c869701"
+    },
+    {
+      "path": "recommendations-editorial.css",
+      "bytes": 11623,
+      "sha256": "c621104b0add3a44f85567ce755f5b045c3c12e2d5c6a916ad9df7435c4b7b28"
+    },
+    {
+      "path": "contact-editorial.css",
+      "bytes": 10928,
+      "sha256": "e22b9def52a4d9719d89d266d83ff2d4845ebf6ee27e21b62ff5dd46d0b7a8e7"
     }
   ],
   "videoElements": 0,
@@ -111,16 +245,25 @@
     "Footer",
     "Hero",
     "WorkStrip",
-    "CompanyHistory",
-    "About",
     "Experience",
     "RevenueLeaks",
     "Services",
     "Results",
-    "Personio",
-    "Engagements",
     "Recommendations",
     "Contact",
-    "PrivacyDialog"
+    "PrivacyDialog",
+    "SectionTitle"
+  ],
+  "releaseState": "published",
+  "projectId": "appgprj_6b19481175a081919ddf0e10f46ce43d",
+  "publishedUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site",
+  "verifiedSectionUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#contact",
+  "revisionBaselineVersion": 27,
+  "revisionBaselineCommit": "f2573a7b152b91d1b6de5414a778155d87d07879",
+  "savedSiteVersionId": "appgprj_6b19481175a081919ddf0e10f46ce43d~appgver_ea844f2e6b588191bb13172bd9051d9e",
+  "deploymentId": "appgdep_6b1c275987dc819180cf516033654a81",
+  "publishedAt": "2026-12-11T16:40:12.054284+00:00",
+  "verifiedSectionUrls": [
+    "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#contact"
   ]
 }

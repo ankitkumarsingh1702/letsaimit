@@ -1,0 +1,143 @@
+{
+  "exportDate": "2026-12-11",
+  "latestRevision": "experience-precision-and-career-content",
+  "savedSiteVersion": 21,
+  "sourceCommit": "81984b80824de72dbae2b66ef1ee594717a500c5",
+  "savedSiteVersionId": "appgprj_6b19481175a081919ddf0e10f46ce43d~appgver_b5b2cec4c758819183da81202a229852",
+  "deploymentId": "appgdep_6b1b962c0cec81918daa51160823db11",
+  "deploymentStatus": "succeeded",
+  "publishedUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site",
+  "verifiedSectionUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#experience",
+  "comparisonBaseline": {
+    "version": 19,
+    "commit": "032b7116e1bfe0331097f7652d62d57a22d9129f"
+  },
+  "careerRecords": 11,
+  "positions": 12,
+  "organizationMarks": 11,
+  "contentAuthority": "Latest career history supplied by the user; older approved Personio engagement context retained.",
+  "careerTypeSizes": {
+    "companyPx": 16,
+    "allOtherCardTextPx": 14,
+    "font": "Plus Jakarta Sans",
+    "distinctCardSizes": 2,
+    "allBreakpointsSameSchema": true
+  },
+  "mainSectionTitles": {
+    "desktopPx": 24,
+    "phonePx": 22,
+    "weight": 500,
+    "alignment": "center",
+    "allComputedRolesMatch": true
+  },
+  "galleryDesign": {
+    "mediaAspectRatio": "5:4",
+    "exactUserNotchPath": true,
+    "disc": "clamp(44px, 17cqi, 61px)",
+    "columns": "3 / 2 / 1 at 54rem and 36rem container thresholds",
+    "cardBodies": "transparent; no border or shadow",
+    "surfaceLight": "#FAF6F0",
+    "surfaceDark": "#241F23",
+    "darkMediaFilter": "brightness(.88) saturate(.9)"
+  },
+  "browserChecks": "experience-precision/browser-checks.json",
+  "normalWidths": [
+    320,
+    390,
+    560,
+    680,
+    768,
+    960,
+    1024,
+    1440
+  ],
+  "darkWidths": [
+    320,
+    390,
+    1440
+  ],
+  "enlargedRootTextWidths": [
+    320,
+    1440
+  ],
+  "recordedCases": 13,
+  "allGalleryTextContained": true,
+  "allNormalWidthDocumentOverflow": false,
+  "enlargedTextLimit": "At 320px/200% root text, an unchanged non-experience metric/detail-mark extends 14px. The updated experience gallery remains contained.",
+  "build": "passed",
+  "preservationVerification": "passed",
+  "matchingAssetsAndStylesheets": 41,
+  "automatedTests": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "hydrationRecoverableErrors": 0,
+    "hydrationWarnings": 0,
+    "finalStatus": "passed"
+  },
+  "scope": {
+    "onlyExperienceChanged": true,
+    "outsideExperienceHTMLIdentical": true,
+    "sharedStylesAndBehaviorUnchanged": true,
+    "aboutRemainsRemoved": true,
+    "builtAtRemainsRemoved": true
+  },
+  "reviewTeam": {
+    "artworkTasks": 44,
+    "guidelineTasks": 24,
+    "completedTasks": 68,
+    "manifest": "experience-precision/review-manifest.json"
+  },
+  "postPublicationReview": {
+    "date": "2026-12-11",
+    "version": 21,
+    "commit": "81984b80824de72dbae2b66ef1ee594717a500c5",
+    "deploymentId": "appgdep_6b1b962c0cec81918daa51160823db11",
+    "status": "succeeded",
+    "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#experience",
+    "liveDOM": {
+      "companies": 11,
+      "companyFontPx": 16,
+      "otherCardTypePx": 14,
+      "font": "Plus Jakarta Sans",
+      "fontLoaded": true,
+      "centerOffsetPx": 0,
+      "initialRedundantAriaExpanded": 0,
+      "intuitPositions": 2,
+      "SpaceOpens": true,
+      "EnterCloses": true,
+      "focusedOutlinePx": 3,
+      "focusedOutlineStyle": "solid",
+      "detailAndArticleWidthPx": 283.953125,
+      "expandedDetailTypePx": 14
+    },
+    "visualReview": {
+      "publicCaptureVersion": 20,
+      "desktopWidth": 1440,
+      "phoneWidth": 390,
+      "rootInspected": [
+        "desktop full gallery",
+        "phone upper gallery",
+        "phone lower gallery"
+      ],
+      "independentReview": "reviews/g23-live-composition.md",
+      "findings": "Clear section separation; no observed clipping, overlap or awkward visible role wrapping; consistent texture and role-specific artwork.",
+      "version21Difference": "Removed redundant static collapsed ARIA only; SVG, CSS, content, geometry, assets and behavior code unchanged."
+    },
+    "logoEvidence": "All eleven logos loaded and visible in the thirteen controlled browser checks and public screenshots. Unscrolled public-page lazy images were not counted as failures."
+  },
+  "evidence": [
+    "experience-precision/content-check.json",
+    "experience-precision/scope-check.json",
+    "experience-precision/browser-checks.json",
+    "experience-precision/public-release-check.json",
+    "experience-precision/review-resolutions.md",
+    "preservation-report.json"
+  ],
+  "limits": [
+    "Chromium only; no physical-device or Safari test.",
+    "Dark theme inspected through controls, measurements and contrast calculations; no dark public screenshot.",
+    "Version20 pixels apply to version21; the final change has no visual styling or content effect."
+  ],
+  "previousRevisionEvidence": "Older gallery reports and previews remain as historical material; docs/history/version19 preserves its release README and verification."
+}

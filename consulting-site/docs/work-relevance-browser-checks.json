@@ -1,0 +1,3271 @@
+{
+  "checks": [
+    {
+      "aboutAbsent": true,
+      "aboutLinks": 0,
+      "collageFields": 0,
+      "sectionTitles": [
+        {
+          "id": "built-at-title",
+          "text": "Built and shipped at",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "22px",
+          "weight": "500",
+          "lineHeight": "29.7px",
+          "tracking": "-0.44px",
+          "color": "rgb(32, 32, 32)",
+          "align": "center"
+        },
+        {
+          "id": "experience-title",
+          "text": "Work experience",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "22px",
+          "weight": "500",
+          "lineHeight": "29.7px",
+          "tracking": "-0.44px",
+          "color": "rgb(32, 32, 32)",
+          "align": "center"
+        },
+        {
+          "id": "leaks-title",
+          "text": "Where revenue gets stuck",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "22px",
+          "weight": "500",
+          "lineHeight": "29.7px",
+          "tracking": "-0.44px",
+          "color": "rgb(32, 32, 32)",
+          "align": "center"
+        },
+        {
+          "id": "services-title",
+          "text": "Services",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "22px",
+          "weight": "500",
+          "lineHeight": "29.7px",
+          "tracking": "-0.44px",
+          "color": "rgb(32, 32, 32)",
+          "align": "center"
+        },
+        {
+          "id": "proof-title",
+          "text": "Results",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "22px",
+          "weight": "500",
+          "lineHeight": "29.7px",
+          "tracking": "-0.44px",
+          "color": "rgb(32, 32, 32)",
+          "align": "center"
+        },
+        {
+          "id": "personio-title",
+          "text": "Recent work with Personio",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "22px",
+          "weight": "500",
+          "lineHeight": "29.7px",
+          "tracking": "-0.44px",
+          "color": "rgb(32, 32, 32)",
+          "align": "center"
+        },
+        {
+          "id": "engage-title",
+          "text": "How we can work together",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "22px",
+          "weight": "500",
+          "lineHeight": "29.7px",
+          "tracking": "-0.44px",
+          "color": "rgb(32, 32, 32)",
+          "align": "center"
+        },
+        {
+          "id": "recommendations-title",
+          "text": "What colleagues say",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "22px",
+          "weight": "500",
+          "lineHeight": "29.7px",
+          "tracking": "-0.44px",
+          "color": "rgb(32, 32, 32)",
+          "align": "center"
+        },
+        {
+          "id": "contact-title",
+          "text": "Get in touch",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "22px",
+          "weight": "500",
+          "lineHeight": "29.7px",
+          "tracking": "-0.44px",
+          "color": "rgb(32, 32, 32)",
+          "align": "center"
+        }
+      ],
+      "requestedWidth": 390,
+      "clientWidth": 371,
+      "theme": "light",
+      "textSize": 16,
+      "fontLoaded": true,
+      "documentOverflow": false,
+      "strip": {
+        "x": 0,
+        "y": 23.84765625,
+        "width": 371.25,
+        "height": 549.98046875,
+        "right": 371.25,
+        "bottom": 573.828125
+      },
+      "scrollLeft": 323.75,
+      "scrollMax": 647,
+      "panels": [
+        {
+          "href": "#result-docusign",
+          "destinationExists": true,
+          "box": {
+            "x": -278.75,
+            "y": 39.84375,
+            "width": 300,
+            "height": 510,
+            "right": 21.25,
+            "bottom": 549.84375
+          },
+          "titleLines": [
+            "Partner orders",
+            "in less time"
+          ],
+          "metricLines": [
+            "3 days → <1 hr"
+          ],
+          "copyFits": true,
+          "typeSizes": [
+            "22px",
+            "24px",
+            "14px"
+          ],
+          "copyBottom": 251.09375,
+          "artTop": 251.09375,
+          "image": {
+            "x": -277.5,
+            "y": 251.09375,
+            "width": 297.5,
+            "height": 297.5,
+            "right": 20,
+            "bottom": 548.59375
+          },
+          "imageLoaded": true,
+          "workflow": [
+            {
+              "text": "Price book",
+              "label": {
+                "x": -200.41015625,
+                "y": 328.18359375,
+                "width": 69.51171875,
+                "height": 16.796875,
+                "right": -130.8984375,
+                "bottom": 344.98046875
+              },
+              "row": {
+                "x": -231.640625,
+                "y": 318.49609375,
+                "width": 205.78125,
+                "height": 36.19140625,
+                "right": -25.859375,
+                "bottom": 354.6875
+              },
+              "screen": {
+                "x": -240.625,
+                "y": 308.49609375,
+                "width": 223.75,
+                "height": 136.54296875,
+                "right": -16.875,
+                "bottom": 445.0390625
+              },
+              "font": "14px",
+              "contained": true
+            },
+            {
+              "text": "Discount rules",
+              "label": {
+                "x": -200.41015625,
+                "y": 368.359375,
+                "width": 90.80078125,
+                "height": 16.796875,
+                "right": -109.609375,
+                "bottom": 385.15625
+              },
+              "row": {
+                "x": -231.640625,
+                "y": 358.671875,
+                "width": 205.78125,
+                "height": 36.19140625,
+                "right": -25.859375,
+                "bottom": 394.86328125
+              },
+              "screen": {
+                "x": -240.625,
+                "y": 308.49609375,
+                "width": 223.75,
+                "height": 136.54296875,
+                "right": -16.875,
+                "bottom": 445.0390625
+              },
+              "font": "14px",
+              "contained": true
+            },
+            {
+              "text": "Order ready",
+              "label": {
+                "x": -200.41015625,
+                "y": 408.53515625,
+                "width": 78.6328125,
+                "height": 16.796875,
+                "right": -121.77734375,
+                "bottom": 425.33203125
+              },
+              "row": {
+                "x": -231.640625,
+                "y": 398.84765625,
+                "width": 205.78125,
+                "height": 36.19140625,
+                "right": -25.859375,
+                "bottom": 435.0390625
+              },
+              "screen": {
+                "x": -240.625,
+                "y": 308.49609375,
+                "width": 223.75,
+                "height": 136.54296875,
+                "right": -16.875,
+                "bottom": 445.0390625
+              },
+              "font": "14px",
+              "contained": true
+            }
+          ],
+          "colors": [
+            "rgb(25, 53, 81)",
+            "rgb(22, 62, 101)",
+            "rgb(70, 96, 121)"
+          ]
+        },
+        {
+          "href": "#result-salesforce",
+          "destinationExists": true,
+          "box": {
+            "x": 35.234375,
+            "y": 39.84375,
+            "width": 300,
+            "height": 510,
+            "right": 335.234375,
+            "bottom": 549.84375
+          },
+          "titleLines": [
+            "Billing on",
+            "one platform"
+          ],
+          "metricLines": [
+            "$1.7B migrated"
+          ],
+          "copyFits": true,
+          "typeSizes": [
+            "22px",
+            "24px",
+            "14px"
+          ],
+          "copyBottom": 251.09375,
+          "artTop": 251.09375,
+          "image": {
+            "x": 36.484375,
+            "y": 251.09375,
+            "width": 297.5,
+            "height": 297.5,
+            "right": 333.984375,
+            "bottom": 548.59375
+          },
+          "imageLoaded": true,
+          "workflow": [
+            {
+              "text": "Slack contracts",
+              "label": {
+                "x": 113.57421875,
+                "y": 328.18359375,
+                "width": 100.17578125,
+                "height": 16.796875,
+                "right": 213.75,
+                "bottom": 344.98046875
+              },
+              "row": {
+                "x": 82.34375,
+                "y": 318.49609375,
+                "width": 205.78125,
+                "height": 36.19140625,
+                "right": 288.125,
+                "bottom": 354.6875
+              },
+              "screen": {
+                "x": 73.359375,
+                "y": 308.49609375,
+                "width": 223.75,
+                "height": 136.54296875,
+                "right": 297.109375,
+                "bottom": 445.0390625
+              },
+              "font": "14px",
+              "contained": true
+            },
+            {
+              "text": "Data checks",
+              "label": {
+                "x": 113.57421875,
+                "y": 368.359375,
+                "width": 79.62890625,
+                "height": 16.796875,
+                "right": 193.203125,
+                "bottom": 385.15625
+              },
+              "row": {
+                "x": 82.34375,
+                "y": 358.671875,
+                "width": 205.78125,
+                "height": 36.19140625,
+                "right": 288.125,
+                "bottom": 394.86328125
+              },
+              "screen": {
+                "x": 73.359375,
+                "y": 308.49609375,
+                "width": 223.75,
+                "height": 136.54296875,
+                "right": 297.109375,
+                "bottom": 445.0390625
+              },
+              "font": "14px",
+              "contained": true
+            },
+            {
+              "text": "Salesforce Billing",
+              "label": {
+                "x": 113.57421875,
+                "y": 408.53515625,
+                "width": 111.07421875,
+                "height": 16.796875,
+                "right": 224.6484375,
+                "bottom": 425.33203125
+              },
+              "row": {
+                "x": 82.34375,
+                "y": 398.84765625,
+                "width": 205.78125,
+                "height": 36.19140625,
+                "right": 288.125,
+                "bottom": 435.0390625
+              },
+              "screen": {
+                "x": 73.359375,
+                "y": 308.49609375,
+                "width": 223.75,
+                "height": 136.54296875,
+                "right": 297.109375,
+                "bottom": 445.0390625
+              },
+              "font": "14px",
+              "contained": true
+            }
+          ],
+          "colors": [
+            "rgb(25, 53, 81)",
+            "rgb(22, 62, 101)",
+            "rgb(70, 96, 121)"
+          ]
+        },
+        {
+          "href": "#result-pebl",
+          "destinationExists": true,
+          "box": {
+            "x": 349.21875,
+            "y": 39.84375,
+            "width": 300,
+            "height": 510,
+            "right": 649.21875,
+            "bottom": 549.84375
+          },
+          "titleLines": [
+            "Sales quotes",
+            "in less time"
+          ],
+          "metricLines": [
+            "50% faster"
+          ],
+          "copyFits": true,
+          "typeSizes": [
+            "22px",
+            "24px",
+            "14px"
+          ],
+          "copyBottom": 251.09375,
+          "artTop": 251.09375,
+          "image": {
+            "x": 350.46875,
+            "y": 251.09375,
+            "width": 297.5,
+            "height": 297.5,
+            "right": 647.96875,
+            "bottom": 548.59375
+          },
+          "imageLoaded": true,
+          "workflow": [
+            {
+              "text": "Choose products",
+              "label": {
+                "x": 427.55859375,
+                "y": 328.18359375,
+                "width": 113.69140625,
+                "height": 16.796875,
+                "right": 541.25,
+                "bottom": 344.98046875
+              },
+              "row": {
+                "x": 396.328125,
+                "y": 318.49609375,
+                "width": 205.78125,
+                "height": 36.19140625,
+                "right": 602.109375,
+                "bottom": 354.6875
+              },
+              "screen": {
+                "x": 387.34375,
+                "y": 308.49609375,
+                "width": 223.75,
+                "height": 136.54296875,
+                "right": 611.09375,
+                "bottom": 445.0390625
+              },
+              "font": "14px",
+              "contained": true
+            },
+            {
+              "text": "Apply pricing",
+              "label": {
+                "x": 427.55859375,
+                "y": 368.359375,
+                "width": 84.2578125,
+                "height": 16.796875,
+                "right": 511.81640625,
+                "bottom": 385.15625
+              },
+              "row": {
+                "x": 396.328125,
+                "y": 358.671875,
+                "width": 205.78125,
+                "height": 36.19140625,
+                "right": 602.109375,
+                "bottom": 394.86328125
+              },
+              "screen": {
+                "x": 387.34375,
+                "y": 308.49609375,
+                "width": 223.75,
+                "height": 136.54296875,
+                "right": 611.09375,
+                "bottom": 445.0390625
+              },
+              "font": "14px",
+              "contained": true
+            },
+            {
+              "text": "Create quote",
+              "label": {
+                "x": 427.55859375,
+                "y": 408.53515625,
+                "width": 86.38671875,
+                "height": 16.796875,
+                "right": 513.9453125,
+                "bottom": 425.33203125
+              },
+              "row": {
+                "x": 396.328125,
+                "y": 398.84765625,
+                "width": 205.78125,
+                "height": 36.19140625,
+                "right": 602.109375,
+                "bottom": 435.0390625
+              },
+              "screen": {
+                "x": 387.34375,
+                "y": 308.49609375,
+                "width": 223.75,
+                "height": 136.54296875,
+                "right": 611.09375,
+                "bottom": 445.0390625
+              },
+              "font": "14px",
+              "contained": true
+            }
+          ],
+          "colors": [
+            "rgb(25, 53, 81)",
+            "rgb(22, 62, 101)",
+            "rgb(70, 96, 121)"
+          ]
+        }
+      ],
+      "workflowLabelsContained": true,
+      "selectedParagraphAbsent": true,
+      "imageBelowCopy": true,
+      "centerError": 0.265625,
+      "built": {
+        "box": {
+          "x": 23.984375,
+          "y": 573.828125,
+          "width": 323.28125,
+          "height": 532.8515625,
+          "right": 347.265625,
+          "bottom": 1106.6796875
+        },
+        "grid": {
+          "x": 25.625,
+          "y": 677.5,
+          "width": 320,
+          "height": 320,
+          "right": 345.625,
+          "bottom": 997.5
+        },
+        "visibleTiles": 7,
+        "meaningfulTiles": 6,
+        "allImagesLoaded": true,
+        "allTilesContained": true,
+        "names": [
+          {
+            "text": "Salesforce",
+            "box": {
+              "x": 35.17578125,
+              "y": 1021.484375,
+              "width": 71.640625,
+              "height": 22.40234375,
+              "right": 106.81640625,
+              "bottom": 1043.88671875
+            },
+            "size": "14px"
+          },
+          {
+            "text": "Slack",
+            "box": {
+              "x": 122.8125,
+              "y": 1021.484375,
+              "width": 36.30859375,
+              "height": 22.40234375,
+              "right": 159.12109375,
+              "bottom": 1043.88671875
+            },
+            "size": "14px"
+          },
+          {
+            "text": "DocuSign",
+            "box": {
+              "x": 175.1171875,
+              "y": 1021.484375,
+              "width": 65.44921875,
+              "height": 22.40234375,
+              "right": 240.56640625,
+              "bottom": 1043.88671875
+            },
+            "size": "14px"
+          },
+          {
+            "text": "Intuit",
+            "box": {
+              "x": 256.5625,
+              "y": 1021.484375,
+              "width": 33.671875,
+              "height": 22.40234375,
+              "right": 290.234375,
+              "bottom": 1043.88671875
+            },
+            "size": "14px"
+          },
+          {
+            "text": "Pebl",
+            "box": {
+              "x": 306.23046875,
+              "y": 1021.484375,
+              "width": 29.84375,
+              "height": 22.40234375,
+              "right": 336.07421875,
+              "bottom": 1043.88671875
+            },
+            "size": "14px"
+          },
+          {
+            "text": "Personio",
+            "box": {
+              "x": 59.23828125,
+              "y": 1053.88671875,
+              "width": 58.7109375,
+              "height": 22.40234375,
+              "right": 117.94921875,
+              "bottom": 1076.2890625
+            },
+            "size": "14px"
+          },
+          {
+            "text": "Cisco Webex",
+            "box": {
+              "x": 133.9453125,
+              "y": 1053.88671875,
+              "width": 87.578125,
+              "height": 22.40234375,
+              "right": 221.5234375,
+              "bottom": 1076.2890625
+            },
+            "size": "14px"
+          },
+          {
+            "text": "Rackspace",
+            "box": {
+              "x": 237.51953125,
+              "y": 1053.88671875,
+              "width": 74.47265625,
+              "height": 22.40234375,
+              "right": 311.9921875,
+              "bottom": 1076.2890625
+            },
+            "size": "14px"
+          },
+          {
+            "text": "Korea Telecom",
+            "box": {
+              "x": 136.40625,
+              "y": 1084.27734375,
+              "width": 98.4375,
+              "height": 22.40234375,
+              "right": 234.84375,
+              "bottom": 1106.6796875
+            },
+            "size": "14px"
+          }
+        ],
+        "namesContained": true
+      }
+    },
+    {
+      "aboutAbsent": true,
+      "aboutLinks": 0,
+      "collageFields": 0,
+      "sectionTitles": [
+        {
+          "id": "built-at-title",
+          "text": "Built and shipped at",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "22px",
+          "weight": "500",
+          "lineHeight": "29.7px",
+          "tracking": "-0.44px",
+          "color": "rgb(32, 32, 32)",
+          "align": "center"
+        },
+        {
+          "id": "experience-title",
+          "text": "Work experience",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "22px",
+          "weight": "500",
+          "lineHeight": "29.7px",
+          "tracking": "-0.44px",
+          "color": "rgb(32, 32, 32)",
+          "align": "center"
+        },
+        {
+          "id": "leaks-title",
+          "text": "Where revenue gets stuck",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "22px",
+          "weight": "500",
+          "lineHeight": "29.7px",
+          "tracking": "-0.44px",
+          "color": "rgb(32, 32, 32)",
+          "align": "center"
+        },
+        {
+          "id": "services-title",
+          "text": "Services",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "22px",
+          "weight": "500",
+          "lineHeight": "29.7px",
+          "tracking": "-0.44px",
+          "color": "rgb(32, 32, 32)",
+          "align": "center"
+        },
+        {
+          "id": "proof-title",
+          "text": "Results",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "22px",
+          "weight": "500",
+          "lineHeight": "29.7px",
+          "tracking": "-0.44px",
+          "color": "rgb(32, 32, 32)",
+          "align": "center"
+        },
+        {
+          "id": "personio-title",
+          "text": "Recent work with Personio",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "22px",
+          "weight": "500",
+          "lineHeight": "29.7px",
+          "tracking": "-0.44px",
+          "color": "rgb(32, 32, 32)",
+          "align": "center"
+        },
+        {
+          "id": "engage-title",
+          "text": "How we can work together",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "22px",
+          "weight": "500",
+          "lineHeight": "29.7px",
+          "tracking": "-0.44px",
+          "color": "rgb(32, 32, 32)",
+          "align": "center"
+        },
+        {
+          "id": "recommendations-title",
+          "text": "What colleagues say",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "22px",
+          "weight": "500",
+          "lineHeight": "29.7px",
+          "tracking": "-0.44px",
+          "color": "rgb(32, 32, 32)",
+          "align": "center"
+        },
+        {
+          "id": "contact-title",
+          "text": "Get in touch",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "22px",
+          "weight": "500",
+          "lineHeight": "29.7px",
+          "tracking": "-0.44px",
+          "color": "rgb(32, 32, 32)",
+          "align": "center"
+        }
+      ],
+      "requestedWidth": 320,
+      "clientWidth": 301,
+      "theme": "light",
+      "textSize": 16,
+      "fontLoaded": true,
+      "documentOverflow": false,
+      "strip": {
+        "x": 0,
+        "y": 24.2578125,
+        "width": 301.25,
+        "height": 497.96875,
+        "right": 301.25,
+        "bottom": 522.2265625
+      },
+      "scrollLeft": 271.25,
+      "scrollMax": 543,
+      "panels": [
+        {
+          "href": "#result-docusign",
+          "destinationExists": true,
+          "box": {
+            "x": -235.25390625,
+            "y": 40.25390625,
+            "width": 247.98828125,
+            "height": 457.98828125,
+            "right": 12.734375,
+            "bottom": 498.2421875
+          },
+          "titleLines": [
+            "Partner orders",
+            "in less time"
+          ],
+          "metricLines": [
+            "3 days → <1 hr"
+          ],
+          "copyFits": true,
+          "typeSizes": [
+            "22px",
+            "24px",
+            "14px"
+          ],
+          "copyBottom": 251.50390625,
+          "artTop": 251.50390625,
+          "image": {
+            "x": -234.00390625,
+            "y": 251.50390625,
+            "width": 245.48828125,
+            "height": 245.48828125,
+            "right": 11.484375,
+            "bottom": 496.9921875
+          },
+          "imageLoaded": true,
+          "workflow": [
+            {
+              "text": "Price book",
+              "label": {
+                "x": -163.359375,
+                "y": 314.5703125,
+                "width": 69.51171875,
+                "height": 16.796875,
+                "right": -93.84765625,
+                "bottom": 331.3671875
+              },
+              "row": {
+                "x": -194.58984375,
+                "y": 308.8671875,
+                "width": 166.66015625,
+                "height": 28.22265625,
+                "right": -27.9296875,
+                "bottom": 337.08984375
+              },
+              "screen": {
+                "x": -203.57421875,
+                "y": 298.8671875,
+                "width": 184.62890625,
+                "height": 112.67578125,
+                "right": -18.9453125,
+                "bottom": 411.54296875
+              },
+              "font": "14px",
+              "contained": true
+            },
+            {
+              "text": "Discount rules",
+              "label": {
+                "x": -163.359375,
+                "y": 346.796875,
+                "width": 90.80078125,
+                "height": 16.796875,
+                "right": -72.55859375,
+                "bottom": 363.59375
+              },
+              "row": {
+                "x": -194.58984375,
+                "y": 341.07421875,
+                "width": 166.66015625,
+                "height": 28.2421875,
+                "right": -27.9296875,
+                "bottom": 369.31640625
+              },
+              "screen": {
+                "x": -203.57421875,
+                "y": 298.8671875,
+                "width": 184.62890625,
+                "height": 112.67578125,
+                "right": -18.9453125,
+                "bottom": 411.54296875
+              },
+              "font": "14px",
+              "contained": true
+            },
+            {
+              "text": "Order ready",
+              "label": {
+                "x": -163.359375,
+                "y": 379.00390625,
+                "width": 78.6328125,
+                "height": 16.796875,
+                "right": -84.7265625,
+                "bottom": 395.80078125
+              },
+              "row": {
+                "x": -194.58984375,
+                "y": 373.30078125,
+                "width": 166.66015625,
+                "height": 28.22265625,
+                "right": -27.9296875,
+                "bottom": 401.5234375
+              },
+              "screen": {
+                "x": -203.57421875,
+                "y": 298.8671875,
+                "width": 184.62890625,
+                "height": 112.67578125,
+                "right": -18.9453125,
+                "bottom": 411.54296875
+              },
+              "font": "14px",
+              "contained": true
+            }
+          ],
+          "colors": [
+            "rgb(25, 53, 81)",
+            "rgb(22, 62, 101)",
+            "rgb(70, 96, 121)"
+          ]
+        },
+        {
+          "href": "#result-salesforce",
+          "destinationExists": true,
+          "box": {
+            "x": 26.71875,
+            "y": 40.25390625,
+            "width": 247.98828125,
+            "height": 457.98828125,
+            "right": 274.70703125,
+            "bottom": 498.2421875
+          },
+          "titleLines": [
+            "Billing on",
+            "one platform"
+          ],
+          "metricLines": [
+            "$1.7B migrated"
+          ],
+          "copyFits": true,
+          "typeSizes": [
+            "22px",
+            "24px",
+            "14px"
+          ],
+          "copyBottom": 251.50390625,
+          "artTop": 251.50390625,
+          "image": {
+            "x": 27.96875,
+            "y": 251.50390625,
+            "width": 245.48828125,
+            "height": 245.48828125,
+            "right": 273.45703125,
+            "bottom": 496.9921875
+          },
+          "imageLoaded": true,
+          "workflow": [
+            {
+              "text": "Slack contracts",
+              "label": {
+                "x": 98.61328125,
+                "y": 314.5703125,
+                "width": 100.17578125,
+                "height": 16.796875,
+                "right": 198.7890625,
+                "bottom": 331.3671875
+              },
+              "row": {
+                "x": 67.3828125,
+                "y": 308.8671875,
+                "width": 166.66015625,
+                "height": 28.22265625,
+                "right": 234.04296875,
+                "bottom": 337.08984375
+              },
+              "screen": {
+                "x": 58.3984375,
+                "y": 298.8671875,
+                "width": 184.62890625,
+                "height": 112.67578125,
+                "right": 243.02734375,
+                "bottom": 411.54296875
+              },
+              "font": "14px",
+              "contained": true
+            },
+            {
+              "text": "Data checks",
+              "label": {
+                "x": 98.61328125,
+                "y": 346.796875,
+                "width": 79.62890625,
+                "height": 16.796875,
+                "right": 178.2421875,
+                "bottom": 363.59375
+              },
+              "row": {
+                "x": 67.3828125,
+                "y": 341.07421875,
+                "width": 166.66015625,
+                "height": 28.2421875,
+                "right": 234.04296875,
+                "bottom": 369.31640625
+              },
+              "screen": {
+                "x": 58.3984375,
+                "y": 298.8671875,
+                "width": 184.62890625,
+                "height": 112.67578125,
+                "right": 243.02734375,
+                "bottom": 411.54296875
+              },
+              "font": "14px",
+              "contained": true
+            },
+            {
+              "text": "Salesforce Billing",
+              "label": {
+                "x": 98.61328125,
+                "y": 379.00390625,
+                "width": 111.07421875,
+                "height": 16.796875,
+                "right": 209.6875,
+                "bottom": 395.80078125
+              },
+              "row": {
+                "x": 67.3828125,
+                "y": 373.30078125,
+                "width": 166.66015625,
+                "height": 28.22265625,
+                "right": 234.04296875,
+                "bottom": 401.5234375
+              },
+              "screen": {
+                "x": 58.3984375,
+                "y": 298.8671875,
+                "width": 184.62890625,
+                "height": 112.67578125,
+                "right": 243.02734375,
+                "bottom": 411.54296875
+              },
+              "font": "14px",
+              "contained": true
+            }
+          ],
+          "colors": [
+            "rgb(25, 53, 81)",
+            "rgb(22, 62, 101)",
+            "rgb(70, 96, 121)"
+          ]
+        },
+        {
+          "href": "#result-pebl",
+          "destinationExists": true,
+          "box": {
+            "x": 288.69140625,
+            "y": 40.25390625,
+            "width": 247.98828125,
+            "height": 457.98828125,
+            "right": 536.6796875,
+            "bottom": 498.2421875
+          },
+          "titleLines": [
+            "Sales quotes",
+            "in less time"
+          ],
+          "metricLines": [
+            "50% faster"
+          ],
+          "copyFits": true,
+          "typeSizes": [
+            "22px",
+            "24px",
+            "14px"
+          ],
+          "copyBottom": 251.50390625,
+          "artTop": 251.50390625,
+          "image": {
+            "x": 289.94140625,
+            "y": 251.50390625,
+            "width": 245.48828125,
+            "height": 245.48828125,
+            "right": 535.4296875,
+            "bottom": 496.9921875
+          },
+          "imageLoaded": true,
+          "workflow": [
+            {
+              "text": "Choose products",
+              "label": {
+                "x": 360.5859375,
+                "y": 314.5703125,
+                "width": 113.69140625,
+                "height": 16.796875,
+                "right": 474.27734375,
+                "bottom": 331.3671875
+              },
+              "row": {
+                "x": 329.35546875,
+                "y": 308.8671875,
+                "width": 166.66015625,
+                "height": 28.22265625,
+                "right": 496.015625,
+                "bottom": 337.08984375
+              },
+              "screen": {
+                "x": 320.37109375,
+                "y": 298.8671875,
+                "width": 184.62890625,
+                "height": 112.67578125,
+                "right": 505,
+                "bottom": 411.54296875
+              },
+              "font": "14px",
+              "contained": true
+            },
+            {
+              "text": "Apply pricing",
+              "label": {
+                "x": 360.5859375,
+                "y": 346.796875,
+                "width": 84.2578125,
+                "height": 16.796875,
+                "right": 444.84375,
+                "bottom": 363.59375
+              },
+              "row": {
+                "x": 329.35546875,
+                "y": 341.07421875,
+                "width": 166.66015625,
+                "height": 28.2421875,
+                "right": 496.015625,
+                "bottom": 369.31640625
+              },
+              "screen": {
+                "x": 320.37109375,
+                "y": 298.8671875,
+                "width": 184.62890625,
+                "height": 112.67578125,
+                "right": 505,
+                "bottom": 411.54296875
+              },
+              "font": "14px",
+              "contained": true
+            },
+            {
+              "text": "Create quote",
+              "label": {
+                "x": 360.5859375,
+                "y": 379.00390625,
+                "width": 86.38671875,
+                "height": 16.796875,
+                "right": 446.97265625,
+                "bottom": 395.80078125
+              },
+              "row": {
+                "x": 329.35546875,
+                "y": 373.30078125,
+                "width": 166.66015625,
+                "height": 28.22265625,
+                "right": 496.015625,
+                "bottom": 401.5234375
+              },
+              "screen": {
+                "x": 320.37109375,
+                "y": 298.8671875,
+                "width": 184.62890625,
+                "height": 112.67578125,
+                "right": 505,
+                "bottom": 411.54296875
+              },
+              "font": "14px",
+              "contained": true
+            }
+          ],
+          "colors": [
+            "rgb(25, 53, 81)",
+            "rgb(22, 62, 101)",
+            "rgb(70, 96, 121)"
+          ]
+        }
+      ],
+      "workflowLabelsContained": true,
+      "selectedParagraphAbsent": true,
+      "imageBelowCopy": true,
+      "centerError": 0.212890625,
+      "built": {
+        "box": {
+          "x": 20,
+          "y": 522.2265625,
+          "width": 261.25,
+          "height": 504.4921875,
+          "right": 281.25,
+          "bottom": 1026.71875
+        },
+        "grid": {
+          "x": 20,
+          "y": 625.8984375,
+          "width": 261.25,
+          "height": 261.25,
+          "right": 281.25,
+          "bottom": 887.1484375
+        },
+        "visibleTiles": 7,
+        "meaningfulTiles": 6,
+        "allImagesLoaded": true,
+        "allTilesContained": true,
+        "names": [
+          {
+            "text": "Salesforce",
+            "box": {
+              "x": 23.0859375,
+              "y": 911.1328125,
+              "width": 71.640625,
+              "height": 22.40234375,
+              "right": 94.7265625,
+              "bottom": 933.53515625
+            },
+            "size": "14px"
+          },
+          {
+            "text": "Slack",
+            "box": {
+              "x": 110.72265625,
+              "y": 911.1328125,
+              "width": 36.30859375,
+              "height": 22.40234375,
+              "right": 147.03125,
+              "bottom": 933.53515625
+            },
+            "size": "14px"
+          },
+          {
+            "text": "DocuSign",
+            "box": {
+              "x": 163.02734375,
+              "y": 911.1328125,
+              "width": 65.44921875,
+              "height": 22.40234375,
+              "right": 228.4765625,
+              "bottom": 933.53515625
+            },
+            "size": "14px"
+          },
+          {
+            "text": "Intuit",
+            "box": {
+              "x": 244.47265625,
+              "y": 911.1328125,
+              "width": 33.671875,
+              "height": 22.40234375,
+              "right": 278.14453125,
+              "bottom": 933.53515625
+            },
+            "size": "14px"
+          },
+          {
+            "text": "Pebl",
+            "box": {
+              "x": 135.703125,
+              "y": 941.5234375,
+              "width": 29.84375,
+              "height": 22.40234375,
+              "right": 165.546875,
+              "bottom": 963.92578125
+            },
+            "size": "14px"
+          },
+          {
+            "text": "Personio",
+            "box": {
+              "x": 24.23828125,
+              "y": 973.92578125,
+              "width": 58.7109375,
+              "height": 22.40234375,
+              "right": 82.94921875,
+              "bottom": 996.328125
+            },
+            "size": "14px"
+          },
+          {
+            "text": "Cisco Webex",
+            "box": {
+              "x": 98.9453125,
+              "y": 973.92578125,
+              "width": 87.578125,
+              "height": 22.40234375,
+              "right": 186.5234375,
+              "bottom": 996.328125
+            },
+            "size": "14px"
+          },
+          {
+            "text": "Rackspace",
+            "box": {
+              "x": 202.51953125,
+              "y": 973.92578125,
+              "width": 74.47265625,
+              "height": 22.40234375,
+              "right": 276.9921875,
+              "bottom": 996.328125
+            },
+            "size": "14px"
+          },
+          {
+            "text": "Korea Telecom",
+            "box": {
+              "x": 101.40625,
+              "y": 1004.31640625,
+              "width": 98.4375,
+              "height": 22.40234375,
+              "right": 199.84375,
+              "bottom": 1026.71875
+            },
+            "size": "14px"
+          }
+        ],
+        "namesContained": true
+      }
+    },
+    {
+      "aboutAbsent": true,
+      "aboutLinks": 0,
+      "collageFields": 0,
+      "sectionTitles": [
+        {
+          "id": "built-at-title",
+          "text": "Built and shipped at",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "24px",
+          "weight": "500",
+          "lineHeight": "32.4px",
+          "tracking": "-0.48px",
+          "color": "rgb(32, 32, 32)",
+          "align": "center"
+        },
+        {
+          "id": "experience-title",
+          "text": "Work experience",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "24px",
+          "weight": "500",
+          "lineHeight": "32.4px",
+          "tracking": "-0.48px",
+          "color": "rgb(32, 32, 32)",
+          "align": "center"
+        },
+        {
+          "id": "leaks-title",
+          "text": "Where revenue gets stuck",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "24px",
+          "weight": "500",
+          "lineHeight": "32.4px",
+          "tracking": "-0.48px",
+          "color": "rgb(32, 32, 32)",
+          "align": "center"
+        },
+        {
+          "id": "services-title",
+          "text": "Services",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "24px",
+          "weight": "500",
+          "lineHeight": "32.4px",
+          "tracking": "-0.48px",
+          "color": "rgb(32, 32, 32)",
+          "align": "center"
+        },
+        {
+          "id": "proof-title",
+          "text": "Results",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "24px",
+          "weight": "500",
+          "lineHeight": "32.4px",
+          "tracking": "-0.48px",
+          "color": "rgb(32, 32, 32)",
+          "align": "center"
+        },
+        {
+          "id": "personio-title",
+          "text": "Recent work with Personio",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "24px",
+          "weight": "500",
+          "lineHeight": "32.4px",
+          "tracking": "-0.48px",
+          "color": "rgb(32, 32, 32)",
+          "align": "center"
+        },
+        {
+          "id": "engage-title",
+          "text": "How we can work together",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "24px",
+          "weight": "500",
+          "lineHeight": "32.4px",
+          "tracking": "-0.48px",
+          "color": "rgb(32, 32, 32)",
+          "align": "center"
+        },
+        {
+          "id": "recommendations-title",
+          "text": "What colleagues say",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "24px",
+          "weight": "500",
+          "lineHeight": "32.4px",
+          "tracking": "-0.48px",
+          "color": "rgb(32, 32, 32)",
+          "align": "center"
+        },
+        {
+          "id": "contact-title",
+          "text": "Get in touch",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "24px",
+          "weight": "500",
+          "lineHeight": "32.4px",
+          "tracking": "-0.48px",
+          "color": "rgb(32, 32, 32)",
+          "align": "center"
+        }
+      ],
+      "requestedWidth": 768,
+      "clientWidth": 748,
+      "theme": "light",
+      "textSize": 16,
+      "fontLoaded": true,
+      "documentOverflow": false,
+      "strip": {
+        "x": 15.99609375,
+        "y": 24.23828125,
+        "width": 716.73828125,
+        "height": 555.9765625,
+        "right": 732.734375,
+        "bottom": 580.21484375
+      },
+      "scrollLeft": 133.75,
+      "scrollMax": 267,
+      "panels": [
+        {
+          "href": "#result-docusign",
+          "destinationExists": true,
+          "box": {
+            "x": -89.765625,
+            "y": 42.2265625,
+            "width": 300,
+            "height": 510,
+            "right": 210.234375,
+            "bottom": 552.2265625
+          },
+          "titleLines": [
+            "Partner orders",
+            "in less time"
+          ],
+          "metricLines": [
+            "3 days → <1 hr"
+          ],
+          "copyFits": true,
+          "typeSizes": [
+            "22px",
+            "24px",
+            "14px"
+          ],
+          "copyBottom": 253.4765625,
+          "artTop": 253.4765625,
+          "image": {
+            "x": -88.515625,
+            "y": 253.4765625,
+            "width": 297.5,
+            "height": 297.5,
+            "right": 208.984375,
+            "bottom": 550.9765625
+          },
+          "imageLoaded": true,
+          "workflow": [
+            {
+              "text": "Price book",
+              "label": {
+                "x": -11.42578125,
+                "y": 330.56640625,
+                "width": 69.51171875,
+                "height": 16.796875,
+                "right": 58.0859375,
+                "bottom": 347.36328125
+              },
+              "row": {
+                "x": -42.65625,
+                "y": 320.87890625,
+                "width": 205.78125,
+                "height": 36.19140625,
+                "right": 163.125,
+                "bottom": 357.0703125
+              },
+              "screen": {
+                "x": -51.640625,
+                "y": 310.87890625,
+                "width": 223.75,
+                "height": 136.54296875,
+                "right": 172.109375,
+                "bottom": 447.421875
+              },
+              "font": "14px",
+              "contained": true
+            },
+            {
+              "text": "Discount rules",
+              "label": {
+                "x": -11.42578125,
+                "y": 370.7421875,
+                "width": 90.80078125,
+                "height": 16.796875,
+                "right": 79.375,
+                "bottom": 387.5390625
+              },
+              "row": {
+                "x": -42.65625,
+                "y": 361.0546875,
+                "width": 205.78125,
+                "height": 36.19140625,
+                "right": 163.125,
+                "bottom": 397.24609375
+              },
+              "screen": {
+                "x": -51.640625,
+                "y": 310.87890625,
+                "width": 223.75,
+                "height": 136.54296875,
+                "right": 172.109375,
+                "bottom": 447.421875
+              },
+              "font": "14px",
+              "contained": true
+            },
+            {
+              "text": "Order ready",
+              "label": {
+                "x": -11.42578125,
+                "y": 410.91796875,
+                "width": 78.6328125,
+                "height": 16.796875,
+                "right": 67.20703125,
+                "bottom": 427.71484375
+              },
+              "row": {
+                "x": -42.65625,
+                "y": 401.23046875,
+                "width": 205.78125,
+                "height": 36.19140625,
+                "right": 163.125,
+                "bottom": 437.421875
+              },
+              "screen": {
+                "x": -51.640625,
+                "y": 310.87890625,
+                "width": 223.75,
+                "height": 136.54296875,
+                "right": 172.109375,
+                "bottom": 447.421875
+              },
+              "font": "14px",
+              "contained": true
+            }
+          ],
+          "colors": [
+            "rgb(25, 53, 81)",
+            "rgb(22, 62, 101)",
+            "rgb(70, 96, 121)"
+          ]
+        },
+        {
+          "href": "#result-salesforce",
+          "destinationExists": true,
+          "box": {
+            "x": 224.21875,
+            "y": 42.2265625,
+            "width": 300,
+            "height": 510,
+            "right": 524.21875,
+            "bottom": 552.2265625
+          },
+          "titleLines": [
+            "Billing on",
+            "one platform"
+          ],
+          "metricLines": [
+            "$1.7B migrated"
+          ],
+          "copyFits": true,
+          "typeSizes": [
+            "22px",
+            "24px",
+            "14px"
+          ],
+          "copyBottom": 253.4765625,
+          "artTop": 253.4765625,
+          "image": {
+            "x": 225.46875,
+            "y": 253.4765625,
+            "width": 297.5,
+            "height": 297.5,
+            "right": 522.96875,
+            "bottom": 550.9765625
+          },
+          "imageLoaded": true,
+          "workflow": [
+            {
+              "text": "Slack contracts",
+              "label": {
+                "x": 302.55859375,
+                "y": 330.56640625,
+                "width": 100.17578125,
+                "height": 16.796875,
+                "right": 402.734375,
+                "bottom": 347.36328125
+              },
+              "row": {
+                "x": 271.328125,
+                "y": 320.87890625,
+                "width": 205.78125,
+                "height": 36.19140625,
+                "right": 477.109375,
+                "bottom": 357.0703125
+              },
+              "screen": {
+                "x": 262.34375,
+                "y": 310.87890625,
+                "width": 223.75,
+                "height": 136.54296875,
+                "right": 486.09375,
+                "bottom": 447.421875
+              },
+              "font": "14px",
+              "contained": true
+            },
+            {
+              "text": "Data checks",
+              "label": {
+                "x": 302.55859375,
+                "y": 370.7421875,
+                "width": 79.62890625,
+                "height": 16.796875,
+                "right": 382.1875,
+                "bottom": 387.5390625
+              },
+              "row": {
+                "x": 271.328125,
+                "y": 361.0546875,
+                "width": 205.78125,
+                "height": 36.19140625,
+                "right": 477.109375,
+                "bottom": 397.24609375
+              },
+              "screen": {
+                "x": 262.34375,
+                "y": 310.87890625,
+                "width": 223.75,
+                "height": 136.54296875,
+                "right": 486.09375,
+                "bottom": 447.421875
+              },
+              "font": "14px",
+              "contained": true
+            },
+            {
+              "text": "Salesforce Billing",
+              "label": {
+                "x": 302.55859375,
+                "y": 410.91796875,
+                "width": 111.07421875,
+                "height": 16.796875,
+                "right": 413.6328125,
+                "bottom": 427.71484375
+              },
+              "row": {
+                "x": 271.328125,
+                "y": 401.23046875,
+                "width": 205.78125,
+                "height": 36.19140625,
+                "right": 477.109375,
+                "bottom": 437.421875
+              },
+              "screen": {
+                "x": 262.34375,
+                "y": 310.87890625,
+                "width": 223.75,
+                "height": 136.54296875,
+                "right": 486.09375,
+                "bottom": 447.421875
+              },
+              "font": "14px",
+              "contained": true
+            }
+          ],
+          "colors": [
+            "rgb(25, 53, 81)",
+            "rgb(22, 62, 101)",
+            "rgb(70, 96, 121)"
+          ]
+        },
+        {
+          "href": "#result-pebl",
+          "destinationExists": true,
+          "box": {
+            "x": 538.203125,
+            "y": 42.2265625,
+            "width": 300,
+            "height": 510,
+            "right": 838.203125,
+            "bottom": 552.2265625
+          },
+          "titleLines": [
+            "Sales quotes",
+            "in less time"
+          ],
+          "metricLines": [
+            "50% faster"
+          ],
+          "copyFits": true,
+          "typeSizes": [
+            "22px",
+            "24px",
+            "14px"
+          ],
+          "copyBottom": 253.4765625,
+          "artTop": 253.4765625,
+          "image": {
+            "x": 539.453125,
+            "y": 253.4765625,
+            "width": 297.5,
+            "height": 297.5,
+            "right": 836.953125,
+            "bottom": 550.9765625
+          },
+          "imageLoaded": true,
+          "workflow": [
+            {
+              "text": "Choose products",
+              "label": {
+                "x": 616.54296875,
+                "y": 330.56640625,
+                "width": 113.69140625,
+                "height": 16.796875,
+                "right": 730.234375,
+                "bottom": 347.36328125
+              },
+              "row": {
+                "x": 585.3125,
+                "y": 320.87890625,
+                "width": 205.78125,
+                "height": 36.19140625,
+                "right": 791.09375,
+                "bottom": 357.0703125
+              },
+              "screen": {
+                "x": 576.328125,
+                "y": 310.87890625,
+                "width": 223.75,
+                "height": 136.54296875,
+                "right": 800.078125,
+                "bottom": 447.421875
+              },
+              "font": "14px",
+              "contained": true
+            },
+            {
+              "text": "Apply pricing",
+              "label": {
+                "x": 616.54296875,
+                "y": 370.7421875,
+                "width": 84.2578125,
+                "height": 16.796875,
+                "right": 700.80078125,
+                "bottom": 387.5390625
+              },
+              "row": {
+                "x": 585.3125,
+                "y": 361.0546875,
+                "width": 205.78125,
+                "height": 36.19140625,
+                "right": 791.09375,
+                "bottom": 397.24609375
+              },
+              "screen": {
+                "x": 576.328125,
+                "y": 310.87890625,
+                "width": 223.75,
+                "height": 136.54296875,
+                "right": 800.078125,
+                "bottom": 447.421875
+              },
+              "font": "14px",
+              "contained": true
+            },
+            {
+              "text": "Create quote",
+              "label": {
+                "x": 616.54296875,
+                "y": 410.91796875,
+                "width": 86.38671875,
+                "height": 16.796875,
+                "right": 702.9296875,
+                "bottom": 427.71484375
+              },
+              "row": {
+                "x": 585.3125,
+                "y": 401.23046875,
+                "width": 205.78125,
+                "height": 36.19140625,
+                "right": 791.09375,
+                "bottom": 437.421875
+              },
+              "screen": {
+                "x": 576.328125,
+                "y": 310.87890625,
+                "width": 223.75,
+                "height": 136.54296875,
+                "right": 800.078125,
+                "bottom": 447.421875
+              },
+              "font": "14px",
+              "contained": true
+            }
+          ],
+          "colors": [
+            "rgb(25, 53, 81)",
+            "rgb(22, 62, 101)",
+            "rgb(70, 96, 121)"
+          ]
+        }
+      ],
+      "workflowLabelsContained": true,
+      "selectedParagraphAbsent": true,
+      "imageBelowCopy": true,
+      "centerError": 0.27734375,
+      "built": {
+        "box": {
+          "x": 74.35546875,
+          "y": 580.21484375,
+          "width": 600,
+          "height": 713.18359375,
+          "right": 674.35546875,
+          "bottom": 1293.3984375
+        },
+        "grid": {
+          "x": 114.35546875,
+          "y": 692.59765625,
+          "width": 520,
+          "height": 520,
+          "right": 634.35546875,
+          "bottom": 1212.59765625
+        },
+        "visibleTiles": 19,
+        "meaningfulTiles": 6,
+        "allImagesLoaded": true,
+        "allTilesContained": true,
+        "names": [
+          {
+            "text": "Salesforce",
+            "box": {
+              "x": 215.8984375,
+              "y": 1238.59375,
+              "width": 71.640625,
+              "height": 22.40234375,
+              "right": 287.5390625,
+              "bottom": 1260.99609375
+            },
+            "size": "14px"
+          },
+          {
+            "text": "Slack",
+            "box": {
+              "x": 307.5390625,
+              "y": 1238.59375,
+              "width": 36.30859375,
+              "height": 22.40234375,
+              "right": 343.84765625,
+              "bottom": 1260.99609375
+            },
+            "size": "14px"
+          },
+          {
+            "text": "DocuSign",
+            "box": {
+              "x": 363.84765625,
+              "y": 1238.59375,
+              "width": 65.44921875,
+              "height": 22.40234375,
+              "right": 429.296875,
+              "bottom": 1260.99609375
+            },
+            "size": "14px"
+          },
+          {
+            "text": "Intuit",
+            "box": {
+              "x": 449.296875,
+              "y": 1238.59375,
+              "width": 33.671875,
+              "height": 22.40234375,
+              "right": 482.96875,
+              "bottom": 1260.99609375
+            },
+            "size": "14px"
+          },
+          {
+            "text": "Pebl",
+            "box": {
+              "x": 502.96875,
+              "y": 1238.59375,
+              "width": 29.84375,
+              "height": 22.40234375,
+              "right": 532.8125,
+              "bottom": 1260.99609375
+            },
+            "size": "14px"
+          },
+          {
+            "text": "Personio",
+            "box": {
+              "x": 184.74609375,
+              "y": 1270.99609375,
+              "width": 58.7109375,
+              "height": 22.40234375,
+              "right": 243.45703125,
+              "bottom": 1293.3984375
+            },
+            "size": "14px"
+          },
+          {
+            "text": "Cisco Webex",
+            "box": {
+              "x": 263.45703125,
+              "y": 1270.99609375,
+              "width": 87.578125,
+              "height": 22.40234375,
+              "right": 351.03515625,
+              "bottom": 1293.3984375
+            },
+            "size": "14px"
+          },
+          {
+            "text": "Rackspace",
+            "box": {
+              "x": 371.03515625,
+              "y": 1270.99609375,
+              "width": 74.47265625,
+              "height": 22.40234375,
+              "right": 445.5078125,
+              "bottom": 1293.3984375
+            },
+            "size": "14px"
+          },
+          {
+            "text": "Korea Telecom",
+            "box": {
+              "x": 465.5078125,
+              "y": 1270.99609375,
+              "width": 98.4375,
+              "height": 22.40234375,
+              "right": 563.9453125,
+              "bottom": 1293.3984375
+            },
+            "size": "14px"
+          }
+        ],
+        "namesContained": true
+      }
+    },
+    {
+      "aboutAbsent": true,
+      "aboutLinks": 0,
+      "collageFields": 0,
+      "sectionTitles": [
+        {
+          "id": "built-at-title",
+          "text": "Built and shipped at",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "24px",
+          "weight": "500",
+          "lineHeight": "32.4px",
+          "tracking": "-0.48px",
+          "color": "rgb(32, 32, 32)",
+          "align": "center"
+        },
+        {
+          "id": "experience-title",
+          "text": "Work experience",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "24px",
+          "weight": "500",
+          "lineHeight": "32.4px",
+          "tracking": "-0.48px",
+          "color": "rgb(32, 32, 32)",
+          "align": "center"
+        },
+        {
+          "id": "leaks-title",
+          "text": "Where revenue gets stuck",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "24px",
+          "weight": "500",
+          "lineHeight": "32.4px",
+          "tracking": "-0.48px",
+          "color": "rgb(32, 32, 32)",
+          "align": "center"
+        },
+        {
+          "id": "services-title",
+          "text": "Services",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "24px",
+          "weight": "500",
+          "lineHeight": "32.4px",
+          "tracking": "-0.48px",
+          "color": "rgb(32, 32, 32)",
+          "align": "center"
+        },
+        {
+          "id": "proof-title",
+          "text": "Results",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "24px",
+          "weight": "500",
+          "lineHeight": "32.4px",
+          "tracking": "-0.48px",
+          "color": "rgb(32, 32, 32)",
+          "align": "center"
+        },
+        {
+          "id": "personio-title",
+          "text": "Recent work with Personio",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "24px",
+          "weight": "500",
+          "lineHeight": "32.4px",
+          "tracking": "-0.48px",
+          "color": "rgb(32, 32, 32)",
+          "align": "center"
+        },
+        {
+          "id": "engage-title",
+          "text": "How we can work together",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "24px",
+          "weight": "500",
+          "lineHeight": "32.4px",
+          "tracking": "-0.48px",
+          "color": "rgb(32, 32, 32)",
+          "align": "center"
+        },
+        {
+          "id": "recommendations-title",
+          "text": "What colleagues say",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "24px",
+          "weight": "500",
+          "lineHeight": "32.4px",
+          "tracking": "-0.48px",
+          "color": "rgb(32, 32, 32)",
+          "align": "center"
+        },
+        {
+          "id": "contact-title",
+          "text": "Get in touch",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "24px",
+          "weight": "500",
+          "lineHeight": "32.4px",
+          "tracking": "-0.48px",
+          "color": "rgb(32, 32, 32)",
+          "align": "center"
+        }
+      ],
+      "requestedWidth": 1440,
+      "clientWidth": 1421,
+      "theme": "light",
+      "textSize": 16,
+      "fontLoaded": true,
+      "documentOverflow": false,
+      "strip": {
+        "x": 230.625,
+        "y": 24.4921875,
+        "width": 960,
+        "height": 555.9765625,
+        "right": 1190.625,
+        "bottom": 580.46875
+      },
+      "scrollLeft": 12.5,
+      "scrollMax": 24,
+      "panels": [
+        {
+          "href": "#result-docusign",
+          "destinationExists": true,
+          "box": {
+            "x": 246.11328125,
+            "y": 42.48046875,
+            "width": 300,
+            "height": 510,
+            "right": 546.11328125,
+            "bottom": 552.48046875
+          },
+          "titleLines": [
+            "Partner orders",
+            "in less time"
+          ],
+          "metricLines": [
+            "3 days → <1 hr"
+          ],
+          "copyFits": true,
+          "typeSizes": [
+            "22px",
+            "24px",
+            "14px"
+          ],
+          "copyBottom": 253.73046875,
+          "artTop": 253.73046875,
+          "image": {
+            "x": 247.36328125,
+            "y": 253.73046875,
+            "width": 297.5,
+            "height": 297.5,
+            "right": 544.86328125,
+            "bottom": 551.23046875
+          },
+          "imageLoaded": true,
+          "workflow": [
+            {
+              "text": "Price book",
+              "label": {
+                "x": 324.453125,
+                "y": 330.8203125,
+                "width": 69.51171875,
+                "height": 16.796875,
+                "right": 393.96484375,
+                "bottom": 347.6171875
+              },
+              "row": {
+                "x": 293.22265625,
+                "y": 321.1328125,
+                "width": 205.78125,
+                "height": 36.19140625,
+                "right": 499.00390625,
+                "bottom": 357.32421875
+              },
+              "screen": {
+                "x": 284.23828125,
+                "y": 311.1328125,
+                "width": 223.75,
+                "height": 136.54296875,
+                "right": 507.98828125,
+                "bottom": 447.67578125
+              },
+              "font": "14px",
+              "contained": true
+            },
+            {
+              "text": "Discount rules",
+              "label": {
+                "x": 324.453125,
+                "y": 370.99609375,
+                "width": 90.80078125,
+                "height": 16.796875,
+                "right": 415.25390625,
+                "bottom": 387.79296875
+              },
+              "row": {
+                "x": 293.22265625,
+                "y": 361.30859375,
+                "width": 205.78125,
+                "height": 36.19140625,
+                "right": 499.00390625,
+                "bottom": 397.5
+              },
+              "screen": {
+                "x": 284.23828125,
+                "y": 311.1328125,
+                "width": 223.75,
+                "height": 136.54296875,
+                "right": 507.98828125,
+                "bottom": 447.67578125
+              },
+              "font": "14px",
+              "contained": true
+            },
+            {
+              "text": "Order ready",
+              "label": {
+                "x": 324.453125,
+                "y": 411.171875,
+                "width": 78.6328125,
+                "height": 16.796875,
+                "right": 403.0859375,
+                "bottom": 427.96875
+              },
+              "row": {
+                "x": 293.22265625,
+                "y": 401.484375,
+                "width": 205.78125,
+                "height": 36.19140625,
+                "right": 499.00390625,
+                "bottom": 437.67578125
+              },
+              "screen": {
+                "x": 284.23828125,
+                "y": 311.1328125,
+                "width": 223.75,
+                "height": 136.54296875,
+                "right": 507.98828125,
+                "bottom": 447.67578125
+              },
+              "font": "14px",
+              "contained": true
+            }
+          ],
+          "colors": [
+            "rgb(25, 53, 81)",
+            "rgb(22, 62, 101)",
+            "rgb(70, 96, 121)"
+          ]
+        },
+        {
+          "href": "#result-salesforce",
+          "destinationExists": true,
+          "box": {
+            "x": 560.09765625,
+            "y": 42.48046875,
+            "width": 300,
+            "height": 510,
+            "right": 860.09765625,
+            "bottom": 552.48046875
+          },
+          "titleLines": [
+            "Billing on",
+            "one platform"
+          ],
+          "metricLines": [
+            "$1.7B migrated"
+          ],
+          "copyFits": true,
+          "typeSizes": [
+            "22px",
+            "24px",
+            "14px"
+          ],
+          "copyBottom": 253.73046875,
+          "artTop": 253.73046875,
+          "image": {
+            "x": 561.34765625,
+            "y": 253.73046875,
+            "width": 297.5,
+            "height": 297.5,
+            "right": 858.84765625,
+            "bottom": 551.23046875
+          },
+          "imageLoaded": true,
+          "workflow": [
+            {
+              "text": "Slack contracts",
+              "label": {
+                "x": 638.4375,
+                "y": 330.8203125,
+                "width": 100.17578125,
+                "height": 16.796875,
+                "right": 738.61328125,
+                "bottom": 347.6171875
+              },
+              "row": {
+                "x": 607.20703125,
+                "y": 321.1328125,
+                "width": 205.78125,
+                "height": 36.19140625,
+                "right": 812.98828125,
+                "bottom": 357.32421875
+              },
+              "screen": {
+                "x": 598.22265625,
+                "y": 311.1328125,
+                "width": 223.75,
+                "height": 136.54296875,
+                "right": 821.97265625,
+                "bottom": 447.67578125
+              },
+              "font": "14px",
+              "contained": true
+            },
+            {
+              "text": "Data checks",
+              "label": {
+                "x": 638.4375,
+                "y": 370.99609375,
+                "width": 79.62890625,
+                "height": 16.796875,
+                "right": 718.06640625,
+                "bottom": 387.79296875
+              },
+              "row": {
+                "x": 607.20703125,
+                "y": 361.30859375,
+                "width": 205.78125,
+                "height": 36.19140625,
+                "right": 812.98828125,
+                "bottom": 397.5
+              },
+              "screen": {
+                "x": 598.22265625,
+                "y": 311.1328125,
+                "width": 223.75,
+                "height": 136.54296875,
+                "right": 821.97265625,
+                "bottom": 447.67578125
+              },
+              "font": "14px",
+              "contained": true
+            },
+            {
+              "text": "Salesforce Billing",
+              "label": {
+                "x": 638.4375,
+                "y": 411.171875,
+                "width": 111.07421875,
+                "height": 16.796875,
+                "right": 749.51171875,
+                "bottom": 427.96875
+              },
+              "row": {
+                "x": 607.20703125,
+                "y": 401.484375,
+                "width": 205.78125,
+                "height": 36.19140625,
+                "right": 812.98828125,
+                "bottom": 437.67578125
+              },
+              "screen": {
+                "x": 598.22265625,
+                "y": 311.1328125,
+                "width": 223.75,
+                "height": 136.54296875,
+                "right": 821.97265625,
+                "bottom": 447.67578125
+              },
+              "font": "14px",
+              "contained": true
+            }
+          ],
+          "colors": [
+            "rgb(25, 53, 81)",
+            "rgb(22, 62, 101)",
+            "rgb(70, 96, 121)"
+          ]
+        },
+        {
+          "href": "#result-pebl",
+          "destinationExists": true,
+          "box": {
+            "x": 874.08203125,
+            "y": 42.48046875,
+            "width": 300,
+            "height": 510,
+            "right": 1174.08203125,
+            "bottom": 552.48046875
+          },
+          "titleLines": [
+            "Sales quotes",
+            "in less time"
+          ],
+          "metricLines": [
+            "50% faster"
+          ],
+          "copyFits": true,
+          "typeSizes": [
+            "22px",
+            "24px",
+            "14px"
+          ],
+          "copyBottom": 253.73046875,
+          "artTop": 253.73046875,
+          "image": {
+            "x": 875.33203125,
+            "y": 253.73046875,
+            "width": 297.5,
+            "height": 297.5,
+            "right": 1172.83203125,
+            "bottom": 551.23046875
+          },
+          "imageLoaded": true,
+          "workflow": [
+            {
+              "text": "Choose products",
+              "label": {
+                "x": 952.421875,
+                "y": 330.8203125,
+                "width": 113.69140625,
+                "height": 16.796875,
+                "right": 1066.11328125,
+                "bottom": 347.6171875
+              },
+              "row": {
+                "x": 921.19140625,
+                "y": 321.1328125,
+                "width": 205.78125,
+                "height": 36.19140625,
+                "right": 1126.97265625,
+                "bottom": 357.32421875
+              },
+              "screen": {
+                "x": 912.20703125,
+                "y": 311.1328125,
+                "width": 223.75,
+                "height": 136.54296875,
+                "right": 1135.95703125,
+                "bottom": 447.67578125
+              },
+              "font": "14px",
+              "contained": true
+            },
+            {
+              "text": "Apply pricing",
+              "label": {
+                "x": 952.421875,
+                "y": 370.99609375,
+                "width": 84.2578125,
+                "height": 16.796875,
+                "right": 1036.6796875,
+                "bottom": 387.79296875
+              },
+              "row": {
+                "x": 921.19140625,
+                "y": 361.30859375,
+                "width": 205.78125,
+                "height": 36.19140625,
+                "right": 1126.97265625,
+                "bottom": 397.5
+              },
+              "screen": {
+                "x": 912.20703125,
+                "y": 311.1328125,
+                "width": 223.75,
+                "height": 136.54296875,
+                "right": 1135.95703125,
+                "bottom": 447.67578125
+              },
+              "font": "14px",
+              "contained": true
+            },
+            {
+              "text": "Create quote",
+              "label": {
+                "x": 952.421875,
+                "y": 411.171875,
+                "width": 86.38671875,
+                "height": 16.796875,
+                "right": 1038.80859375,
+                "bottom": 427.96875
+              },
+              "row": {
+                "x": 921.19140625,
+                "y": 401.484375,
+                "width": 205.78125,
+                "height": 36.19140625,
+                "right": 1126.97265625,
+                "bottom": 437.67578125
+              },
+              "screen": {
+                "x": 912.20703125,
+                "y": 311.1328125,
+                "width": 223.75,
+                "height": 136.54296875,
+                "right": 1135.95703125,
+                "bottom": 447.67578125
+              },
+              "font": "14px",
+              "contained": true
+            }
+          ],
+          "colors": [
+            "rgb(25, 53, 81)",
+            "rgb(22, 62, 101)",
+            "rgb(70, 96, 121)"
+          ]
+        }
+      ],
+      "workflowLabelsContained": true,
+      "selectedParagraphAbsent": true,
+      "imageBelowCopy": true,
+      "centerError": 0.52734375,
+      "built": {
+        "box": {
+          "x": 410.625,
+          "y": 580.46875,
+          "width": 600,
+          "height": 713.18359375,
+          "right": 1010.625,
+          "bottom": 1293.65234375
+        },
+        "grid": {
+          "x": 450.625,
+          "y": 692.8515625,
+          "width": 520,
+          "height": 520,
+          "right": 970.625,
+          "bottom": 1212.8515625
+        },
+        "visibleTiles": 19,
+        "meaningfulTiles": 6,
+        "allImagesLoaded": true,
+        "allTilesContained": true,
+        "names": [
+          {
+            "text": "Salesforce",
+            "box": {
+              "x": 552.16796875,
+              "y": 1238.84765625,
+              "width": 71.640625,
+              "height": 22.40234375,
+              "right": 623.80859375,
+              "bottom": 1261.25
+            },
+            "size": "14px"
+          },
+          {
+            "text": "Slack",
+            "box": {
+              "x": 643.80859375,
+              "y": 1238.84765625,
+              "width": 36.30859375,
+              "height": 22.40234375,
+              "right": 680.1171875,
+              "bottom": 1261.25
+            },
+            "size": "14px"
+          },
+          {
+            "text": "DocuSign",
+            "box": {
+              "x": 700.1171875,
+              "y": 1238.84765625,
+              "width": 65.44921875,
+              "height": 22.40234375,
+              "right": 765.56640625,
+              "bottom": 1261.25
+            },
+            "size": "14px"
+          },
+          {
+            "text": "Intuit",
+            "box": {
+              "x": 785.56640625,
+              "y": 1238.84765625,
+              "width": 33.671875,
+              "height": 22.40234375,
+              "right": 819.23828125,
+              "bottom": 1261.25
+            },
+            "size": "14px"
+          },
+          {
+            "text": "Pebl",
+            "box": {
+              "x": 839.23828125,
+              "y": 1238.84765625,
+              "width": 29.84375,
+              "height": 22.40234375,
+              "right": 869.08203125,
+              "bottom": 1261.25
+            },
+            "size": "14px"
+          },
+          {
+            "text": "Personio",
+            "box": {
+              "x": 521.015625,
+              "y": 1271.25,
+              "width": 58.7109375,
+              "height": 22.40234375,
+              "right": 579.7265625,
+              "bottom": 1293.65234375
+            },
+            "size": "14px"
+          },
+          {
+            "text": "Cisco Webex",
+            "box": {
+              "x": 599.7265625,
+              "y": 1271.25,
+              "width": 87.578125,
+              "height": 22.40234375,
+              "right": 687.3046875,
+              "bottom": 1293.65234375
+            },
+            "size": "14px"
+          },
+          {
+            "text": "Rackspace",
+            "box": {
+              "x": 707.3046875,
+              "y": 1271.25,
+              "width": 74.47265625,
+              "height": 22.40234375,
+              "right": 781.77734375,
+              "bottom": 1293.65234375
+            },
+            "size": "14px"
+          },
+          {
+            "text": "Korea Telecom",
+            "box": {
+              "x": 801.77734375,
+              "y": 1271.25,
+              "width": 98.4375,
+              "height": 22.40234375,
+              "right": 900.21484375,
+              "bottom": 1293.65234375
+            },
+            "size": "14px"
+          }
+        ],
+        "namesContained": true
+      }
+    },
+    {
+      "aboutAbsent": true,
+      "aboutLinks": 0,
+      "collageFields": 0,
+      "sectionTitles": [
+        {
+          "id": "built-at-title",
+          "text": "Built and shipped at",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "22px",
+          "weight": "500",
+          "lineHeight": "29.7px",
+          "tracking": "-0.44px",
+          "color": "rgb(243, 243, 241)",
+          "align": "center"
+        },
+        {
+          "id": "experience-title",
+          "text": "Work experience",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "22px",
+          "weight": "500",
+          "lineHeight": "29.7px",
+          "tracking": "-0.44px",
+          "color": "rgb(243, 243, 241)",
+          "align": "center"
+        },
+        {
+          "id": "leaks-title",
+          "text": "Where revenue gets stuck",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "22px",
+          "weight": "500",
+          "lineHeight": "29.7px",
+          "tracking": "-0.44px",
+          "color": "rgb(243, 243, 241)",
+          "align": "center"
+        },
+        {
+          "id": "services-title",
+          "text": "Services",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "22px",
+          "weight": "500",
+          "lineHeight": "29.7px",
+          "tracking": "-0.44px",
+          "color": "rgb(243, 243, 241)",
+          "align": "center"
+        },
+        {
+          "id": "proof-title",
+          "text": "Results",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "22px",
+          "weight": "500",
+          "lineHeight": "29.7px",
+          "tracking": "-0.44px",
+          "color": "rgb(243, 243, 241)",
+          "align": "center"
+        },
+        {
+          "id": "personio-title",
+          "text": "Recent work with Personio",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "22px",
+          "weight": "500",
+          "lineHeight": "29.7px",
+          "tracking": "-0.44px",
+          "color": "rgb(243, 243, 241)",
+          "align": "center"
+        },
+        {
+          "id": "engage-title",
+          "text": "How we can work together",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "22px",
+          "weight": "500",
+          "lineHeight": "29.7px",
+          "tracking": "-0.44px",
+          "color": "rgb(243, 243, 241)",
+          "align": "center"
+        },
+        {
+          "id": "recommendations-title",
+          "text": "What colleagues say",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "22px",
+          "weight": "500",
+          "lineHeight": "29.7px",
+          "tracking": "-0.44px",
+          "color": "rgb(243, 243, 241)",
+          "align": "center"
+        },
+        {
+          "id": "contact-title",
+          "text": "Get in touch",
+          "font": "\"Plus Jakarta Sans\", sans-serif",
+          "size": "22px",
+          "weight": "500",
+          "lineHeight": "29.7px",
+          "tracking": "-0.44px",
+          "color": "rgb(243, 243, 241)",
+          "align": "center"
+        }
+      ],
+      "requestedWidth": 390,
+      "clientWidth": 371,
+      "theme": "dark",
+      "textSize": 16,
+      "fontLoaded": true,
+      "documentOverflow": false,
+      "strip": {
+        "x": 0,
+        "y": 23.84765625,
+        "width": 371.25,
+        "height": 549.98046875,
+        "right": 371.25,
+        "bottom": 573.828125
+      },
+      "scrollLeft": 323.75,
+      "scrollMax": 647,
+      "panels": [
+        {
+          "href": "#result-docusign",
+          "destinationExists": true,
+          "box": {
+            "x": -278.75,
+            "y": 39.84375,
+            "width": 300,
+            "height": 510,
+            "right": 21.25,
+            "bottom": 549.84375
+          },
+          "titleLines": [
+            "Partner orders",
+            "in less time"
+          ],
+          "metricLines": [
+            "3 days → <1 hr"
+          ],
+          "copyFits": true,
+          "typeSizes": [
+            "22px",
+            "24px",
+            "14px"
+          ],
+          "copyBottom": 251.09375,
+          "artTop": 251.09375,
+          "image": {
+            "x": -277.5,
+            "y": 251.09375,
+            "width": 297.5,
+            "height": 297.5,
+            "right": 20,
+            "bottom": 548.59375
+          },
+          "imageLoaded": true,
+          "workflow": [
+            {
+              "text": "Price book",
+              "label": {
+                "x": -200.41015625,
+                "y": 328.18359375,
+                "width": 69.51171875,
+                "height": 16.796875,
+                "right": -130.8984375,
+                "bottom": 344.98046875
+              },
+              "row": {
+                "x": -231.640625,
+                "y": 318.49609375,
+                "width": 205.78125,
+                "height": 36.19140625,
+                "right": -25.859375,
+                "bottom": 354.6875
+              },
+              "screen": {
+                "x": -240.625,
+                "y": 308.49609375,
+                "width": 223.75,
+                "height": 136.54296875,
+                "right": -16.875,
+                "bottom": 445.0390625
+              },
+              "font": "14px",
+              "contained": true
+            },
+            {
+              "text": "Discount rules",
+              "label": {
+                "x": -200.41015625,
+                "y": 368.359375,
+                "width": 90.80078125,
+                "height": 16.796875,
+                "right": -109.609375,
+                "bottom": 385.15625
+              },
+              "row": {
+                "x": -231.640625,
+                "y": 358.671875,
+                "width": 205.78125,
+                "height": 36.19140625,
+                "right": -25.859375,
+                "bottom": 394.86328125
+              },
+              "screen": {
+                "x": -240.625,
+                "y": 308.49609375,
+                "width": 223.75,
+                "height": 136.54296875,
+                "right": -16.875,
+                "bottom": 445.0390625
+              },
+              "font": "14px",
+              "contained": true
+            },
+            {
+              "text": "Order ready",
+              "label": {
+                "x": -200.41015625,
+                "y": 408.53515625,
+                "width": 78.6328125,
+                "height": 16.796875,
+                "right": -121.77734375,
+                "bottom": 425.33203125
+              },
+              "row": {
+                "x": -231.640625,
+                "y": 398.84765625,
+                "width": 205.78125,
+                "height": 36.19140625,
+                "right": -25.859375,
+                "bottom": 435.0390625
+              },
+              "screen": {
+                "x": -240.625,
+                "y": 308.49609375,
+                "width": 223.75,
+                "height": 136.54296875,
+                "right": -16.875,
+                "bottom": 445.0390625
+              },
+              "font": "14px",
+              "contained": true
+            }
+          ],
+          "colors": [
+            "rgb(25, 53, 81)",
+            "rgb(22, 62, 101)",
+            "rgb(70, 96, 121)"
+          ]
+        },
+        {
+          "href": "#result-salesforce",
+          "destinationExists": true,
+          "box": {
+            "x": 35.234375,
+            "y": 39.84375,
+            "width": 300,
+            "height": 510,
+            "right": 335.234375,
+            "bottom": 549.84375
+          },
+          "titleLines": [
+            "Billing on",
+            "one platform"
+          ],
+          "metricLines": [
+            "$1.7B migrated"
+          ],
+          "copyFits": true,
+          "typeSizes": [
+            "22px",
+            "24px",
+            "14px"
+          ],
+          "copyBottom": 251.09375,
+          "artTop": 251.09375,
+          "image": {
+            "x": 36.484375,
+            "y": 251.09375,
+            "width": 297.5,
+            "height": 297.5,
+            "right": 333.984375,
+            "bottom": 548.59375
+          },
+          "imageLoaded": true,
+          "workflow": [
+            {
+              "text": "Slack contracts",
+              "label": {
+                "x": 113.57421875,
+                "y": 328.18359375,
+                "width": 100.17578125,
+                "height": 16.796875,
+                "right": 213.75,
+                "bottom": 344.98046875
+              },
+              "row": {
+                "x": 82.34375,
+                "y": 318.49609375,
+                "width": 205.78125,
+                "height": 36.19140625,
+                "right": 288.125,
+                "bottom": 354.6875
+              },
+              "screen": {
+                "x": 73.359375,
+                "y": 308.49609375,
+                "width": 223.75,
+                "height": 136.54296875,
+                "right": 297.109375,
+                "bottom": 445.0390625
+              },
+              "font": "14px",
+              "contained": true
+            },
+            {
+              "text": "Data checks",
+              "label": {
+                "x": 113.57421875,
+                "y": 368.359375,
+                "width": 79.62890625,
+                "height": 16.796875,
+                "right": 193.203125,
+                "bottom": 385.15625
+              },
+              "row": {
+                "x": 82.34375,
+                "y": 358.671875,
+                "width": 205.78125,
+                "height": 36.19140625,
+                "right": 288.125,
+                "bottom": 394.86328125
+              },
+              "screen": {
+                "x": 73.359375,
+                "y": 308.49609375,
+                "width": 223.75,
+                "height": 136.54296875,
+                "right": 297.109375,
+                "bottom": 445.0390625
+              },
+              "font": "14px",
+              "contained": true
+            },
+            {
+              "text": "Salesforce Billing",
+              "label": {
+                "x": 113.57421875,
+                "y": 408.53515625,
+                "width": 111.07421875,
+                "height": 16.796875,
+                "right": 224.6484375,
+                "bottom": 425.33203125
+              },
+              "row": {
+                "x": 82.34375,
+                "y": 398.84765625,
+                "width": 205.78125,
+                "height": 36.19140625,
+                "right": 288.125,
+                "bottom": 435.0390625
+              },
+              "screen": {
+                "x": 73.359375,
+                "y": 308.49609375,
+                "width": 223.75,
+                "height": 136.54296875,
+                "right": 297.109375,
+                "bottom": 445.0390625
+              },
+              "font": "14px",
+              "contained": true
+            }
+          ],
+          "colors": [
+            "rgb(25, 53, 81)",
+            "rgb(22, 62, 101)",
+            "rgb(70, 96, 121)"
+          ]
+        },
+        {
+          "href": "#result-pebl",
+          "destinationExists": true,
+          "box": {
+            "x": 349.21875,
+            "y": 39.84375,
+            "width": 300,
+            "height": 510,
+            "right": 649.21875,
+            "bottom": 549.84375
+          },
+          "titleLines": [
+            "Sales quotes",
+            "in less time"
+          ],
+          "metricLines": [
+            "50% faster"
+          ],
+          "copyFits": true,
+          "typeSizes": [
+            "22px",
+            "24px",
+            "14px"
+          ],
+          "copyBottom": 251.09375,
+          "artTop": 251.09375,
+          "image": {
+            "x": 350.46875,
+            "y": 251.09375,
+            "width": 297.5,
+            "height": 297.5,
+            "right": 647.96875,
+            "bottom": 548.59375
+          },
+          "imageLoaded": true,
+          "workflow": [
+            {
+              "text": "Choose products",
+              "label": {
+                "x": 427.55859375,
+                "y": 328.18359375,
+                "width": 113.69140625,
+                "height": 16.796875,
+                "right": 541.25,
+                "bottom": 344.98046875
+              },
+              "row": {
+                "x": 396.328125,
+                "y": 318.49609375,
+                "width": 205.78125,
+                "height": 36.19140625,
+                "right": 602.109375,
+                "bottom": 354.6875
+              },
+              "screen": {
+                "x": 387.34375,
+                "y": 308.49609375,
+                "width": 223.75,
+                "height": 136.54296875,
+                "right": 611.09375,
+                "bottom": 445.0390625
+              },
+              "font": "14px",
+              "contained": true
+            },
+            {
+              "text": "Apply pricing",
+              "label": {
+                "x": 427.55859375,
+                "y": 368.359375,
+                "width": 84.2578125,
+                "height": 16.796875,
+                "right": 511.81640625,
+                "bottom": 385.15625
+              },
+              "row": {
+                "x": 396.328125,
+                "y": 358.671875,
+                "width": 205.78125,
+                "height": 36.19140625,
+                "right": 602.109375,
+                "bottom": 394.86328125
+              },
+              "screen": {
+                "x": 387.34375,
+                "y": 308.49609375,
+                "width": 223.75,
+                "height": 136.54296875,
+                "right": 611.09375,
+                "bottom": 445.0390625
+              },
+              "font": "14px",
+              "contained": true
+            },
+            {
+              "text": "Create quote",
+              "label": {
+                "x": 427.55859375,
+                "y": 408.53515625,
+                "width": 86.38671875,
+                "height": 16.796875,
+                "right": 513.9453125,
+                "bottom": 425.33203125
+              },
+              "row": {
+                "x": 396.328125,
+                "y": 398.84765625,
+                "width": 205.78125,
+                "height": 36.19140625,
+                "right": 602.109375,
+                "bottom": 435.0390625
+              },
+              "screen": {
+                "x": 387.34375,
+                "y": 308.49609375,
+                "width": 223.75,
+                "height": 136.54296875,
+                "right": 611.09375,
+                "bottom": 445.0390625
+              },
+              "font": "14px",
+              "contained": true
+            }
+          ],
+          "colors": [
+            "rgb(25, 53, 81)",
+            "rgb(22, 62, 101)",
+            "rgb(70, 96, 121)"
+          ]
+        }
+      ],
+      "workflowLabelsContained": true,
+      "selectedParagraphAbsent": true,
+      "imageBelowCopy": true,
+      "centerError": 0.265625,
+      "built": {
+        "box": {
+          "x": 23.984375,
+          "y": 573.828125,
+          "width": 323.28125,
+          "height": 532.8515625,
+          "right": 347.265625,
+          "bottom": 1106.6796875
+        },
+        "grid": {
+          "x": 25.625,
+          "y": 677.5,
+          "width": 320,
+          "height": 320,
+          "right": 345.625,
+          "bottom": 997.5
+        },
+        "visibleTiles": 7,
+        "meaningfulTiles": 6,
+        "allImagesLoaded": true,
+        "allTilesContained": true,
+        "names": [
+          {
+            "text": "Salesforce",
+            "box": {
+              "x": 35.17578125,
+              "y": 1021.484375,
+              "width": 71.640625,
+              "height": 22.40234375,
+              "right": 106.81640625,
+              "bottom": 1043.88671875
+            },
+            "size": "14px"
+          },
+          {
+            "text": "Slack",
+            "box": {
+              "x": 122.8125,
+              "y": 1021.484375,
+              "width": 36.30859375,
+              "height": 22.40234375,
+              "right": 159.12109375,
+              "bottom": 1043.88671875
+            },
+            "size": "14px"
+          },
+          {
+            "text": "DocuSign",
+            "box": {
+              "x": 175.1171875,
+              "y": 1021.484375,
+              "width": 65.44921875,
+              "height": 22.40234375,
+              "right": 240.56640625,
+              "bottom": 1043.88671875
+            },
+            "size": "14px"
+          },
+          {
+            "text": "Intuit",
+            "box": {
+              "x": 256.5625,
+              "y": 1021.484375,
+              "width": 33.671875,
+              "height": 22.40234375,
+              "right": 290.234375,
+              "bottom": 1043.88671875
+            },
+            "size": "14px"
+          },
+          {
+            "text": "Pebl",
+            "box": {
+              "x": 306.23046875,
+              "y": 1021.484375,
+              "width": 29.84375,
+              "height": 22.40234375,
+              "right": 336.07421875,
+              "bottom": 1043.88671875
+            },
+            "size": "14px"
+          },
+          {
+            "text": "Personio",
+            "box": {
+              "x": 59.23828125,
+              "y": 1053.88671875,
+              "width": 58.7109375,
+              "height": 22.40234375,
+              "right": 117.94921875,
+              "bottom": 1076.2890625
+            },
+            "size": "14px"
+          },
+          {
+            "text": "Cisco Webex",
+            "box": {
+              "x": 133.9453125,
+              "y": 1053.88671875,
+              "width": 87.578125,
+              "height": 22.40234375,
+              "right": 221.5234375,
+              "bottom": 1076.2890625
+            },
+            "size": "14px"
+          },
+          {
+            "text": "Rackspace",
+            "box": {
+              "x": 237.51953125,
+              "y": 1053.88671875,
+              "width": 74.47265625,
+              "height": 22.40234375,
+              "right": 311.9921875,
+              "bottom": 1076.2890625
+            },
+            "size": "14px"
+          },
+          {
+            "text": "Korea Telecom",
+            "box": {
+              "x": 136.40625,
+              "y": 1084.27734375,
+              "width": 98.4375,
+              "height": 22.40234375,
+              "right": 234.84375,
+              "bottom": 1106.6796875
+            },
+            "size": "14px"
+          }
+        ],
+        "namesContained": true
+      }
+    }
+  ],
+  "endPanels": [
+    {
+      "fullyVisible": true,
+      "label": "First result",
+      "scrollLeft": 8.75
+    },
+    {
+      "fullyVisible": true,
+      "label": "Last result",
+      "scrollLeft": 533.75
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+**Observed:** Cards have warm ivory shells, softly rounded corners, and only ~1–3° rotation. Colored inserts leave roughly 4–6px rims at reference scale. Their bottom-right edges retreat upward into rounded steps, exposing ivory icon pockets. Number disks overlap upper-left edges with matching ivory rings. Soft shadows fall mainly below; the finish reads as matte cardstock, without gloss or pronounced texture.
+
+**Recommendation:** Use a warm-paper shell with 10–12px radius and a 4px inset; sculpt each colored insert’s lower-right step with CSS masking or a matching paper overlay (approximately 28×27px on a 100×125px card). Keep plum/rose/coral/gold fills. Apply alternating ±2° rotation and a restrained `0 5px 7px #472b3522` shadow; avoid thick stacked borders.

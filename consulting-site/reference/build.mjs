@@ -1,30 +1,21 @@
 import { writeFile, mkdir } from 'node:fs/promises';
 import content from './content.js';
+import careerRecords from './experience-gallery-data.js';
+import { galleryDefinitions, galleryEntry } from './experience-gallery-render.js';
+import { revenueSection } from './revenue-notes.js';
+import { sectionTitle } from './section-headings.js';
+import { servicesSection } from './services.js';
+import { resultsSection } from './results.js';
+import { recommendationsSection } from './recommendations.js';
+import { contactSection } from './contact.js';
 const esc=(s='')=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const copy=s=>esc(String(s).replace(/\s*·\s*/g,', '));
 const label=s=>copy(String(s).replace(/\.$/,''));
 const sectionCopy={
- about:{title:'About'},
  leaks:{title:'Where revenue gets stuck'},
- services:{title:'Services',intro:'Help with pricing, quoting, billing and the systems that connect them.'},
  results:{title:'Results'},
- engagements:{title:'How we can work together',intro:'We agree the scope, timing and fee for each project.'},
  testimonials:{title:'What colleagues say',intro:'Recommendations from colleagues in finance, product and program leadership.'}
 };
-const leakCopy=[
- {title:'Quotes take too long',description:'Sales teams wait for approvals, and buyers wait for quotes.'},
- {title:'Pricing is hard to change',description:'Every price or package change needs help from engineering.'},
- {title:'Partners order by email',description:'Partners use separate emails and spreadsheets to place orders.'},
- {title:'Invoices do not match contracts',description:'Contract changes do not reach billing. Finance fixes the differences by hand.'},
- {title:'Data gets lost during a move',description:'Contract history, customer value and tax data can go missing when systems change.'},
- {title:'A merger leaves systems separate',description:'Teams still use different systems, prices and customer records after a merger.'}
-];
-const engagementCopy=[
- {title:'Review and roadmap',description:'I review your process from lead to payment. You get a clear list of problems and a 90-day plan.'},
- {title:'Implementation support',description:'I work with your team to build quoting, billing or integrations, from requirements to launch.'},
- {title:'Migration and merger support',description:'I plan system moves, check the data and help your team switch over with accurate financial records.'},
- {title:'Ongoing leadership',description:'I help set priorities, manage vendors and guide revenue operations alongside your sales and finance leaders.'}
-];
 const paths={
  home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/>',
  work:'<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12c6 3 12 3 18 0M10 13h4"/>',
@@ -50,102 +41,76 @@ const icon=n=>`<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="current
 const mark=`<span class="detail-mark" aria-hidden="true">${icon('plus')}</span>`;
 const brands={Salesforce:'/assets/brands/salesforce-original.svg',Slack:'/assets/brands/slack-original.svg',DocuSign:'/assets/brands/docusign.png',Intuit:'/assets/brands/intuit.png',Pebl:'/assets/brands/pebl.png',LetsAimIt:'/assets/letsaimit-favicon.svg'};
 const brand=(n,cls='')=>`<span class="brand-chip ${cls}">${brands[n]?`<img src="${brands[n]}" alt="" width="20" height="20" loading="lazy">`:''}<span>${esc(n)}</span></span>`;
-const head=(id,key)=>`<header class="section-heading"><h2 id="${id}-title">${esc(sectionCopy[key].title)}</h2>${sectionCopy[key].intro?`<p>${esc(sectionCopy[key].intro)}</p>`:''}</header>`;
-const resultsIds=['result-salesforce','result-docusign','result-pebl','result-pebl-self-serve','result-salesforce-automation','result-intuit'];
+const workFlows={"partners":[["quote","Price book"],["price","Discount rules"],["billing","Order ready"]],"migration":[["quote","Slack contracts"],["search","Data checks"],["billing","Salesforce Billing"]],"quoting":[["crm","Choose products"],["price","Apply pricing"],["quote","Create quote"]]};
+const workScene=kind=>`<div class="work-scene" aria-hidden="true"><img class="work-device-art" src="/assets/work-strip/workflow-laptop.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async"><div class="work-screen">${workFlows[kind].map(([glyph,text],i)=>`<div class="workflow-step${i===2?' workflow-step--ready':''}">${icon(glyph)}<span>${esc(text)}</span></div>`).join('')}</div></div>`;
+const head=(id,key)=>`<header class="section-heading">${sectionTitle(id)}${sectionCopy[key].intro?`<p>${esc(sectionCopy[key].intro)}</p>`:''}</header>`;
 const titles=['Slack, on one billing platform.','Partner orders, without the wait.','Quoting, in the hands of sales.','A simpler path to signature.','Complex deals, connected.','Reconciliation, with time back.'];
 const workMedia=(type,small=false)=>{
  const data=type==='migration'?{img:'migration-art',logo:'Salesforce',secondary:'Slack',title:'One billing platform.',value:'$1.7B migrated',context:'Salesforce · Slack migration'}:type==='partners'?{img:'quote-art',logo:'DocuSign',title:'From days to minutes.',value:'3 days → <1 hr',context:'DocuSign · Partner orders'}:{img:'quote-art',logo:'Pebl',title:'Less waiting. More quoting.',value:'50% faster',context:'Pebl · Time-to-quote'};
  return `<div class="work-media ${type}${small?' compact-media':''}"><img class="work-art" src="/assets/v3/${data.img}.webp" alt="" width="1536" height="1024" loading="lazy"><div class="work-art-copy"><div class="work-brands">${brand(data.logo)}${data.secondary?brand(data.secondary):''}</div><p>${label(type==='quoting'?'Faster quoting':data.title)}</p><strong>${esc(data.value)}</strong></div></div>`;
 };
-const serviceSummaries=['Pricing, go-to-market and partners','CRM, quoting and billing','Migration, mergers and integrations'];
-const services=content.serviceGroups.map((g,i)=>`<details class="service-category" name="service-category"><summary><span><span class="category-title">${esc(g.name)}</span><span class="category-description">${serviceSummaries[i]}</span></span>${mark}</summary><div class="category-content">${g.services.map(s=>`<div class="service-scope"><h3>${esc(s.title)}</h3><ul role="list">${s.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div>`).join('')}</div></details>`).join('');
 const quoteBrands=['Pebl','Salesforce','Slack','DocuSign','DocuSign','Intuit'];
 const quote=(t,i)=>`<figure class="quote"><blockquote><p>“${esc(t.quote)}”</p></blockquote><figcaption><span><strong>${esc(t.name)}</strong><span>${copy(t.role)}</span></span></figcaption></figure>`;
-const careerRow=t=>`<li><span class="career-period">${esc(t.period)}</span><div><p class="career-role">${copy(t.role)}</p><p class="career-detail">${esc(t.detail)}</p></div></li>`;
-const resultRow=(r,i)=>`<article class="outcome" id="${resultsIds[i]}"><header><span class="meta">${esc(r.attribution.split(' · ')[0])}</span><h3>${esc(r.metric)}</h3></header><p>${esc(r.description)}</p></article>`;
 const html=`<!doctype html>
 <html lang="en" data-theme="light"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#e9e9e8"><meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FAF6F0"><meta name="color-scheme" content="light dark">
 <title>Dhiraj Mishra — Lead-to-Cash Advisory | LetsAimIt</title>
 <link rel="canonical" href="https://dhiraj-mishra-advisory.one92843.chatgpt.site/"><meta property="og:url" content="https://dhiraj-mishra-advisory.one92843.chatgpt.site/"><meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Independent Lead-to-Cash advisor. 19 years building GTM, pricing, CPQ, billing and integration systems at Salesforce, Slack, DocuSign, Intuit and Pebl.">
 <meta property="og:title" content="Dhiraj Mishra — Lead-to-Cash Advisory"><meta property="og:description" content="Lead-to-Cash, fixed by someone who has run it. Independent advisory through LetsAimIt."><meta property="og:type" content="website"><meta property="og:image" content="https://dhiraj-mishra-advisory.one92843.chatgpt.site/assets/v3/migration-art.webp">
 <link rel="icon" href="/assets/letsaimit-favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/plus-jakarta-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('letsaimit-appearance')==='dark'?'dark':'light'}catch{}</script>
-<link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script>
+<script>(()=>{let saved;try{saved=localStorage.getItem('letsaimit-appearance')}catch{}const theme=saved==='dark'||saved==='light'?saved:(window.matchMedia?.('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=theme;document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#241F23':'#FAF6F0'})()</script>
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/editorial.css"><link rel="stylesheet" href="/experience-editorial.css"><link rel="stylesheet" href="/experience-gallery.css"><link rel="stylesheet" href="/revenue-notes.css"><link rel="stylesheet" href="/section-headings.css"><link rel="stylesheet" href="/services-editorial.css"><link rel="stylesheet" href="/results-editorial.css"><link rel="stylesheet" href="/recommendations-editorial.css"><link rel="stylesheet" href="/contact-editorial.css"><script type="module" src="/app.js"></script>
 </head><body><a class="skip-link" href="#main">Skip to content</a>
 <div class="paper" id="top">
-<header class="site-header"><nav class="top-nav" aria-label="Main navigation">
-<a class="nav-icon" href="#top" aria-label="Home" title="Home">${icon('home')}</a>
-<a class="nav-icon" href="#proof" aria-label="Selected work" title="Selected work">${icon('work')}</a>
-<a class="nav-icon" href="${esc(content.contact.linkedin)}" aria-label="Dhiraj Mishra on LinkedIn" title="LinkedIn"><img src="/assets/brands/linkedin.svg" alt="" width="19" height="19"></a>
-<button class="theme-toggle nav-icon" aria-label="Switch to dark appearance" title="Change appearance" type="button"><span class="sun-icon">${icon('sun')}</span><span class="moon-icon">${icon('moon')}</span></button>
-<a class="button nav-cta" href="#contact">Let’s talk</a>
-</nav></header>
+<header class="site-header">
+<div class="header-bar">
+<a class="header-wordmark" href="#top" aria-label="Dhiraj Mishra — home"><span>Dhiraj</span> <span>Mishra</span></a>
+<div class="header-controls">
+<a class="header-ribbon" href="#contact" aria-label="Talk to Dhiraj"><span>Talk</span><span class="ribbon-joining-word">to</span><span>Dhiraj</span></a>
+<details class="header-menu">
+<summary class="menu-toggle" aria-label="Navigation menu" aria-controls="header-menu-panel"><span class="menu-lines" aria-hidden="true"><span></span><span></span><span></span></span></summary>
+<nav class="header-menu-panel" id="header-menu-panel" aria-label="Main navigation">
+<div class="header-menu-links"><a href="#services">Services</a><a href="#proof">Results</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
+<div class="header-menu-tools"><a class="header-linkedin" href="${esc(content.contact.linkedin)}"><img src="/assets/brands/linkedin.svg" alt="" width="18" height="18">LinkedIn</a><button class="theme-toggle header-theme" aria-label="Switch to dark appearance" title="Change appearance" type="button"><span class="sun-icon">${icon('sun')}</span><span class="moon-icon">${icon('moon')}</span><span>Appearance</span></button></div>
+</nav>
+</details>
+</div>
+</div>
+</header>
 <main id="main" tabindex="-1">
 <section class="hero reading" aria-labelledby="hero-title">
-<img class="hero-portrait" src="/assets/v3/dhiraj-portrait.webp" alt="Dhiraj Mishra" width="80" height="80" fetchpriority="high">
-<h1 id="hero-title">Hi, I’m Dhiraj<br>Lead-to-Cash advisor</h1>
-<p class="hero-description">I help SaaS teams make pricing, quoting and billing work together.</p>
-<div class="hero-actions"><a class="button" href="#contact">Let’s talk</a><span class="location-note">Based in Bengaluru</span></div>
+<img class="hero-portrait" src="/assets/dhiraj-profile-476b6bb5.jpg" alt="Dhiraj Mishra" width="80" height="80" fetchpriority="high">
+<h1 id="hero-title"><span class="hero-title-label">Independent advisor</span>
+<span class="hero-title-line">From first lead</span>
+<span class="hero-title-line">to <span class="hero-title-highlight">paid invoice.</span></span></h1>
+<p class="hero-description">I’m Dhiraj. I help software companies connect pricing, sales quotes <span class="hero-copy-ending">and billing.</span></p>
+<div class="hero-actions">
+<div class="hero-action-links">
+<a class="button hero-cta hero-action hero-action--primary" href="#contact"><span class="hero-action-label">Let’s talk</span><span class="hero-action-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+<a class="hero-services-link hero-action hero-action--secondary" href="#services"><span class="hero-action-label">Services</span><span class="hero-action-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+</div>
+</div>
 </section>
 <div class="work-strip" role="region" aria-label="Concept artwork illustrating selected advisory work" tabindex="0"><div class="work-track">
-<a class="strip-frame" href="#result-docusign" aria-label="DocuSign partner orders, from 3 days to under 1 hour">${workMedia('partners',true)}<span>DocuSign partner orders</span></a>
-<a class="strip-frame" href="#result-salesforce" aria-label="Salesforce and Slack migration, $1.7 billion of invoice contracts migrated">${workMedia('migration',true)}<span>Salesforce and Slack migration</span></a>
-<a class="strip-frame" href="#result-pebl" aria-label="Pebl instant quoting, 50% faster time-to-quote">${workMedia('quoting',true)}<span>Pebl instant quoting</span></a>
+<a class="strip-frame work-panel work-panel--partners" href="#result-docusign"><div class="work-panel-copy"><div class="work-brands">${brand('DocuSign')}</div><h2 class="work-panel-title"><span>Partner orders</span><span>in less time</span></h2><strong class="work-panel-metric">3 days → &lt;1 hr</strong><p class="work-panel-context">Average partner order cycle</p></div>${workScene('partners')}</a>
+<a class="strip-frame work-panel work-panel--migration" href="#result-salesforce"><div class="work-panel-copy"><div class="work-brands">${brand('Salesforce')}${brand('Slack')}</div><h2 class="work-panel-title"><span>Billing on</span><span>one platform</span></h2><strong class="work-panel-metric">$1.7B migrated</strong><p class="work-panel-context">Slack invoice contracts</p></div>${workScene('migration')}</a>
+<a class="strip-frame work-panel work-panel--quoting" href="#result-pebl"><div class="work-panel-copy"><div class="work-brands">${brand('Pebl')}</div><h2 class="work-panel-title"><span>Sales quotes</span><span>in less time</span></h2><strong class="work-panel-metric">50% faster</strong><p class="work-panel-context">Time to quote</p></div>${workScene('quoting')}</a>
 </div></div>
-<div class="reading built-at"><p class="eyebrow">${esc(content.hero.companiesLabel)}</p><div>${['Salesforce','Slack','DocuSign','Intuit','Pebl'].map(n=>brand(n)).join('')}</div><div class="other-companies">${['Personio','Cisco Webex','Rackspace','Korea Telecom'].map(n=>`<span>${n}</span>`).join('')}</div></div>
-<section class="section reading about-section" id="about" aria-labelledby="about-title">
-${head('about','about')}
-<div class="about-intro"><p>I help SaaS teams connect sales, pricing, quoting and billing. I bring 19 years of experience, including 12 years in the US.</p><p>I now advise through LetsAimIt from Bengaluru. I work with US, European and Indian teams.</p></div>
-<div class="photo-pair" aria-label="Dhiraj coaching through LetsAimIt">
-<figure class="photo-print print-one"><img src="/assets/v3/dhiraj-coaching.webp" alt="Dhiraj talking with a young goalkeeper before a game in Frisco, Texas" width="1440" height="1080" loading="lazy"><figcaption>Before the game</figcaption></figure>
-<figure class="photo-print print-two"><img src="/assets/v3/dhiraj-strategy.webp" alt="Dhiraj explaining a game to his young players in Frisco, Texas" width="1024" height="768" loading="lazy"><figcaption>Planning with the team</figcaption></figure>
-</div>
-<p class="photo-source"><a href="https://letsaimit.com/coach/">Coaching with LetsAimIt</a></p>
-</section>
 <section class="section reading career" id="experience" aria-labelledby="experience-title">
-<header class="section-heading"><h2 id="experience-title">Work experience</h2></header>
-<ol class="career-list" role="list">${content.about.timeline.slice(0,3).map(careerRow).join('')}</ol><details class="full-detail"><summary><span class="when-closed">Earlier roles, 2007–2021</span><span class="when-open">Hide earlier roles</span>${mark}</summary><ol class="career-list" role="list">${content.about.timeline.slice(3).map((t,i)=>careerRow(t,i+3)).join('')}</ol></details>
+<header class="section-heading"><h2 id="experience-title">Work <span class="editorial-title-highlight">experience</span></h2></header>
+${galleryDefinitions}
+<ol class="career-gallery-grid" role="list">${careerRecords.map(galleryEntry).join('')}</ol>
 </section>
-<section class="section reading" id="leaks" aria-labelledby="leaks-title">
-${head('leaks','leaks')}
-<div class="leak-list">${leakCopy.map(l=>`<details><summary><span>${esc(l.title)}</span>${mark}</summary><p>${esc(l.description)}</p></details>`).join('')}</div>
-</section>
-<section class="section reading" id="services" aria-labelledby="services-title">
-${head('services','services')}
-<div class="service-categories">${services}</div>
-</section>
-<section class="section reading" id="proof" aria-labelledby="proof-title">
-${head('proof','results')}
-<div class="outcomes">${content.results.slice(0,3).map(resultRow).join('')}</div>
-<details class="full-detail more-results"><summary><span class="when-closed">More results</span><span class="when-open">Show fewer results</span>${mark}</summary><div class="outcomes">${content.results.slice(3).map((r,i)=>resultRow(r,i+3)).join('')}</div></details>
-</section>
-<section class="section reading" id="personio" aria-labelledby="personio-title">
-<header class="section-heading"><h2 id="personio-title">Recent work with Personio</h2><p>In 2026, I helped connect self-serve and sales-led subscriptions across Salesforce CPQ, Chargebee and Workato.</p></header>
-<dl class="case-metrics">${content.personio.metrics.map(m=>`<div><dt>${esc(m.value)}</dt><dd>${esc(m.label)}</dd></div>`).join('')}</dl>
-<details class="full-detail"><summary>Work details${mark}</summary><ul class="case-notes" role="list">${content.personio.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></details>
-</section>
-<section class="section reading" id="engage" aria-labelledby="engage-title">
-${head('engage','engagements')}
-<div class="engagement-list">${engagementCopy.map(e=>`<article><h3>${esc(e.title)}</h3><p>${esc(e.description)}</p></article>`).join('')}</div>
-</section>
-<section class="section reading" id="recommendations" aria-labelledby="recommendations-title">
-${head('recommendations','testimonials')}
-<div class="featured-quote">${quote(content.testimonials[0],0)}</div>
-<details class="full-detail more-quotes"><summary><span class="when-closed">Read five more recommendations</span><span class="when-open">Show fewer recommendations</span>${mark}</summary><div class="additional-quotes">${content.testimonials.slice(1).map((t,i)=>quote(t,i+1)).join('')}</div></details>
-<a class="text-link recommendations-link" href="${esc(content.contact.recommendations)}">${esc(content.sections.testimonials.cta)}</a>
-</section>
-<section class="section reading contact-section" id="contact" aria-labelledby="contact-title">
-<header class="section-heading"><h2 id="contact-title">Get in touch</h2><p>Tell me about your systems and what you need help with. I reply personally.</p></header>
-<div class="contact-links"><a class="email-address" href="mailto:${esc(content.contact.email)}">${esc(content.contact.email)}</a><button class="copy-email text-link" data-email="${esc(content.contact.email)}" type="button">Copy email</button></div>
-<noscript><p>Please use the email address above to write to Dhiraj.</p></noscript>
-<details class="full-detail contact-compose"><summary>Write a note${mark}</summary><form id="contact-form"><fieldset disabled><div class="form-two"><label>Name<input name="name" autocomplete="name" required maxlength="100" placeholder="Your name"></label><label>Company<input name="company" autocomplete="organization" maxlength="140" placeholder="Company name"></label></div><label>Work email<input name="email" autocomplete="email" type="email" required maxlength="200" placeholder="you@company.com"></label><label>How can I help?<textarea name="message" rows="4" required maxlength="5000" placeholder="Tell me about the problem"></textarea></label><button class="button form-submit" type="submit">Prepare email</button><p class="form-explainer">Opens a draft in your email app. You review it and press send.</p><p class="form-status" id="form-status" role="status"></p><button class="text-link copy-message" type="button" hidden>Copy the full message</button></fieldset></form></details>
-</section>
+${revenueSection()}
+${servicesSection(content.serviceGroups)}
+${resultsSection(content.results, content.personio)}
+${recommendationsSection(content.testimonials, content.contact.recommendations, content.sections.testimonials.cta)}
+${contactSection(content.contact)}
 </main>
-<footer class="site-footer reading"><a class="footer-brand" href="https://letsaimit.com/"><img src="/assets/letsaimit-favicon.svg" width="22" height="22" alt="">LetsAimIt</a><nav class="footer-nav" aria-label="Footer navigation"><a href="#services" aria-label="Services — See what I cover">Services</a><a href="#proof">Results</a><a href="#engage">How I work</a><a href="#about">About</a></nav><div class="social-row"><a class="nav-icon" href="${esc(content.contact.linkedin)}" aria-label="Dhiraj Mishra on LinkedIn"><img src="/assets/brands/linkedin.svg" alt="" width="18" height="18"></a><a class="nav-icon" href="mailto:${esc(content.contact.email)}" aria-label="Email Dhiraj Mishra">${icon('mail')}</a><a class="nav-icon" href="#top" aria-label="Back to top">${icon('home')}</a></div><div class="legal-row"><p>© 2026 Dhiraj Mishra<br>LetsAimIt Private Limited<br>Bengaluru, India</p><button type="button" class="privacy-button">Privacy</button></div></footer>
+<footer class="site-footer reading"><a class="footer-brand" href="https://letsaimit.com/"><img src="/assets/letsaimit-favicon.svg" width="22" height="22" alt="">LetsAimIt</a><nav class="footer-nav" aria-label="Footer navigation"><a href="#services" aria-label="Services — See what I cover">Services</a><a href="#proof">Results</a></nav><div class="social-row"><a class="nav-icon" href="${esc(content.contact.linkedin)}" aria-label="Dhiraj Mishra on LinkedIn"><img src="/assets/brands/linkedin.svg" alt="" width="18" height="18"></a><a class="nav-icon" href="mailto:${esc(content.contact.email)}" aria-label="Email Dhiraj Mishra">${icon('mail')}</a><a class="nav-icon" href="#top" aria-label="Back to top">${icon('home')}</a></div><div class="legal-row"><p>© 2026 Dhiraj Mishra<br>LetsAimIt Private Limited<br>Bengaluru, India</p><button type="button" class="privacy-button">Privacy</button></div></footer>
 </div>
 <dialog id="privacy-dialog" aria-labelledby="privacy-title"><button class="dialog-close nav-icon" type="button" aria-label="Close privacy information">${icon('close')}</button><h2 id="privacy-title">Privacy</h2><p>This portfolio adds no advertising trackers or analytics. Your appearance choice is saved in your browser.</p><p>The contact form prepares an email draft in your email app. Your message is not submitted to this site. You choose when to send it.</p><p>LinkedIn and your email provider have their own privacy policies.</p></dialog>
 <div class="toast" id="toast" role="status"></div>

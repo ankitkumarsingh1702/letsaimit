@@ -1,0 +1,200 @@
+{
+  "method": "Native cloud Chromium; authored comparison page renders current and Site22 in same-width iframes. Controls set viewport, theme and root text size. Read-only computed DOM measurements compare geometry relative to the revenue list.",
+  "cases": [
+    {
+      "viewport": 320,
+      "theme": "light",
+      "rootFontSize": 16,
+      "columns": 1,
+      "sectionHeadingPx": 22,
+      "notePositionAndSizeMatchV22": true,
+      "experienceHeadingMatchesV22": true,
+      "paperBeforeAndAfterTransform": "none",
+      "noteTextContained": true,
+      "noBadgeOrIconCollisions": true,
+      "revenueHorizontalOverflow": 0,
+      "allEightMainHeadingsContained": true
+    },
+    {
+      "viewport": 390,
+      "theme": "light",
+      "rootFontSize": 16,
+      "columns": 1,
+      "sectionHeadingPx": 22,
+      "notePositionAndSizeMatchV22": true,
+      "experienceHeadingMatchesV22": true,
+      "paperBeforeAndAfterTransform": "none",
+      "noteTextContained": true,
+      "noBadgeOrIconCollisions": true,
+      "revenueHorizontalOverflow": 0,
+      "allEightMainHeadingsContained": true
+    },
+    {
+      "viewport": 560,
+      "theme": "light",
+      "rootFontSize": 16,
+      "columns": 2,
+      "sectionHeadingPx": 22,
+      "notePositionAndSizeMatchV22": true,
+      "experienceHeadingMatchesV22": true,
+      "paperBeforeAndAfterTransform": "none",
+      "noteTextContained": true,
+      "noBadgeOrIconCollisions": true,
+      "revenueHorizontalOverflow": 0,
+      "allEightMainHeadingsContained": true
+    },
+    {
+      "viewport": 768,
+      "theme": "light",
+      "rootFontSize": 16,
+      "columns": 3,
+      "sectionHeadingPx": 24,
+      "notePositionAndSizeMatchV22": true,
+      "experienceHeadingMatchesV22": true,
+      "paperBeforeAndAfterTransform": "none",
+      "noteTextContained": true,
+      "noBadgeOrIconCollisions": true,
+      "revenueHorizontalOverflow": 0,
+      "allEightMainHeadingsContained": true
+    },
+    {
+      "viewport": 1024,
+      "theme": "light",
+      "rootFontSize": 16,
+      "columns": 3,
+      "sectionHeadingPx": 24,
+      "notePositionAndSizeMatchV22": true,
+      "experienceHeadingMatchesV22": true,
+      "paperBeforeAndAfterTransform": "none",
+      "noteTextContained": true,
+      "noBadgeOrIconCollisions": true,
+      "revenueHorizontalOverflow": 0,
+      "allEightMainHeadingsContained": true
+    },
+    {
+      "viewport": 1280,
+      "theme": "light",
+      "rootFontSize": 16,
+      "columns": 6,
+      "sectionHeadingPx": 24,
+      "notePositionAndSizeMatchV22": true,
+      "experienceHeadingMatchesV22": true,
+      "paperBeforeAndAfterTransform": "none",
+      "noteTextContained": true,
+      "noBadgeOrIconCollisions": true,
+      "revenueHorizontalOverflow": 0,
+      "allEightMainHeadingsContained": true
+    },
+    {
+      "viewport": 1440,
+      "theme": "light",
+      "rootFontSize": 16,
+      "columns": 6,
+      "sectionHeadingPx": 24,
+      "notePositionAndSizeMatchV22": true,
+      "experienceHeadingMatchesV22": true,
+      "paperBeforeAndAfterTransform": "none",
+      "noteTextContained": true,
+      "noBadgeOrIconCollisions": true,
+      "revenueHorizontalOverflow": 0,
+      "allEightMainHeadingsContained": true
+    },
+    {
+      "viewport": 390,
+      "theme": "dark",
+      "rootFontSize": 16,
+      "columns": 1,
+      "sectionHeadingPx": 22,
+      "notePositionAndSizeMatchV22": true,
+      "experienceHeadingMatchesV22": true,
+      "paperBeforeAndAfterTransform": "none",
+      "noteTextContained": true,
+      "noBadgeOrIconCollisions": true,
+      "revenueHorizontalOverflow": 0,
+      "allEightMainHeadingsContained": true
+    },
+    {
+      "viewport": 1440,
+      "theme": "dark",
+      "rootFontSize": 16,
+      "columns": 6,
+      "sectionHeadingPx": 24,
+      "notePositionAndSizeMatchV22": true,
+      "experienceHeadingMatchesV22": true,
+      "paperBeforeAndAfterTransform": "none",
+      "noteTextContained": true,
+      "noBadgeOrIconCollisions": true,
+      "revenueHorizontalOverflow": 0,
+      "allEightMainHeadingsContained": true
+    },
+    {
+      "viewport": 320,
+      "theme": "light",
+      "rootFontSize": 32,
+      "sectionHeadingPx": 44,
+      "notePositionAndSizeMatchV22": true,
+      "experienceHeadingMatchesV22": true,
+      "paperBeforeAndAfterTransform": "none",
+      "noteTextContained": true,
+      "noBadgeOrIconCollisions": true,
+      "revenueHorizontalOverflow": 0,
+      "allEightMainHeadingsContained": true
+    },
+    {
+      "viewport": 1440,
+      "theme": "light",
+      "rootFontSize": 32,
+      "sectionHeadingPx": 48,
+      "notePositionAndSizeMatchV22": true,
+      "experienceHeadingMatchesV22": true,
+      "paperBeforeAndAfterTransform": "none",
+      "noteTextContained": true,
+      "noBadgeOrIconCollisions": true,
+      "revenueHorizontalOverflow": 0,
+      "allEightMainHeadingsContained": true
+    }
+  ],
+  "normalSizeDocumentOverflow": false,
+  "headingSchema": {
+    "family": "Plus Jakarta Sans",
+    "desktopPx": 24,
+    "phonePx": 22,
+    "weight": 500,
+    "lineHeight": 1.35,
+    "tracking": "-0.02em",
+    "alignment": "center",
+    "highlight": "Same selection fill, ink, frame and corner handles as the existing experience-title"
+  },
+  "introSchema": {
+    "px": 14,
+    "weight": 400,
+    "lineHeight": 1.55
+  },
+  "noteSchema": {
+    "titlePx": 16,
+    "titleWeight": 600,
+    "bodyPx": 14,
+    "bodyWeight": 400
+  },
+  "keyboard": {
+    "viewport": 390,
+    "enterClosesFirstNote": true,
+    "spaceReopensFirstNote": true,
+    "parentFocusOutlineCssPx": 3,
+    "parentFocusOutlineComputedPx": 2.5,
+    "parentFocusOutlineComputedColor": "rgb(102, 37, 79)",
+    "offsetPx": 5,
+    "note": "Computed outline width is rounded by the browser raster scale; authored width remains 3px."
+  },
+  "scope": "Work Experience body, images, content, interaction, shared styles and section positions were not edited.",
+  "limits": [
+    "Chromium checks, not physical devices or Safari.",
+    "No claim of global 200% text overflow repair outside the requested sections.",
+    "Screenshots are reviewed separately after publication."
+  ],
+  "previewVisualReview": {
+    "desktop": "All six upright paper notes retain the alternating stagger, curved connectors, quiet shadows, readable live text and centered highlighted heading. Services uses the matching heading treatment.",
+    "phone390": "Single-column upright notes, clear separation, centered title and intro, all observed text and icons fit.",
+    "method": "Root inspected fresh native cloud-browser screenshots of the local preview."
+  }
+}

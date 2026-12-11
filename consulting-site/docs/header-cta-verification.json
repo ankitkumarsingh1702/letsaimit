@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-10",
+  "scope": [
+    ".site-header",
+    ".hero-actions"
+  ],
+  "method": "Rendered Chromium layout measurements in fixed-width iframes, plus direct keyboard/pointer interactions on the managed preview.",
+  "iframeScrollbarNote": "The browser reserves approximately 19px for the vertical scrollbar inside each iframe, making available widths slightly smaller than the named frame width.",
+  "widthsLight": [
+    320,
+    360,
+    390,
+    430,
+    560,
+    561,
+    768,
+    1280
+  ],
+  "widthsDark": [
+    390,
+    1280
+  ],
+  "normalSizeResults": {
+    "documentHorizontalOverflow": false,
+    "headerItemsFit": true,
+    "ribbonTextAboveNotch": true,
+    "menuItemsFit": true,
+    "heroActionLabelsOneLine": true,
+    "locationOneLine": true,
+    "heroActionCenterErrorPx": 0,
+    "fontLoaded": "Plus Jakarta Sans"
+  },
+  "touchTargetsPx": {
+    "heroPrimary": 48,
+    "heroSecondaryPhone": 44,
+    "heroSecondaryDesktop": 48,
+    "menuToggle": 44,
+    "headerWordmarkMinimum": 44,
+    "menuLinksPhoneMinimum": 48,
+    "menuToolsMinimum": 44
+  },
+  "textEnlargement": {
+    "width": 390,
+    "scale": 2,
+    "headerAndCTAOverflow": false,
+    "ribbonTextAboveNotch": true,
+    "menuItemsFit": true,
+    "wholePageHasPreExistingOverflow": true,
+    "note": "The unchanged large hero heading exceeds the page at 200% text. Header, navigation and CTA reflow correctly; whole-page enlarged-text remediation is outside this edit."
+  },
+  "interactionChecks": {
+    "primaryToContact": true,
+    "secondaryToServices": true,
+    "keyboardEnterOpensMenu": true,
+    "escapeClosesAndRestoresToggleFocus": true,
+    "outsideClickClosesMenu": true,
+    "menuSelectionClosesMenu": true,
+    "nextTabContinuesAtDestination": true,
+    "appearanceSwitchWorksInsideMenu": true,
+    "appearanceSwitchKeepsMenuOpen": true,
+    "ribbonFocusInsetVisibleInComputedStyle": true
+  },
+  "screenshotPixelComparisonPerformed": false,
+  "screenshotLimitation": "Cloud browser Page.captureScreenshot timed out. No screenshot comparison is claimed.",
+  "scopeVerification": {
+    "baselineCommit": "677b9023bf934ded0f8b25d1a2d0eba5a4aeea39",
+    "unchangedMarkupOutsideHeaderAndHeroActions": true,
+    "existingStylesheetRetained": true,
+    "existingBehaviorRetained": true,
+    "scope": [
+      ".site-header",
+      ".hero-actions"
+    ],
+    "assetsChanged": 0
+  },
+  "additionalTextEnlargement": {
+    "width": 600,
+    "scale": 2,
+    "documentHorizontalOverflow": false,
+    "headerAndCTAOverflow": false,
+    "ribbonTextAboveNotch": true,
+    "menuItemsFit": true,
+    "heroActionLabelsOneLine": true,
+    "heroActionCenterErrorPx": 0
+  },
+  "automatedTests": {
+    "passed": 5,
+    "failed": 0,
+    "hydrationWarnings": 0,
+    "hydrationRecoverableErrors": 0
+  }
+}

@@ -1,0 +1,179 @@
+/* Work history sits directly on the shared paper. No individual card surfaces. */
+#experience {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  width: 800px;
+  max-width: calc(100% - 160px);
+}
+#experience::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 48px -52px -48px;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 24% 27%, color-mix(in srgb, var(--editorial-accent-soft) 62%, transparent), transparent 54%),
+    radial-gradient(ellipse at 72% 47%, color-mix(in srgb, var(--editorial-orchid-soft) 70%, transparent), transparent 58%),
+    radial-gradient(ellipse at 45% 82%, color-mix(in srgb, var(--editorial-honey-soft) 65%, transparent), transparent 52%);
+  mask-image: radial-gradient(ellipse at center, #000 38%, transparent 76%);
+}
+#experience .section-heading { margin-bottom: 52px; }
+#experience .editorial-title-highlight {
+  position: relative;
+  display: inline-block;
+  margin-inline: 4px;
+  color: var(--selection-ink);
+  background: var(--selection-fill);
+  outline: 1px solid var(--selection-frame);
+  outline-offset: 3px;
+}
+#experience .editorial-title-highlight::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--selection-handle), var(--selection-handle)) left top / 5px 5px no-repeat,
+    linear-gradient(var(--selection-handle), var(--selection-handle)) right top / 5px 5px no-repeat,
+    linear-gradient(var(--selection-handle), var(--selection-handle)) left bottom / 5px 5px no-repeat,
+    linear-gradient(var(--selection-handle), var(--selection-handle)) right bottom / 5px 5px no-repeat;
+}
+#experience .career-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+  align-items: start;
+  gap: 52px 24px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+#experience .career-entry {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
+}
+#experience .career-period {
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: var(--meta);
+  font-weight: var(--weight-body);
+  line-height: var(--leading-meta);
+}
+#experience .career-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  margin: 20px 0 16px;
+}
+#experience .career-logo {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  line-height: 0;
+}
+#experience .career-logo img {
+  display: block;
+  flex: 0 0 auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+#experience .career-logo .career-logo-dark { display: none; }
+:root[data-theme="dark"] #experience .career-logo .career-logo-light { display: none; }
+:root[data-theme="dark"] #experience .career-logo .career-logo-dark { display: block; }
+/* The original monochrome marks use a light presentation on dark paper. */
+:root[data-theme="dark"] #experience .career-logo--personio img,
+:root[data-theme="dark"] #experience .career-logo--wipro img,
+:root[data-theme="dark"] #experience .career-logo--bristlecone img { filter: brightness(0) invert(1); }
+#experience .career-logo--rackspace img { mix-blend-mode: multiply; }
+:root:not([data-theme="dark"]) #experience .career-logo--letsaimit img { mix-blend-mode: multiply; }
+:root[data-theme="dark"] #experience .career-logo--rackspace img { filter: grayscale(1) invert(1); mix-blend-mode: screen; }
+#experience .career-company {
+  min-height: 3em;
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--meta);
+  font-weight: var(--weight-heading);
+  line-height: var(--leading-meta);
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+#experience .career-role {
+  min-height: 2.9em;
+  margin: 8px 0 0;
+  color: var(--ink);
+  font-size: var(--sub);
+  font-weight: var(--weight-heading);
+  line-height: var(--leading-sub);
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+#experience .career-role-unit { display: inline-block; max-width: 100%; }
+#experience .career-scope {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: var(--meta);
+  font-weight: var(--weight-body);
+  line-height: 1.6;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+#experience .career-scope > span { display: block; }
+#experience .career-scope > span + span { margin-top: 4px; }
+@container (min-width: 49.5rem) {
+  #experience .career-entry:last-child { grid-column: 2; }
+}
+@container (min-width: 32.5rem) and (max-width: 49.499rem) {
+  #experience .career-entry:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 24px) / 2);
+  }
+}
+@media (max-width: 800px) {
+  #experience { max-width: calc(100% - 96px); }
+  #experience::after { inset-inline: -28px; }
+}
+@media (max-width: 560px) {
+  #experience { width: auto; max-width: none; }
+  #experience::after { inset: 32px -20px -32px; }
+  #experience .section-heading { margin-bottom: 40px; }
+  #experience .career-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  #experience .career-entry { width: 100%; }
+  #experience .career-entry + .career-entry {
+    padding-top: 36px;
+    border-top: 1px solid var(--editorial-border);
+  }
+  #experience .career-company, #experience .career-role { min-height: 0; }
+  #experience .career-company { max-width: 30ch; }
+  #experience .career-role { max-width: 24ch; }
+}
+@media (forced-colors: active) {
+  #experience::after { display: none; }
+  #experience .editorial-title-highlight { color: CanvasText; background: Canvas; outline-color: CanvasText; }
+  #experience .editorial-title-highlight::after { display: none; }
+  #experience .career-entry { background: Canvas; color: CanvasText; }
+  #experience .career-entry + .career-entry { border-color: CanvasText; }
+  #experience .career-period, #experience .career-company,
+  #experience .career-role, #experience .career-scope { color: CanvasText; }
+}
+@media print {
+  #experience::after { display: none; }
+  #experience .career-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #experience .career-entry { break-inside: avoid; }
+}

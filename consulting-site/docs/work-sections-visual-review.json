@@ -1,0 +1,48 @@
+{
+  "revision": 12,
+  "sourceCommit": "0dd89a13a9921179ffaf47ee4ab2967769ee18ce",
+  "deploymentId": "appgdep_6b1af16197648191a7d55b927f9d5a21",
+  "deploymentStatus": "succeeded",
+  "publishedUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site",
+  "captureMethod": "Fresh public Firecrawl screenshots with maxAge 0 after successful deployment",
+  "captures": [
+    {
+      "file": "previews/work-sections-published-desktop.png",
+      "width": 1440,
+      "height": 2400,
+      "bytes": 1499156,
+      "sha256": "b4c3c081035a820c5ec53b4d8b7e5c76014a408c1f3a2f731cee33c4b9292c26",
+      "rootDirectlyInspected": true
+    },
+    {
+      "file": "previews/work-sections-published-phone.png",
+      "width": 390,
+      "height": 2300,
+      "bytes": 732939,
+      "sha256": "bd5bf541d76a1e334dd3f6cea3b6709907dcddbef078e50c35d1cef0ccd011e6",
+      "rootDirectlyInspected": true
+    }
+  ],
+  "rootVerdict": "No blocking visual defect in either revised section.",
+  "findings": [
+    "Desktop panels share a continuous device scene with aligned edges and balanced headings.",
+    "Phone strip shows the centered middle panel and neighboring panels, with contained copy.",
+    "Company grid retains all six meaningful tiles and all nine names on phone and desktop.",
+    "Original portrait and company marks remain clear against blue paper surfaces.",
+    "Spacing separates both revised areas from the existing hero and About section."
+  ],
+  "publicBrowserReload": "Confirmed revised panel names, illustrative-screen label, and all nine company names in the live accessibility tree.",
+  "independentDesignReview": "passed",
+  "automatedPixelComparison": false,
+  "limits": [
+    "Captures inspect the two requested sections at two viewport widths.",
+    "Physical-device and Safari testing was not performed.",
+    "At 200% text, both revised sections fit while document overflow remains elsewhere in the unchanged page."
+  ],
+  "finalDesignSpecialists": [
+    "implementation_visual_material",
+    "implementation_phone_readability",
+    "implementation_composition_brand"
+  ],
+  "reviewReport": "work-strip-design-review.md"
+}

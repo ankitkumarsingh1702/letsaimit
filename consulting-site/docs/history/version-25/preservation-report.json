@@ -1,0 +1,11 @@
+{
+  "sourceCommit": "0bfdf5d76c4c3cbd595de97677e16af97befcb93",
+  "bodyMarkupEquivalent": true,
+  "comparison": "Same element order, attributes, classes, IDs and text. Only formatting whitespace and framework comments are ignored.",
+  "exactAssetsAndStylesheets": 45,
+  "cssByteForByte": true,
+  "assetsByteForByte": true,
+  "additionalLayoutWrappers": 0,
+  "prerenderedWithoutJavaScript": true,
+  "videoElements": 0
+}

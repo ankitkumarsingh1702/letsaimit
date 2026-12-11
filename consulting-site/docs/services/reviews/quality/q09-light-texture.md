@@ -1,0 +1,8 @@
+# q09 — Light texture and material
+
+**Verdict: source-level pass with two refinements; rendered appearance unverified.** Read current native `services.js`, `section-headings.js`, generated HTML, Services CSS, and shared palette; directly inspected the supplied reference and Hushh guideline. No current browser screenshot was supplied.
+
+- **Warm surfaces pass.** `--editorial-paper: #faf6f0` and `--editorial-card: #fffaf4` match the guideline. Services does not use the available pure-white token. `.service-story` has no enclosing fill or border; only the depicted documents receive surfaces. Honey, orchid, and blush differentiate the three subjects.
+- **P2: texture is hatching, not grain.** `.service-art::after` repeats a 1px diagonal every 5px. Its effective peak opacity is approximately 3.5% before the radial mask, so it is restrained in source, but remains a regular pattern. The inspected reference uses diffuse color and material softness. Remove the diagonal layer or reuse the existing very fine `.paper::after` noise; avoid stacking both textures.
+- **P2: check document material at actual size.** Every main sheet uses the same opaque fill, 17px radius, and 14px/25px shadow. This may flatten the intended material distinction into repeated interface panels. Preserve warm fills while making the separate price-book float and layered Systems/Transformation edges visibly meaningful. The source already provides those overlaps; assess their strength from a saved screenshot before increasing shadows.
+- **Supporting checks pass in source.** The art uses inherited Plus Jakarta Sans, 14px text, dark ink/muted tokens, and precise labeled documents without emoji. Contrast appearance and texture visibility still need rendered evidence.

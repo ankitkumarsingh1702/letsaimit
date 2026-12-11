@@ -1,0 +1,102 @@
+{
+  "baselineVersion": 22,
+  "baselineCommit": "e613839fefde535edd6b28765521af3e068790f5",
+  "documentIdenticalExceptHeadingHighlightSpansAndStylesheetLink": true,
+  "workExperienceHtmlIdentical": true,
+  "workExperienceBytes": 82777,
+  "revenueListHtmlIdentical": true,
+  "protectedFiles": [
+    {
+      "path": "experience-gallery-art.js",
+      "unchanged": true
+    },
+    {
+      "path": "experience-gallery-data.js",
+      "unchanged": true
+    },
+    {
+      "path": "content.js",
+      "unchanged": true
+    },
+    {
+      "path": "experience-gallery-render.js",
+      "unchanged": true
+    },
+    {
+      "path": "career-art/personio.js",
+      "unchanged": true
+    },
+    {
+      "path": "career-art/intuit.js",
+      "unchanged": true
+    },
+    {
+      "path": "career-art/primitives.js",
+      "unchanged": true
+    },
+    {
+      "path": "career-art/bristlecone.js",
+      "unchanged": true
+    },
+    {
+      "path": "career-art/gotransverse.js",
+      "unchanged": true
+    },
+    {
+      "path": "career-art/salesforce.js",
+      "unchanged": true
+    },
+    {
+      "path": "career-art/wipro.js",
+      "unchanged": true
+    },
+    {
+      "path": "career-art/webex.js",
+      "unchanged": true
+    },
+    {
+      "path": "career-art/kt.js",
+      "unchanged": true
+    },
+    {
+      "path": "career-art/pebl.js",
+      "unchanged": true
+    },
+    {
+      "path": "career-art/frame.js",
+      "unchanged": true
+    },
+    {
+      "path": "career-art/docusign.js",
+      "unchanged": true
+    },
+    {
+      "path": "career-art/rackspace.js",
+      "unchanged": true
+    },
+    {
+      "path": "dist/app.js",
+      "unchanged": true
+    },
+    {
+      "path": "dist/editorial.css",
+      "unchanged": true
+    },
+    {
+      "path": "dist/style.css",
+      "unchanged": true
+    },
+    {
+      "path": "dist/experience-gallery.css",
+      "unchanged": true
+    },
+    {
+      "path": "dist/collage.js",
+      "unchanged": true
+    },
+    {
+      "path": "dist/experience-editorial.css",
+      "unchanged": true
+    }
+  ]
+}

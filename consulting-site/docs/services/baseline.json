@@ -1,0 +1,53 @@
+{
+  "version": 23,
+  "heading": "Services",
+  "description": "Help with pricing, quoting, billing and the systems that connect them.",
+  "categoryCount": 3,
+  "serviceTitles": [
+    "GTM Strategy",
+    "Product & Pricing Strategy",
+    "Partner Ecosystem",
+    "Salesforce CRM",
+    "CPQ & Revenue Cloud",
+    "Billing Systems",
+    "Data Migration",
+    "M&A Integration",
+    "Middleware & Integration"
+  ],
+  "bullets": [
+    "Segment-to-motion design: sales-led, self-serve, partner",
+    "Quote-to-signature funnel and conversion",
+    "Unified growth metrics across RevOps, Finance and FP&A",
+    "Packaging and price-book design",
+    "One-time, subscription and usage-based models",
+    "Pricing experimentation without engineering queues",
+    "Tiered partner programs for SIs, ISVs and resellers",
+    "Partner price books, rules and discount matrices",
+    "Marketplace, commissions and payout automation",
+    "Opportunity-to-order design and approvals",
+    "Data foundations for forecasting and health scoring",
+    "AI on CRM data, including Claude via Salesforce MCP",
+    "Salesforce CPQ, Revenue Cloud, Apttus",
+    "Ramp deals, renewal uplift, amendments",
+    "Instant quoting and approval workflows",
+    "Salesforce Billing, Chargebee, Zuora, GoTransverse",
+    "Global indirect tax and invoice compliance",
+    "Revenue recognition and cash reconciliation",
+    "Contract, invoice and subscription migrations",
+    "LTV and financial-accuracy reconciliation",
+    "Data-quality rules that hold after go-live",
+    "Moving an acquired company's L2C onto the parent stack",
+    "New legal entities: O2C, P2P and GL setup",
+    "Tool consolidation and SOX-ready controls",
+    "CRM \u2194 CPQ \u2194 Billing \u2194 ERP (NetSuite, Oracle, SAP)",
+    "Workato, Oracle SOA, SAP PI, API-led architecture",
+    "Snowflake and Fivetran data pipelines"
+  ],
+  "visibleTypeObserved": {
+    "sectionTitle": "24px / 500",
+    "categoryTitle": "18px / 500",
+    "itemTitle": "18px / 500",
+    "expandedCopy": "16px / 400",
+    "summaryCopy": "14px / 400"
+  }
+}

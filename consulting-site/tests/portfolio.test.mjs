@@ -49,6 +49,81 @@ function setup() {
 
 // These tests exercise the existing public behavior. Nothing is sent to a server
 // or email application; the navigation boundary is captured in memory.
+test('gallery details stay independent and a result link reaches its visible company metric', () => {
+  const fixture = setup();
+  let stop;
+  try {
+    stop = fixture.start();
+    const cards = [...document.querySelectorAll('.career-gallery-card')];
+    const first = cards[0].querySelector('details');
+    first.open = true;
+    first.dispatchEvent(new window.Event('toggle'));
+    assert.equal(first.querySelector('summary').getAttribute('aria-expanded'), 'true');
+    assert.equal(cards[1].querySelector('details').open, false);
+    const link = document.querySelector('.career-gallery-launch[href="#result-intuit"]');
+    link.addEventListener('click', event => event.preventDefault());
+    const destination = document.getElementById(link.hash.slice(1));
+    assert.equal(destination.closest('details'), null, 'primary result is visible without a disclosure');
+    assert.equal(destination.closest('section').id, 'proof');
+    assert.equal(destination.querySelector('dt').textContent, '240 hrs / qtr');
+    link.click();
+    assert.equal(cards[1].querySelector('details').open, false);
+    const detail = destination.closest('article').querySelector('details');
+    detail.open = true;
+    detail.dispatchEvent(new window.Event('toggle'));
+    assert.equal(detail.querySelector('summary').getAttribute('aria-expanded'), 'true');
+    stop();
+    stop = undefined;
+    detail.open = false;
+    detail.dispatchEvent(new window.Event('toggle'));
+    assert.equal(detail.querySelector('summary').getAttribute('aria-expanded'), 'true', 'unmount removes the toggle listener');
+  } finally {
+    stop?.();
+    fixture.restore();
+  }
+});
+
+test('first visit follows the OS, while a manual appearance choice survives OS changes', () => {
+  const fixture = setup();
+  let stop;
+  try {
+    const media = new window.EventTarget();
+    media.matches = true;
+    window.matchMedia = () => media;
+    const prepaint = [...document.head.querySelectorAll('script')].find(script => !script.src);
+    fixture.dom.window.eval(prepaint.textContent);
+    assert.equal(document.documentElement.dataset.theme, 'dark');
+    assert.equal(document.querySelector('meta[name="theme-color"]').content, '#241F23');
+    stop = fixture.start();
+    const change = dark => {
+      media.matches = dark;
+      const event = new window.Event('change');
+      event.matches = dark;
+      media.dispatchEvent(event);
+    };
+    change(false);
+    assert.equal(document.documentElement.dataset.theme, 'light');
+    assert.equal(document.querySelector('meta[name="theme-color"]').content, '#FAF6F0');
+    document.querySelector('.theme-toggle').click();
+    assert.equal(localStorage.getItem('letsaimit-appearance'), 'dark');
+    change(false);
+    assert.equal(document.documentElement.dataset.theme, 'dark', 'manual choice wins over the OS');
+    fixture.dom.window.eval(prepaint.textContent);
+    assert.equal(document.documentElement.dataset.theme, 'dark', 'saved choice is applied before paint');
+    stop();
+    stop = undefined;
+    localStorage.removeItem('letsaimit-appearance');
+    stop = fixture.start();
+    stop();
+    stop = undefined;
+    change(false);
+    assert.equal(document.documentElement.dataset.theme, 'dark', 'unmount removes the media-query listener');
+  } finally {
+    stop?.();
+    fixture.restore();
+  }
+});
+
 test('appearance, disclosures, copy and cleanup retain the original behavior', async () => {
   const fixture = setup();
   let stop;
@@ -60,11 +135,11 @@ test('appearance, disclosures, copy and cleanup retain the original behavior', a
     stop = fixture.start();
     const theme = document.querySelector('.theme-toggle');
     assert.equal(theme.getAttribute('aria-label'), 'Switch to light appearance');
-    assert.equal(document.querySelector('meta[name="theme-color"]').content, '#181819');
+    assert.equal(document.querySelector('meta[name="theme-color"]').content, '#241F23');
     theme.click();
     assert.equal(document.documentElement.dataset.theme, 'light');
     assert.equal(localStorage.getItem('letsaimit-appearance'), 'light');
-    assert.equal(document.querySelector('meta[name="theme-color"]').content, '#e9e9e8');
+    assert.equal(document.querySelector('meta[name="theme-color"]').content, '#FAF6F0');
 
     const disclosure = document.querySelector('.service-category');
     disclosure.open = true;
@@ -153,6 +228,9 @@ test('clipboard fallback and privacy dialog handlers remain available', async ()
     assert.equal(document.activeElement, copyButton);
     assert.equal(document.querySelector('textarea[style]'), null);
 
+    const draftFields = { name: 'Draft visitor', email: 'visitor@example.com', message: 'An unsent consulting enquiry.' };
+    const form = document.querySelector('#contact-form');
+    for (const [key, value] of Object.entries(draftFields)) form.elements.namedItem(key).value = value;
     document.querySelector('.privacy-button').click();
     assert.equal(dialog.open, true);
     dialog.dispatchEvent(new window.MouseEvent('click', { clientX: 150, clientY: 150 }));
@@ -162,6 +240,10 @@ test('clipboard fallback and privacy dialog handlers remain available', async ()
     document.querySelector('.privacy-button').click();
     document.querySelector('.dialog-close').click();
     assert.equal(dialog.open, false);
+    for (const [key, value] of Object.entries(draftFields)) {
+      assert.equal(form.elements.namedItem(key).value, value, 'Reading privacy information must retain an unsubmitted draft');
+    }
+    assert.equal(fixture.navigations.length, 0, 'Reading privacy information never submits or sends the draft');
   } finally {
     stop();
     fixture.restore();
@@ -200,6 +282,43 @@ test('prerendered React hydrates without mismatches or additional layout wrapper
   } finally {
     if (root) await act(async () => root.unmount());
     console.error = originalError;
+    fixture.restore();
+  }
+});
+
+test('header navigation supports disclosure, Escape, links, outside dismissal and cleanup', async () => {
+  const fixture = setup();
+  let stop = fixture.start();
+  try {
+    const menu = document.querySelector('.header-menu');
+    const toggle = menu.querySelector('summary');
+    const toggleAndWait = () => new Promise(resolve => {
+      menu.addEventListener('toggle', resolve, { once: true });
+      toggle.click();
+    });
+    await toggleAndWait();
+    assert.equal(menu.open, true);
+    assert.equal(toggle.getAttribute('aria-expanded'), 'true');
+    assert.equal(toggle.getAttribute('aria-label'), 'Close navigation menu');
+    menu.querySelector('.theme-toggle').click();
+    assert.equal(menu.open, true, 'appearance control keeps navigation open');
+    assert.equal(document.documentElement.dataset.theme, 'dark');
+    document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    assert.equal(menu.open, false);
+    assert.equal(toggle.getAttribute('aria-expanded'), 'false');
+    assert.equal(document.activeElement, toggle, 'Escape restores focus to the menu control');
+    await toggleAndWait();
+    menu.querySelector('a[href="#services"]').click();
+    assert.equal(menu.open, false, 'following a destination closes navigation');
+    await toggleAndWait();
+    document.querySelector('#hero-title').click();
+    assert.equal(menu.open, false, 'a click outside the disclosure closes navigation');
+    await toggleAndWait();
+    stop(); stop = undefined;
+    document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    assert.equal(menu.open, true, 'unmount removes global navigation listeners');
+  } finally {
+    stop?.();
     fixture.restore();
   }
 });

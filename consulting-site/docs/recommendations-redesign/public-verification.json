@@ -1,0 +1,44 @@
+{
+  "release": {
+    "projectId": "appgprj_6b19481175a081919ddf0e10f46ce43d",
+    "publishedUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site",
+    "sourceCommit": "f2573a7b152b91d1b6de5414a778155d87d07879",
+    "savedSiteVersion": 27,
+    "savedSiteVersionId": "appgprj_6b19481175a081919ddf0e10f46ce43d~appgver_92b513b8f9008191a153e9c8e87a0c9b",
+    "deploymentId": "appgdep_6b1c0864f420819190b7a2c1c5cc31b3",
+    "releaseState": "published",
+    "publishedAt": "2026-12-11T14:28:02.839873+00:00",
+    "revisionBaselineVersion": 26,
+    "revisionBaselineCommit": "6f1ca1627d3056328d65ee7dd729567e977bc6cb",
+    "verifiedSectionUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#recommendations",
+    "verifiedSectionUrls": [
+      "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#recommendations"
+    ]
+  },
+  "checks": {
+    "status": "verified",
+    "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#recommendations",
+    "desktopScreenshotVisuallyReviewed": true,
+    "viewport": 1363,
+    "clientWidth": 1348,
+    "scrollWidth": 1348,
+    "panelWidth": 680,
+    "centerError": 0,
+    "typePx": {
+      "sectionTitle": 24,
+      "author": 16,
+      "quote": 14,
+      "role": 14
+    },
+    "enhancementLoaded": true,
+    "imagesLoaded": true,
+    "initialAuthor": "Louis Lehmann",
+    "nextAuthor": "Neha Jain",
+    "nextPosition": "2 of 6",
+    "previousReturnsToLouis": true,
+    "activeQuotes": 1,
+    "inactiveInertQuotes": 5,
+    "engageSections": 0,
+    "linkedInDestinationPreserved": true
+  }
+}

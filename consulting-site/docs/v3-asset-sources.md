@@ -23,3 +23,7 @@ WebP files preserve the generated artwork while reducing delivery size. ImageMag
 
 ## Brands and typography
 Existing authentic company marks remain self-hosted; no generated or letter-substitute company logos are used. See `brand-asset-sources.json` for provenance. Plus Jakarta Sans is self-hosted with its OFL license. All ordinary navigation/service icons are a consistent code-native SVG stroke set; they do not masquerade as brand marks.
+
+## Profile photo update — 10 December 2026
+
+The live hero now uses `dist/assets/dhiraj-profile-476b6bb5.jpg`, the exact unmodified JPEG supplied by the user as `DhirajProfilePic.JPG` (768×1024, 128,213 bytes). Its SHA-256 is `476b6bb5adf86ac54f1a67319ba27e6905b0b8f4e2b5c3d9f26ee6f6c070ccf0`. The existing 80px desktop/64px phone circular frame is retained, with natural color and CSS object-position 50% 12%. No image generation or retouching was used. The earlier generated portrait remains a historical source asset and is no longer referenced by the live hero.

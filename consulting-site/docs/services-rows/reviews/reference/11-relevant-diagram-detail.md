@@ -1,0 +1,5 @@
+# 11 — Relevant diagram detail
+
+**Source observed:** Viewed `image(20261211-113653).png` and `connections-reference.png`; read `supplied-hushh-guideline.txt`. Pricing, document pipeline, and migration are relevant, but pale connectors and isolated target icons weaken meaning. The reference connects a selected source to its destination with an explicit path.
+
+**Proposed:** Retain these HTML/CSS concepts within each fullwidth row. Strategy: solid #F7C66A Subscription selection, #ED805C Partner pricing tag, #66254F price-book edge. Systems: solid plum Quotes selection, visible plum Quote → Order → Invoice connectors, #80629F backsheet. Transformation: pair source/target records for Contracts, Invoices, Subscriptions with #C14B5B transfer arrows and a plum destination rail. Keep light labels #231E20, diagram text 14px, and use guideline dark equivalents. Shared plum View details actions and compact diagrams preserve hierarchy. Concentrate color on meaningful selections and layer edges; avoid blanket card tinting.

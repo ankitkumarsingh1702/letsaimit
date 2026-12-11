@@ -1,0 +1,3 @@
+# goTransverse — visual inspection
+
+**Pass.** Both rendered sizes retain a clear left-to-right billing sequence: three usage pulse feeds converge on a rating dial, then enter a divided charge ledger. The ledger remains recognizable at phone size; its two filled cells read as abstract entries without implying customer data or metrics. Dark contours, shallow extrusion, and restrained grain remain crisp against the coral surfaces. The logo band is empty, and the ledger ends above the lower-right notch zone. The narrow segmented control below the dial loses some internal definition on the phone render, but the primary billing meaning stays intact. No blocking visual defect or redesign is indicated.

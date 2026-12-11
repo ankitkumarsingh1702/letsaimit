@@ -1,0 +1,3 @@
+# Rackspace visual review
+
+**PASS — no visible defects in either supplied render.** The three separately bounded server trays, repeated indicator/port shapes, and connected cylindrical database communicate infrastructure and storage immediately. At phone size, all three trays remain distinct; the ports, connector elbow, and database divisions retain clean separation. Dark plum contours have sufficient contrast against the coral surfaces without appearing heavy. The shallow lower-right extrusion is consistent across the rack and database, and the restrained background texture does not soften their edges. The upper logo band is open, and the lower-right notch region remains clear. No generic paper sheets, microtext, invented data, or rendered logo appears in the artwork.

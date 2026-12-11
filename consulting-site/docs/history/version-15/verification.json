@@ -1,0 +1,147 @@
+{
+  "exportDate": "2026-12-11",
+  "latestRevision": "experience-reference-cards",
+  "savedSiteVersion": 15,
+  "sourceCommit": "c24d2b72dfe8458901fc73da589745418b41e93c",
+  "comparisonBaseline": {
+    "version": 13,
+    "commit": "25cf834dda78c981b15867b77ed1149c99f1c087"
+  },
+  "savedSiteVersionId": "appgprj_6b19481175a081919ddf0e10f46ce43d~appgver_7a134f06fcec8191b721c81bfb48aac3",
+  "deploymentId": "appgdep_6b1b0e003af881919d4359cf442bc90c",
+  "deploymentStatus": "succeeded",
+  "publishedUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site",
+  "verifiedSectionUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#experience",
+  "build": "passed",
+  "preservationVerification": "passed",
+  "automatedTests": {
+    "passed": 6,
+    "failed": 0,
+    "hydrationRecoverableErrors": 0,
+    "hydrationWarnings": 0,
+    "lastValidatedSourceCommit": "c24d2b72dfe8458901fc73da589745418b41e93c"
+  },
+  "changeScope": [
+    "#experience"
+  ],
+  "browserViewportChecks": [
+    320,
+    390,
+    560,
+    561,
+    768,
+    800,
+    801,
+    1024,
+    1440
+  ],
+  "browserDarkViewportChecks": [
+    390
+  ],
+  "enlargedTextChecks": {
+    "percent": 200,
+    "viewportWidths": [
+      390,
+      1440
+    ],
+    "careerContained": true
+  },
+  "finalBrowserCases": 12,
+  "normalTextPageOverflow": false,
+  "finalRecordedPageOverflow": false,
+  "earlierScrollbarLimit": "At a 390px requested width with a 371px client width, earlier 200% text checks showed unchanged hero/results page overflow. Career content remained contained. See experience-browser-checks-with-scrollbars.json.",
+  "mainSectionTitles": {
+    "count": 9,
+    "desktopPx": 24,
+    "phonePx": 22,
+    "weight": 500,
+    "lineHeight": 1.35,
+    "trackingEm": -0.02,
+    "alignment": "center",
+    "font": "Plus Jakarta Sans",
+    "allComputedRolesMatch": true
+  },
+  "careerTypeSizes": {
+    "rolePx": 18,
+    "supportingPx": 14
+  },
+  "careerRecords": 7,
+  "careerCards": 6,
+  "earlyCareerRows": 1,
+  "phoneSingleColumnThroughPx": 560,
+  "aboutRemoved": true,
+  "aboutLinks": 0,
+  "selectedWorkCaptionRemoved": true,
+  "outsideExperienceHtmlIdentical": true,
+  "existingJavaScriptAndAssetsUnchanged": true,
+  "missingFragmentTargets": [],
+  "postPublicationVisualReview": {
+    "savedSiteVersion": 15,
+    "status": "passed",
+    "captures": [
+      {
+        "file": "previews/experience-published-desktop.png",
+        "width": 1440,
+        "height": 3360,
+        "bytes": 2056054,
+        "sha256": "d028d3a7b8782a2837f448f472e3f7e726904a0e8bfa014e9b6102f471afcb41",
+        "inspectionCrop": "previews/experience-section-desktop.png",
+        "cropBox": [
+          240,
+          2080,
+          1200,
+          3240
+        ],
+        "cropSha256": "4c6bf1e363f0db8d7b9669ab83e7a1a4059280e56ed0bb67be12098068dfbddb",
+        "directlyInspectedBy": [
+          "root",
+          "experience_design_lead"
+        ]
+      },
+      {
+        "file": "previews/experience-published-phone.png",
+        "width": 390,
+        "height": 4030,
+        "bytes": 1331294,
+        "sha256": "47c413a72f4d27caf0fbf6f6f1359059eed4de33848bf92cac58768a3e5ad146",
+        "inspectionCrop": "previews/experience-section-phone.png",
+        "cropBox": [
+          0,
+          1680,
+          390,
+          3970
+        ],
+        "cropSha256": "c8ee5b6a16054467143c695db07947024593f2a8513e6a8436a76d3350caa73d",
+        "directlyInspectedBy": [
+          "root",
+          "experience_design_lead"
+        ]
+      }
+    ],
+    "findings": "The desktop 3\u00d72 grid follows the reference hierarchy and quiet material treatment. Lead-to-Cash stays intact before Consultant; the 390px phone role remains on one line. The seventh career row is visible and text/spacing are consistent.",
+    "limits": [
+      "Physical-device and Safari checks were not performed.",
+      "No automated pixel-difference comparison was performed.",
+      "Image crops are inspection views of the unmodified live screenshots."
+    ]
+  },
+  "reviewTeam": {
+    "actualSubagents": 32,
+    "leads": 2,
+    "initialReferenceSpecialists": 24,
+    "finalSpecialists": 6,
+    "reports": [
+      "experience-design-analysis.md",
+      "experience-quality-analysis.md",
+      "experience-design-final.md",
+      "experience-quality-final.md"
+    ]
+  },
+  "evidenceFiles": [
+    "experience-browser-checks.json",
+    "experience-browser-checks-with-scrollbars.json",
+    "experience-scope-check.json",
+    "preservation-report.json"
+  ],
+  "previousRevisionEvidence": "Earlier reports and screenshots remain as historical records; this file and the README describe version 15."
+}

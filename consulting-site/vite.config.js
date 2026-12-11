@@ -14,7 +14,7 @@ export default defineConfig({
           // unchanged from public/style.css rather than rebundled or minified.
           let result = html.replace(
             '<!--PRESERVED_STYLESHEET-->',
-            '<link rel="stylesheet" href="/style.css">',
+            '<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/editorial.css"><link rel="stylesheet" href="/experience-editorial.css"><link rel="stylesheet" href="/experience-gallery.css">',
           );
           if (context.server) {
             const { renderDocument } = await context.server.ssrLoadModule('/src/entry-server.jsx');

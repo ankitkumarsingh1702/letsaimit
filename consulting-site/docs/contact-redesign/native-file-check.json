@@ -1,0 +1,14 @@
+{
+  "baselineVersion": 27,
+  "baselineCommit": "f2573a7b152b91d1b6de5414a778155d87d07879",
+  "baselineFileCount": 50,
+  "originalFilesUnchanged": 49,
+  "changedOriginalFiles": [
+    "index.html"
+  ],
+  "newProductionFiles": [
+    "contact-editorial.css"
+  ],
+  "nativeInteractionCodeUnchanged": true,
+  "scope": "Only #contact markup and its scoped stylesheet."
+}

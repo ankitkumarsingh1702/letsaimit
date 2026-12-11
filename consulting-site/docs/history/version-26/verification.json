@@ -1,0 +1,73 @@
+{
+  "release": {
+    "projectId": "appgprj_6b19481175a081919ddf0e10f46ce43d",
+    "publishedUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site",
+    "sourceCommit": "6f1ca1627d3056328d65ee7dd729567e977bc6cb",
+    "savedSiteVersion": 26,
+    "savedSiteVersionId": "appgprj_6b19481175a081919ddf0e10f46ce43d~appgver_be0fb7e5254481918a4bb5450a6048a5",
+    "deploymentId": "appgdep_6b1bfa0cfc908191a4d5a7278345051e",
+    "releaseState": "published",
+    "publishedAt": "2026-12-11T13:26:51.342758+00:00",
+    "revisionBaselineVersion": 25,
+    "revisionBaselineCommit": "0bfdf5d76c4c3cbd595de97677e16af97befcb93",
+    "verifiedSectionUrls": [
+      "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#proof"
+    ]
+  },
+  "scope": {
+    "baselineCommit": "0bfdf5d76c4c3cbd595de97677e16af97befcb93",
+    "baselineVersion": 25,
+    "removedEngageSection": true,
+    "removedEngageNavigationLinks": 2,
+    "unaffectedBodyIdentical": true,
+    "comparison": "Parsed body equivalence after excluding only the removed engagement section and its two navigation links; whitespace and comments ignored.",
+    "services": {
+      "rows": 3,
+      "originalTitlesPreserved": 9,
+      "originalBulletsPreserved": 27
+    },
+    "results": {
+      "sections": 1,
+      "companyRows": 5,
+      "primaryMetrics": 8,
+      "allPrimaryMetricsOutsideDisclosures": true,
+      "originalNarratives": 6,
+      "originalPersonioQualifiers": 2,
+      "originalPersonioWorkBullets": 5,
+      "personioAnchorRetainedAs": "article",
+      "personioTitleRetainedAs": "h3"
+    },
+    "fragmentLinksValid": 20,
+    "duplicateIds": 0
+  },
+  "checks": {
+    "nativeBuild": "passed",
+    "reactProductionBuild": "passed",
+    "nativeReactBodyParity": "passed",
+    "exactAssetsAndStylesheets": 45,
+    "newTestsAdded": false,
+    "previousBehaviorEvidence": "history/version-25/verification.json"
+  },
+  "public": {
+    "status": "verified",
+    "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#proof",
+    "engageSections": 0,
+    "engageLinks": 0,
+    "nextSectionAfterResults": "recommendations",
+    "headerLinks": [
+      "Services",
+      "Results",
+      "Experience",
+      "Contact"
+    ],
+    "footerLinks": [
+      "Services",
+      "Results"
+    ],
+    "method": "Read-only inspection of the published page DOM and accessibility tree."
+  },
+  "review": {
+    "focusedSourceReviewer": "/root/remove_engage_link_check",
+    "findings": "Remove the section, React import/render and both #engage links. No engage-specific behavior dependency."
+  }
+}

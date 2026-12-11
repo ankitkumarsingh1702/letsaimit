@@ -1,0 +1,413 @@
+{
+  "method": "Chromium, exact production section in a temporary responsive iframe; read-only DOM and computed-style inspection.",
+  "checks": [
+    {
+      "label": "phone-390-light",
+      "viewport": 390,
+      "clientWidth": 371,
+      "documentWidth": 371,
+      "theme": "light",
+      "rootPx": "16px",
+      "sectionWidth": 323.28125,
+      "headingPx": "22px",
+      "headingWeight": "500",
+      "headingCenterOffset": 0,
+      "companyPx": [
+        "16px"
+      ],
+      "metricPx": [
+        "16px"
+      ],
+      "copyPx": [
+        "14px"
+      ],
+      "visibleMetrics": 8,
+      "headerControlOverlap": false,
+      "controlHeightMin": 43.984375,
+      "summaryPositions": [
+        "absolute"
+      ],
+      "openRows": []
+    },
+    {
+      "label": "phone-320-light",
+      "viewport": 320,
+      "clientWidth": 301,
+      "documentWidth": 301,
+      "theme": "light",
+      "rootPx": "16px",
+      "sectionWidth": 261.25,
+      "headingPx": "22px",
+      "headingWeight": "500",
+      "headingCenterOffset": 0,
+      "companyPx": [
+        "16px"
+      ],
+      "metricPx": [
+        "16px"
+      ],
+      "copyPx": [
+        "14px"
+      ],
+      "visibleMetrics": 8,
+      "headerControlOverlap": false,
+      "controlHeightMin": 43.984375,
+      "summaryPositions": [
+        "absolute"
+      ],
+      "openRows": []
+    },
+    {
+      "label": "tablet-768-light",
+      "viewport": 767,
+      "clientWidth": 748,
+      "documentWidth": 748,
+      "theme": "light",
+      "rootPx": "16px",
+      "sectionWidth": 600,
+      "headingPx": "24px",
+      "headingWeight": "500",
+      "headingCenterOffset": 0,
+      "companyPx": [
+        "16px"
+      ],
+      "metricPx": [
+        "16px"
+      ],
+      "copyPx": [
+        "14px"
+      ],
+      "visibleMetrics": 8,
+      "headerControlOverlap": false,
+      "controlHeightMin": 43.984375,
+      "summaryPositions": [
+        "absolute"
+      ],
+      "openRows": []
+    },
+    {
+      "label": "desktop-1280-light",
+      "viewport": 1280,
+      "clientWidth": 1261,
+      "documentWidth": 1261,
+      "theme": "light",
+      "rootPx": "16px",
+      "sectionWidth": 600,
+      "headingPx": "24px",
+      "headingWeight": "500",
+      "headingCenterOffset": 0,
+      "companyPx": [
+        "16px"
+      ],
+      "metricPx": [
+        "16px"
+      ],
+      "copyPx": [
+        "14px"
+      ],
+      "visibleMetrics": 8,
+      "headerControlOverlap": false,
+      "controlHeightMin": 43.984375,
+      "summaryPositions": [
+        "absolute"
+      ],
+      "openRows": []
+    },
+    {
+      "label": "desktop-1280-dark",
+      "viewport": 1280,
+      "clientWidth": 1261,
+      "documentWidth": 1261,
+      "theme": "dark",
+      "rootPx": "16px",
+      "sectionWidth": 600,
+      "headingPx": "24px",
+      "headingWeight": "500",
+      "headingCenterOffset": 0,
+      "companyPx": [
+        "16px"
+      ],
+      "metricPx": [
+        "16px"
+      ],
+      "copyPx": [
+        "14px"
+      ],
+      "visibleMetrics": 8,
+      "headerControlOverlap": false,
+      "controlHeightMin": 43.984375,
+      "summaryPositions": [
+        "absolute"
+      ],
+      "openRows": []
+    },
+    {
+      "label": "phone-390-dark",
+      "viewport": 390,
+      "clientWidth": 371,
+      "documentWidth": 371,
+      "theme": "dark",
+      "rootPx": "16px",
+      "sectionWidth": 323.28125,
+      "headingPx": "22px",
+      "headingWeight": "500",
+      "headingCenterOffset": 0,
+      "companyPx": [
+        "16px"
+      ],
+      "metricPx": [
+        "16px"
+      ],
+      "copyPx": [
+        "14px"
+      ],
+      "visibleMetrics": 8,
+      "headerControlOverlap": false,
+      "controlHeightMin": 43.984375,
+      "summaryPositions": [
+        "absolute"
+      ],
+      "openRows": []
+    },
+    {
+      "label": "phone-320-text-200-percent",
+      "viewport": 320,
+      "clientWidth": 301,
+      "documentWidth": 301,
+      "theme": "light",
+      "rootPx": "32px",
+      "sectionWidth": 261.25,
+      "headingPx": "44px",
+      "headingWeight": "500",
+      "headingCenterOffset": 0,
+      "companyPx": [
+        "32px"
+      ],
+      "metricPx": [
+        "32px"
+      ],
+      "copyPx": [
+        "28px"
+      ],
+      "visibleMetrics": 8,
+      "headerControlOverlap": false,
+      "controlHeightMin": 62.6171875,
+      "summaryPositions": [
+        "static"
+      ],
+      "openRows": []
+    },
+    {
+      "label": "phone-320-text-200-expanded-salesforce",
+      "viewport": 320,
+      "clientWidth": 301,
+      "documentWidth": 301,
+      "theme": "light",
+      "rootPx": "32px",
+      "sectionWidth": 261.25,
+      "headingPx": "44px",
+      "headingWeight": "500",
+      "headingCenterOffset": 0,
+      "companyPx": [
+        "32px"
+      ],
+      "metricPx": [
+        "32px"
+      ],
+      "copyPx": [
+        "28px"
+      ],
+      "visibleMetrics": 8,
+      "headerControlOverlap": false,
+      "controlHeightMin": 62.6171875,
+      "summaryPositions": [
+        "static"
+      ],
+      "openRows": [
+        "Salesforce"
+      ]
+    },
+    {
+      "label": "phone-320-text-200-expanded-docusign",
+      "viewport": 320,
+      "clientWidth": 301,
+      "documentWidth": 301,
+      "theme": "light",
+      "rootPx": "32px",
+      "sectionWidth": 261.25,
+      "headingPx": "44px",
+      "headingWeight": "500",
+      "headingCenterOffset": 0,
+      "companyPx": [
+        "32px"
+      ],
+      "metricPx": [
+        "32px"
+      ],
+      "copyPx": [
+        "28px"
+      ],
+      "visibleMetrics": 8,
+      "headerControlOverlap": false,
+      "controlHeightMin": 62.6171875,
+      "summaryPositions": [
+        "static"
+      ],
+      "openRows": [
+        "DocuSign"
+      ]
+    },
+    {
+      "label": "phone-320-text-200-expanded-pebl",
+      "viewport": 320,
+      "clientWidth": 301,
+      "documentWidth": 301,
+      "theme": "light",
+      "rootPx": "32px",
+      "sectionWidth": 261.25,
+      "headingPx": "44px",
+      "headingWeight": "500",
+      "headingCenterOffset": 0,
+      "companyPx": [
+        "32px"
+      ],
+      "metricPx": [
+        "32px"
+      ],
+      "copyPx": [
+        "28px"
+      ],
+      "visibleMetrics": 8,
+      "headerControlOverlap": false,
+      "controlHeightMin": 62.6171875,
+      "summaryPositions": [
+        "static"
+      ],
+      "openRows": [
+        "Pebl"
+      ]
+    },
+    {
+      "label": "phone-320-text-200-expanded-intuit",
+      "viewport": 320,
+      "clientWidth": 301,
+      "documentWidth": 301,
+      "theme": "light",
+      "rootPx": "32px",
+      "sectionWidth": 261.25,
+      "headingPx": "44px",
+      "headingWeight": "500",
+      "headingCenterOffset": 0,
+      "companyPx": [
+        "32px"
+      ],
+      "metricPx": [
+        "32px"
+      ],
+      "copyPx": [
+        "28px"
+      ],
+      "visibleMetrics": 8,
+      "headerControlOverlap": false,
+      "controlHeightMin": 62.6171875,
+      "summaryPositions": [
+        "static"
+      ],
+      "openRows": [
+        "Intuit"
+      ]
+    },
+    {
+      "label": "phone-320-text-200-expanded-personio",
+      "viewport": 320,
+      "clientWidth": 301,
+      "documentWidth": 301,
+      "theme": "light",
+      "rootPx": "32px",
+      "sectionWidth": 261.25,
+      "headingPx": "44px",
+      "headingWeight": "500",
+      "headingCenterOffset": 0,
+      "companyPx": [
+        "32px"
+      ],
+      "metricPx": [
+        "32px"
+      ],
+      "copyPx": [
+        "28px"
+      ],
+      "visibleMetrics": 8,
+      "headerControlOverlap": false,
+      "controlHeightMin": 62.6171875,
+      "summaryPositions": [
+        "static"
+      ],
+      "openRows": [
+        "Personio"
+      ]
+    }
+  ],
+  "interactions": {
+    "spaceOpens": {
+      "ariaExpanded": "true",
+      "open": true,
+      "outline": "solid"
+    },
+    "enterCloses": true,
+    "expanded": [
+      {
+        "company": "salesforce",
+        "noOverflow": true,
+        "openRows": [
+          "Salesforce"
+        ]
+      },
+      {
+        "company": "docusign",
+        "noOverflow": true,
+        "openRows": [
+          "DocuSign"
+        ]
+      },
+      {
+        "company": "pebl",
+        "noOverflow": true,
+        "openRows": [
+          "Pebl"
+        ]
+      },
+      {
+        "company": "intuit",
+        "noOverflow": true,
+        "openRows": [
+          "Intuit"
+        ]
+      },
+      {
+        "company": "personio",
+        "noOverflow": true,
+        "openRows": [
+          "Personio"
+        ]
+      }
+    ]
+  },
+  "limits": [
+    "Viewport iframe measurements, not physical-device or Safari tests.",
+    "An earlier preview tab timed out; a fresh tab restored live DOM checks.",
+    "No screenshot or pixel-difference pass is claimed."
+  ],
+  "fullPageDesktop": {
+    "url": "http://127.0.0.1:4173/#proof",
+    "bodyPx": "14px",
+    "clientWidth": 1685,
+    "documentWidth": 1685,
+    "companies": 5,
+    "heading": "Results",
+    "headingPx": "24px",
+    "metricPx": "16px",
+    "metrics": 8,
+    "personioTag": "ARTICLE"
+  }
+}

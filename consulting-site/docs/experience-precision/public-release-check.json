@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-11",
+  "version": 21,
+  "commit": "81984b80824de72dbae2b66ef1ee594717a500c5",
+  "deploymentId": "appgdep_6b1b962c0cec81918daa51160823db11",
+  "status": "succeeded",
+  "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#experience",
+  "liveDOM": {
+    "companies": 11,
+    "companyFontPx": 16,
+    "otherCardTypePx": 14,
+    "font": "Plus Jakarta Sans",
+    "fontLoaded": true,
+    "centerOffsetPx": 0,
+    "initialRedundantAriaExpanded": 0,
+    "intuitPositions": 2,
+    "SpaceOpens": true,
+    "EnterCloses": true,
+    "focusedOutlinePx": 3,
+    "focusedOutlineStyle": "solid",
+    "detailAndArticleWidthPx": 283.953125,
+    "expandedDetailTypePx": 14
+  },
+  "visualReview": {
+    "publicCaptureVersion": 20,
+    "desktopWidth": 1440,
+    "phoneWidth": 390,
+    "rootInspected": [
+      "desktop full gallery",
+      "phone upper gallery",
+      "phone lower gallery"
+    ],
+    "independentReview": "reviews/g23-live-composition.md",
+    "findings": "Clear section separation; no observed clipping, overlap or awkward visible role wrapping; consistent texture and role-specific artwork.",
+    "version21Difference": "Removed redundant static collapsed ARIA only; SVG, CSS, content, geometry, assets and behavior code unchanged."
+  },
+  "logoEvidence": "All eleven logos loaded and visible in the thirteen controlled browser checks and public screenshots. Unscrolled public-page lazy images were not counted as failures."
+}

@@ -1,0 +1,93 @@
+[
+  {
+    "file": "kt-dark.png",
+    "bytes": 4543,
+    "sha256": "f0e738eea199ec1378136368105e9f0581112212744c6dd7d66792d05ddf0fc4",
+    "width": 430,
+    "height": 350,
+    "mode": "RGBA",
+    "hasTransparency": true
+  },
+  {
+    "file": "kt.png",
+    "bytes": 7365,
+    "sha256": "6c25d0205f5a395d94c5f4b339d2c1edac2b1ebd3b2b437cf35628a785024e04",
+    "width": 200,
+    "height": 164,
+    "mode": "RGBA",
+    "hasTransparency": true
+  },
+  {
+    "file": "bristlecone.png",
+    "bytes": 12890,
+    "sha256": "636d39072551961b2ce3cfbedd099f337c85960a7f6cd256863168225f233de7",
+    "width": 1693,
+    "height": 191,
+    "mode": "P",
+    "hasTransparency": true
+  },
+  {
+    "file": "kt-standard.png",
+    "bytes": 5448,
+    "sha256": "98061b5c773e3b116de14e4b1f5cd073a7387f3d0e2ce2f18d07a1f8c3f054b7",
+    "width": 429,
+    "height": 350,
+    "mode": "RGBA",
+    "hasTransparency": true
+  },
+  {
+    "file": "gotransverse-dark.svg",
+    "bytes": 7431,
+    "sha256": "8828b06e4295a7c70e1c286470a5f6cc83c6d2e9a7a98140bb907497697ed8d0",
+    "viewBox": "0 0 111 65",
+    "safetyIssues": []
+  },
+  {
+    "file": "gotransverse.svg",
+    "bytes": 7468,
+    "sha256": "5e59e36326e17c0014cb18baebff166cf133b79e68bba1ac97376d90d4b82361",
+    "viewBox": "0 0 111 65",
+    "safetyIssues": []
+  },
+  {
+    "file": "wipro.svg",
+    "bytes": 3658,
+    "sha256": "d4fc0dbea083610e2cb180fd56f33847ebea80fd0906eb545236f24895dee391",
+    "viewBox": "0 0 393.35 157.54",
+    "safetyIssues": []
+  },
+  {
+    "file": "webex.png",
+    "bytes": 141917,
+    "sha256": "9cdfb85058e1ffcf1c032e210169ba0fdcf09bcb062fd5e0e07a615d28f79ede",
+    "width": 1808,
+    "height": 501,
+    "mode": "RGBA",
+    "hasTransparency": true
+  },
+  {
+    "file": "webex-dark.png",
+    "bytes": 156229,
+    "sha256": "3cbddcc826fe5c693f97342a8f8a78b6d337dc4853edb04353ffc073d3da1355",
+    "width": 1808,
+    "height": 501,
+    "mode": "RGBA",
+    "hasTransparency": true
+  },
+  {
+    "file": "personio.svg",
+    "bytes": 5009,
+    "sha256": "c47c34238499f2207c1d19a1d4718bceef3db046dff71d9d84acdcf8bf54829c",
+    "viewBox": "0 0 489 93",
+    "safetyIssues": []
+  },
+  {
+    "file": "rackspace.png",
+    "bytes": 15962,
+    "sha256": "508f52d2a075606d523469f3b86f96eaa45178561e6fb7fcbc188be30d7fc5a1",
+    "width": 640,
+    "height": 197,
+    "mode": "P",
+    "hasTransparency": false
+  }
+]

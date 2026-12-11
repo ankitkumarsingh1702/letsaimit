@@ -1,16 +1,60 @@
+import { initializePhotoCollage } from './collage.js';
+import { initializeRecommendations } from './recommendations.js';
+
+initializeRecommendations();
+
 const root = document.documentElement;
 const themeButton = document.querySelector('.theme-toggle');
 const themeColor = document.querySelector('meta[name="theme-color"]');
+const appearanceQuery = window.matchMedia?.('(prefers-color-scheme: dark)');
+let appearanceOverride = null;
+try {
+  const saved = localStorage.getItem('letsaimit-appearance');
+  if (saved === 'light' || saved === 'dark') appearanceOverride = saved;
+} catch {}
 function syncTheme() {
   const dark = root.dataset.theme === 'dark';
   themeButton.setAttribute('aria-label', dark ? 'Switch to light appearance' : 'Switch to dark appearance');
-  themeColor.setAttribute('content', dark ? '#181819' : '#e9e9e8');
+  themeColor.setAttribute('content', dark ? '#241F23' : '#FAF6F0');
 }
 syncTheme();
+appearanceQuery?.addEventListener('change', event => {
+  if (appearanceOverride) return;
+  root.dataset.theme = event.matches ? 'dark' : 'light';
+  syncTheme();
+});
 themeButton.addEventListener('click', () => {
   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  appearanceOverride = root.dataset.theme;
   try { localStorage.setItem('letsaimit-appearance', root.dataset.theme); } catch {}
   syncTheme();
+});
+
+// Native disclosure navigation works without JavaScript; these add dismissal.
+const headerMenu = document.querySelector('.header-menu');
+const menuToggle = headerMenu.querySelector('summary');
+function syncMenu() {
+  menuToggle.setAttribute('aria-expanded', String(headerMenu.open));
+  menuToggle.setAttribute('aria-label', headerMenu.open ? 'Close navigation menu' : 'Open navigation menu');
+}
+function closeMenu(returnFocus = false) {
+  headerMenu.open = false;
+  syncMenu();
+  if (returnFocus) menuToggle.focus();
+}
+syncMenu();
+headerMenu.addEventListener('toggle', syncMenu);
+headerMenu.addEventListener('click', event => {
+  if (event.target.closest('a')) closeMenu();
+});
+document.addEventListener('click', event => {
+  if (headerMenu.open && !headerMenu.contains(event.target)) closeMenu();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && headerMenu.open) {
+    event.preventDefault();
+    closeMenu(true);
+  }
 });
 
 let toastTimer;
@@ -99,6 +143,21 @@ document.querySelectorAll('details').forEach(detail => {
   });
 });
 
+// A gallery result link also reveals a result inside a closed disclosure.
+document.querySelectorAll('.career-gallery-launch[href^="#"]').forEach(link => {
+  link.addEventListener('click', () => {
+    const target = document.getElementById(link.getAttribute('href').slice(1));
+    let parent = target?.parentElement;
+    while (parent) {
+      if (parent.tagName === 'DETAILS') {
+        parent.open = true;
+        parent.querySelector('summary')?.setAttribute('aria-expanded', 'true');
+      }
+      parent = parent.parentElement;
+    }
+  });
+});
+
 // Start the image strip on the central project, as in the supplied reference.
 // It stays a native, manually scrollable region; there is no auto-rotation.
 const workStrip = document.querySelector('.work-strip');
@@ -110,3 +169,5 @@ function centreInitialWork() {
 }
 requestAnimationFrame(centreInitialWork);
 window.addEventListener('load', centreInitialWork, { once: true });
+
+initializePhotoCollage();

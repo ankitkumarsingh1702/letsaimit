@@ -4,14 +4,10 @@ import SiteHeader from './components/SiteHeader.jsx';
 import Footer from './components/Footer.jsx';
 import Hero from './components/Hero.jsx';
 import WorkStrip from './components/WorkStrip.jsx';
-import CompanyHistory from './components/CompanyHistory.jsx';
-import About from './components/About.jsx';
 import Experience from './components/Experience.jsx';
 import RevenueLeaks from './components/RevenueLeaks.jsx';
 import Services from './components/Services.jsx';
 import Results from './components/Results.jsx';
-import Personio from './components/Personio.jsx';
-import Engagements from './components/Engagements.jsx';
 import Recommendations from './components/Recommendations.jsx';
 import Contact from './components/Contact.jsx';
 import PrivacyDialog from './components/PrivacyDialog.jsx';
@@ -34,10 +30,6 @@ export default function App() {
           {"\n"}
           <WorkStrip />
           {"\n"}
-          <CompanyHistory />
-          {"\n"}
-          <About />
-          {"\n"}
           <Experience />
           {"\n"}
           <RevenueLeaks />
@@ -45,10 +37,6 @@ export default function App() {
           <Services />
           {"\n"}
           <Results />
-          {"\n"}
-          <Personio />
-          {"\n"}
-          <Engagements />
           {"\n"}
           <Recommendations />
           {"\n"}

@@ -1,0 +1,33 @@
+{
+  "status": "verified",
+  "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#contact",
+  "desktopScreenshotVisuallyReviewed": true,
+  "clientWidth": 1348,
+  "scrollWidth": 1348,
+  "sectionWidth": 820,
+  "centerOffset": 0,
+  "typePx": {
+    "sectionTitle": 24,
+    "identity": 16,
+    "body": 14,
+    "email": 14,
+    "input": 14,
+    "textarea": 14
+  },
+  "enhancementLoaded": true,
+  "brandIconLoaded": true,
+  "copyEmailFeedback": "Email address copied.",
+  "clipboardReadback": "dhirajkmishra184@gmail.com",
+  "clickOpensComposer": true,
+  "enterClosesComposer": true,
+  "allFourFieldsRemain14px": true,
+  "fieldLimitsPreserved": [
+    100,
+    140,
+    200,
+    5000
+  ],
+  "mailDraftExplanationPreserved": true,
+  "messageSent": false,
+  "finalState": "Composer closed, public contact section marked for review."
+}

@@ -1,0 +1,7 @@
+{
+  "comparisonBaselineVersion": 17,
+  "allOtherBodyHtmlIdentical": true,
+  "originalContentDataIdentical": true,
+  "newStylesheet": "experience-gallery.css",
+  "behaviorChange": "Gallery work links reveal a collapsed destination before native fragment navigation."
+}

@@ -1,0 +1,26 @@
+{
+  "baselineCommit": "0bfdf5d76c4c3cbd595de97677e16af97befcb93",
+  "baselineVersion": 25,
+  "removedEngageSection": true,
+  "removedEngageNavigationLinks": 2,
+  "unaffectedBodyIdentical": true,
+  "comparison": "Parsed body equivalence after excluding only the removed engagement section and its two navigation links; whitespace and comments ignored.",
+  "services": {
+    "rows": 3,
+    "originalTitlesPreserved": 9,
+    "originalBulletsPreserved": 27
+  },
+  "results": {
+    "sections": 1,
+    "companyRows": 5,
+    "primaryMetrics": 8,
+    "allPrimaryMetricsOutsideDisclosures": true,
+    "originalNarratives": 6,
+    "originalPersonioQualifiers": 2,
+    "originalPersonioWorkBullets": 5,
+    "personioAnchorRetainedAs": "article",
+    "personioTitleRetainedAs": "h3"
+  },
+  "fragmentLinksValid": 20,
+  "duplicateIds": 0
+}

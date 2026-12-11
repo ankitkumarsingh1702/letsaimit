@@ -1,0 +1,3 @@
+# Grid logic
+
+The reference uses six notes in source order, alternating high and low positions. Keep `#leaks` heading centered above a grid: three columns on ordinary desktop, six only when each note retains a comfortable minimum width, and one column on phones. Use `minmax(0, 1fr)`, generous gaps, and `align-items: start`. Apply alternating top padding to note wrappers; remove offsets on phones. Keep any rotation small with sufficient outer padding to prevent overflow. Preserve all six independent issues, full copy, and existing 16/14 typography. Native `details` must remain in normal flow: opening one increases its grid row’s height and pushes subsequent rows naturally. Avoid absolute positioning, fixed card heights, dense packing, or viewport-height constraints.

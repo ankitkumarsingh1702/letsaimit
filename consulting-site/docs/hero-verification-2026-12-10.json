@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-10",
+  "viewportChecks": [
+    {
+      "width": 320,
+      "theme": "light",
+      "titleLines": 2,
+      "fontLoaded": true,
+      "overflow": false,
+      "orphanLastLine": false,
+      "titleSizePx": 32,
+      "bodySizePx": 16
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "titleLines": 2,
+      "fontLoaded": true,
+      "overflow": false,
+      "orphanLastLine": false,
+      "titleSizePx": 37.44,
+      "bodySizePx": 16
+    },
+    {
+      "width": 430,
+      "theme": "light",
+      "titleLines": 2,
+      "fontLoaded": true,
+      "overflow": false,
+      "orphanLastLine": false,
+      "titleSizePx": 41.28,
+      "bodySizePx": 16
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "titleLines": 2,
+      "fontLoaded": true,
+      "overflow": false,
+      "orphanLastLine": false,
+      "titleSizePx": 58,
+      "bodySizePx": 16
+    },
+    {
+      "width": 1280,
+      "theme": "light",
+      "titleLines": 2,
+      "fontLoaded": true,
+      "overflow": false,
+      "orphanLastLine": false,
+      "titleSizePx": 58,
+      "bodySizePx": 16
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "titleLines": 2,
+      "fontLoaded": true,
+      "overflow": false,
+      "orphanLastLine": false,
+      "titleSizePx": 37.44,
+      "bodySizePx": 16
+    },
+    {
+      "width": 1280,
+      "theme": "dark",
+      "titleLines": 2,
+      "fontLoaded": true,
+      "overflow": false,
+      "orphanLastLine": false,
+      "titleSizePx": 58,
+      "bodySizePx": 16
+    }
+  ],
+  "scopeOutsideTargetsMarkupIdentical": true,
+  "interactionScriptIdentical": true,
+  "screenshotComparison": "unavailable: browser capture timed out",
+  "reactBuild": "passed",
+  "reactHydrationAndInteractionTests": {
+    "passed": 4,
+    "failed": 0
+  }
+}

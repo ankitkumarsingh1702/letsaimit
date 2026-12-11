@@ -1,0 +1,304 @@
+{
+  "date": "2026-12-10",
+  "scope": "Hero action group only: #main > section.hero.reading > div.hero-actions",
+  "baselineCommit": "8a5af1eec129b27592486fa07638decacd0d83a9",
+  "reference": "User-supplied image(20261210-172753).png",
+  "method": "Rendered Chromium frames controlled through CUA and direct keyboard/pointer interactions. Frames reserve about 19px for the vertical scrollbar, so available space is narrower than requested viewport width.",
+  "font": "Plus Jakarta Sans",
+  "normalSizeChecks": [
+    {
+      "requestedWidth": 320,
+      "clientWidth": 301,
+      "theme": "light",
+      "fontSizePx": 14,
+      "fontWeight": 500,
+      "sameRow": true,
+      "labelLines": [
+        [
+          "Let’s talk"
+        ],
+        [
+          "Services"
+        ]
+      ],
+      "textFits": true,
+      "insideHero": true,
+      "documentHorizontalOverflow": false,
+      "buttonWidthPx": 126.62109375,
+      "buttonHeightPx": 48.4765625,
+      "arrowBayWidthPx": 20.13671875
+    },
+    {
+      "requestedWidth": 360,
+      "clientWidth": 341,
+      "theme": "light",
+      "fontSizePx": 14,
+      "fontWeight": 500,
+      "sameRow": true,
+      "labelLines": [
+        [
+          "Let’s talk"
+        ],
+        [
+          "Services"
+        ]
+      ],
+      "textFits": true,
+      "insideHero": true,
+      "documentHorizontalOverflow": false,
+      "buttonWidthPx": 146.62109375,
+      "buttonHeightPx": 48.4765625,
+      "arrowBayWidthPx": 27.98828125
+    },
+    {
+      "requestedWidth": 390,
+      "clientWidth": 371,
+      "theme": "light",
+      "fontSizePx": 14,
+      "fontWeight": 500,
+      "sameRow": true,
+      "labelLines": [
+        [
+          "Let’s talk"
+        ],
+        [
+          "Services"
+        ]
+      ],
+      "textFits": true,
+      "insideHero": true,
+      "documentHorizontalOverflow": false,
+      "buttonWidthPx": 157.63671875,
+      "buttonHeightPx": 48.4765625,
+      "arrowBayWidthPx": 27.98828125
+    },
+    {
+      "requestedWidth": 430,
+      "clientWidth": 411,
+      "theme": "light",
+      "fontSizePx": 14,
+      "fontWeight": 500,
+      "sameRow": true,
+      "labelLines": [
+        [
+          "Let’s talk"
+        ],
+        [
+          "Services"
+        ]
+      ],
+      "textFits": true,
+      "insideHero": true,
+      "documentHorizontalOverflow": false,
+      "buttonWidthPx": 177.63671875,
+      "buttonHeightPx": 48.4765625,
+      "arrowBayWidthPx": 27.98828125
+    },
+    {
+      "requestedWidth": 560,
+      "clientWidth": 541,
+      "theme": "light",
+      "fontSizePx": 14,
+      "fontWeight": 500,
+      "sameRow": true,
+      "labelLines": [
+        [
+          "Let’s talk"
+        ],
+        [
+          "Services"
+        ]
+      ],
+      "textFits": true,
+      "insideHero": true,
+      "documentHorizontalOverflow": false,
+      "buttonWidthPx": 187.98828125,
+      "buttonHeightPx": 48.4765625,
+      "arrowBayWidthPx": 27.98828125
+    },
+    {
+      "requestedWidth": 561,
+      "clientWidth": 542,
+      "theme": "light",
+      "fontSizePx": 14,
+      "fontWeight": 500,
+      "sameRow": true,
+      "labelLines": [
+        [
+          "Let’s talk"
+        ],
+        [
+          "Services"
+        ]
+      ],
+      "textFits": true,
+      "insideHero": true,
+      "documentHorizontalOverflow": false,
+      "buttonWidthPx": 194.00390625,
+      "buttonHeightPx": 54.453125,
+      "arrowBayWidthPx": 37.98828125
+    },
+    {
+      "requestedWidth": 768,
+      "clientWidth": 748,
+      "theme": "light",
+      "fontSizePx": 14,
+      "fontWeight": 500,
+      "sameRow": true,
+      "labelLines": [
+        [
+          "Let’s talk"
+        ],
+        [
+          "Services"
+        ]
+      ],
+      "textFits": true,
+      "insideHero": true,
+      "documentHorizontalOverflow": false,
+      "buttonWidthPx": 194.00390625,
+      "buttonHeightPx": 54.453125,
+      "arrowBayWidthPx": 37.98828125
+    },
+    {
+      "requestedWidth": 1440,
+      "clientWidth": 1421,
+      "theme": "light",
+      "fontSizePx": 14,
+      "fontWeight": 500,
+      "sameRow": true,
+      "labelLines": [
+        [
+          "Let’s talk"
+        ],
+        [
+          "Services"
+        ]
+      ],
+      "textFits": true,
+      "insideHero": true,
+      "documentHorizontalOverflow": false,
+      "buttonWidthPx": 194.00390625,
+      "buttonHeightPx": 54.453125,
+      "arrowBayWidthPx": 37.98828125
+    }
+  ],
+  "darkChecks": {
+    "widths": [
+      390,
+      1440
+    ],
+    "sameRow": true,
+    "singleLineLabels": true,
+    "textFits": true,
+    "documentHorizontalOverflow": false,
+    "primaryText": "rgb(23,43,66)",
+    "secondaryText": "rgb(243,243,241)"
+  },
+  "textEnlargement": {
+    "scale": 2,
+    "fontSizePx": 28,
+    "widths": [
+      320,
+      390
+    ],
+    "sameRow": true,
+    "bothLabelsFitAfterPaddingFix": true,
+    "decorativeArrowBayCollapses": true,
+    "labelsAt320": [
+      [
+        "Let’s",
+        "talk"
+      ],
+      [
+        "Services"
+      ]
+    ],
+    "labelsAt390": [
+      [
+        "Let’s talk"
+      ],
+      [
+        "Services"
+      ]
+    ],
+    "documentHorizontalOverflow": true,
+    "limitation": "The unchanged hero title has preexisting overflow at 200% root text size; the revised CTA pair itself remains contained and readable."
+  },
+  "interactions": {
+    "tabOrder": [
+      "Let’s talk",
+      "Services"
+    ],
+    "nativeKeyboardPrimaryToContact": true,
+    "pointerSecondaryToServices": true,
+    "bothDestinationsExist": true,
+    "focusOutlineVisibleInComputedStyle": true,
+    "newTabStopsBeyondTwoAnchors": 0,
+    "decorativeArrowsHiddenFromAccessibilityTree": true
+  },
+  "scopeVerification": {
+    "baseline": "8a5af1eec129b27592486fa07638decacd0d83a9",
+    "scope": [
+      ".hero-actions markup",
+      ".hero-actions CSS"
+    ],
+    "markupOutsideHeroActionsUnchanged": true,
+    "stylesOutsideHeroActionsUnchanged": true,
+    "existingJavascriptUnchanged": true,
+    "imagesChanged": 0,
+    "fontsChanged": 0
+  },
+  "reactExport": {
+    "build": "passed",
+    "bodyMarkupEquivalent": true,
+    "stylesheetAnd25AssetsByteIdentical": true,
+    "existingAutomatedTestsPassed": 6,
+    "failed": 0
+  },
+  "visualVerification": {
+    "localScreenshot": "CUA Page.captureScreenshot timed out; no local screenshot comparison claimed.",
+    "publishedScreenshot": {
+      "status": "passed",
+      "date": "2026-12-10",
+      "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site",
+      "viewports": [
+        {
+          "width": 1440,
+          "height": 1000,
+          "theme": "light"
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "theme": "light"
+        }
+      ],
+      "method": "Fresh screenshots of the public deployment inspected visually after publication.",
+      "findings": [
+        "Both CTAs appear in one centered row.",
+        "Both labels remain on a single line at normal text size.",
+        "Raised labels, separate arrow bays and shallow shadows match the selected reference treatment in the existing blue palette.",
+        "No CTA clipping, visible overlap or separate surrounding background panel."
+      ],
+      "pixelDiffPerformed": false
+    }
+  },
+  "teamReview": {
+    "leads": 2,
+    "designSpecialists": 15,
+    "qualitySpecialists": 15,
+    "total": 32,
+    "status": "complete",
+    "reports": [
+      "cta-pair-design-review.md",
+      "cta-pair-quality-review.md"
+    ]
+  },
+  "publishedRelease": {
+    "version": 11,
+    "sourceCommit": "74bf58f108b71c690a941b91f6018afb63f7ec77",
+    "deploymentId": "appgdep_6b1ae6d2e2b081918d3d5258f41556f2",
+    "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site"
+  }
+}

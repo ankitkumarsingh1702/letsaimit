@@ -1,0 +1,50 @@
+/* The existing #experience-title is the visual and type reference. */
+#main { --section-intro: .875rem; }
+#main > section.section > .section-heading > h2 {
+  font-family: inherit;
+  font-size: var(--heading);
+  font-weight: var(--weight-heading);
+  line-height: var(--leading-heading);
+  letter-spacing: -.02em;
+  color: var(--editorial-ink);
+  text-align: center;
+  text-wrap: balance;
+}
+#main > section.section > .section-heading .editorial-title-highlight {
+  position: relative;
+  display: inline-block;
+  margin-inline: 4px;
+  color: var(--selection-ink);
+  background: var(--selection-fill);
+  outline: 1px solid var(--selection-frame);
+  outline-offset: 3px;
+}
+#main > section.section > .section-heading .editorial-title-highlight::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--selection-handle), var(--selection-handle)) left top / 5px 5px no-repeat,
+    linear-gradient(var(--selection-handle), var(--selection-handle)) right top / 5px 5px no-repeat,
+    linear-gradient(var(--selection-handle), var(--selection-handle)) left bottom / 5px 5px no-repeat,
+    linear-gradient(var(--selection-handle), var(--selection-handle)) right bottom / 5px 5px no-repeat;
+}
+#main > section.section > .section-heading > p {
+  font-family: inherit;
+  font-size: var(--section-intro);
+  font-weight: var(--weight-body);
+  line-height: 1.55;
+  letter-spacing: 0;
+  color: var(--editorial-muted);
+  text-align: center;
+  text-wrap: balance;
+}
+@media (forced-colors: active) {
+  #main > section.section > .section-heading .editorial-title-highlight {
+    color: CanvasText;
+    background: Canvas;
+    outline-color: CanvasText;
+  }
+  #main > section.section > .section-heading .editorial-title-highlight::after { display: none; }
+}

@@ -1,0 +1,176 @@
+{
+  "scope": "Revenue #leaks only",
+  "baseline_site_version": 21,
+  "hash_checks": [
+    {
+      "path": "build.mjs",
+      "unchanged": false,
+      "baseline_sha256": "c06933659bf5ac847e95ecca742881af48151f7b7cb17d4a7b898bad0b073acb",
+      "current_sha256": "e654735515b662419fd2838a4eb83223c1fac22dffb7770b01b06478856fd253"
+    },
+    {
+      "path": "content.js",
+      "unchanged": true,
+      "baseline_sha256": "6f0752870c777f6502d8fa6b9fc068f80ca1c8c2ed9f5fdfb7b36e568c0c1fc6",
+      "current_sha256": "6f0752870c777f6502d8fa6b9fc068f80ca1c8c2ed9f5fdfb7b36e568c0c1fc6"
+    },
+    {
+      "path": "experience-gallery-data.js",
+      "unchanged": true,
+      "baseline_sha256": "8d2c4d54e6c6481b9a57fd7cd1888f14dfaf406fd8a149f13eb9ca38e0894466",
+      "current_sha256": "8d2c4d54e6c6481b9a57fd7cd1888f14dfaf406fd8a149f13eb9ca38e0894466"
+    },
+    {
+      "path": "experience-gallery-render.js",
+      "unchanged": true,
+      "baseline_sha256": "31592cd3a22373177d1979398590e7bdfcc165cb40a7b71b4017063f8f3bb022",
+      "current_sha256": "31592cd3a22373177d1979398590e7bdfcc165cb40a7b71b4017063f8f3bb022"
+    },
+    {
+      "path": "experience-gallery-art.js",
+      "unchanged": true,
+      "baseline_sha256": "98c7b75ad540d61d274e92057816479ab25259a99c18b97c9b3626f8b89f1499",
+      "current_sha256": "98c7b75ad540d61d274e92057816479ab25259a99c18b97c9b3626f8b89f1499"
+    },
+    {
+      "path": "dist/index.html",
+      "unchanged": false,
+      "baseline_sha256": "b1763f370a46f65d3213d5056b42a2081abad3bd850c1c349f3bbfdf83aaac01",
+      "current_sha256": "e69003d14bc135bf910e21a7292a971ee5ff2bc145552f81f507a66d53a9e754"
+    },
+    {
+      "path": "dist/style.css",
+      "unchanged": true,
+      "baseline_sha256": "7e7bee3981fcf48a4cb66cb816010138ca34149409d261b1af474f934cd2cc00",
+      "current_sha256": "7e7bee3981fcf48a4cb66cb816010138ca34149409d261b1af474f934cd2cc00"
+    },
+    {
+      "path": "dist/editorial.css",
+      "unchanged": true,
+      "baseline_sha256": "88c7801d37c9e47a69c32a56ba8b16f38e12e578e54176a77ba5ff10dfa3dafd",
+      "current_sha256": "88c7801d37c9e47a69c32a56ba8b16f38e12e578e54176a77ba5ff10dfa3dafd"
+    },
+    {
+      "path": "dist/experience-editorial.css",
+      "unchanged": true,
+      "baseline_sha256": "982d31b9c56a801d043051d55580f35d9c49de1f7e2f0e1e0be95da8f37ebaf5",
+      "current_sha256": "982d31b9c56a801d043051d55580f35d9c49de1f7e2f0e1e0be95da8f37ebaf5"
+    },
+    {
+      "path": "dist/experience-gallery.css",
+      "unchanged": true,
+      "baseline_sha256": "d935bbb3997d2dbb1c8b2a5436550b69beffba22da6310d9028d63442587faad",
+      "current_sha256": "d935bbb3997d2dbb1c8b2a5436550b69beffba22da6310d9028d63442587faad"
+    },
+    {
+      "path": "dist/app.js",
+      "unchanged": true,
+      "baseline_sha256": "4c1775511ed6e01e80bf1703cd28c9ddb274509a1ed8b8027fc55d3410a062b0",
+      "current_sha256": "4c1775511ed6e01e80bf1703cd28c9ddb274509a1ed8b8027fc55d3410a062b0"
+    },
+    {
+      "path": "dist/collage.js",
+      "unchanged": true,
+      "baseline_sha256": "6060fe685cfec125b8c8fe681ba31d1f673dcf1370bc099aac7c67113b56428b",
+      "current_sha256": "6060fe685cfec125b8c8fe681ba31d1f673dcf1370bc099aac7c67113b56428b"
+    },
+    {
+      "path": "career-art/personio.js",
+      "unchanged": true,
+      "baseline_sha256": "2064785eba6e7ec8afaa10e63c607e0cdf9f99a6607ed815893b7a1b83462254",
+      "current_sha256": "2064785eba6e7ec8afaa10e63c607e0cdf9f99a6607ed815893b7a1b83462254"
+    },
+    {
+      "path": "career-art/intuit.js",
+      "unchanged": true,
+      "baseline_sha256": "5536619a12a66d83cb1a15f3fcf80a42dfb868cb7ddc13e81ec494253bbe5b3a",
+      "current_sha256": "5536619a12a66d83cb1a15f3fcf80a42dfb868cb7ddc13e81ec494253bbe5b3a"
+    },
+    {
+      "path": "career-art/primitives.js",
+      "unchanged": true,
+      "baseline_sha256": "1cd2b707eb8f6ef1612257b46c4b74fef90680caf868f7e1ce3179f93a843b01",
+      "current_sha256": "1cd2b707eb8f6ef1612257b46c4b74fef90680caf868f7e1ce3179f93a843b01"
+    },
+    {
+      "path": "career-art/bristlecone.js",
+      "unchanged": true,
+      "baseline_sha256": "4c42bcee65616f3416601ae5a4ffd5854b54b6972cce934205d011f3ab9e0b7c",
+      "current_sha256": "4c42bcee65616f3416601ae5a4ffd5854b54b6972cce934205d011f3ab9e0b7c"
+    },
+    {
+      "path": "career-art/gotransverse.js",
+      "unchanged": true,
+      "baseline_sha256": "ca12a7ae154cdbbf4bdef48b02ecbeea71177c6076c3d1f1bdd8c37298fedad9",
+      "current_sha256": "ca12a7ae154cdbbf4bdef48b02ecbeea71177c6076c3d1f1bdd8c37298fedad9"
+    },
+    {
+      "path": "career-art/salesforce.js",
+      "unchanged": true,
+      "baseline_sha256": "095f3c5dd58d73546829f1c522538cc3474d1f7a45fa7b202c6513a132ac08e7",
+      "current_sha256": "095f3c5dd58d73546829f1c522538cc3474d1f7a45fa7b202c6513a132ac08e7"
+    },
+    {
+      "path": "career-art/wipro.js",
+      "unchanged": true,
+      "baseline_sha256": "40b88cf3069081e90aab95da44404c9ef25a531635b743b006e2f1b24d6f6f9c",
+      "current_sha256": "40b88cf3069081e90aab95da44404c9ef25a531635b743b006e2f1b24d6f6f9c"
+    },
+    {
+      "path": "career-art/webex.js",
+      "unchanged": true,
+      "baseline_sha256": "b3a7118a14b350c71c05d68f3e85b39307f33831cd476bdf40a2042123b00bb8",
+      "current_sha256": "b3a7118a14b350c71c05d68f3e85b39307f33831cd476bdf40a2042123b00bb8"
+    },
+    {
+      "path": "career-art/kt.js",
+      "unchanged": true,
+      "baseline_sha256": "ee471bee5636e6f671d9fe19c8235181c040053edd7a8ce1765b516ed4ee3d17",
+      "current_sha256": "ee471bee5636e6f671d9fe19c8235181c040053edd7a8ce1765b516ed4ee3d17"
+    },
+    {
+      "path": "career-art/pebl.js",
+      "unchanged": true,
+      "baseline_sha256": "d081c21502b2532e6fee75ccfe939966a106b4f62240ecca7d5d0112828ed7f0",
+      "current_sha256": "d081c21502b2532e6fee75ccfe939966a106b4f62240ecca7d5d0112828ed7f0"
+    },
+    {
+      "path": "career-art/frame.js",
+      "unchanged": true,
+      "baseline_sha256": "a5903ee897d2adaa308b11a7fd64b6526ac6d316eecaef6e58c53f3f7bd22a17",
+      "current_sha256": "a5903ee897d2adaa308b11a7fd64b6526ac6d316eecaef6e58c53f3f7bd22a17"
+    },
+    {
+      "path": "career-art/docusign.js",
+      "unchanged": true,
+      "baseline_sha256": "1f2d18590de6533170923bba52385d1df160efdf7fb2a33eaa61d323edc76043",
+      "current_sha256": "1f2d18590de6533170923bba52385d1df160efdf7fb2a33eaa61d323edc76043"
+    },
+    {
+      "path": "career-art/rackspace.js",
+      "unchanged": true,
+      "baseline_sha256": "e817f2aaba452ffae7c002bc234197e235559b7426ab7e00f4851bbcd6afd7e9",
+      "current_sha256": "e817f2aaba452ffae7c002bc234197e235559b7426ab7e00f4851bbcd6afd7e9"
+    }
+  ],
+  "unchanged_file_count": 23,
+  "expected_changed_files": [
+    "build.mjs",
+    "dist/index.html"
+  ],
+  "unexpected_changed_files": [],
+  "old_revenue_section_matches": 1,
+  "new_revenue_section_matches": 1,
+  "entire_document_byte_identical_after_removing_revenue_and_new_stylesheet_link": true,
+  "body_outside_revenue_byte_identical": true,
+  "work_experience_byte_identical": true,
+  "work_experience_sha256": "0279ff3cca1aa75680a3c8dca9cd420ea59ea71002a6ec146834f10e834060db",
+  "work_experience_entries_before": 11,
+  "work_experience_entries_after": 11,
+  "new_stylesheet_selector_count": 59,
+  "new_stylesheet_selectors_missing_revenue_scope": [],
+  "temporary_qa_file_present": false,
+  "work_experience_bytes": 82777,
+  "extraction_method": "HTMLParser balanced section depth; body comparison is exact bytes outside #leaks.",
+  "final_recheck": "passed"
+}

@@ -1,0 +1,3 @@
+**Observation.** Cards read as shallow paper: short, soft gray-brown shadows fall mostly downward, slightly right. Darkest contact sits directly beneath each card; blur fades quickly, with no distant cast shadow. Pale outlines separate saturated faces from the cream ground. Texture is subtle; softness dominates.
+
+**Proposal.** Keep `#FAF6F0` surfaces opaque. Use `border: 1px solid rgba(36,31,35,.14); box-shadow: 0 1px 2px rgba(36,31,35,.07), 1px 5px 9px -4px rgba(36,31,35,.16);`. Preserve crisp `#231E20` text and `#66254F` accents above the shadow. Avoid spread, inset highlights, white overlays, and shadow-colored fills. Lower layers should retain their original surface color and readable edges.

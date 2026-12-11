@@ -1,0 +1,334 @@
+/*
+ * Editorial color layer, adapted from the supplied design guideline §2.
+ * Dhiraj's identity, Plus Jakarta Sans scale, layout and behavior stay in style.css.
+ * Explicit appearance choices win; the app sets the initial OS preference.
+ */
+:root {
+  --editorial-paper: #faf6f0;
+  --editorial-paper-alt: #fcf8f3;
+  --editorial-card: #fffaf4;
+  --editorial-card-pure: #ffffff;
+  --editorial-card-soft: #f4ece4;
+  --editorial-ink: #231e20;
+  --editorial-muted: #574f53;
+  --editorial-accent: #66254f;
+  --editorial-accent-hover: #501a3d;
+  --editorial-accent-soft: #f4dce2;
+  --editorial-orchid-soft: #efe6f2;
+  --editorial-honey-soft: #fce7c3;
+  --editorial-honey: #f7c66a;
+  --editorial-amber-text: #86501d;
+  --editorial-rule: #938b8a;
+  --editorial-border: rgb(102 37 79 / .16);
+  --editorial-btn-bg: #231e20;
+  --editorial-btn-hover: #66254f;
+  --editorial-btn-ink: #fffaf8;
+
+  --editorial-grid: rgb(102 37 79 / .08);
+  --editorial-poster-plum: #66254f;
+  --editorial-poster-deep-coral: #c14b5b;
+  --editorial-poster-coral: #ed805c;
+  --editorial-poster-violet: #80629f;
+  --editorial-primary-bg: #66254f;
+  --editorial-primary-hover: #501a3d;
+  --editorial-primary-ink: #fffaf8;
+  --editorial-secondary-border: rgb(35 30 32 / .42);
+  --selection-fill: #f4dce2;
+  --selection-ink: #66254f;
+  --selection-frame: #99586c;
+  --selection-handle: #c14b5b;
+
+  --editorial-header-ink: #1d1d1f;
+  --editorial-header-muted: #574f53;
+  --editorial-footer-ink: #302b30;
+  --editorial-footer-link: #514a50;
+  --editorial-footer-muted: #70656d;
+  --editorial-footer-border: rgb(78 57 72 / .12);
+  --editorial-shadow: rgb(35 30 32 / .12);
+  --editorial-highlight: rgb(255 250 248 / .65);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --editorial-paper: #241f23;
+  --editorial-paper-alt: #221c24;
+  --editorial-card: #2e272d;
+  --editorial-card-pure: #2e272d;
+  --editorial-card-soft: #352c34;
+  --editorial-ink: #fff8f5;
+  --editorial-muted: #d6c9d1;
+  --editorial-accent: #f2b6c5;
+  --editorial-accent-hover: #f7dce5;
+  --editorial-accent-soft: #503548;
+  --editorial-orchid-soft: #35293d;
+  --editorial-honey-soft: #49382b;
+  --editorial-honey: #f7c66a;
+  --editorial-amber-text: #f7c66a;
+  --editorial-rule: #a69aa1;
+  --editorial-border: rgb(234 201 215 / .18);
+  --editorial-btn-bg: #fff8f5;
+  --editorial-btn-hover: #f2b6c5;
+  --editorial-btn-ink: #231e20;
+
+  --editorial-grid: rgb(234 201 215 / .09);
+  --editorial-poster-plum: #8f376b;
+  --editorial-poster-deep-coral: #f7a584;
+  --editorial-poster-coral: #f7a584;
+  --editorial-poster-violet: #baa0d3;
+  --editorial-primary-bg: #fff8f5;
+  --editorial-primary-hover: #f2b6c5;
+  --editorial-primary-ink: #231e20;
+  --editorial-secondary-border: rgb(234 201 215 / .35);
+  --selection-fill: #503548;
+  --selection-ink: #f7dce5;
+  --selection-frame: #c589a0;
+  --selection-handle: #f7a584;
+
+  --editorial-header-ink: #fff8f5;
+  --editorial-header-muted: #b7aab3;
+  --editorial-footer-ink: #f5eef2;
+  --editorial-footer-link: #e0d7dd;
+  --editorial-footer-muted: #b7aab3;
+  --editorial-footer-border: rgb(234 201 215 / .15);
+  --editorial-shadow: rgb(13 8 12 / .28);
+  --editorial-highlight: rgb(255 248 245 / .13);
+  color-scheme: dark;
+}
+
+/* Legacy names are aliases, not a second palette. No type tokens are changed. */
+:root,
+:root[data-theme] {
+  --surround: var(--editorial-paper);
+  --paper: var(--editorial-paper);
+  --ink: var(--editorial-ink);
+  --muted: var(--editorial-muted);
+  --section-line: color-mix(in srgb, var(--editorial-rule) 48%, var(--editorial-paper));
+  --line: var(--editorial-border);
+  --field: var(--editorial-card-soft);
+  --button: var(--editorial-btn-bg);
+  --on-button: var(--editorial-btn-ink);
+  --blue: var(--editorial-accent);
+}
+
+/* One paper surface continues through the header, stories and footer. */
+body { background: var(--editorial-paper); color: var(--editorial-ink); }
+.paper {
+  background: var(--editorial-paper);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--editorial-ink) 2%, transparent);
+}
+.paper::after {
+  opacity: .042;
+  filter: grayscale(1);
+  mix-blend-mode: multiply;
+  background-size: 180px 180px;
+}
+:root[data-theme="dark"] .paper::after { opacity: .035; mix-blend-mode: screen; }
+::selection { background: var(--selection-fill); color: var(--selection-ink); }
+
+/* The existing poster headline receives the guide's exact selection treatment. */
+#hero-title {
+  --hero-grid: var(--editorial-grid);
+  --hero-wash: color-mix(in srgb, var(--editorial-accent-soft) 34%, transparent);
+  color: var(--editorial-ink);
+}
+#hero-title::before { background-size: 28px 28px, 28px 28px, 100% 100%; }
+#hero-title::after { opacity: .035; filter: grayscale(1); }
+#hero-title .hero-title-label {
+  background: var(--editorial-honey-soft);
+  border-color: color-mix(in srgb, var(--editorial-amber-text) 48%, var(--editorial-paper));
+  color: var(--editorial-amber-text);
+}
+#hero-title .hero-title-highlight {
+  color: var(--selection-ink);
+  max-width: calc(100% - .2em);
+  margin-inline: .1em;
+  white-space: normal;
+  text-wrap: balance;
+}
+#hero-title .hero-title-highlight::before {
+  inset: .035em -.08em -.03em;
+  background: var(--selection-fill);
+  border: 1px solid var(--selection-frame);
+  border-radius: 0;
+  transform: none;
+}
+#hero-title .hero-title-highlight::after {
+  content: '';
+  position: absolute;
+  inset: .035em -.08em -.03em;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--selection-handle), var(--selection-handle)) left top / 5px 5px no-repeat,
+    linear-gradient(var(--selection-handle), var(--selection-handle)) right top / 5px 5px no-repeat,
+    linear-gradient(var(--selection-handle), var(--selection-handle)) left bottom / 5px 5px no-repeat,
+    linear-gradient(var(--selection-handle), var(--selection-handle)) right bottom / 5px 5px no-repeat;
+}
+#main > .hero > .hero-description { color: var(--editorial-muted); }
+
+/* Keep the reference's raised-label CTA geometry and use the editorial colors. */
+.button { box-shadow: 0 2px 5px var(--editorial-shadow); }
+.button:hover { background: var(--editorial-btn-hover); color: var(--editorial-btn-ink); }
+.hero-actions .hero-action {
+  --cta-track: var(--editorial-accent-soft);
+  border-color: var(--editorial-border);
+  background: var(--cta-track);
+  color: var(--editorial-accent);
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--editorial-ink) 6%, transparent);
+}
+:root .hero-actions .hero-action-label {
+  background: var(--editorial-card);
+  border-color: var(--editorial-secondary-border);
+  color: var(--editorial-ink);
+  box-shadow: inset 0 1px 0 var(--editorial-highlight), 0 2px 4px var(--editorial-shadow);
+}
+:root .hero-actions .hero-action--primary .hero-action-label {
+  background: var(--editorial-primary-bg);
+  border-color: var(--editorial-primary-bg);
+  color: var(--editorial-primary-ink);
+  box-shadow: inset 0 1px 0 rgb(255 250 248 / .22), 0 2px 4px var(--editorial-shadow);
+}
+.hero-actions .hero-action--secondary { --cta-track: var(--editorial-card-soft); }
+.hero-actions .hero-action:active .hero-action-label {
+  box-shadow: inset 0 1px 2px var(--editorial-shadow), 0 1px 2px var(--editorial-shadow);
+}
+
+/* The hanging ribbon remains Dhiraj's; no imported brand artwork or wording. */
+.site-header { background: transparent; }
+.header-wordmark, .menu-toggle { color: var(--editorial-header-ink); }
+:root .header-ribbon { color: var(--editorial-btn-ink); }
+.header-ribbon::before { background: var(--editorial-accent); }
+.header-menu-panel {
+  background: var(--editorial-paper-alt);
+  border-color: var(--editorial-border);
+  box-shadow: 0 12px 20px color-mix(in srgb, var(--editorial-ink) 5%, transparent);
+}
+.header-menu-links > a { color: var(--editorial-header-ink); }
+.header-linkedin, .header-theme { color: var(--editorial-header-muted); }
+
+/* Exact HTML workflow labels remain legible over the unchanged laptop asset. */
+.work-strip > .work-track > .work-panel {
+  --work-panel-tint: var(--editorial-accent-soft);
+  background: linear-gradient(165deg, var(--editorial-paper-alt), color-mix(in srgb, var(--work-panel-tint) 55%, var(--editorial-paper)) 42%, var(--work-panel-tint));
+  border-color: var(--editorial-border);
+  color: var(--editorial-ink);
+  box-shadow: inset 0 1px 0 var(--editorial-highlight);
+}
+.work-strip > .work-track > .work-panel--partners { --work-panel-tint: var(--editorial-honey-soft); }
+.work-strip > .work-track > .work-panel--migration { --work-panel-tint: var(--editorial-orchid-soft); }
+.work-strip > .work-track > .work-panel--quoting { --work-panel-tint: var(--editorial-accent-soft); }
+.work-strip > .work-track > .work-panel:hover {
+  border-color: color-mix(in srgb, var(--editorial-accent) 45%, var(--editorial-paper));
+  box-shadow: inset 0 1px 0 var(--editorial-highlight);
+}
+.work-strip > .work-track .work-panel-title,
+.work-strip > .work-track .work-screen { color: var(--editorial-ink); }
+.work-strip > .work-track .work-panel-metric { color: var(--editorial-accent); }
+.work-strip > .work-track .work-panel-context,
+.work-strip > .work-track .brand-chip { color: var(--editorial-muted); }
+.work-strip > .work-track .work-device-art {
+  filter: grayscale(1);
+  mix-blend-mode: multiply;
+}
+.work-strip > .work-track .workflow-step {
+  border-color: var(--editorial-border);
+  background: var(--editorial-card);
+  color: var(--editorial-ink);
+  box-shadow: 0 1px 1px color-mix(in srgb, var(--editorial-ink) 4%, transparent);
+}
+.work-strip > .work-track .workflow-step:not(:last-child)::after { border-color: var(--editorial-rule); }
+.work-strip > .work-track .workflow-step .icon { color: var(--editorial-accent); }
+.work-strip > .work-track .workflow-step--ready {
+  border-color: var(--selection-frame);
+  background: var(--selection-fill);
+  color: var(--selection-ink);
+}
+
+/* Photos and trademarks keep their source colors; only existing icon wells tint. */
+:root[data-theme="dark"] .brand-chip img { background: var(--editorial-card); }
+.collage-field::before {
+  background: radial-gradient(ellipse at 45% 48%, color-mix(in srgb, var(--editorial-honey) 13%, transparent), transparent 68%);
+}
+.collage-field::after { filter: grayscale(1); }
+.service-symbol {
+  color: var(--editorial-accent);
+  background: linear-gradient(145deg, var(--editorial-card), var(--editorial-accent-soft));
+  border-color: var(--editorial-border);
+  box-shadow: inset 0 1px 1px var(--editorial-highlight), 0 4px 7px color-mix(in srgb, var(--editorial-ink) 7%, transparent);
+}
+.symbol-1 { color: var(--editorial-amber-text); background: linear-gradient(145deg, var(--editorial-card), var(--editorial-honey-soft)); }
+.symbol-2 { color: var(--editorial-accent); background: linear-gradient(145deg, var(--editorial-card), var(--editorial-orchid-soft)); }
+
+/* Reading and legal areas inherit the same paper rather than adding a panel. */
+.site-footer { background: transparent; border-color: var(--editorial-footer-border); }
+.footer-brand { color: var(--editorial-footer-ink); }
+.footer-nav, .site-footer .nav-icon { color: var(--editorial-footer-link); }
+.site-footer > p, .legal-row { color: var(--editorial-footer-muted); }
+.legal-row { border-color: var(--editorial-footer-border); }
+.text-link, .email-address { text-decoration-color: var(--editorial-border); }
+.outcome header { flex-wrap: wrap; }
+input, textarea { background: var(--editorial-card-soft); border-color: var(--editorial-border); }
+input::placeholder, textarea::placeholder { color: var(--editorial-muted); opacity: 1; }
+dialog {
+  background: var(--editorial-card);
+  border-color: var(--editorial-border);
+  box-shadow: 0 20px 90px var(--editorial-shadow);
+}
+dialog::backdrop { background: rgb(35 30 32 / .48); }
+.toast { background: var(--editorial-btn-bg); color: var(--editorial-btn-ink); box-shadow: 0 6px 20px var(--editorial-shadow); }
+
+@media (hover: hover) and (pointer: fine) {
+  :root .hero-actions .hero-action--primary:hover .hero-action-label { background: var(--editorial-primary-hover); border-color: var(--editorial-primary-hover); }
+  .hero-actions .hero-action:hover { border-color: var(--editorial-accent); }
+  .header-ribbon:hover::before { background: var(--editorial-accent-hover); }
+  .header-menu-links > a:hover, .header-linkedin:hover, .header-theme:hover,
+  .footer-nav a:hover, .privacy-button:hover, .text-link:hover, .email-address:hover { color: var(--editorial-accent); }
+  .site-footer .nav-icon:hover { color: var(--editorial-accent); background: var(--editorial-accent-soft); }
+}
+
+a:focus-visible, button:focus-visible, summary:focus-visible,
+input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible,
+.header-ribbon:focus-visible,
+.hero-actions .hero-action:focus-visible,
+.work-strip > .work-track > .work-panel:focus-visible {
+  outline: 3px solid var(--editorial-accent);
+  outline-offset: 5px;
+}
+
+@media (max-width: 560px) {
+  #hero-title::before { background-size: 24px 24px, 24px 24px, 100% 100%; }
+}
+
+/* Preserve system colors and the readable print view after the palette layer. */
+@media (forced-colors: active) {
+  body, .paper, .header-menu-panel, dialog,
+  .work-strip > .work-track > .work-panel { background: Canvas; color: CanvasText; }
+  .paper::after, #hero-title::before, #hero-title::after,
+  #hero-title .hero-title-highlight::before, #hero-title .hero-title-highlight::after,
+  .hero-actions .hero-action-label::before { display: none; }
+  #hero-title, #hero-title .hero-title-label, #hero-title .hero-title-highlight,
+  #main > .hero > .hero-description,
+  .work-strip > .work-track .work-panel-title,
+  .work-strip > .work-track .work-panel-metric,
+  .work-strip > .work-track .work-panel-context,
+  .work-strip > .work-track .brand-chip { color: CanvasText; background: Canvas; }
+  :root .header-ribbon { color: LinkText; }
+  .header-ribbon::before { background: Canvas; }
+  .hero-actions .hero-action, :root .hero-actions .hero-action-label,
+  :root .hero-actions .hero-action--primary .hero-action-label,
+  .work-strip > .work-track .workflow-step,
+  .work-strip > .work-track .workflow-step--ready {
+    color: ButtonText;
+    background: ButtonFace;
+    border-color: ButtonText;
+    box-shadow: none;
+  }
+  a:focus-visible, button:focus-visible, summary:focus-visible,
+  input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible,
+  .header-ribbon:focus-visible, .hero-actions .hero-action:focus-visible,
+  .work-strip > .work-track > .work-panel:focus-visible { outline-color: Highlight; }
+}
+@media print {
+  body, .paper { background: #fff; color: #000; }
+  #hero-title, #hero-title .hero-title-highlight { color: #000; }
+  #hero-title .hero-title-highlight::after { display: none; }
+}

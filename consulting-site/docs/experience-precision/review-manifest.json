@@ -1,0 +1,467 @@
+{
+  "date": "2026-12-11",
+  "artworkSpecialists": 44,
+  "guidelineReviewers": 24,
+  "completedTasks": 68,
+  "execution": "Staged batches, maximum three concurrent specialists plus the root integrator. One coherent source implementation; review count is not a claim of independent benchmark quality.",
+  "artworkStages": [
+    "Composition",
+    "SVG implementation",
+    "Precision audit",
+    "Rendered-size review"
+  ],
+  "tasks": [
+    {
+      "taskLabel": "A01",
+      "company": "personio",
+      "purpose": "Composition and content relevance",
+      "status": "completed",
+      "artifact": "reviews/a01-personio-composition.md"
+    },
+    {
+      "taskLabel": "B01",
+      "company": "personio",
+      "purpose": "SVG geometry and implementation",
+      "status": "completed",
+      "artifact": "../../src/gallery/career-art/personio.js"
+    },
+    {
+      "taskLabel": "C01",
+      "company": "personio",
+      "purpose": "Precision and source audit",
+      "status": "completed",
+      "artifact": "reviews/c01-personio-precision.md"
+    },
+    {
+      "taskLabel": "D01",
+      "company": "personio",
+      "purpose": "Rendered desktop and phone inspection",
+      "status": "completed",
+      "artifact": "reviews/d01-personio-visual.md"
+    },
+    {
+      "taskLabel": "A02",
+      "company": "pebl",
+      "purpose": "Composition and content relevance",
+      "status": "completed",
+      "artifact": "reviews/a02-pebl-composition.md"
+    },
+    {
+      "taskLabel": "B02",
+      "company": "pebl",
+      "purpose": "SVG geometry and implementation",
+      "status": "completed",
+      "artifact": "../../src/gallery/career-art/pebl.js"
+    },
+    {
+      "taskLabel": "C02",
+      "company": "pebl",
+      "purpose": "Precision and source audit",
+      "status": "completed",
+      "artifact": "reviews/c02-pebl-precision.md"
+    },
+    {
+      "taskLabel": "D02",
+      "company": "pebl",
+      "purpose": "Rendered desktop and phone inspection",
+      "status": "completed",
+      "artifact": "reviews/d02-pebl-visual.md"
+    },
+    {
+      "taskLabel": "A03",
+      "company": "salesforce",
+      "purpose": "Composition and content relevance",
+      "status": "completed",
+      "artifact": "reviews/a03-salesforce-composition.md"
+    },
+    {
+      "taskLabel": "B03",
+      "company": "salesforce",
+      "purpose": "SVG geometry and implementation",
+      "status": "completed",
+      "artifact": "../../src/gallery/career-art/salesforce.js"
+    },
+    {
+      "taskLabel": "C03",
+      "company": "salesforce",
+      "purpose": "Precision and source audit",
+      "status": "completed",
+      "artifact": "reviews/c03-salesforce-precision.md"
+    },
+    {
+      "taskLabel": "D03",
+      "company": "salesforce",
+      "purpose": "Rendered desktop and phone inspection",
+      "status": "completed",
+      "artifact": "reviews/d03-salesforce-visual.md"
+    },
+    {
+      "taskLabel": "A04",
+      "company": "docusign",
+      "purpose": "Composition and content relevance",
+      "status": "completed",
+      "artifact": "reviews/a04-docusign-composition.md"
+    },
+    {
+      "taskLabel": "B04",
+      "company": "docusign",
+      "purpose": "SVG geometry and implementation",
+      "status": "completed",
+      "artifact": "../../src/gallery/career-art/docusign.js"
+    },
+    {
+      "taskLabel": "C04",
+      "company": "docusign",
+      "purpose": "Precision and source audit",
+      "status": "completed",
+      "artifact": "reviews/c04-docusign-precision.md"
+    },
+    {
+      "taskLabel": "D04",
+      "company": "docusign",
+      "purpose": "Rendered desktop and phone inspection",
+      "status": "completed",
+      "artifact": "reviews/d04-docusign-visual.md"
+    },
+    {
+      "taskLabel": "A05",
+      "company": "intuit",
+      "purpose": "Composition and content relevance",
+      "status": "completed",
+      "artifact": "reviews/a05-intuit-composition.md"
+    },
+    {
+      "taskLabel": "B05",
+      "company": "intuit",
+      "purpose": "SVG geometry and implementation",
+      "status": "completed",
+      "artifact": "../../src/gallery/career-art/intuit.js"
+    },
+    {
+      "taskLabel": "C05",
+      "company": "intuit",
+      "purpose": "Precision and source audit",
+      "status": "completed",
+      "artifact": "reviews/c05-intuit-precision.md"
+    },
+    {
+      "taskLabel": "D05",
+      "company": "intuit",
+      "purpose": "Rendered desktop and phone inspection",
+      "status": "completed",
+      "artifact": "reviews/d05-intuit-visual.md"
+    },
+    {
+      "taskLabel": "A06",
+      "company": "gotransverse",
+      "purpose": "Composition and content relevance",
+      "status": "completed",
+      "artifact": "reviews/a06-gotransverse-composition.md"
+    },
+    {
+      "taskLabel": "B06",
+      "company": "gotransverse",
+      "purpose": "SVG geometry and implementation",
+      "status": "completed",
+      "artifact": "../../src/gallery/career-art/gotransverse.js"
+    },
+    {
+      "taskLabel": "C06",
+      "company": "gotransverse",
+      "purpose": "Precision and source audit",
+      "status": "completed",
+      "artifact": "reviews/c06-gotransverse-precision.md"
+    },
+    {
+      "taskLabel": "D06",
+      "company": "gotransverse",
+      "purpose": "Rendered desktop and phone inspection",
+      "status": "completed",
+      "artifact": "reviews/d06-gotransverse-visual.md"
+    },
+    {
+      "taskLabel": "A07",
+      "company": "rackspace",
+      "purpose": "Composition and content relevance",
+      "status": "completed",
+      "artifact": "reviews/a07-rackspace-composition.md"
+    },
+    {
+      "taskLabel": "B07",
+      "company": "rackspace",
+      "purpose": "SVG geometry and implementation",
+      "status": "completed",
+      "artifact": "../../src/gallery/career-art/rackspace.js"
+    },
+    {
+      "taskLabel": "C07",
+      "company": "rackspace",
+      "purpose": "Precision and source audit",
+      "status": "completed",
+      "artifact": "reviews/c07-rackspace-precision.md"
+    },
+    {
+      "taskLabel": "D07",
+      "company": "rackspace",
+      "purpose": "Rendered desktop and phone inspection",
+      "status": "completed",
+      "artifact": "reviews/d07-rackspace-visual.md"
+    },
+    {
+      "taskLabel": "A08",
+      "company": "cisco",
+      "purpose": "Composition and content relevance",
+      "status": "completed",
+      "artifact": "reviews/a08-cisco-composition.md"
+    },
+    {
+      "taskLabel": "B08",
+      "company": "cisco",
+      "purpose": "SVG geometry and implementation",
+      "status": "completed",
+      "artifact": "../../src/gallery/career-art/webex.js"
+    },
+    {
+      "taskLabel": "C08",
+      "company": "cisco",
+      "purpose": "Precision and source audit",
+      "status": "completed",
+      "artifact": "reviews/c08-cisco-precision.md"
+    },
+    {
+      "taskLabel": "D08",
+      "company": "cisco",
+      "purpose": "Rendered desktop and phone inspection",
+      "status": "completed",
+      "artifact": "reviews/d08-cisco-visual.md"
+    },
+    {
+      "taskLabel": "A09",
+      "company": "kt",
+      "purpose": "Composition and content relevance",
+      "status": "completed",
+      "artifact": "reviews/a09-kt-composition.md"
+    },
+    {
+      "taskLabel": "B09",
+      "company": "kt",
+      "purpose": "SVG geometry and implementation",
+      "status": "completed",
+      "artifact": "../../src/gallery/career-art/kt.js"
+    },
+    {
+      "taskLabel": "C09",
+      "company": "kt",
+      "purpose": "Precision and source audit",
+      "status": "completed",
+      "artifact": "reviews/c09-kt-precision.md"
+    },
+    {
+      "taskLabel": "D09",
+      "company": "kt",
+      "purpose": "Rendered desktop and phone inspection",
+      "status": "completed",
+      "artifact": "reviews/d09-kt-visual.md"
+    },
+    {
+      "taskLabel": "A10",
+      "company": "bristlecone",
+      "purpose": "Composition and content relevance",
+      "status": "completed",
+      "artifact": "reviews/a10-bristlecone-composition.md"
+    },
+    {
+      "taskLabel": "B10",
+      "company": "bristlecone",
+      "purpose": "SVG geometry and implementation",
+      "status": "completed",
+      "artifact": "../../src/gallery/career-art/bristlecone.js"
+    },
+    {
+      "taskLabel": "C10",
+      "company": "bristlecone",
+      "purpose": "Precision and source audit",
+      "status": "completed",
+      "artifact": "reviews/c10-bristlecone-precision.md"
+    },
+    {
+      "taskLabel": "D10",
+      "company": "bristlecone",
+      "purpose": "Rendered desktop and phone inspection",
+      "status": "completed",
+      "artifact": "reviews/d10-bristlecone-visual.md"
+    },
+    {
+      "taskLabel": "A11",
+      "company": "wipro",
+      "purpose": "Composition and content relevance",
+      "status": "completed",
+      "artifact": "reviews/a11-wipro-composition.md"
+    },
+    {
+      "taskLabel": "B11",
+      "company": "wipro",
+      "purpose": "SVG geometry and implementation",
+      "status": "completed",
+      "artifact": "../../src/gallery/career-art/wipro.js"
+    },
+    {
+      "taskLabel": "C11",
+      "company": "wipro",
+      "purpose": "Precision and source audit",
+      "status": "completed",
+      "artifact": "reviews/c11-wipro-precision.md"
+    },
+    {
+      "taskLabel": "D11",
+      "company": "wipro",
+      "purpose": "Rendered desktop and phone inspection",
+      "status": "completed",
+      "artifact": "reviews/d11-wipro-visual.md"
+    },
+    {
+      "taskLabel": "G01",
+      "purpose": "career contract",
+      "status": "completed",
+      "artifact": "reviews/g01-career-contract.md"
+    },
+    {
+      "taskLabel": "G02",
+      "purpose": "type contract",
+      "status": "completed",
+      "artifact": "reviews/g02-type-contract.md"
+    },
+    {
+      "taskLabel": "G03",
+      "purpose": "art direction",
+      "status": "completed",
+      "artifact": "reviews/g03-art-direction.md"
+    },
+    {
+      "taskLabel": "G04",
+      "purpose": "career copy",
+      "status": "completed",
+      "artifact": "reviews/g04-career-copy.md"
+    },
+    {
+      "taskLabel": "G05",
+      "purpose": "palette compliance",
+      "status": "completed",
+      "artifact": "reviews/g05-palette-compliance.md"
+    },
+    {
+      "taskLabel": "G06",
+      "purpose": "scope preservation",
+      "status": "completed",
+      "artifact": "reviews/g06-scope-preservation.md"
+    },
+    {
+      "taskLabel": "G07",
+      "purpose": "type enforcement",
+      "status": "completed",
+      "artifact": "reviews/g07-type-enforcement.md"
+    },
+    {
+      "taskLabel": "G08",
+      "purpose": "phone grid",
+      "status": "completed",
+      "artifact": "reviews/g08-phone-grid.md"
+    },
+    {
+      "taskLabel": "G09",
+      "purpose": "desktop rhythm",
+      "status": "completed",
+      "artifact": "reviews/g09-desktop-rhythm.md"
+    },
+    {
+      "taskLabel": "G10",
+      "purpose": "company logos",
+      "status": "completed",
+      "artifact": "reviews/g10-company-logos.md"
+    },
+    {
+      "taskLabel": "G11",
+      "purpose": "early career",
+      "status": "completed",
+      "artifact": "reviews/g11-early-career.md"
+    },
+    {
+      "taskLabel": "G12",
+      "purpose": "metrics fidelity",
+      "status": "completed",
+      "artifact": "reviews/g12-metrics-fidelity.md"
+    },
+    {
+      "taskLabel": "G13",
+      "purpose": "disclosure semantics",
+      "status": "completed",
+      "artifact": "reviews/g13-disclosure-semantics.md"
+    },
+    {
+      "taskLabel": "G14",
+      "purpose": "focus targets",
+      "status": "completed",
+      "artifact": "reviews/g14-focus-targets.md"
+    },
+    {
+      "taskLabel": "G15",
+      "purpose": "motion behavior",
+      "status": "completed",
+      "artifact": "reviews/g15-motion-behavior.md"
+    },
+    {
+      "taskLabel": "G16",
+      "purpose": "texture material",
+      "status": "completed",
+      "artifact": "reviews/g16-texture-material.md"
+    },
+    {
+      "taskLabel": "G17",
+      "purpose": "dark contrast",
+      "status": "completed",
+      "artifact": "reviews/g17-dark-contrast.md"
+    },
+    {
+      "taskLabel": "G18",
+      "purpose": "cta destinations",
+      "status": "completed",
+      "artifact": "reviews/g18-cta-destinations.md"
+    },
+    {
+      "taskLabel": "G19",
+      "purpose": "react parity",
+      "status": "completed",
+      "artifact": "reviews/g19-react-parity.md"
+    },
+    {
+      "taskLabel": "G20",
+      "purpose": "shared headings",
+      "status": "completed",
+      "artifact": "reviews/g20-shared-headings.md"
+    },
+    {
+      "taskLabel": "G21",
+      "purpose": "copy wrapping",
+      "status": "completed",
+      "artifact": "reviews/g21-copy-wrapping.md"
+    },
+    {
+      "taskLabel": "G22",
+      "purpose": "svg performance",
+      "status": "completed",
+      "artifact": "reviews/g22-svg-performance.md"
+    },
+    {
+      "taskLabel": "G23",
+      "purpose": "live composition",
+      "status": "completed",
+      "artifact": "reviews/g23-live-composition.md"
+    },
+    {
+      "taskLabel": "G24",
+      "purpose": "final acceptance",
+      "status": "completed",
+      "artifact": "reviews/g24-final-acceptance.md"
+    }
+  ]
+}

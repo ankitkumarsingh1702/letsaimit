@@ -1,0 +1,33 @@
+{
+  "baselineCommit": "6f1ca1627d3056328d65ee7dd729567e977bc6cb",
+  "baselineVersion": 26,
+  "changedSection": "recommendations",
+  "engageStillAbsent": true,
+  "unaffectedBodyIdentical": true,
+  "comparison": "Parsed body equivalence after excluding only #recommendations; whitespace and comments ignored.",
+  "recommendations": {
+    "fullQuotesPreserved": 6,
+    "authorsPreserved": 6,
+    "workAttributionsPreserved": 6,
+    "headerPreserved": true,
+    "existingExternalLinkPreserved": true
+  },
+  "services": {
+    "rows": 3,
+    "originalTitlesPreserved": 9,
+    "originalBulletsPreserved": 27
+  },
+  "results": {
+    "sections": 1,
+    "companyRows": 5,
+    "primaryMetrics": 8,
+    "allPrimaryMetricsOutsideDisclosures": true,
+    "originalNarratives": 6,
+    "originalPersonioQualifiers": 2,
+    "originalPersonioWorkBullets": 5,
+    "personioAnchorRetainedAs": "article",
+    "personioTitleRetainedAs": "h3"
+  },
+  "fragmentLinksValid": 20,
+  "duplicateIds": 0
+}

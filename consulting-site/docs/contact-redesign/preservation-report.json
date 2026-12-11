@@ -1,0 +1,12 @@
+{
+  "bodyMarkupEquivalent": true,
+  "comparison": "Same element order, attributes, classes, IDs and text. Only formatting whitespace and framework comments are ignored.",
+  "exactAssetsAndStylesheets": 47,
+  "cssByteForByte": true,
+  "assetsByteForByte": true,
+  "additionalLayoutWrappers": 0,
+  "prerenderedWithoutJavaScript": true,
+  "videoElements": 0,
+  "sourceBaseCommit": "f2573a7b152b91d1b6de5414a778155d87d07879",
+  "releaseState": "candidate verified before source commit"
+}

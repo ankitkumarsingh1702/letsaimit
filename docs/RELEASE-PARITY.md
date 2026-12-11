@@ -1204,3 +1204,30 @@ This is not a new coaching UAT/production release or a new backend parity claim.
 [Sanitized release evidence](../deployment/release-evidence/2026-12-09-consulting.json)
 records the tested application commit and deployment; later documentation-only
 descendants retain these application bytes.
+
+## 11 December 2026 — Updated consulting portfolio ZIP
+
+Target remains `consulting` → `https://consulting.letsaimit.com`. The user
+provided the updated React source ZIP (SHA-256
+`663afc23a5a3176d988afafc4aa5e66032dd06c7665bdb3ee9030f35dffce0fe`),
+exported as Site version 28 / source `4bc4e62934ee4f169821f70a4fb288aceff19ec1`.
+Imported its revised hero/navigation, career gallery, editorial sections,
+recommendations reader and contact presentation. Kept the existing branch build
+configuration and domain mapping, and adapted canonical/Open Graph URLs to the
+consulting origin. An additive `deployment.css` scopes the current shared
+Plus Jakarta Sans typography tokens, permitted weights and viewport height
+limits to the informational privacy dialog. Original body markup and all 47
+provided asset/stylesheet hashes still pass preservation verification.
+
+Local verification: production build and all 11 interaction/hydration tests
+passed. The privacy test additionally verifies that reading/closing privacy
+retains an unsent contact draft without any navigation/submission. Chrome at
+1440×900 and 390×844 showed no page overflow or missing images. Privacy open/close,
+contact draft retention on invalid input and recommendation advancement worked;
+no captured console errors/warnings. The contact remains a visitor-reviewed
+`mailto:` draft, with composition tested using mocked navigation. No email sent.
+
+No backend, credential, OAuth, sender, billing or coaching release changes.
+The existing backend source plan is unchanged:
+`b6910b43f2c44804fb29eb24bded39f505710eab21e3e6fc39d5fcab8a582b1e`.
+Live deployment verification will be recorded after the consulting merge.

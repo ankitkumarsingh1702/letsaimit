@@ -1,0 +1,192 @@
+{
+  "exportDate": "2026-12-11",
+  "latestRevision": "experience-editorial-gallery",
+  "savedSiteVersion": 19,
+  "sourceCommit": "032b7116e1bfe0331097f7652d62d57a22d9129f",
+  "comparisonBaseline": {
+    "version": 17,
+    "commit": "4842eefe973822c67237528d5c7725cbfc80effa"
+  },
+  "savedSiteVersionId": "appgprj_6b19481175a081919ddf0e10f46ce43d~appgver_0cc51de93e7481918ee158d4e9b8f15f",
+  "deploymentId": "appgdep_6b1b896fcd648191a89fa832d622c6bb",
+  "deploymentStatus": "succeeded",
+  "publishedUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site",
+  "verifiedSectionUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#experience",
+  "build": "passed",
+  "preservationVerification": "passed",
+  "automatedTests": {
+    "passed": 8,
+    "failed": 0,
+    "hydrationRecoverableErrors": 0,
+    "hydrationWarnings": 0,
+    "galleryDisclosureAndHiddenDestinationReveal": "passed",
+    "OSFirstAppearanceAndSavedOverride": "passed"
+  },
+  "changeScope": [
+    "Replace #experience > ol with the supplied gallery architecture",
+    "Separate all six previously grouped career organizations",
+    "Add eleven original relevant SVG illustrations",
+    "Preserve all twelve company marks",
+    "Add gallery result navigation that reveals collapsed target details"
+  ],
+  "careerRecords": 11,
+  "organizationMarks": 12,
+  "separateCompanies": [
+    "LetsAimIt for Personio",
+    "Pebl",
+    "Salesforce",
+    "DocuSign",
+    "Intuit",
+    "Cisco Webex",
+    "GoTransverse",
+    "Rackspace",
+    "Wipro",
+    "Bristlecone",
+    "Korea Telecom"
+  ],
+  "careerDataIntegrity": {
+    "firstFiveDatesAndTitlesUnchanged": true,
+    "olderPeriodsQualified": true,
+    "exactIndividualOlderTenureInferred": false,
+    "olderScopeMarkedShared": true,
+    "officialCompanyDestinations": 6,
+    "internalWorkDestinations": 5
+  },
+  "galleryDesign": {
+    "mediaAspectRatio": "5:4",
+    "exactUserNotchPath": true,
+    "disc": "clamp(44px, 17cqi, 61px)",
+    "grid": "3 / 2 / 1 columns at 54rem and 36rem container thresholds",
+    "cardBodies": "transparent; no border or shadow",
+    "palette": "User-supplied ten accent/tint/gradient families; eleventh entry repeats location",
+    "lightRoseLabelContrast": "Supplied ink used on rose tint for 14px label; original accent remains on disc",
+    "logoBlending": "Multiply at the logo wrapper for LetsAimIt and Rackspace; source image bytes unchanged"
+  },
+  "careerTypeSizes": {
+    "companyDesktopPx": 20,
+    "companySmallContainerPx": 18,
+    "bodyPx": 16,
+    "dateAndActionPx": 14,
+    "font": "Plus Jakarta Sans"
+  },
+  "mainSectionTitles": {
+    "count": 8,
+    "desktopPx": 24,
+    "phonePx": 22,
+    "weight": 500,
+    "alignment": "center",
+    "allComputedRolesMatch": true
+  },
+  "browserViewportChecks": [
+    320,
+    390,
+    560,
+    680,
+    768,
+    960,
+    1024,
+    1440
+  ],
+  "browserDarkViewportChecks": [
+    390,
+    1440
+  ],
+  "enlargedTextChecks": {
+    "percent": 200,
+    "viewportWidths": [
+      390,
+      1440
+    ],
+    "allCareerTextContained": true,
+    "documentOverflow": false
+  },
+  "recordedBrowserCases": 13,
+  "allCasesNoDocumentOverflow": true,
+  "allLogosLoadedAndVisible": true,
+  "allMediaHitAreasAndDiscsAligned": true,
+  "allActionTargetsAtLeast44px": true,
+  "disclosureChecks": {
+    "keyboardToggle": true,
+    "twoOpenIndependently": true,
+    "neighborDoesNotStretch": true,
+    "detailUsesFullEntryWidth": true,
+    "hiddenIntuitResultRevealed": true
+  },
+  "builtAtRemoved": true,
+  "aboutRemainsRemoved": true,
+  "allOtherBodyHtmlIdentical": true,
+  "originalContentDataIdentical": true,
+  "matchingAssetsAndStylesheets": 40,
+  "missingFragmentTargets": [],
+  "postPublicationReview": {
+    "savedSiteVersion": 19,
+    "status": "passed",
+    "captures": [
+      {
+        "file": "previews/gallery-final-desktop.png",
+        "width": 1440,
+        "height": 3800,
+        "sha256": "a02920c42e26fdf2de70428f2233b1292432088307c1f79b9244edd6e5812866"
+      },
+      {
+        "file": "previews/gallery-final-phone.png",
+        "width": 390,
+        "height": 11341,
+        "sha256": "94f023a4959840ecf5c173542488eaf5c2b75836be0014a267ab9fb68df70447"
+      },
+      {
+        "file": "previews/gallery-final-desktop-inspection.png",
+        "width": 960,
+        "height": 2100,
+        "sha256": "6eb82e14713ac9dbf5d557b4249adfb9d0a85f83458367cf2d0b4b88ef093582"
+      },
+      {
+        "file": "previews/gallery-final-phone-inspection-1.png",
+        "width": 390,
+        "height": 1850,
+        "sha256": "138c21b987b46de2688eb49446262d37b8d434c2242a23ea08bae77ee577839f"
+      },
+      {
+        "file": "previews/gallery-final-phone-inspection-2.png",
+        "width": 390,
+        "height": 1850,
+        "sha256": "78228c18c35eaa9dca177c8c2a4d7b94a17e11c07cfb0fcda21665fd407a62f3"
+      },
+      {
+        "file": "previews/gallery-final-phone-inspection-3.png",
+        "width": 390,
+        "height": 2050,
+        "sha256": "b46bb064f68d9be5dd602702e14aa7352888722c1d76aaec1e9bbd3a21b9b04e"
+      }
+    ],
+    "findings": "All eleven entries and twelve company marks are visible. Desktop and phone composition follows the notched gallery geometry. Final version19 captures show the LetsAimIt and Rackspace white backing blended into the colored media. No visible clipping or overlap was found.",
+    "independentReview": "Design reviewer inspected version18 desktop and phone captures; root inspected final version19 desktop and phone captures after the blend correction.",
+    "darkAppearance": "Public theme control verified; paper rgb(36,31,35), ink rgb(255,248,245), media brightness(.88) saturate(.9), no overflow. No dark screenshot captured.",
+    "limits": [
+      "Chromium measurements and public screenshots; physical-device and Safari testing not performed.",
+      "No automated pixel-difference comparison.",
+      "Internal preview screenshot capture timed out; public screenshots were captured through Firecrawl.",
+      "Version18 responsive geometry checks remain valid for version19, whose only change is logo-wrapper blend mode.",
+      "Desktop screenshot viewport1440x3800; phone full-page capture with390x4320viewport,11341px image height."
+    ]
+  },
+  "reviewTeam": {
+    "currentRevisionSubagents": 3,
+    "areas": [
+      "Gallery design, contrast and final pixels",
+      "Career period and content integrity",
+      "Original editorial SVG artwork"
+    ]
+  },
+  "evidenceFiles": [
+    "experience-gallery-browser-checks.json",
+    "experience-gallery-live-verification.json",
+    "experience-gallery-scope-check.json",
+    "experience-gallery-design-review.md",
+    "experience-gallery-final-visual-review.md",
+    "experience-gallery-contrast.json",
+    "brand-assets/provenance.json",
+    "preservation-report.json"
+  ],
+  "previousRevisionEvidence": "Previous README and verification are retained in docs/history/version-17. Other earlier reports/screenshots are historical."
+}

@@ -1,0 +1,48 @@
+{
+  "verifiedAtDate": "2026-12-11",
+  "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#services",
+  "method": "Reloaded the existing public browser tab after successful deployment; inspected actual desktop pixels and computed styles, then exercised a live native disclosure.",
+  "heading": "Pricing, quotes & billing",
+  "headerChildCount": 1,
+  "headingPx": 24,
+  "headingWeight": 500,
+  "fontFamily": "Plus Jakarta Sans",
+  "categoryAndServiceTitlePx": 16,
+  "allSupportingCopyPx": 14,
+  "clientWidth": 1348,
+  "documentWidth": 1348,
+  "columns": [
+    272,
+    272,
+    272
+  ],
+  "artHeightsPx": [
+    288,
+    288,
+    288
+  ],
+  "categoryTitleTopPx": [
+    492.296875,
+    492.296875,
+    492.296875
+  ],
+  "capabilityBulletCount": 27,
+  "strategyDisclosureOpens": true,
+  "strategyAriaExpanded": "true",
+  "strategyDisclosureRestoredClosed": true,
+  "desktopVisualInspection": {
+    "status": "passed",
+    "findings": [
+      "Three distinct paper illustrations with aligned category titles.",
+      "Warm continuous page surface and restrained honey, orchid and rose ambient color.",
+      "One compact centered heading with the inherited selection highlight.",
+      "Diagram text and disclosure labels read at the expected small scale.",
+      "Fine connectors, shallow sheet depth and clear space before Results."
+    ]
+  },
+  "phoneVisualInspection": {
+    "status": "not_completed",
+    "reason": "Earlier isolated preview screenshot calls timed out. After publication, the final local-phone-preview control action was blocked by browser URL/security policy. No workaround was attempted. Earlier phone DOM layout, bounds and disclosure checks remain valid."
+  },
+  "evidenceBoundary": "Public desktop pixels were inspected successfully. The earlier pre-publication screenshot failure remains historically accurate in browser-final-checks.json and review reports. No phone pixel-level pass or physical-device test is claimed."
+}

@@ -1,0 +1,3 @@
+# G09 — Desktop and tablet rhythm
+
+PASS on inspected implementation, with measurement gaps. `browser-checks.json` records three columns at 1440px, two at 768/960/1024px, and one through 680px; every case confirms 5:4 media. Native CSS specifies an 880px rail, equal grid tracks, responsive gaps, and consistent 20px media-to-date / 8px date-to-title spacing. The row gap resolves to 36px at the normal 880px rail. `align-items: start` prevents expanded cards stretching neighboring cards; following rows naturally move down. The supplied CSS does not itself establish rail centering, and browser checks omit measured rail offsets and shared date/title baselines. Recorded expansion testing is single-column only. These remain evidence gaps rather than demonstrated layout defects.
