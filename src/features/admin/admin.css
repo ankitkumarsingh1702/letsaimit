@@ -139,14 +139,16 @@ body[data-page="admin"] #main { min-height: 100dvh; padding: 0; }
 .adm-danger-text { color: #68746d; }
 .adm-team-note { display: flex; align-items: center; gap: 7px; padding: 11px 16px; border-top: 1px solid var(--adm-border); color: #68746d; font-size: 10px; }
 .adm-team-note .adm-icon { width: 13px; height: 13px; }
-.adm-dialog { width: min(430px, calc(100% - 32px)); max-height: calc(100dvh - 40px); padding: 0; border: 1px solid #dce4da; border-radius: 7px; background: #fff; color: var(--green); box-shadow: 0 12px 40px #143e351b; overflow: auto; }
+.adm-dialog { width: min(430px, calc(100% - 32px)); max-height: calc(100dvh - 40px); padding: 0; border: 1px solid #dce4da; border-radius: 7px; background: #fff; color: var(--green); box-shadow: 0 12px 40px #143e351b; overflow: auto; font-family: var(--font-body); font-size: var(--type-caption); line-height: var(--line-caption); font-weight: 400; }
 .adm-dialog::backdrop { background: #142f2550; }
 .adm-dialog-inner { padding: 20px; }
 .adm-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-.adm-dialog h2 { font: 600 15px/1.4 var(--font-body); letter-spacing: -.015em; }
-.adm-dialog-copy { margin-bottom: 10px; color: #697d63; font-size: 12px; overflow-wrap: anywhere; }
-.adm-dialog-note { margin-top: 10px; color: #68746d; font-size: 10px; line-height: 1.5; }
+.adm-dialog h2 { font-family: var(--font-body); font-size: var(--type-h3); line-height: var(--line-h3); font-weight: 600; letter-spacing: -0.02em; }
+.adm-dialog-copy { margin-bottom: 10px; color: #697d63; font-size: var(--type-caption); line-height: var(--line-caption); font-weight: 400; overflow-wrap: anywhere; }
+.adm-dialog-note { margin-top: 10px; color: #68746d; font-size: var(--type-legal); line-height: var(--line-legal); font-weight: 400; }
 .adm-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+.adm-dialog .adm-error { font-size: var(--type-legal); line-height: var(--line-legal); font-weight: 400; }
+.adm-dialog .adm-button { font-family: var(--font-body); font-size: var(--type-label); line-height: var(--line-label); font-weight: 600; }
 .adm-error { margin-top: 7px; color: #9c593a; font-size: 11px; }
 .adm-notice { padding: 10px 13px; margin-bottom: 14px; border: 1px solid #e0e8da; border-radius: 5px; background: #f7faf2; color: #68746d; font-size: 11px; }
 .adm-notice-error { border-color: #e9d7ca; background: #fffaf5; color: #68746d; }

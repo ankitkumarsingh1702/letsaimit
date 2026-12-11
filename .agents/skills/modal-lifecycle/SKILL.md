@@ -34,6 +34,7 @@ Apply this standard to **every** form, submission, confirmation, or action modal
 - Use native `<dialog>` opened via `showModal()`, with `aria-labelledby`, `Escape` (`onCancel`), backdrop outside-click close (checking pointer bounds on `dialog` itself), and focus restoration to the opener element when closed.
 - Prevent horizontal clipping on tablets and small viewports (`width: min(<max>, 100% - 32px)` and `max-height: calc(100dvh - 32px)` with `overflow: auto`).
 - Custom-styled `<select>` wrappers inside modals (`.fm-select-wrap select`) must include `-webkit-appearance: none; appearance: none; background-image: none;` and `::picker-icon { display: none; }` so browsers never render duplicate dropdown triangles.
+- **Strict Typography Schema:** Every modal, dialog, and drawer must use `var(--font-body)` (`Plus Jakarta Sans`) exclusively, map every text size/line-height strictly to the shared `--type-*` / `--line-*` tokens from `src/styles/site.css` (split-modal display titles `--type-h2`, modal/drawer headings `--type-h3`, field/button/section labels `--type-label`, primary CTAs `--type-action`, body & form inputs `--type-body`, descriptions/facts/errors `--type-caption`, secondary notes/legal `--type-legal`), use weights `400`, `600`, or `700` only (never `500`, `650`, or `750`), and never render text below `12px` (`--type-legal`).
 
 ## 6. Required Verification Checklist
 
