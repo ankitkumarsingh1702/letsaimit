@@ -1,0 +1,75 @@
+{
+  "companyCount": 11,
+  "positionCount": 12,
+  "allSourceFieldsMatch": true,
+  "obsoleteGroupingRemoved": true,
+  "materialOutcomesPreserved": true,
+  "records": [
+    {
+      "company": "Personio",
+      "period": "Jul 2026–Present",
+      "allSuppliedFieldsMatch": true,
+      "positions": 1
+    },
+    {
+      "company": "Pebl",
+      "period": "Nov 2024–Apr 2026",
+      "allSuppliedFieldsMatch": true,
+      "positions": 1
+    },
+    {
+      "company": "Salesforce",
+      "period": "Feb 2021–Nov 2024",
+      "allSuppliedFieldsMatch": true,
+      "positions": 1
+    },
+    {
+      "company": "DocuSign",
+      "period": "Dec 2019–Feb 2021",
+      "allSuppliedFieldsMatch": true,
+      "positions": 1
+    },
+    {
+      "company": "Intuit",
+      "period": "May 2017–Nov 2019",
+      "allSuppliedFieldsMatch": true,
+      "positions": 2
+    },
+    {
+      "company": "goTransverse",
+      "period": "Oct 2016–May 2017",
+      "allSuppliedFieldsMatch": true,
+      "positions": 1
+    },
+    {
+      "company": "Rackspace",
+      "period": "Dec 2014–Oct 2016",
+      "allSuppliedFieldsMatch": true,
+      "positions": 1
+    },
+    {
+      "company": "Cisco",
+      "period": "Jun 2013–Dec 2014",
+      "allSuppliedFieldsMatch": true,
+      "positions": 1
+    },
+    {
+      "company": "KT",
+      "period": "May 2012–May 2013",
+      "allSuppliedFieldsMatch": true,
+      "positions": 1
+    },
+    {
+      "company": "Bristlecone India",
+      "period": "Jun 2011–Feb 2012",
+      "allSuppliedFieldsMatch": true,
+      "positions": 1
+    },
+    {
+      "company": "Wipro Technologies",
+      "period": "Dec 2007–Jun 2011",
+      "allSuppliedFieldsMatch": true,
+      "positions": 1
+    }
+  ]
+}

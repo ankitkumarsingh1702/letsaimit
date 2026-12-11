@@ -1,23 +1,314 @@
 {
-  "exportDate": "2026-12-09",
-  "baselineSavedSiteVersion": 6,
-  "baselineCommit": "3f945806ecf668e4185477c277fac330a32d2d63",
-  "build": "passed",
-  "preservationVerification": "passed",
-  "automatedTests": {
-    "passed": 4,
-    "failed": 0,
-    "hydrationRecoverableErrors": 0,
-    "hydrationWarnings": 0
+  "release": {
+    "projectId": "appgprj_6b19481175a081919ddf0e10f46ce43d",
+    "publishedUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site",
+    "sourceCommit": "4bc4e62934ee4f169821f70a4fb288aceff19ec1",
+    "savedSiteVersion": 28,
+    "savedSiteVersionId": "appgprj_6b19481175a081919ddf0e10f46ce43d~appgver_ea844f2e6b588191bb13172bd9051d9e",
+    "deploymentId": "appgdep_6b1c275987dc819180cf516033654a81",
+    "releaseState": "published",
+    "publishedAt": "2026-12-11T16:40:12.054284+00:00",
+    "revisionBaselineVersion": 27,
+    "revisionBaselineCommit": "f2573a7b152b91d1b6de5414a778155d87d07879",
+    "verifiedSectionUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#contact",
+    "verifiedSectionUrls": [
+      "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#contact"
+    ]
   },
-  "runtime": {
-    "node": "24.22.3",
-    "react": "19.3.1",
-    "vite": "8.4.2",
-    "jsdom": "31.0.1"
+  "scope": {
+    "baselineCommit": "f2573a7b152b91d1b6de5414a778155d87d07879",
+    "baselineVersion": 27,
+    "changedSection": "contact",
+    "unaffectedBodyIdentical": true,
+    "comparison": "Parsed body equivalence excluding only #contact; formatting whitespace and comments ignored.",
+    "contact": {
+      "sharedHeadingAndIntroPreserved": true,
+      "literalEmailPreserved": true,
+      "copyEmailDestinationPreserved": true,
+      "formMarkupByteForByte": true,
+      "formFields": 4,
+      "fieldLimits": [
+        100,
+        140,
+        200,
+        5000
+      ],
+      "draftAndCopyFallbackPreserved": true,
+      "noScriptEmailFallbackPreserved": true,
+      "decorativeArtNotInteractive": true
+    },
+    "nativeBehaviorUnchanged": true,
+    "engageStillAbsent": true,
+    "fragmentLinksValid": 23,
+    "duplicateIds": 0
   },
-  "comparisonScope": "Original body markup and byte-identical CSS/assets; interaction and hydration tests in jsdom.",
-  "screenshotPixelComparisonPerformed": false,
-  "liveSiteModified": false,
-  "developmentServer": "passed: HTTP 200, React prerender, original stylesheet"
+  "checks": {
+    "nativeBuild": "passed",
+    "reactProductionBuild": "passed",
+    "testsPassed": 11,
+    "testsFailed": 0,
+    "nativeReactBodyParity": "passed",
+    "exactAssetsAndStylesheets": 47,
+    "originalNativeProductionFilesUnchanged": 49,
+    "nativeBehaviorUnchanged": true
+  },
+  "public": {
+    "status": "verified",
+    "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#contact",
+    "desktopScreenshotVisuallyReviewed": true,
+    "clientWidth": 1348,
+    "scrollWidth": 1348,
+    "sectionWidth": 820,
+    "centerOffset": 0,
+    "typePx": {
+      "sectionTitle": 24,
+      "identity": 16,
+      "body": 14,
+      "email": 14,
+      "input": 14,
+      "textarea": 14
+    },
+    "enhancementLoaded": true,
+    "brandIconLoaded": true,
+    "copyEmailFeedback": "Email address copied.",
+    "clipboardReadback": "dhirajkmishra184@gmail.com",
+    "clickOpensComposer": true,
+    "enterClosesComposer": true,
+    "allFourFieldsRemain14px": true,
+    "fieldLimitsPreserved": [
+      100,
+      140,
+      200,
+      5000
+    ],
+    "mailDraftExplanationPreserved": true,
+    "messageSent": false,
+    "finalState": "Composer closed, public contact section marked for review."
+  },
+  "browser": {
+    "date": "2026-12-11",
+    "section": "#contact",
+    "method": "Live Chromium: production HTML/styles/behavior inside an authored responsive iframe, DOM geometry, computed styles, accessibility tree and native controls. No phone hardware emulation or pixel-difference testing.",
+    "measurements": [
+      {
+        "case": "390 light expanded",
+        "requestedWidth": 390,
+        "clientWidth": 371,
+        "scrollWidth": 371,
+        "sectionWidth": 323.28125,
+        "centerOffset": 0.125,
+        "h2": 22,
+        "name": 16,
+        "body": 14,
+        "email": 14,
+        "input": 14,
+        "open": true,
+        "gridColumns": 1,
+        "overflowElements": 0
+      },
+      {
+        "case": "320 light 200% text expanded",
+        "requestedWidth": 320,
+        "clientWidth": 301,
+        "scrollWidth": 301,
+        "sectionWidth": 253.28125,
+        "centerOffset": 0.125,
+        "h2": 44,
+        "name": 32,
+        "body": 28,
+        "email": 28,
+        "input": 28,
+        "rootFont": 32,
+        "open": true,
+        "gridColumns": 1,
+        "overflowElements": 0
+      },
+      {
+        "case": "390 light revised collapsed",
+        "requestedWidth": 390,
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "sectionWidth": 342.03125,
+        "centerOffset": 0,
+        "h2": 22,
+        "name": 16,
+        "body": 14,
+        "email": 14,
+        "input": 14,
+        "open": false,
+        "gridColumns": 1,
+        "overflowElements": 0
+      },
+      {
+        "case": "768 light revised 200% text collapsed",
+        "requestedWidth": 768,
+        "clientWidth": 767,
+        "scrollWidth": 767,
+        "sectionWidth": 655.48828125,
+        "centerOffset": 0.240234375,
+        "h2": 48,
+        "name": 32,
+        "body": 28,
+        "email": 28,
+        "input": 28,
+        "rootFont": 32,
+        "open": false,
+        "gridColumns": 1,
+        "overflowElements": 0
+      },
+      {
+        "case": "768 light collapsed",
+        "requestedWidth": 768,
+        "clientWidth": 767,
+        "scrollWidth": 767,
+        "sectionWidth": 655.48828125,
+        "centerOffset": 0.240234375,
+        "h2": 24,
+        "name": 16,
+        "body": 14,
+        "email": 14,
+        "input": 14,
+        "open": false,
+        "gridColumns": 2,
+        "overflowElements": 0
+      },
+      {
+        "case": "320 dark revised collapsed",
+        "requestedWidth": 320,
+        "clientWidth": 320,
+        "scrollWidth": 320,
+        "sectionWidth": 272.03125,
+        "centerOffset": 0,
+        "h2": 22,
+        "name": 16,
+        "body": 14,
+        "email": 14,
+        "input": 14,
+        "open": false,
+        "gridColumns": 1,
+        "overflowElements": 0
+      },
+      {
+        "case": "1024 light revised collapsed",
+        "requestedWidth": 1024,
+        "clientWidth": 1023,
+        "scrollWidth": 1023,
+        "sectionWidth": 820,
+        "centerOffset": 0.35546875,
+        "h2": 24,
+        "name": 16,
+        "body": 14,
+        "email": 14,
+        "input": 14,
+        "open": false,
+        "gridColumns": 2,
+        "overflowElements": 0
+      },
+      {
+        "case": "1280 dark revised expanded",
+        "requestedWidth": 1280,
+        "clientWidth": 1280,
+        "scrollWidth": 1280,
+        "sectionWidth": 820,
+        "centerOffset": 0,
+        "h2": 24,
+        "name": 16,
+        "body": 14,
+        "email": 14,
+        "input": 14,
+        "open": true,
+        "gridColumns": 2,
+        "overflowElements": 0
+      }
+    ],
+    "fullPage": {
+      "clientWidth": 1685,
+      "scrollWidth": 1685,
+      "sectionWidth": 820,
+      "centerOffset": 0,
+      "h2": 24,
+      "identity": 16,
+      "body": 14
+    },
+    "interactions": {
+      "enterOpensDisclosure": true,
+      "tabMovesToName": true,
+      "keyboardFocusVisible": true,
+      "emptySubmitFocusesRequiredName": true,
+      "nativeValidationMessage": "Please fill out this field.",
+      "copyEmailFeedback": "Email address copied.",
+      "clipboardReadback": "Browser clipboard API returned no text; success feedback was observed. Exact payload is separately covered by existing behavior tests.",
+      "noMessageSent": true
+    },
+    "noScripts": {
+      "test": "Iframe sandbox allows same-origin inspection and disables script execution.",
+      "clientWidth": 320,
+      "scrollWidth": 320,
+      "sectionWidth": 272.03125,
+      "emailHref": "mailto:dhirajkmishra184@gmail.com",
+      "copyEmailDisplay": "none",
+      "composeDisplay": "none",
+      "fieldsetDisabled": true,
+      "emailFallbackVisible": true,
+      "inertControlsAbsentFromFinalAccessibilityTree": true
+    },
+    "texture": {
+      "lightUtilityOpacity": 0.045,
+      "darkUtilityOpacity": 0.035,
+      "backgroundPresent": true
+    },
+    "fixes": {
+      "enlargedTabletText": "At 768px and 200% text, the first draft had local overflow in the brand identity/link. A 38rem container breakpoint now stacks the composition; repeat measurement found none.",
+      "fieldBoundaries": "Field-only border increased to 62% accent/paper mix. Calculated contrast against field and adjacent disclosure surface: light3.64/3.41, dark4.51/3.95.",
+      "noScriptControls": "Disabled fieldset condition hides Copy email and disclosure while retaining literal email and noscript explanation."
+    },
+    "limitations": [
+      "Local preview screenshot capture timed out twice, including a direct full-page attempt. Geometry and accessibility results are not pixel-difference verification.",
+      "These are Chromium viewport checks; no physical iPhone or Safari test was performed.",
+      "Scrollbar/subpixel rounding changes actual client width slightly from the selected width.",
+      "The 390px expanded and 320px enlarged checks preceded the field-border/no-script change; those later changes do not alter enabled phone layout. Final 768px enlarged, desktop and no-script cases were repeated after fixes.",
+      "Closed details may retain layout boxes for their content; accessibility-tree checks independently verified collapsed/expanded exposure."
+    ],
+    "publicVerification": {
+      "status": "verified",
+      "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#contact",
+      "desktopScreenshotVisuallyReviewed": true,
+      "clientWidth": 1348,
+      "scrollWidth": 1348,
+      "sectionWidth": 820,
+      "centerOffset": 0,
+      "typePx": {
+        "sectionTitle": 24,
+        "identity": 16,
+        "body": 14,
+        "email": 14,
+        "input": 14,
+        "textarea": 14
+      },
+      "enhancementLoaded": true,
+      "brandIconLoaded": true,
+      "copyEmailFeedback": "Email address copied.",
+      "clipboardReadback": "dhirajkmishra184@gmail.com",
+      "clickOpensComposer": true,
+      "enterClosesComposer": true,
+      "allFourFieldsRemain14px": true,
+      "fieldLimitsPreserved": [
+        100,
+        140,
+        200,
+        5000
+      ],
+      "mailDraftExplanationPreserved": true,
+      "messageSent": false,
+      "finalState": "Composer closed, public contact section marked for review."
+    }
+  },
+  "review": {
+    "orchestrationLeads": 4,
+    "freshReferenceReaders": 24,
+    "freshQualityReviewers": 26,
+    "referenceRoster": "contact-redesign/reference-roster.json",
+    "qualityRoster": "contact-redesign/quality/roster.json",
+    "blockingFindingsRemaining": 0
+  }
 }

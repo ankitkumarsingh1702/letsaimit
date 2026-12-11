@@ -1,126 +1,42 @@
-// Preserved from the published portfolio. Class names and DOM structure are intentional.
+import records from '../data/experience-gallery-data.js';
+import { galleryNotchPath, galleryMedia, galleryDetails } from '../gallery/experience-gallery-render.js';
+
+function Arrow() {
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M7.5 6H18v10.5" /></svg>;
+}
+function Plus() {
+  return <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" /></svg>;
+}
+
 export default function Experience() {
   return (
-    <section className={"section reading career"} id={"experience"} aria-labelledby={"experience-title"}>
-      {"\n"}
-      <header className={"section-heading"}>
-        <h2 id={"experience-title"}>
-          {"Work experience"}
-        </h2>
-      </header>
-      {"\n"}
-      <ol className={"career-list"} role={"list"}>
-        <li>
-          <span className={"career-period"}>
-            {"Jul–Dec 2026"}
-          </span>
-          <div>
-            <p className={"career-role"}>
-              {"Lead-to-Cash Consultant, LetsAimIt, Personio"}
-            </p>
-            <p className={"career-detail"}>
-              {"Salesforce CPQ, Chargebee, Workato, renewal pricing"}
-            </p>
-          </div>
-        </li>
-        <li>
-          <span className={"career-period"}>
-            {"Nov 2024–Jun 2026"}
-          </span>
-          <div>
-            <p className={"career-role"}>
-              {"Principal Product Manager, Pebl"}
-            </p>
-            <p className={"career-detail"}>
-              {"Quote-to-Cash, pricing, AI growth analytics"}
-            </p>
-          </div>
-        </li>
-        <li>
-          <span className={"career-period"}>
-            {"2021–2024"}
-          </span>
-          <div>
-            <p className={"career-role"}>
-              {"Product Manager, Salesforce"}
-            </p>
-            <p className={"career-detail"}>
-              {"Billing & CPQ platform, Slack migration"}
-            </p>
-          </div>
-        </li>
+    <section className="section reading career" id="experience" aria-labelledby="experience-title">
+      <header className="section-heading"><h2 id="experience-title">Work <span className="editorial-title-highlight">experience</span></h2></header>
+      <svg className="career-gallery-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><clipPath id="career-gallery-notch" clipPathUnits="objectBoundingBox"><path d={galleryNotchPath} /></clipPath></defs></svg>
+      <ol className="career-gallery-grid" role="list">
+        {records.map(record => {
+          const titleId = `career-gallery-${record.id}-title`;
+          const detailId = `career-gallery-${record.id}-detail`;
+          const accessibleAction = record.primary.label === 'Company site' ? `Visit the ${record.company} website` : `See work at ${record.company}`;
+          return (
+            <li className="career-gallery-item" data-accent={record.accentKey} key={record.id}>
+              <article className="career-gallery-card" aria-labelledby={titleId}>
+                <div className="career-gallery-media" aria-hidden="true" dangerouslySetInnerHTML={{ __html: galleryMedia(record) }} />
+                <p className="career-gallery-period">{record.period}</p>
+                <h3 className="career-gallery-title" id={titleId}>{record.company}</h3>
+                <p className="career-gallery-summary">{record.summary}</p>
+                <div className="career-gallery-actions">
+                  <a className="career-gallery-launch" href={record.primary.href} aria-label={accessibleAction}><span className="career-gallery-circle" aria-hidden="true"><Arrow /></span><span className="career-gallery-label">{record.primary.label}</span></a>
+                  <details className="career-gallery-disclosure">
+                    <summary className="career-gallery-more" aria-label={`More about ${record.company}`} aria-controls={detailId}><span>More about</span><Plus /></summary>
+                    <div className="career-gallery-detail" id={detailId} dangerouslySetInnerHTML={{ __html: galleryDetails(record) }} />
+                  </details>
+                </div>
+              </article>
+            </li>
+          );
+        })}
       </ol>
-      <details className={"full-detail"}>
-        <summary>
-          <span className={"when-closed"}>
-            {"Earlier roles, 2007–2021"}
-          </span>
-          <span className={"when-open"}>
-            {"Hide earlier roles"}
-          </span>
-          <span className={"detail-mark"} aria-hidden={"true"}>
-            <svg className={"icon"} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.5"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
-              <path d={"M12 5v14M5 12h14"}>
-              </path>
-            </svg>
-          </span>
-        </summary>
-        <ol className={"career-list"} role={"list"}>
-          <li>
-            <span className={"career-period"}>
-              {"2019–2021"}
-            </span>
-            <div>
-              <p className={"career-role"}>
-                {"Lead Product Owner, DocuSign"}
-              </p>
-              <p className={"career-detail"}>
-                {"Partner ecosystem and reseller marketplace"}
-              </p>
-            </div>
-          </li>
-          <li>
-            <span className={"career-period"}>
-              {"2017–2019"}
-            </span>
-            <div>
-              <p className={"career-role"}>
-                {"Senior Technical PM, Intuit"}
-              </p>
-              <p className={"career-detail"}>
-                {"Partner channel, O2C, cash reconciliation"}
-              </p>
-            </div>
-          </li>
-          <li>
-            <span className={"career-period"}>
-              {"2013–2017"}
-            </span>
-            <div>
-              <p className={"career-role"}>
-                {"Cisco Webex, GoTransverse/Rackspace"}
-              </p>
-              <p className={"career-detail"}>
-                {"SaaS billing architecture and pricing catalogs"}
-              </p>
-            </div>
-          </li>
-          <li>
-            <span className={"career-period"}>
-              {"2007–2013"}
-            </span>
-            <div>
-              <p className={"career-role"}>
-                {"Wipro, Bristlecone, Korea Telecom"}
-              </p>
-              <p className={"career-detail"}>
-                {"Order lifecycle and billing integration"}
-              </p>
-            </div>
-          </li>
-        </ol>
-      </details>
-      {"\n"}
     </section>
   );
 }

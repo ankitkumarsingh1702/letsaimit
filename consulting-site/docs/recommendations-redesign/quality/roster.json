@@ -1,0 +1,242 @@
+{
+  "lead": "/root/recommendations_lead_4",
+  "subject": "Current #recommendations implementation",
+  "requested_new_reviewers": 26,
+  "spawned_new_reviewers": 26,
+  "completed_new_reviewers": 26,
+  "maximum_active_children": 2,
+  "fork_turns": "none",
+  "model_overrides": false,
+  "application_or_browser_writes": false,
+  "browser_qa_owner": "/root",
+  "category_counts": {
+    "font_size_roles": 2,
+    "cascade_inconsistency": 2,
+    "first_visit_content": 4,
+    "texture_palette": 2,
+    "centering_gravity": 4,
+    "type_layout_alignment": 8,
+    "reference_creativity_fidelity": 4
+  },
+  "reviewers": [
+    {
+      "number": 1,
+      "task": "/root/recommendations_lead_4/quality01",
+      "category": "font_size_roles",
+      "focus": "Native font sizes and roles",
+      "status": "completed",
+      "actual_source_read": true
+    },
+    {
+      "number": 2,
+      "task": "/root/recommendations_lead_4/quality02",
+      "category": "font_size_roles",
+      "focus": "React font sizes and roles",
+      "status": "completed",
+      "actual_source_read": true
+    },
+    {
+      "number": 3,
+      "task": "/root/recommendations_lead_4/quality03",
+      "category": "cascade_inconsistency",
+      "focus": "Native cascade and scope",
+      "status": "completed",
+      "actual_source_read": true
+    },
+    {
+      "number": 4,
+      "task": "/root/recommendations_lead_4/quality04",
+      "category": "cascade_inconsistency",
+      "focus": "React responsive and theme cascade",
+      "status": "completed",
+      "actual_source_read": true
+    },
+    {
+      "number": 5,
+      "task": "/root/recommendations_lead_4/quality05",
+      "category": "first_visit_content",
+      "focus": "Orientation and purpose",
+      "status": "completed",
+      "actual_source_read": true
+    },
+    {
+      "number": 6,
+      "task": "/root/recommendations_lead_4/quality06",
+      "category": "first_visit_content",
+      "focus": "Person and company identity",
+      "status": "completed",
+      "actual_source_read": true
+    },
+    {
+      "number": 7,
+      "task": "/root/recommendations_lead_4/quality07",
+      "category": "first_visit_content",
+      "focus": "Quote and attribution fidelity",
+      "status": "completed",
+      "actual_source_read": true
+    },
+    {
+      "number": 8,
+      "task": "/root/recommendations_lead_4/quality08",
+      "category": "first_visit_content",
+      "focus": "Count and CTA clarity",
+      "status": "completed",
+      "actual_source_read": true
+    },
+    {
+      "number": 9,
+      "task": "/root/recommendations_lead_4/quality09",
+      "category": "texture_palette",
+      "focus": "Light/dark palette integration",
+      "status": "completed",
+      "actual_source_read": true
+    },
+    {
+      "number": 10,
+      "task": "/root/recommendations_lead_4/quality10",
+      "category": "texture_palette",
+      "focus": "Grain and surface integration",
+      "status": "completed",
+      "actual_source_read": true
+    },
+    {
+      "number": 11,
+      "task": "/root/recommendations_lead_4/quality11",
+      "category": "centering_gravity",
+      "focus": "Desktop panel and heading axis",
+      "status": "completed",
+      "actual_source_read": true
+    },
+    {
+      "number": 12,
+      "task": "/root/recommendations_lead_4/quality12",
+      "category": "centering_gravity",
+      "focus": "Phone outer geometry",
+      "status": "completed",
+      "actual_source_read": true
+    },
+    {
+      "number": 13,
+      "task": "/root/recommendations_lead_4/quality13",
+      "category": "centering_gravity",
+      "focus": "Mobile toolbar balance",
+      "status": "completed",
+      "actual_source_read": true
+    },
+    {
+      "number": 14,
+      "task": "/root/recommendations_lead_4/quality14",
+      "category": "centering_gravity",
+      "focus": "Desktop content alignment",
+      "status": "completed",
+      "actual_source_read": true
+    },
+    {
+      "number": 15,
+      "task": "/root/recommendations_lead_4/quality15",
+      "category": "type_layout_alignment",
+      "focus": "200% text enlargement",
+      "status": "completed",
+      "actual_source_read": true
+    },
+    {
+      "number": 16,
+      "task": "/root/recommendations_lead_4/quality16",
+      "category": "type_layout_alignment",
+      "focus": "Keyboard and focus",
+      "status": "completed",
+      "actual_source_read": true
+    },
+    {
+      "number": 17,
+      "task": "/root/recommendations_lead_4/quality17",
+      "category": "type_layout_alignment",
+      "focus": "Touch hit areas",
+      "status": "completed",
+      "actual_source_read": true
+    },
+    {
+      "number": 18,
+      "task": "/root/recommendations_lead_4/quality18",
+      "category": "type_layout_alignment",
+      "focus": "Natural quote and selector height",
+      "status": "completed",
+      "actual_source_read": true
+    },
+    {
+      "number": 19,
+      "task": "/root/recommendations_lead_4/quality19",
+      "category": "type_layout_alignment",
+      "focus": "Reduced motion",
+      "status": "completed",
+      "actual_source_read": true
+    },
+    {
+      "number": 20,
+      "task": "/root/recommendations_lead_4/quality20",
+      "category": "type_layout_alignment",
+      "focus": "Native/React parity",
+      "status": "completed",
+      "actual_source_read": true
+    },
+    {
+      "number": 21,
+      "task": "/root/recommendations_lead_4/quality21",
+      "category": "type_layout_alignment",
+      "focus": "No-JavaScript fallback",
+      "status": "completed",
+      "actual_source_read": true
+    },
+    {
+      "number": 22,
+      "task": "/root/recommendations_lead_4/quality22",
+      "category": "type_layout_alignment",
+      "focus": "Cleanup and React replay",
+      "status": "completed",
+      "actual_source_read": true
+    },
+    {
+      "number": 23,
+      "task": "/root/recommendations_lead_4/quality23",
+      "category": "reference_creativity_fidelity",
+      "focus": "Reference shell composition",
+      "status": "completed",
+      "actual_source_read": true
+    },
+    {
+      "number": 24,
+      "task": "/root/recommendations_lead_4/quality24",
+      "category": "reference_creativity_fidelity",
+      "focus": "Visual anchors and identity",
+      "status": "completed",
+      "actual_source_read": true
+    },
+    {
+      "number": 25,
+      "task": "/root/recommendations_lead_4/quality25",
+      "category": "reference_creativity_fidelity",
+      "focus": "Functional toolbar adaptation",
+      "status": "completed",
+      "actual_source_read": true
+    },
+    {
+      "number": 26,
+      "task": "/root/recommendations_lead_4/quality26",
+      "category": "reference_creativity_fidelity",
+      "focus": "Editorial fit and local grain",
+      "status": "completed",
+      "actual_source_read": true
+    }
+  ],
+  "existing_reviewer_followups": [
+    {
+      "task": "/root/recommendations_lead_4/quality16",
+      "purpose": "Mobile toolbar logical focus-order assessment requested by root",
+      "new_reviewer": false
+    }
+  ],
+  "files": [
+    "findings.md",
+    "roster.json"
+  ]
+}

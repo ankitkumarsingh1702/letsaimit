@@ -1,0 +1,11 @@
+{
+  "baselineVersion": 23,
+  "baselineCommit": "4b2dde3451cf0b29c3822766c02895e92363462e",
+  "outsideServicesHtmlIdentical": true,
+  "serviceTitleCount": 9,
+  "serviceBulletCount": 27,
+  "allServiceWordingExact": true,
+  "changedExistingAssetsOrStyles": [],
+  "otherSectionsPreserved": true,
+  "scope": "Services markup plus the Services entry in the shared title data, a new scoped stylesheet, build wiring, and project documentation."
+}

@@ -1,0 +1,27 @@
+{
+  "light": {
+    "aboutAbsent": true,
+    "background": "rgb(250, 246, 240)",
+    "blend": [
+      "multiply",
+      "multiply"
+    ],
+    "builtAtAbsent": true,
+    "logos": 12,
+    "overflow": false,
+    "records": 11,
+    "theme": "light",
+    "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#experience"
+  },
+  "dark": {
+    "background": "rgb(36, 31, 35)",
+    "ink": "rgb(255, 248, 245)",
+    "mediaFilter": "brightness(0.88) saturate(0.9)",
+    "overflow": false,
+    "theme": "dark"
+  },
+  "restored": {
+    "theme": "light",
+    "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#experience"
+  }
+}

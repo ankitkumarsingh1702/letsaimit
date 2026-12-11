@@ -1,0 +1,9 @@
+# Services CSS cascade review
+
+**Source review only; no rendered/computed-style verification performed.** Pixel sizes below assume a 16px root.
+
+- **Load order:** `build.mjs:73` loads style → editorial → experience-editorial → experience-gallery → revenue-notes → section-headings. The final shared heading selectors match the current Services header. Its h2 already uses the correct 24px/500 role, becoming 22px at ≤560px; its paragraph is 14px/400 (`dist/section-headings.css:3–41`). Preserve these shared rules and selection styling.
+- **Actual mismatch:** `.category-title` and `.service-scope h3` resolve to `--sub:1.125rem` and weight 500: 18px rather than the intended 16px/600. Expanded list text inherits the body’s 16px/400; `.section li` explicitly supplies 1.7 line-height (`dist/style.css:2,4,25–26,38,42`). Description text already uses 14px/400, with 1.5 line-height.
+- **Minimal correction:** Introduce Services-scoped semantic title/copy tokens; explicitly apply 1rem/600 to category and item headings, .875rem/400 and approximately 1.55 line-height to descriptions, controls and lists. Merely redefining `--body` on Services does not resize an already inherited body font-size. Override the matching list line-height rule too. Avoid changing shared `--weight-heading`, which would also alter the h2.
+- **Selector/breakpoint check:** Legacy `.service-item`, `.service-grid`, `.service-name` rules do not match current markup. The current ≤560px disclosure override changes padding/min-height only, so typography mismatches persist across widths. Editorial theme aliases change colors, not sizes.
+- **One title:** Update `section-headings.js`’s Services title and remove the adjacent paragraph in `build.mjs:117`; retain approved capabilities. Verify wrapping, expanded content and both themes afterward.

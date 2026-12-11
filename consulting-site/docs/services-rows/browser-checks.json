@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-11",
+  "method": "Live Chromium DOM and computed-style checks of the exact built Services section in an authored viewport-review iframe.",
+  "heading": "Services I offer",
+  "fontFamily": "Plus Jakarta Sans",
+  "normalText": {
+    "requestedWidths": [320, 390, 768, 1024, 1280],
+    "actualViewportWidths": [320, 390, 767, 1023, 1280],
+    "clientWidths": [301, 371, 748, 1005, 1261],
+    "documentWidths": [301, 371, 748, 1005, 1261],
+    "sectionWidths": [261.25, 323.28, 636.74, 861, 880],
+    "headingSizesPx": [22, 22, 24, 24, 24],
+    "headingWeight": 500,
+    "titleSizePx": 16,
+    "supportingCopyPx": 14,
+    "categoryRows": 3,
+    "singleCategoryColumnAtEveryWidth": true,
+    "headingControlCenterDifferencePx": 0,
+    "maximumSectionCenterErrorPx": 0.37,
+    "contentOutsideSection": [],
+    "targetCssMinHeightPx": 44,
+    "targetMeasuredHeightPx": 43.98
+  },
+  "darkAppearance": {
+    "requestedWidths": [390, 1280],
+    "clientWidths": [371, 1261],
+    "documentWidths": [371, 1261],
+    "supportingCopyPx": 14,
+    "titleSizePx": 16,
+    "headingSizesPx": [22, 24],
+    "headingControlCenterDifferencePx": 0,
+    "contentOutsideSection": []
+  },
+  "enlargedText": {
+    "requestedWidth": 320,
+    "rootFontPx": 32,
+    "clientWidth": 301,
+    "documentWidth": 301,
+    "headingPx": 44,
+    "titlePx": 32,
+    "supportingCopyPx": 28,
+    "targetHeightPx": 62.62,
+    "disclosureInNormalFlow": true,
+    "closedAndAllThreeExpandedStatesChecked": true,
+    "contentOutsideSection": []
+  },
+  "interaction": {
+    "spaceOpensStrategy": true,
+    "enterClosesStrategy": true,
+    "systemsAndTransformationOpenByClick": true,
+    "oneCategoryOpenAtATime": true,
+    "ariaExpandedMirrorsNativeState": true,
+    "keyboardFocusOutlineStyle": "solid",
+    "focusOutlineDeclaredPx": 3,
+    "focusOutlineMeasuredPx": 2.5
+  },
+  "capture": {
+    "status": "unavailable",
+    "reason": "Screenshot capture returned an empty surface and subsequent Page.captureScreenshot requests timed out, including the isolated section. No pixel-level visual approval is claimed."
+  },
+  "limitations": [
+    "Iframe viewport and client widths differ due to browser scrollbar and subpixel rounding; both were measured.",
+    "A dark desktop sample taken before CSS loaded was discarded and repeated after the loaded state was observed.",
+    "No physical-device, Safari or pixel-difference test was performed."
+  ]
+}

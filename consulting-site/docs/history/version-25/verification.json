@@ -1,0 +1,163 @@
+{
+  "release": {
+    "projectId": "appgprj_6b19481175a081919ddf0e10f46ce43d",
+    "publishedUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site",
+    "sourceCommit": "0bfdf5d76c4c3cbd595de97677e16af97befcb93",
+    "savedSiteVersion": 25,
+    "savedSiteVersionId": "appgprj_6b19481175a081919ddf0e10f46ce43d~appgver_44bac8e5bfdc8191b1604f00bb048ae6",
+    "deploymentId": "appgdep_6b1bf1f66ae881919b87cfa80a965d04",
+    "releaseState": "published",
+    "publishedAt": "2026-12-11T12:52:21.985890+00:00",
+    "revisionBaselineVersion": 24,
+    "revisionBaselineCommit": "e9fd682f180dd6f0f05d1e68fb8ebfdd245a9c4f",
+    "verifiedSectionUrls": [
+      "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#proof",
+      "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#services"
+    ]
+  },
+  "scope": {
+    "baselineCommit": "e9fd682f180dd6f0f05d1e68fb8ebfdd245a9c4f",
+    "baselineVersion": 24,
+    "unaffectedBodyIdentical": true,
+    "comparison": "Parsed body equivalence outside Services and the two authorized Results regions; whitespace and comments ignored.",
+    "services": {
+      "rows": 3,
+      "originalTitlesPreserved": 9,
+      "originalBulletsPreserved": 27
+    },
+    "results": {
+      "sections": 1,
+      "companyRows": 5,
+      "primaryMetrics": 8,
+      "allPrimaryMetricsOutsideDisclosures": true,
+      "originalNarratives": 6,
+      "originalPersonioQualifiers": 2,
+      "originalPersonioWorkBullets": 5,
+      "personioAnchorRetainedAs": "article",
+      "personioTitleRetainedAs": "h3"
+    },
+    "fragmentLinksValid": 22,
+    "duplicateIds": 0
+  },
+  "checks": {
+    "nativeBuild": "passed",
+    "nativeSyntaxCheck": "passed",
+    "reactProductionBuild": "passed",
+    "nativeReactBodyParity": "passed",
+    "exactAssetsAndStylesheets": 45,
+    "behaviorAndHydrationTests": {
+      "passed": 8,
+      "failed": 0
+    },
+    "servicesBrowserEvidence": "services-rows/browser-checks.json",
+    "resultsBrowserEvidence": "results-merge/browser-checks.json",
+    "servicesRequestedWidths": [
+      320,
+      390,
+      768,
+      1024,
+      1280
+    ],
+    "resultsRequestedWidths": [
+      320,
+      390,
+      768,
+      1280
+    ],
+    "darkRequestedWidths": [
+      390,
+      1280
+    ],
+    "enlargedText": {
+      "requestedWidth": 320,
+      "textScale": 2,
+      "allDisclosuresChecked": true
+    },
+    "unrelatedLegacyAssetsStylesAndContentUnchanged": true
+  },
+  "typography": {
+    "font": "Plus Jakarta Sans",
+    "sectionDesktopPx": 24,
+    "sectionPhonePx": 22,
+    "itemAndMetricPx": 16,
+    "supportingCopyAndControlPx": 14
+  },
+  "reviews": {
+    "referenceLeads": 8,
+    "referenceReaders": 48,
+    "qualityReviewers": 26,
+    "currentFolders": [
+      "services-rows",
+      "results-merge",
+      "services-results-quality"
+    ],
+    "totalUniqueAgents": 82
+  },
+  "public": {
+    "verifiedAtDate": "2026-12-11",
+    "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#proof",
+    "method": "Opened the newly published page; inspected live DOM/computed styles, actual desktop screenshots and Personio disclosure keyboard behavior.",
+    "clientWidth": 1348,
+    "documentWidth": 1348,
+    "viewportWidth": 1363,
+    "results": {
+      "heading": "Results",
+      "companies": [
+        "Salesforce",
+        "DocuSign",
+        "Pebl",
+        "Intuit",
+        "Personio"
+      ],
+      "metrics": [
+        "$1.7B",
+        "$4.2B AOV",
+        "3 days \u2192 <1 hr",
+        "50% faster",
+        "+40%",
+        "240 hrs / qtr",
+        "EUR 646K",
+        "12,200"
+      ],
+      "headingPx": 24,
+      "metricPx": 16,
+      "copyPx": 14,
+      "personioTag": "ARTICLE",
+      "personioInside": "proof",
+      "personioDisclosureOpened": true,
+      "personioAriaExpanded": "true",
+      "personioWorkNotes": 5,
+      "personioDetailPx": 14,
+      "personioDisclosureRestoredClosed": true
+    },
+    "services": {
+      "heading": "Services I offer",
+      "headingPx": 24,
+      "itemPx": 16,
+      "copyPx": 14,
+      "rows": 3,
+      "columns": "880px",
+      "rowWidths": [
+        880,
+        880,
+        880
+      ]
+    },
+    "visualInspection": {
+      "status": "published desktop views inspected",
+      "observations": [
+        "Results uses open company rows, restrained colored metric underlines, fine rules and warm continuous paper.",
+        "Services shows sequential rows, clear left-aligned explanations and compact diagrams to the right.",
+        "The shared title treatment and compact typography are consistent between the two edited sections."
+      ],
+      "boundary": "Desktop screenshots inspected. Phone evidence remains live DOM geometry and interactions; no pixel-difference or physical-device test is claimed."
+    }
+  },
+  "limits": [
+    "Chromium responsive iframe checks, not physical-device or Safari tests.",
+    "Exact iframe client widths include scrollbar and subpixel differences; recorded in evidence.",
+    "A stale preview tab failed; a fresh tab restored Results DOM geometry and keyboard checks.",
+    "Only Services and merged Results were revised.",
+    "Earlier preview screenshot attempts failed; subsequent public desktop captures succeeded. Phone pixel-level verification remains unclaimed."
+  ]
+}

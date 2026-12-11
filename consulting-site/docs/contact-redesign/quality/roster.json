@@ -1,0 +1,282 @@
+{
+  "phase": "Focused quality review",
+  "status": "complete",
+  "reviewer_count": 26,
+  "distinct_fresh_reviewers": 26,
+  "previous_reference_reviewers_reused": 0,
+  "maximum_active_child_reviewers": 2,
+  "application_edits": 0,
+  "browser_sessions": 0,
+  "topic_counts": {
+    "Font size": 2,
+    "Font cascade": 2,
+    "First visit": 4,
+    "Texture": 2,
+    "Centering": 4,
+    "Engineering": 8,
+    "Creativity": 4
+  },
+  "reviewers": [
+    {
+      "id": "q01",
+      "agent_name": "/root/contact_lead_4/q01_fontsize_desktop",
+      "topic": "Font size — desktop",
+      "path": "docs/contact-redesign/quality/q01.md",
+      "absolute_path": "/workspace/sites/dhiraj-mishra-advisory/.sites-checkout/docs/contact-redesign/quality/q01.md",
+      "mode": "source review; no browser or rendered verification",
+      "report_word_count": 63,
+      "status": "complete"
+    },
+    {
+      "id": "q02",
+      "agent_name": "/root/contact_lead_4/q02_fontsize_phone",
+      "topic": "Font size — phone",
+      "path": "docs/contact-redesign/quality/q02.md",
+      "absolute_path": "/workspace/sites/dhiraj-mishra-advisory/.sites-checkout/docs/contact-redesign/quality/q02.md",
+      "mode": "source review; no browser or rendered verification",
+      "report_word_count": 70,
+      "status": "complete"
+    },
+    {
+      "id": "q03",
+      "agent_name": "/root/contact_lead_4/q03_fontcascade_hierarchy",
+      "topic": "Font cascade — hierarchy",
+      "path": "docs/contact-redesign/quality/q03.md",
+      "absolute_path": "/workspace/sites/dhiraj-mishra-advisory/.sites-checkout/docs/contact-redesign/quality/q03.md",
+      "mode": "source review; no browser or rendered verification",
+      "report_word_count": 68,
+      "status": "complete"
+    },
+    {
+      "id": "q04",
+      "agent_name": "/root/contact_lead_4/q04_fontcascade_fields",
+      "topic": "Font cascade — expanded fields",
+      "path": "docs/contact-redesign/quality/q04.md",
+      "absolute_path": "/workspace/sites/dhiraj-mishra-advisory/.sites-checkout/docs/contact-redesign/quality/q04.md",
+      "mode": "source review; no browser or rendered verification",
+      "report_word_count": 75,
+      "status": "complete"
+    },
+    {
+      "id": "q05",
+      "agent_name": "/root/contact_lead_4/q05_firstvisit_identity",
+      "topic": "First visit — identity",
+      "path": "docs/contact-redesign/quality/q05.md",
+      "absolute_path": "/workspace/sites/dhiraj-mishra-advisory/.sites-checkout/docs/contact-redesign/quality/q05.md",
+      "mode": "source review; no browser or rendered verification",
+      "report_word_count": 79,
+      "status": "complete"
+    },
+    {
+      "id": "q06",
+      "agent_name": "/root/contact_lead_4/q06_firstvisit_offering",
+      "topic": "First visit — offering",
+      "path": "docs/contact-redesign/quality/q06.md",
+      "absolute_path": "/workspace/sites/dhiraj-mishra-advisory/.sites-checkout/docs/contact-redesign/quality/q06.md",
+      "mode": "source review; no browser or rendered verification",
+      "report_word_count": 73,
+      "status": "complete"
+    },
+    {
+      "id": "q07",
+      "agent_name": "/root/contact_lead_4/q07_firstvisit_navigation",
+      "topic": "First visit — navigation",
+      "path": "docs/contact-redesign/quality/q07.md",
+      "absolute_path": "/workspace/sites/dhiraj-mishra-advisory/.sites-checkout/docs/contact-redesign/quality/q07.md",
+      "mode": "source review; no browser or rendered verification",
+      "report_word_count": 75,
+      "status": "complete"
+    },
+    {
+      "id": "q08",
+      "agent_name": "/root/contact_lead_4/q08_firstvisit_formmeaning",
+      "topic": "First visit — form meaning",
+      "path": "docs/contact-redesign/quality/q08.md",
+      "absolute_path": "/workspace/sites/dhiraj-mishra-advisory/.sites-checkout/docs/contact-redesign/quality/q08.md",
+      "mode": "source review; no browser or rendered verification",
+      "report_word_count": 73,
+      "status": "complete"
+    },
+    {
+      "id": "q09",
+      "agent_name": "/root/contact_lead_4/q09_texture_light",
+      "topic": "Texture — light",
+      "path": "docs/contact-redesign/quality/q09.md",
+      "absolute_path": "/workspace/sites/dhiraj-mishra-advisory/.sites-checkout/docs/contact-redesign/quality/q09.md",
+      "mode": "source review; no browser or rendered verification",
+      "report_word_count": 78,
+      "status": "complete"
+    },
+    {
+      "id": "q10",
+      "agent_name": "/root/contact_lead_4/q10_texture_dark",
+      "topic": "Texture — dark",
+      "path": "docs/contact-redesign/quality/q10.md",
+      "absolute_path": "/workspace/sites/dhiraj-mishra-advisory/.sites-checkout/docs/contact-redesign/quality/q10.md",
+      "mode": "source review; no browser or rendered verification",
+      "report_word_count": 75,
+      "status": "complete"
+    },
+    {
+      "id": "q11",
+      "agent_name": "/root/contact_lead_4/q11_centering_heading",
+      "topic": "Centering — section heading",
+      "path": "docs/contact-redesign/quality/q11.md",
+      "absolute_path": "/workspace/sites/dhiraj-mishra-advisory/.sites-checkout/docs/contact-redesign/quality/q11.md",
+      "mode": "source review; no browser or rendered verification",
+      "report_word_count": 67,
+      "status": "complete"
+    },
+    {
+      "id": "q12",
+      "agent_name": "/root/contact_lead_4/q12_centering_desktop_split",
+      "topic": "Centering — desktop 1:2",
+      "path": "docs/contact-redesign/quality/q12.md",
+      "absolute_path": "/workspace/sites/dhiraj-mishra-advisory/.sites-checkout/docs/contact-redesign/quality/q12.md",
+      "mode": "source review; no browser or rendered verification",
+      "report_word_count": 72,
+      "status": "complete"
+    },
+    {
+      "id": "q13",
+      "agent_name": "/root/contact_lead_4/q13_centering_phone_flow",
+      "topic": "Centering — phone flow",
+      "path": "docs/contact-redesign/quality/q13.md",
+      "absolute_path": "/workspace/sites/dhiraj-mishra-advisory/.sites-checkout/docs/contact-redesign/quality/q13.md",
+      "mode": "source review; no browser or rendered verification",
+      "report_word_count": 77,
+      "status": "complete"
+    },
+    {
+      "id": "q14",
+      "agent_name": "/root/contact_lead_4/q14_centering_expanded_form",
+      "topic": "Centering — expanded form",
+      "path": "docs/contact-redesign/quality/q14.md",
+      "absolute_path": "/workspace/sites/dhiraj-mishra-advisory/.sites-checkout/docs/contact-redesign/quality/q14.md",
+      "mode": "source review; no browser or rendered verification",
+      "report_word_count": 66,
+      "status": "complete"
+    },
+    {
+      "id": "q15",
+      "agent_name": "/root/contact_lead_4/q15_engineering_semantics",
+      "topic": "Engineering — semantics",
+      "path": "docs/contact-redesign/quality/q15.md",
+      "absolute_path": "/workspace/sites/dhiraj-mishra-advisory/.sites-checkout/docs/contact-redesign/quality/q15.md",
+      "mode": "source review; no browser or rendered verification",
+      "report_word_count": 78,
+      "status": "complete"
+    },
+    {
+      "id": "q16",
+      "agent_name": "/root/contact_lead_4/q16_engineering_focus",
+      "topic": "Engineering — focus",
+      "path": "docs/contact-redesign/quality/q16.md",
+      "absolute_path": "/workspace/sites/dhiraj-mishra-advisory/.sites-checkout/docs/contact-redesign/quality/q16.md",
+      "mode": "source review; no browser or rendered verification",
+      "report_word_count": 70,
+      "status": "complete"
+    },
+    {
+      "id": "q17",
+      "agent_name": "/root/contact_lead_4/q17_engineering_validation",
+      "topic": "Engineering — validation",
+      "path": "docs/contact-redesign/quality/q17.md",
+      "absolute_path": "/workspace/sites/dhiraj-mishra-advisory/.sites-checkout/docs/contact-redesign/quality/q17.md",
+      "mode": "source review; no browser or rendered verification",
+      "report_word_count": 78,
+      "status": "complete"
+    },
+    {
+      "id": "q18",
+      "agent_name": "/root/contact_lead_4/q18_engineering_clipboard",
+      "topic": "Engineering — clipboard fallback",
+      "path": "docs/contact-redesign/quality/q18.md",
+      "absolute_path": "/workspace/sites/dhiraj-mishra-advisory/.sites-checkout/docs/contact-redesign/quality/q18.md",
+      "mode": "source review; no browser or rendered verification",
+      "report_word_count": 77,
+      "status": "complete"
+    },
+    {
+      "id": "q19",
+      "agent_name": "/root/contact_lead_4/q19_engineering_nojs",
+      "topic": "Engineering — no-JS",
+      "path": "docs/contact-redesign/quality/q19.md",
+      "absolute_path": "/workspace/sites/dhiraj-mishra-advisory/.sites-checkout/docs/contact-redesign/quality/q19.md",
+      "mode": "source review; no browser or rendered verification",
+      "report_word_count": 68,
+      "status": "complete"
+    },
+    {
+      "id": "q20",
+      "agent_name": "/root/contact_lead_4/q20_engineering_resized_text",
+      "topic": "Engineering — resized text",
+      "path": "docs/contact-redesign/quality/q20.md",
+      "absolute_path": "/workspace/sites/dhiraj-mishra-advisory/.sites-checkout/docs/contact-redesign/quality/q20.md",
+      "mode": "source review; no browser or rendered verification",
+      "report_word_count": 76,
+      "status": "complete"
+    },
+    {
+      "id": "q21",
+      "agent_name": "/root/contact_lead_4/q21_engineering_scope",
+      "topic": "Engineering — scope preservation",
+      "path": "docs/contact-redesign/quality/q21.md",
+      "absolute_path": "/workspace/sites/dhiraj-mishra-advisory/.sites-checkout/docs/contact-redesign/quality/q21.md",
+      "mode": "source review; no browser or rendered verification",
+      "report_word_count": 78,
+      "status": "complete"
+    },
+    {
+      "id": "q22",
+      "agent_name": "/root/contact_lead_4/q22_engineering_react_parity",
+      "topic": "Engineering — React parity",
+      "path": "docs/contact-redesign/quality/q22.md",
+      "absolute_path": "/workspace/sites/dhiraj-mishra-advisory/.sites-checkout/docs/contact-redesign/quality/q22.md",
+      "mode": "source review; no browser or rendered verification",
+      "report_word_count": 78,
+      "status": "complete"
+    },
+    {
+      "id": "q23",
+      "agent_name": "/root/contact_lead_4/q23_creativity_composition",
+      "topic": "Creativity — reference composition",
+      "path": "docs/contact-redesign/quality/q23.md",
+      "absolute_path": "/workspace/sites/dhiraj-mishra-advisory/.sites-checkout/docs/contact-redesign/quality/q23.md",
+      "mode": "source and supplied reference image; no browser or rendered portfolio verification",
+      "report_word_count": 78,
+      "status": "complete"
+    },
+    {
+      "id": "q24",
+      "agent_name": "/root/contact_lead_4/q24_creativity_badge",
+      "topic": "Creativity — badge craft",
+      "path": "docs/contact-redesign/quality/q24.md",
+      "absolute_path": "/workspace/sites/dhiraj-mishra-advisory/.sites-checkout/docs/contact-redesign/quality/q24.md",
+      "mode": "source and supplied reference image; no browser or rendered portfolio verification",
+      "report_word_count": 71,
+      "status": "complete"
+    },
+    {
+      "id": "q25",
+      "agent_name": "/root/contact_lead_4/q25_creativity_palette",
+      "topic": "Creativity — restrained palette",
+      "path": "docs/contact-redesign/quality/q25.md",
+      "absolute_path": "/workspace/sites/dhiraj-mishra-advisory/.sites-checkout/docs/contact-redesign/quality/q25.md",
+      "mode": "source and supplied reference image; no browser or rendered portfolio verification",
+      "report_word_count": 79,
+      "status": "complete"
+    },
+    {
+      "id": "q26",
+      "agent_name": "/root/contact_lead_4/q26_creativity_typographic_restraint",
+      "topic": "Creativity — typographic restraint",
+      "path": "docs/contact-redesign/quality/q26.md",
+      "absolute_path": "/workspace/sites/dhiraj-mishra-advisory/.sites-checkout/docs/contact-redesign/quality/q26.md",
+      "mode": "source and supplied reference image; no browser or rendered portfolio verification",
+      "report_word_count": 83,
+      "status": "complete"
+    }
+  ]
+}
+

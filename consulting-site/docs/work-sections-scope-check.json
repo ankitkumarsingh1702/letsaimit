@@ -1,0 +1,15 @@
+{
+  "baselineCommit": "74bf58f108b71c690a941b91f6018afb63f7ec77",
+  "authorizedSelectors": [
+    "#main > .work-strip > .work-track",
+    "#main > .reading.built-at"
+  ],
+  "htmlOutsideTargetsUnchanged": true,
+  "originalStylesheetExactPrefix": true,
+  "existingJavascriptUnchanged": true,
+  "existingAssetsUnchanged": 24,
+  "newRuntimeAssets": 1,
+  "originalResultTargetsPreserved": true,
+  "originalCompanyNamesPreserved": 9,
+  "visibleLinkTextDefinesAccessibleNames": true
+}

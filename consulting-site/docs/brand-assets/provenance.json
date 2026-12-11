@@ -1,0 +1,87 @@
+{
+  "purpose": "Authentic employer logos for Dhiraj work history, sourced 2026-12-11 Asia/Calcutta. Current identities identify employers; not claimed period-specific brand marks.",
+  "assets": [
+    {
+      "company": "Personio",
+      "files": [
+        "personio.svg"
+      ],
+      "page": "https://www.personio.com/org/",
+      "asset": "https://images.ctfassets.net/p03bi75xct27/63MjoVGVR0nzzhwVyPtACw/b9cee13c91b3007892000f5fde779a24/Personio_Wordmark_Black.svg",
+      "evidence": "Official Personio page links this file as New Personio Wordmark (link 83). Current post-2025 wordmark.",
+      "display": "Black transparent wordmark, 489:93. Suggested width 110\u2013128px; use monochrome light treatment for dark UI."
+    },
+    {
+      "company": "Cisco Webex",
+      "files": [
+        "webex.png",
+        "webex-dark.png"
+      ],
+      "page": "https://www.webex.com/",
+      "asset": "https://www.webex.com/content/dam/www/us/en/images/header/2026/webex-nav-logo/webex-by-cisco.png",
+      "darkAsset": "https://www.webex.com/content/dam/www/us/en/images/header/2026/webex-nav-logo/webex-by-cisco-whitetext.png",
+      "evidence": "Both are native official navigation logo images, alt Webex by Cisco logo.",
+      "display": "Transparent 1808\u00d7501; use width 128\u2013144px, intrinsic aspect ratio; switch official wordmark variant for dark theme. Contains Cisco endorsement."
+    },
+    {
+      "company": "Gotransverse",
+      "files": [
+        "gotransverse.svg",
+        "gotransverse-dark.svg"
+      ],
+      "page": "https://gotransverse.com/",
+      "asset": "https://gotransverse.com/hubfs/gotranserve_2025/images/logo-blue.svg",
+      "darkAsset": "https://gotransverse.com/hubfs/gotranserve_2025/images/logo-white.svg",
+      "evidence": "Official header and footer logo SVGs.",
+      "display": "Stacked symbol + wordmark 111:65. Suggested width 84\u2013100px; do not force to same 24px height as wide marks or the company name becomes tiny."
+    },
+    {
+      "company": "Wipro",
+      "files": [
+        "wipro.svg"
+      ],
+      "page": "https://www.wipro.com/",
+      "asset": "https://www.wipro.com/content/dam/wipro/social-icons/wipro_new_logo.svg",
+      "evidence": "Official primary navigation img alt Wipro Logo.",
+      "display": "Current colorful Wipro mark, 393.35:157.54. Suggested width 96\u2013112px. Preserve colored elements on light."
+    },
+    {
+      "company": "Bristlecone",
+      "files": [
+        "bristlecone.png"
+      ],
+      "page": "https://www.bristlecone.com/",
+      "asset": "https://www.bristlecone.com/bristlecone-logo.png",
+      "evidence": "Official header logo. www.bcone.com redirects to bristlecone.com; site is supply chain company established in 1998, confirms company identity.",
+      "display": "Transparent 1693\u00d7191 navy/red wordmark (very wide). Suggested width 136\u2013154px, no circular clipping. Needs light monochrome treatment or carefully checked brightness adjustment on dark."
+    },
+    {
+      "company": "Korea Telecom (KT)",
+      "files": [
+        "kt-standard.png",
+        "kt-dark.png"
+      ],
+      "page": "https://corp.kt.com/eng/html/intro/design/ci.html",
+      "asset": "https://corp.kt.com/data/pr/cibi/ci/wordmark/KT_CI.zip",
+      "archiveMembers": [
+        "01_KT Wordmark (Standard)_01.png",
+        "05_KT Wordmark (1 Color)_White.png"
+      ],
+      "evidence": "Official CI page Download CI archive. Extracted unchanged official PNGs.",
+      "display": "Transparent 429\u00d7350 standard black/red and 430\u00d7350 official white mono. Suggested width 42\u201348px. Keep Korea Telecom text available; do not change employer dates."
+    },
+    {
+      "company": "Rackspace",
+      "files": [
+        "rackspace.png"
+      ],
+      "page": "https://www.globenewswire.com/news-release/2023/08/29/2733659/0/en/Rackspace-Technology-Launches-FAIR-AI-Diagnostic-Allowing-Organizations-to-Baseline-AI-Readiness-and-Receive-Tailored-Recommendations-on-Next-Steps-in-Minutes.html",
+      "asset": "https://ml.globenewswire.com/Resource/Download/3397ed0c-def0-4eb1-a4f0-1408e03161e0",
+      "attachment": "https://www.globenewswire.com/NewsRoom/AttachmentNg/3397ed0c-def0-4eb1-a4f0-1408e03161e0",
+      "evidence": "Company-issued release explicitly says Source: Rackspace Technology, Inc.; attachment is Rackspace-Technology-Logo_Black-Aspect-640.png. Official rackspace.com media kit was found but returns 403 from download client.",
+      "display": "Opaque white 640\u00d7197. Suggested width 120\u2013136px. CSS mix-blend-mode:multiply on light; invert + screen on dark can blend white patch while preserving shape. Do not put in white card."
+    }
+  ],
+  "safety": "SVGs parse as XML and contain no scripts, foreignObject, iframe, embedded image, external href or event handlers. Original assets unchanged. Raster files verify with PIL. Personio, Wipro and Gotransverse SVGs rendered successfully with Inkscape only for scratch QA.",
+  "sourceChanges": "No native Site or React files modified."
+}

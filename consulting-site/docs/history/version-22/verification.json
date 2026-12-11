@@ -1,0 +1,96 @@
+{
+  "exportDate": "2026-12-11",
+  "latestRevision": "revenue-pinterest-paper-notes",
+  "savedSiteVersion": 22,
+  "sourceCommit": "e613839fefde535edd6b28765521af3e068790f5",
+  "savedSiteVersionId": "appgprj_6b19481175a081919ddf0e10f46ce43d~appgver_a8c636050084819196dd3d6d2991c637",
+  "deploymentId": "appgdep_6b1ba6659814819191a5e80bc63fca12",
+  "deploymentStatus": "succeeded",
+  "publishedUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site",
+  "verifiedSectionUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#leaks",
+  "comparisonBaseline": {
+    "version": 21,
+    "commit": "81984b80824de72dbae2b66ef1ee594717a500c5"
+  },
+  "scope": {
+    "onlyRevenueChanged": true,
+    "outsideRevenueHTMLIdentical": true,
+    "workExperienceByteIdentical": true,
+    "workExperienceBytes": 82777,
+    "sharedStylesAndBehaviorUnchanged": true,
+    "aboutRemainsRemoved": true,
+    "builtAtRemainsRemoved": true
+  },
+  "typography": {
+    "font": "Plus Jakarta Sans",
+    "headingDesktopPx": 24,
+    "headingPhonePx": 22,
+    "headingWeight": 500,
+    "titlePx": 16,
+    "titleWeight": 600,
+    "bodyAndBadgePx": 14,
+    "distinctNoteSizes": 2
+  },
+  "design": {
+    "surfaceLight": "#FAF6F0",
+    "surfaceDark": "#241F23",
+    "pattern": "Six staggered paper notes; overlapping badges; warm rims; small cutouts; shallow shadows; fine grain; decorative arrows",
+    "enclosingPanel": false,
+    "phone": "Single-column notes; all explanations initially visible"
+  },
+  "browserChecks": "revenue-notes/browser-checks.json",
+  "recordedCases": 14,
+  "allNormalWidthOverflow": false,
+  "allNormalWidthTextContained": true,
+  "allNormalWidthFinalWordOrphans": false,
+  "keyboard": {
+    "EnterCollapses": true,
+    "SpaceReopens": true,
+    "AXExpandedStateUpdates": true,
+    "focusRemainsOnSummary": true
+  },
+  "enlargedText": {
+    "width": 320,
+    "rootSize": 32,
+    "revenueOverflow": [],
+    "badgeCollisions": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "note": "The revenue section and every descendant remain within the viewport. Existing whole-page overflow at 320px with doubled root font is outside the target section; unrelated sections and styles are unchanged. Long-word final lines are allowed at this extreme setting to preserve readable enlarged text."
+  },
+  "build": "passed",
+  "preservationVerification": "passed",
+  "matchingAssetsAndStylesheets": 42,
+  "automatedTests": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "hydrationRecoverableErrors": 0,
+    "hydrationWarnings": 0
+  },
+  "reviewTeam": {
+    "referenceAnalyses": 24,
+    "totalCompletedTasks": 54,
+    "manifest": "revenue-notes/review-manifest.json",
+    "optionalImageCreationTasksUsed": 0
+  },
+  "postPublicationReview": "revenue-notes/public-release-check.json",
+  "evidence": [
+    "revenue-notes/scope-proof.json",
+    "revenue-notes/browser-checks.json",
+    "revenue-notes/public-release-check.json",
+    "revenue-notes/review-resolutions.md",
+    "preservation-report.json"
+  ],
+  "limits": [
+    "Chromium; not physical-device or Safari testing.",
+    "Dark mode verified through controls, tokens and contrast; no public dark screenshot.",
+    "At320px with doubledroot text, revised revenue content stays contained; existing whole-pageoverflow is outside thetarget.",
+    "Reference is a faithful adaptation, not pixel-identical."
+  ]
+}

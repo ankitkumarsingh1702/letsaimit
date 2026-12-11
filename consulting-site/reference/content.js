@@ -23,10 +23,6 @@ const content = {
       "href": "#engage"
     },
     {
-      "label": "About",
-      "href": "#about"
-    },
-    {
       "label": "Start a conversation",
       "href": "#contact"
     }

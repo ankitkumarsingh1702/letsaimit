@@ -1,0 +1,240 @@
+{
+  "observedOn": "2026-12-11",
+  "method": "Live browser DOM/computed-style measurements through an isolated exact Services component loaded from the production build; viewport controlled by a local QA iframe.",
+  "fontFamily": "Plus Jakarta Sans",
+  "heading": "Pricing, quotes & billing",
+  "headingWeight": 500,
+  "checks": [
+    {
+      "requestedViewport": 320,
+      "clientWidth": 317,
+      "documentWidth": 317,
+      "sectionWidth": 277.5,
+      "columns": 1,
+      "theme": "light",
+      "textScale": 1,
+      "headingPx": 22,
+      "titlePx": 16,
+      "copyPx": 14,
+      "artHeightsPx": [
+        287.98828125,
+        287.98828125,
+        287.98828125
+      ],
+      "centerErrorPx": 0.25,
+      "contentOutsideSection": [],
+      "headingLines": 1,
+      "desktopTitleBaselineAligned": false
+    },
+    {
+      "requestedViewport": 390,
+      "clientWidth": 387,
+      "documentWidth": 387,
+      "sectionWidth": 339.53125,
+      "columns": 1,
+      "theme": "light",
+      "textScale": 1,
+      "headingPx": 22,
+      "titlePx": 16,
+      "copyPx": 14,
+      "artHeightsPx": [
+        287.98828125,
+        287.98828125,
+        287.98828125
+      ],
+      "centerErrorPx": 0.25,
+      "contentOutsideSection": [],
+      "headingLines": 1,
+      "desktopTitleBaselineAligned": false
+    },
+    {
+      "requestedViewport": 768,
+      "clientWidth": 765,
+      "documentWidth": 765,
+      "sectionWidth": 652.98828125,
+      "columns": 1,
+      "theme": "light",
+      "textScale": 1,
+      "headingPx": 24,
+      "titlePx": 16,
+      "copyPx": 14,
+      "artHeightsPx": [
+        287.98828125,
+        287.98828125,
+        287.98828125
+      ],
+      "centerErrorPx": -0.01,
+      "contentOutsideSection": [],
+      "headingLines": 1,
+      "desktopTitleBaselineAligned": false
+    },
+    {
+      "requestedViewport": 980,
+      "clientWidth": 977,
+      "documentWidth": 977,
+      "sectionWidth": 833.49609375,
+      "columns": 3,
+      "theme": "light",
+      "textScale": 1,
+      "headingPx": 24,
+      "titlePx": 16,
+      "copyPx": 14,
+      "artHeightsPx": [
+        287.98828125,
+        287.98828125,
+        287.98828125
+      ],
+      "centerErrorPx": 0.24,
+      "contentOutsideSection": [],
+      "headingLines": 1,
+      "desktopTitleBaselineAligned": true
+    },
+    {
+      "requestedViewport": 1000,
+      "clientWidth": 997,
+      "documentWidth": 997,
+      "sectionWidth": 853.49609375,
+      "columns": 3,
+      "theme": "light",
+      "textScale": 1,
+      "headingPx": 24,
+      "titlePx": 16,
+      "copyPx": 14,
+      "artHeightsPx": [
+        287.98828125,
+        287.98828125,
+        287.98828125
+      ],
+      "centerErrorPx": 0.24,
+      "contentOutsideSection": [],
+      "headingLines": 1,
+      "desktopTitleBaselineAligned": true
+    },
+    {
+      "requestedViewport": 1280,
+      "clientWidth": 1277,
+      "documentWidth": 1277,
+      "sectionWidth": 880,
+      "columns": 3,
+      "theme": "light",
+      "textScale": 1,
+      "headingPx": 24,
+      "titlePx": 16,
+      "copyPx": 14,
+      "artHeightsPx": [
+        287.98828125,
+        287.98828125,
+        287.98828125
+      ],
+      "centerErrorPx": 0.25,
+      "contentOutsideSection": [],
+      "headingLines": 1,
+      "desktopTitleBaselineAligned": true
+    },
+    {
+      "requestedViewport": 390,
+      "clientWidth": 387,
+      "documentWidth": 387,
+      "columns": 1,
+      "theme": "dark",
+      "textScale": 1,
+      "headingPx": 22,
+      "titlePx": 16,
+      "copyPx": 14,
+      "artHeightsPx": [
+        287.98828125,
+        287.98828125,
+        287.98828125
+      ],
+      "contentOutsideSection": []
+    },
+    {
+      "requestedViewport": 1280,
+      "clientWidth": 1277,
+      "documentWidth": 1277,
+      "columns": 3,
+      "theme": "dark",
+      "textScale": 1,
+      "headingPx": 24,
+      "titlePx": 16,
+      "copyPx": 14,
+      "artHeightsPx": [
+        287.98828125,
+        287.98828125,
+        287.98828125
+      ],
+      "contentOutsideSection": []
+    },
+    {
+      "requestedViewport": 320,
+      "clientWidth": 317,
+      "documentWidth": 317,
+      "columns": 1,
+      "theme": "light",
+      "textScale": 2,
+      "expanded": null,
+      "headingPx": 44,
+      "titlePx": 32,
+      "copyPx": 28,
+      "headingLines": 3,
+      "artHeightsPx": [
+        575.99609375,
+        575.99609375,
+        575.99609375
+      ],
+      "contentOutsideSection": []
+    },
+    {
+      "requestedViewport": 320,
+      "clientWidth": 317,
+      "documentWidth": 317,
+      "columns": 1,
+      "theme": "light",
+      "textScale": 2,
+      "expanded": "Systems",
+      "headingPx": 44,
+      "titlePx": 32,
+      "copyPx": 28,
+      "headingLines": 3,
+      "artHeightsPx": [
+        575.99609375,
+        575.99609375,
+        575.99609375
+      ],
+      "contentOutsideSection": []
+    }
+  ],
+  "interactions": {
+    "EnterClosesStrategy": true,
+    "SpaceOpensStrategy": true,
+    "keyboardFocusOutline": "solid",
+    "systemAndTransformationMouseOpen": true,
+    "oneCategoryOpenAtATime": true,
+    "allThreeExpandAt320pxWithoutHorizontalOverflow": true,
+    "detailsTypePx": [
+      16,
+      14
+    ],
+    "minimumTargetCssPx": 44,
+    "renderedTargetHeightPx": 43.984375,
+    "roundingNote": "Subpixel browser/device rounding of CSS44px minimum."
+  },
+  "content": {
+    "serviceTitles": 9,
+    "capabilityBullets": 27,
+    "artBackgroundColor": "transparent"
+  },
+  "decorativeOverflowOnly": [
+    "Selection-frame handles extend 4px beyond the highlighted word box.",
+    "Systems rail connector pseudo-elements extend 7px into the inter-label gaps."
+  ],
+  "pixelCapture": {
+    "status": "unavailable",
+    "reason": "Browser Page.captureScreenshot timed out repeatedly, including the isolated exact section. No current pixel-level visual pass is claimed."
+  },
+  "limits": [
+    "Iframe client widths are 3px below requested outer widths because of the QA frame/border and browser rendering.",
+    "Source reviews are not screenshot reviews.",
+    "The preview isolates Services; full production behavior and deployment are verified separately."
+  ]
+}

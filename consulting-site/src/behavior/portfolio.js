@@ -1,6 +1,9 @@
-// Original portfolio interactions, scoped to a React effect.
-// No interaction has been replaced with a new UI or backend.
+// Portfolio interactions and native header navigation, scoped to a React effect.
+// Existing contact, copy, theme and disclosure behavior is preserved.
 // navigate is injectable only so automated tests never launch an email app.
+import { initializePhotoCollage } from './collage.js';
+import { initializeRecommendations } from './recommendations.js';
+
 export function initializePortfolio({ navigate = href => { window.location.href = href; } } = {}) {
   let active = true;
   const listeners = [];
@@ -11,18 +14,57 @@ export function initializePortfolio({ navigate = href => { window.location.href 
   const root = document.documentElement;
   const themeButton = document.querySelector('.theme-toggle');
   const themeColor = document.querySelector('meta[name="theme-color"]');
+  const appearanceQuery = window.matchMedia?.('(prefers-color-scheme: dark)');
+  let appearanceOverride = null;
+  try {
+    const saved = localStorage.getItem('letsaimit-appearance');
+    if (saved === 'light' || saved === 'dark') appearanceOverride = saved;
+  } catch {}
   function syncTheme() {
     const dark = root.dataset.theme === 'dark';
     themeButton.setAttribute('aria-label', dark ? 'Switch to light appearance' : 'Switch to dark appearance');
-    themeColor.setAttribute('content', dark ? '#181819' : '#e9e9e8');
+    themeColor.setAttribute('content', dark ? '#241F23' : '#FAF6F0');
   }
   syncTheme();
+  if (appearanceQuery) listen(appearanceQuery, 'change', event => {
+    if (appearanceOverride) return;
+    root.dataset.theme = event.matches ? 'dark' : 'light';
+    syncTheme();
+  });
   listen(themeButton, 'click', () => {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    appearanceOverride = root.dataset.theme;
     try { localStorage.setItem('letsaimit-appearance', root.dataset.theme); } catch {}
     syncTheme();
   });
   
+  // Native disclosure navigation works without JavaScript; these add dismissal.
+  const headerMenu = document.querySelector('.header-menu');
+  const menuToggle = headerMenu.querySelector('summary');
+  function syncMenu() {
+    menuToggle.setAttribute('aria-expanded', String(headerMenu.open));
+    menuToggle.setAttribute('aria-label', headerMenu.open ? 'Close navigation menu' : 'Open navigation menu');
+  }
+  function closeMenu(returnFocus = false) {
+    headerMenu.open = false;
+    syncMenu();
+    if (returnFocus) menuToggle.focus();
+  }
+  syncMenu();
+  listen(headerMenu, 'toggle', syncMenu);
+  listen(headerMenu, 'click', event => {
+    if (event.target.closest('a')) closeMenu();
+  });
+  listen(document, 'click', event => {
+    if (headerMenu.open && !headerMenu.contains(event.target)) closeMenu();
+  });
+  listen(document, 'keydown', event => {
+    if (event.key === 'Escape' && headerMenu.open) {
+      event.preventDefault();
+      closeMenu(true);
+    }
+  });
+
   let toastTimer;
   function notify(message) {
     if (!active) return;
@@ -110,6 +152,21 @@ export function initializePortfolio({ navigate = href => { window.location.href 
       detail.querySelector('summary')?.setAttribute('aria-expanded', String(detail.open));
     });
   });
+
+  // Match native gallery links, including results inside a closed disclosure.
+  document.querySelectorAll('.career-gallery-launch[href^="#"]').forEach(link => {
+    listen(link, 'click', () => {
+      const target = document.getElementById(link.getAttribute('href').slice(1));
+      let parent = target?.parentElement;
+      while (parent) {
+        if (parent.tagName === 'DETAILS') {
+          parent.open = true;
+          parent.querySelector('summary')?.setAttribute('aria-expanded', 'true');
+        }
+        parent = parent.parentElement;
+      }
+    });
+  });
   
   // Start the image strip on the central project, as in the supplied reference.
   // It stays a native, manually scrollable region; there is no auto-rotation.
@@ -123,10 +180,15 @@ export function initializePortfolio({ navigate = href => { window.location.href 
   const initialFrame = requestAnimationFrame(centreInitialWork);
   listen(window, 'load', centreInitialWork, { once: true });
 
+  const cleanupCollage = initializePhotoCollage();
+  const cleanupRecommendations = initializeRecommendations();
+
   return () => {
     active = false;
     listeners.forEach(remove => remove());
     clearTimeout(toastTimer);
     cancelAnimationFrame(initialFrame);
+    cleanupCollage();
+    cleanupRecommendations();
   };
 }

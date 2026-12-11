@@ -1,0 +1,148 @@
+{
+  "exportDate": "2026-12-11",
+  "latestRevision": "editorial-palette-unboxed-experience",
+  "savedSiteVersion": 17,
+  "sourceCommit": "4842eefe973822c67237528d5c7725cbfc80effa",
+  "comparisonBaseline": {
+    "version": 15,
+    "commit": "c24d2b72dfe8458901fc73da589745418b41e93c"
+  },
+  "savedSiteVersionId": "appgprj_6b19481175a081919ddf0e10f46ce43d~appgver_6cb1799cd1f8819182d352d20a212dd3",
+  "deploymentId": "appgdep_6b1b1f0a83488191a4d8f1032222ea75",
+  "deploymentStatus": "succeeded",
+  "publishedUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site",
+  "verifiedSectionUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#experience",
+  "build": "passed",
+  "preservationVerification": "passed",
+  "automatedTests": {
+    "passed": 7,
+    "failed": 0,
+    "hydrationRecoverableErrors": 0,
+    "hydrationWarnings": 0,
+    "OSFirstAppearanceAndSavedOverride": "passed"
+  },
+  "changeScope": [
+    "Remove .reading.built-at",
+    "Recompose all seven #experience records without card surfaces",
+    "Add authentic logos for all career organizations",
+    "Apply supplied editorial color/texture/highlight tokens",
+    "OS-first theme with saved manual override",
+    "Fix observed 200% text overflow in hero highlight and result header"
+  ],
+  "browserViewportChecks": [
+    320,
+    390,
+    560,
+    680,
+    768,
+    1024,
+    1440
+  ],
+  "browserDarkViewportChecks": [
+    390,
+    1440
+  ],
+  "enlargedTextChecks": {
+    "percent": 200,
+    "viewportWidths": [
+      390,
+      1440
+    ],
+    "allCareerTextContained": true,
+    "documentOverflow": false
+  },
+  "recordedBrowserCases": 12,
+  "allCasesNoDocumentOverflow": true,
+  "allLogosLoaded": true,
+  "allEntriesUnboxed": true,
+  "builtAtRemoved": true,
+  "aboutRemainsRemoved": true,
+  "earlyCareerSeparateStripRemoved": true,
+  "careerRecords": 7,
+  "organizationMarks": 12,
+  "mainSectionTitles": {
+    "count": 8,
+    "desktopPx": 24,
+    "phonePx": 22,
+    "font": "Plus Jakarta Sans",
+    "weight": 500,
+    "alignment": "center",
+    "allComputedRolesMatch": true
+  },
+  "careerTypeSizes": {
+    "rolePx": 18,
+    "supportingPx": 14
+  },
+  "existingApprovedTimelineDataUnchanged": true,
+  "allOtherSectionHtmlIdentical": true,
+  "matchingAssetsAndStylesheets": 39,
+  "missingFragmentTargets": [],
+  "postPublicationReview": {
+    "savedSiteVersion": 17,
+    "status": "passed",
+    "captures": [
+      {
+        "file": "previews/editorial-final-desktop.png",
+        "width": 1440,
+        "height": 3000,
+        "sha256": "b895662a37cf55e5cad921d75618411782ed8563b8f0cdcfdd45f6a8cf7844d0",
+        "inspectionCrop": "previews/editorial-experience-desktop.png",
+        "cropBox": [
+          280,
+          1410,
+          1160,
+          2580
+        ],
+        "cropSha256": "55090c8411b7067b658174a8ceda078706d69214481a472459a8c83e4ad2b350",
+        "directlyInspectedBy": [
+          "root"
+        ]
+      },
+      {
+        "file": "previews/editorial-final-phone.png",
+        "width": 390,
+        "height": 3900,
+        "sha256": "a64ad5d4244207a1e2002e63fe75abcfbcd6376adda769e2a0f481912f9a74ab",
+        "inspectionCrop": "previews/editorial-experience-phone.png",
+        "cropBox": [
+          0,
+          1170,
+          390,
+          3560
+        ],
+        "cropSha256": "5060ee31ccecfaf6ef9143c229e3ef1902755b6f9898e72617e719070779a865",
+        "directlyInspectedBy": [
+          "root"
+        ]
+      }
+    ],
+    "findings": "All seven unboxed records and 12 marks are clear on a continuous blush, orchid and honey paper wash. The final highlight margins leave a visible gap before the frame. All phone records, including 2007\u20132013, are visible.",
+    "independentReview": "editorial-experience-final-review.md reviews version16 pixels; root confirmed the final spacing refinement in version17 captures.",
+    "darkAppearance": "Live toggle, body/paper colors, visible logos and responsive layout were verified. No dark-mode screenshot was captured.",
+    "limits": [
+      "Chromium browser measurements and public screenshots; no physical-device or Safari testing.",
+      "No automated pixel-difference comparison.",
+      "Internal browser screenshots timed out; public screenshots were captured through Firecrawl.",
+      "Screenshot inspection crops are derived from the unmodified public captures."
+    ]
+  },
+  "reviewTeam": {
+    "currentRevisionSubagents": 3,
+    "areas": [
+      "Editorial palette and contrast",
+      "Authentic company logo sourcing",
+      "Experience composition and final visual review"
+    ]
+  },
+  "evidenceFiles": [
+    "editorial-browser-checks.json",
+    "editorial-live-verification.json",
+    "editorial-scope-check.json",
+    "editorial-palette-review.md",
+    "editorial-experience-design-review.md",
+    "editorial-experience-final-review.md",
+    "brand-assets/provenance.json",
+    "preservation-report.json"
+  ],
+  "previousRevisionEvidence": "Older experience reports describe earlier card layouts. Current README, manifest and verification.json describe version17."
+}

@@ -1,0 +1,18 @@
+{
+  "baselineVersion": 13,
+  "baselineCommit": "25cf834dda78c981b15867b77ed1149c99f1c087",
+  "outsideExperienceHtmlIdentical": true,
+  "contentSourceIdentical": true,
+  "existingStylesheetPrefixIdentical": true,
+  "unchangedRuntimeFiles": 28,
+  "runtimeChanges": [
+    "index.html: #experience only",
+    "style.css: scoped #experience rules appended"
+  ],
+  "appJavaScriptUnchanged": true,
+  "allExistingAssetsUnchanged": true,
+  "verifiedFinalSourceCommit": "c24d2b72dfe8458901fc73da589745418b41e93c",
+  "savedSiteVersion": 15,
+  "firstRolePhraseGrouped": true,
+  "explicitPhoneColumnRuleThroughPx": 560
+}

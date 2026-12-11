@@ -1,0 +1,20 @@
+{
+  "baselineVersion": 15,
+  "allOtherSectionHtmlIdentical": true,
+  "sections": {
+    "hero-title": true,
+    "leaks": true,
+    "services": true,
+    "proof": true,
+    "personio": true,
+    "engage": true,
+    "recommendations": true,
+    "contact": true
+  },
+  "builtAtRemoved": true,
+  "aboutRemainsRemoved": true,
+  "approvedContentDataUnchanged": true,
+  "careerRecords": 7,
+  "actualCompanyMarks": 12,
+  "uniformRecordStructure": true
+}

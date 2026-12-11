@@ -1,0 +1,343 @@
+{
+  "scope": "Revenue #leaks only; Work Experience unchanged",
+  "completedTasks": 54,
+  "groupCounts": {
+    "actual-pixel creative review": 4,
+    "center alignment": 4,
+    "first-visitor copy": 4,
+    "font cascade audit": 2,
+    "font schema": 2,
+    "layout and implementation quality": 8,
+    "orchestration lead": 4,
+    "reference analysis": 24,
+    "texture and color": 2
+  },
+  "optionalImageCreationTasksUsed": 0,
+  "execution": "Completed in batches under the available concurrency limit. Each artifact corresponds to an actual delegated task.",
+  "reviews": [
+    {
+      "review": "a01-desktop-center.md",
+      "group": "center alignment",
+      "status": "completed",
+      "artifact": "reviews/a01-desktop-center.md"
+    },
+    {
+      "review": "a02-phone-center.md",
+      "group": "center alignment",
+      "status": "completed",
+      "artifact": "reviews/a02-phone-center.md"
+    },
+    {
+      "review": "a03-heading-gravity.md",
+      "group": "center alignment",
+      "status": "completed",
+      "artifact": "reviews/a03-heading-gravity.md"
+    },
+    {
+      "review": "a04-note-alignment.md",
+      "group": "center alignment",
+      "status": "completed",
+      "artifact": "reviews/a04-note-alignment.md"
+    },
+    {
+      "review": "c01-first-visit-purpose.md",
+      "group": "first-visitor copy",
+      "status": "completed",
+      "artifact": "reviews/c01-first-visit-purpose.md"
+    },
+    {
+      "review": "c02-first-visit-titles.md",
+      "group": "first-visitor copy",
+      "status": "completed",
+      "artifact": "reviews/c02-first-visit-titles.md"
+    },
+    {
+      "review": "c03-first-visit-body.md",
+      "group": "first-visitor copy",
+      "status": "completed",
+      "artifact": "reviews/c03-first-visit-body.md"
+    },
+    {
+      "review": "c04-first-visit-visibility.md",
+      "group": "first-visitor copy",
+      "status": "completed",
+      "artifact": "reviews/c04-first-visit-visibility.md"
+    },
+    {
+      "review": "creative01-reference-fidelity.md",
+      "group": "actual-pixel creative review",
+      "status": "completed",
+      "artifact": "reviews/creative01-reference-fidelity.md"
+    },
+    {
+      "review": "creative02-paper-finish.md",
+      "group": "actual-pixel creative review",
+      "status": "completed",
+      "artifact": "reviews/creative02-paper-finish.md"
+    },
+    {
+      "review": "creative03-phone-composition.md",
+      "group": "actual-pixel creative review",
+      "status": "completed",
+      "artifact": "reviews/creative03-phone-composition.md"
+    },
+    {
+      "review": "creative04-first-visit-taste.md",
+      "group": "actual-pixel creative review",
+      "status": "completed",
+      "artifact": "reviews/creative04-first-visit-taste.md"
+    },
+    {
+      "review": "d01-font-cascade.md",
+      "group": "font cascade audit",
+      "status": "completed",
+      "artifact": "reviews/d01-font-cascade.md"
+    },
+    {
+      "review": "d02-font-states.md",
+      "group": "font cascade audit",
+      "status": "completed",
+      "artifact": "reviews/d02-font-states.md"
+    },
+    {
+      "review": "lead01-reference-synthesis.md",
+      "group": "orchestration lead",
+      "status": "completed",
+      "artifact": "reviews/lead01-reference-synthesis.md"
+    },
+    {
+      "review": "lead02-type-clarity.md",
+      "group": "orchestration lead",
+      "status": "completed",
+      "artifact": "reviews/lead02-type-clarity.md"
+    },
+    {
+      "review": "lead03-responsive-material.md",
+      "group": "orchestration lead",
+      "status": "completed",
+      "artifact": "reviews/lead03-responsive-material.md"
+    },
+    {
+      "review": "lead04-final-acceptance.md",
+      "group": "orchestration lead",
+      "status": "completed",
+      "artifact": "reviews/lead04-final-acceptance.md"
+    },
+    {
+      "review": "m01-texture-light.md",
+      "group": "texture and color",
+      "status": "completed",
+      "artifact": "reviews/m01-texture-light.md"
+    },
+    {
+      "review": "m02-texture-dark.md",
+      "group": "texture and color",
+      "status": "completed",
+      "artifact": "reviews/m02-texture-dark.md"
+    },
+    {
+      "review": "q01-type-enforcement.md",
+      "group": "layout and implementation quality",
+      "status": "completed",
+      "artifact": "reviews/q01-type-enforcement.md"
+    },
+    {
+      "review": "q02-container-scaling.md",
+      "group": "layout and implementation quality",
+      "status": "completed",
+      "artifact": "reviews/q02-container-scaling.md"
+    },
+    {
+      "review": "q03-color-contrast.md",
+      "group": "layout and implementation quality",
+      "status": "completed",
+      "artifact": "reviews/q03-color-contrast.md"
+    },
+    {
+      "review": "q04-disclosure-semantics.md",
+      "group": "layout and implementation quality",
+      "status": "completed",
+      "artifact": "reviews/q04-disclosure-semantics.md"
+    },
+    {
+      "review": "q05-actual-wrapping.md",
+      "group": "layout and implementation quality",
+      "status": "completed",
+      "artifact": "reviews/q05-actual-wrapping.md"
+    },
+    {
+      "review": "q06-focus-targets.md",
+      "group": "layout and implementation quality",
+      "status": "completed",
+      "artifact": "reviews/q06-focus-targets.md"
+    },
+    {
+      "review": "q07-scope-preservation.md",
+      "group": "layout and implementation quality",
+      "status": "completed",
+      "artifact": "reviews/q07-scope-preservation.md"
+    },
+    {
+      "review": "q08-react-parity.md",
+      "group": "layout and implementation quality",
+      "status": "completed",
+      "artifact": "reviews/q08-react-parity.md"
+    },
+    {
+      "review": "r01-reference-structure.md",
+      "group": "reference analysis",
+      "status": "completed",
+      "artifact": "reviews/r01-reference-structure.md"
+    },
+    {
+      "review": "r02-reference-type.md",
+      "group": "reference analysis",
+      "status": "completed",
+      "artifact": "reviews/r02-reference-type.md"
+    },
+    {
+      "review": "r03-reference-palette.md",
+      "group": "reference analysis",
+      "status": "completed",
+      "artifact": "reviews/r03-reference-palette.md"
+    },
+    {
+      "review": "r04-paper-edges.md",
+      "group": "reference analysis",
+      "status": "completed",
+      "artifact": "reviews/r04-paper-edges.md"
+    },
+    {
+      "review": "r05-reference-shadows.md",
+      "group": "reference analysis",
+      "status": "completed",
+      "artifact": "reviews/r05-reference-shadows.md"
+    },
+    {
+      "review": "r06-staggered-rhythm.md",
+      "group": "reference analysis",
+      "status": "completed",
+      "artifact": "reviews/r06-staggered-rhythm.md"
+    },
+    {
+      "review": "r07-connectors.md",
+      "group": "reference analysis",
+      "status": "completed",
+      "artifact": "reviews/r07-connectors.md"
+    },
+    {
+      "review": "r08-badges.md",
+      "group": "reference analysis",
+      "status": "completed",
+      "artifact": "reviews/r08-badges.md"
+    },
+    {
+      "review": "r09-negative-space.md",
+      "group": "reference analysis",
+      "status": "completed",
+      "artifact": "reviews/r09-negative-space.md"
+    },
+    {
+      "review": "r10-content-density.md",
+      "group": "reference analysis",
+      "status": "completed",
+      "artifact": "reviews/r10-content-density.md"
+    },
+    {
+      "review": "r11-hierarchy.md",
+      "group": "reference analysis",
+      "status": "completed",
+      "artifact": "reviews/r11-hierarchy.md"
+    },
+    {
+      "review": "r12-geometry.md",
+      "group": "reference analysis",
+      "status": "completed",
+      "artifact": "reviews/r12-geometry.md"
+    },
+    {
+      "review": "r13-desktop-translation.md",
+      "group": "reference analysis",
+      "status": "completed",
+      "artifact": "reviews/r13-desktop-translation.md"
+    },
+    {
+      "review": "r14-phone-translation.md",
+      "group": "reference analysis",
+      "status": "completed",
+      "artifact": "reviews/r14-phone-translation.md"
+    },
+    {
+      "review": "r15-center-axis.md",
+      "group": "reference analysis",
+      "status": "completed",
+      "artifact": "reviews/r15-center-axis.md"
+    },
+    {
+      "review": "r16-dark-translation.md",
+      "group": "reference analysis",
+      "status": "completed",
+      "artifact": "reviews/r16-dark-translation.md"
+    },
+    {
+      "review": "r17-grid-logic.md",
+      "group": "reference analysis",
+      "status": "completed",
+      "artifact": "reviews/r17-grid-logic.md"
+    },
+    {
+      "review": "r18-surface-blending.md",
+      "group": "reference analysis",
+      "status": "completed",
+      "artifact": "reviews/r18-surface-blending.md"
+    },
+    {
+      "review": "r19-icon-relevance.md",
+      "group": "reference analysis",
+      "status": "completed",
+      "artifact": "reviews/r19-icon-relevance.md"
+    },
+    {
+      "review": "r20-reference-motion.md",
+      "group": "reference analysis",
+      "status": "completed",
+      "artifact": "reviews/r20-reference-motion.md"
+    },
+    {
+      "review": "r21-brand-translation.md",
+      "group": "reference analysis",
+      "status": "completed",
+      "artifact": "reviews/r21-brand-translation.md"
+    },
+    {
+      "review": "r22-reading-sequence.md",
+      "group": "reference analysis",
+      "status": "completed",
+      "artifact": "reviews/r22-reading-sequence.md"
+    },
+    {
+      "review": "r23-reference-precision.md",
+      "group": "reference analysis",
+      "status": "completed",
+      "artifact": "reviews/r23-reference-precision.md"
+    },
+    {
+      "review": "r24-fidelity-acceptance.md",
+      "group": "reference analysis",
+      "status": "completed",
+      "artifact": "reviews/r24-fidelity-acceptance.md"
+    },
+    {
+      "review": "t01-font-schema.md",
+      "group": "font schema",
+      "status": "completed",
+      "artifact": "reviews/t01-font-schema.md"
+    },
+    {
+      "review": "t02-font-readability.md",
+      "group": "font schema",
+      "status": "completed",
+      "artifact": "reviews/t02-font-readability.md"
+    }
+  ]
+}

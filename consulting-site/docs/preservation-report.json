@@ -1,8 +1,8 @@
 {
-  "sourceCommit": "3f945806ecf668e4185477c277fac330a32d2d63",
+  "sourceCommit": "4bc4e62934ee4f169821f70a4fb288aceff19ec1",
   "bodyMarkupEquivalent": true,
   "comparison": "Same element order, attributes, classes, IDs and text. Only formatting whitespace and framework comments are ignored.",
-  "exactAssetsAndStylesheets": 20,
+  "exactAssetsAndStylesheets": 47,
   "cssByteForByte": true,
   "assetsByteForByte": true,
   "additionalLayoutWrappers": 0,

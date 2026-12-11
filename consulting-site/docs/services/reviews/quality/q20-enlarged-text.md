@@ -1,0 +1,8 @@
+# q20 — Enlarged-text resilience
+
+Source review of current `services.js`, `dist/services-editorial.css`, `dist/style.css`, `dist/section-headings.css` and Services markup; no browser result is claimed.
+
+- **Default-font calculation:** the root font is not pinned. The 1.5/1.375rem heading, 1rem titles and .875rem copy become 48/44px, 32px and 28px with a 32px default, retaining the requested weight roles. The 52rem container threshold becomes 1664px, so the maximum 880px section stacks. Native text-only zoom still needs its own browser check; this calculation does not establish identical behavior.
+- **Height resilience:** artwork uses `min-height:18rem`, not a fixed height; sheets, rows, descriptions and open details can grow. Fixed pixel heights belong to decorative marks/connectors. Summary has a 44px minimum, not a cap: at 28px, its single-line height calculates to approximately 62.4px including padding/border. Bullets retain normal flow and `overflow-wrap:break-word`.
+- **Concrete remaining risk:** stacked art stays capped at 300px and details at 380px. At a 320px viewport, section/art width is 280px; migration text receives approximately 198px after artwork/sheet padding, borders, icon and gap. “Subscriptions” has no emergency wrapping. `min-width:0` permits shrinking the track but does not break an oversized word. Verify enlarged labels; add scoped wrapping if needed, never reduce their type size.
+- **Heading/disclosures:** the highlighted “billing” is an inline block with a 4px decorative overhang; no clipping rule is present. One merged heading, nine service titles, 27 bullets and shared native disclosure `name` remain in markup.

@@ -1,0 +1,8 @@
+# Q15 — DOM and typography semantics
+
+**Source verdict:** Services semantics and typography assignments pass. One React content-parity issue remains; no rendered behavior was evaluated.
+
+- **Medium — mirror drift:** `src/gallery/services.js` retains “CRM, quoting and billing,” “CRM”/“CPQ,” “Quote to cash,” and “Data moves, mergers and integrations.” Current site `services.js` and `dist/index.html` instead use “Sales quotes and billing systems,” “Sales”/“Quotes,” “Quote to invoice,” and “Data moves and system integration.” Synchronize the renderer before export.
+- **Heading hierarchy:** One `h2#services-title`, three article-labelled `h3` category headings, and nine subordinate `h4` capability titles form a coherent hierarchy. The section and all three articles reference existing, unique heading IDs. The section header contains no paragraph.
+- **Type roles:** Shared heading rules inherit Plus Jakarta Sans and `--heading` (24px desktop; 22px at ≤560px), weight 500. Category/capability headings explicitly use 16px/600. Descriptions, bullets, controls, and artwork text use the 14px token at 400/600; nested spans inherit those roles. These selectors do not depend on disclosure state. Mirror public styles exactly match site dist styles.
+- **Accessibility/content:** All three artwork wrappers are `aria-hidden="true"`; chevrons/arrows are hidden and non-focusable. Alternating summary labels are mutually hidden through `display:none`, preventing duplicate announced controls. Native details share `name="service-category"`, expressing one-open behavior. All nine capability titles and 27 bullets exactly match approved mirror data, each occurring once in Services.

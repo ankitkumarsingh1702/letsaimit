@@ -1,0 +1,74 @@
+[
+  {
+    "accent": "location",
+    "lightLabel": 4.84,
+    "lightDisc": 6.05,
+    "darkLabel": 7.13,
+    "darkDisc": 9.66
+  },
+  {
+    "accent": "calendar",
+    "lightLabel": 5.07,
+    "lightDisc": 6.34,
+    "darkLabel": 7.22,
+    "darkDisc": 9.34
+  },
+  {
+    "accent": "wallet",
+    "lightLabel": 5.77,
+    "lightDisc": 7.56,
+    "darkLabel": 7.98,
+    "darkDisc": 9.79
+  },
+  {
+    "accent": "memory",
+    "lightLabel": 5.33,
+    "lightDisc": 6.93,
+    "darkLabel": 7.2,
+    "darkDisc": 9.73
+  },
+  {
+    "accent": "consent",
+    "lightLabel": 5.51,
+    "lightDisc": 7.06,
+    "darkLabel": 7.43,
+    "darkDisc": 9.96
+  },
+  {
+    "accent": "advisor",
+    "lightLabel": 4.96,
+    "lightDisc": 6.49,
+    "darkLabel": 7.71,
+    "darkDisc": 10.22
+  },
+  {
+    "accent": "career",
+    "lightLabel": 5.1,
+    "lightDisc": 6.76,
+    "darkLabel": 7.22,
+    "darkDisc": 9.22
+  },
+  {
+    "accent": "messages",
+    "lightDisc": 5.75,
+    "darkLabel": 7.57,
+    "darkDisc": 9.6,
+    "lightTokenPair": 4.33,
+    "lightLabel": 12.39,
+    "note": "Exact accent and tint preserved. Label uses supplied ink #231E20; disc keeps requested accent."
+  },
+  {
+    "accent": "puppy",
+    "lightLabel": 6.25,
+    "lightDisc": 7.82,
+    "darkLabel": 7.61,
+    "darkDisc": 9.89
+  },
+  {
+    "accent": "todos",
+    "lightLabel": 5.66,
+    "lightDisc": 7.16,
+    "darkLabel": 8.42,
+    "darkDisc": 11.51
+  }
+]

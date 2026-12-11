@@ -1,0 +1,3 @@
+# Q15 — Semantic structure
+
+No structural defect observed in `services.js`, `results.js`, and `dist/index.html`. Each section has one h2; Services has three h3s/nine capability h4s; Results has five company h3s/eight primary metric pairs outside disclosures. Article `aria-labelledby` and summary `aria-controls` references resolve uniquely. All six result anchors plus Personio anchors remain. Native details/summary structure, grouped dl/dt/dd pairs, and ul/li nesting are valid. Service artwork and SVG icons are aria-hidden. Both alternate summary labels occur in HTML; their CSS-driven visibility is outside this file scope. No fix identified. Source-only audit; no browser, accessibility-tree, or assistive-technology validation.

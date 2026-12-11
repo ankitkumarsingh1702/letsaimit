@@ -1,0 +1,3 @@
+# Personio visual review
+
+PASS at full and phone render sizes. The left control panel, central routing hub, and right destination panel remain distinct; both forward arrows and the lower return arrow are readable on the phone render. Mint and teal faces preserve contrast without white sheet imagery. Exterior contours, small ports, and internal divisions remain crisp; the faint grid and grain stay subordinate to the diagram. The upper logo band is blank and unobstructed. The right panel ends above the lower-right notch exclusion, while the return route stays left of it. Depth is shallow and consistent, with no distracting shadow blur. No concrete visual defect found; retain the current drawing.

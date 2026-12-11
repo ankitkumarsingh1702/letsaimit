@@ -1,0 +1,252 @@
+{
+  "release": {
+    "projectId": "appgprj_6b19481175a081919ddf0e10f46ce43d",
+    "publishedUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site",
+    "sourceCommit": "f2573a7b152b91d1b6de5414a778155d87d07879",
+    "savedSiteVersion": 27,
+    "savedSiteVersionId": "appgprj_6b19481175a081919ddf0e10f46ce43d~appgver_92b513b8f9008191a153e9c8e87a0c9b",
+    "deploymentId": "appgdep_6b1c0864f420819190b7a2c1c5cc31b3",
+    "releaseState": "published",
+    "publishedAt": "2026-12-11T14:28:02.839873+00:00",
+    "revisionBaselineVersion": 26,
+    "revisionBaselineCommit": "6f1ca1627d3056328d65ee7dd729567e977bc6cb",
+    "verifiedSectionUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#recommendations",
+    "verifiedSectionUrls": [
+      "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#recommendations"
+    ]
+  },
+  "scope": {
+    "baselineCommit": "6f1ca1627d3056328d65ee7dd729567e977bc6cb",
+    "baselineVersion": 26,
+    "changedSection": "recommendations",
+    "engageStillAbsent": true,
+    "unaffectedBodyIdentical": true,
+    "comparison": "Parsed body equivalence after excluding only #recommendations; whitespace and comments ignored.",
+    "recommendations": {
+      "fullQuotesPreserved": 6,
+      "authorsPreserved": 6,
+      "workAttributionsPreserved": 6,
+      "headerPreserved": true,
+      "existingExternalLinkPreserved": true
+    },
+    "services": {
+      "rows": 3,
+      "originalTitlesPreserved": 9,
+      "originalBulletsPreserved": 27
+    },
+    "results": {
+      "sections": 1,
+      "companyRows": 5,
+      "primaryMetrics": 8,
+      "allPrimaryMetricsOutsideDisclosures": true,
+      "originalNarratives": 6,
+      "originalPersonioQualifiers": 2,
+      "originalPersonioWorkBullets": 5,
+      "personioAnchorRetainedAs": "article",
+      "personioTitleRetainedAs": "h3"
+    },
+    "fragmentLinksValid": 20,
+    "duplicateIds": 0
+  },
+  "checks": {
+    "nativeBuild": "passed",
+    "reactProductionBuild": "passed",
+    "testsPassed": 11,
+    "testsFailed": 0,
+    "nativeReactBodyParity": "passed",
+    "exactAssetsAndStylesheets": 46,
+    "originalNativeProductionFilesUnchanged": 46,
+    "nonRecommendationBehaviorUnchanged": true
+  },
+  "public": {
+    "status": "verified",
+    "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#recommendations",
+    "desktopScreenshotVisuallyReviewed": true,
+    "viewport": 1363,
+    "clientWidth": 1348,
+    "scrollWidth": 1348,
+    "panelWidth": 680,
+    "centerError": 0,
+    "typePx": {
+      "sectionTitle": 24,
+      "author": 16,
+      "quote": 14,
+      "role": 14
+    },
+    "enhancementLoaded": true,
+    "imagesLoaded": true,
+    "initialAuthor": "Louis Lehmann",
+    "nextAuthor": "Neha Jain",
+    "nextPosition": "2 of 6",
+    "previousReturnsToLouis": true,
+    "activeQuotes": 1,
+    "inactiveInertQuotes": 5,
+    "engageSections": 0,
+    "linkedInDestinationPreserved": true
+  },
+  "browser": {
+    "date": "2026-12-11",
+    "method": "Live Chromium DOM geometry, computed styles, accessibility tree and native control interactions in the local managed preview.",
+    "section": "#recommendations",
+    "measurements": [
+      {
+        "case": "390 light group 1",
+        "viewport": 390,
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "panelWidth": 342.03125,
+        "panelHeight": 603.22265625,
+        "stageHeight": 187.734375,
+        "centerError": 0,
+        "h2": 22,
+        "name": 16,
+        "quote": 14,
+        "role": 14,
+        "visibleImagesLoaded": true,
+        "overflow": false
+      },
+      {
+        "case": "390 light group 2",
+        "viewport": 390,
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "panelWidth": 342.03125,
+        "panelHeight": 603.22265625,
+        "stageHeight": 187.734375,
+        "centerError": 0,
+        "h2": 22,
+        "name": 16,
+        "quote": 14,
+        "role": 14,
+        "visibleImagesLoaded": true,
+        "overflow": false
+      },
+      {
+        "case": "320 light 200% text",
+        "viewport": 320,
+        "clientWidth": 301,
+        "scrollWidth": 301,
+        "rootFont": 32,
+        "panelWidth": 261.25,
+        "panelHeight": 1632.65625,
+        "stageHeight": 860.546875,
+        "centerError": 0.13,
+        "h2": 44,
+        "name": 32,
+        "quote": 28,
+        "role": 28,
+        "visibleImagesLoaded": true,
+        "overflow": false
+      },
+      {
+        "case": "320 dark",
+        "viewport": 320,
+        "clientWidth": 301,
+        "scrollWidth": 301,
+        "panelWidth": 261.25,
+        "panelHeight": 646.40625,
+        "stageHeight": 235.3125,
+        "centerError": 0.13,
+        "h2": 22,
+        "name": 16,
+        "quote": 14,
+        "role": 14,
+        "visibleImagesLoaded": true,
+        "overflow": false
+      },
+      {
+        "case": "768 light",
+        "requestedViewport": 768,
+        "viewport": 767,
+        "clientWidth": 767,
+        "scrollWidth": 767,
+        "panelWidth": 639.47265625,
+        "panelHeight": 494.1015625,
+        "stageHeight": 118.45703125,
+        "centerError": 0.24,
+        "h2": 24,
+        "name": 16,
+        "quote": 14,
+        "role": 14,
+        "visibleImagesLoaded": true,
+        "overflow": false
+      },
+      {
+        "case": "1024 light",
+        "requestedViewport": 1024,
+        "viewport": 1023,
+        "clientWidth": 1023,
+        "scrollWidth": 1023,
+        "panelWidth": 680,
+        "panelHeight": 494.1015625,
+        "stageHeight": 118.45703125,
+        "centerError": 0.36,
+        "h2": 24,
+        "name": 16,
+        "quote": 14,
+        "role": 14,
+        "visibleImagesLoaded": true,
+        "overflow": false
+      },
+      {
+        "case": "1280 dark",
+        "viewport": 1280,
+        "clientWidth": 1280,
+        "scrollWidth": 1280,
+        "panelWidth": 680,
+        "panelHeight": 494.1015625,
+        "stageHeight": 118.45703125,
+        "centerError": 0,
+        "h2": 24,
+        "name": 16,
+        "quote": 14,
+        "role": 14,
+        "visibleImagesLoaded": true,
+        "overflow": false
+      },
+      {
+        "case": "320 light unenhanced",
+        "viewport": 320,
+        "clientWidth": 301,
+        "scrollWidth": 301,
+        "panelWidth": 261.25,
+        "panelHeight": 1769.86328125,
+        "stageHeight": 1579.0625,
+        "centerError": 0.13,
+        "h2": 22,
+        "name": 16,
+        "quote": 14,
+        "role": 14,
+        "allSixQuotesVisible": true,
+        "onlyLinkedInControlVisible": true,
+        "overflow": false
+      }
+    ],
+    "interactionChecks": {
+      "focusedUnselectedNehaArrowRightSelectsJeff": true,
+      "nextButtonEnterSelectsVijayAndChangesGroup": true,
+      "previousButtonSpaceSelectsJeffAndChangesGroup": true,
+      "activeFocusVisible": true,
+      "inactiveQuotesAbsentFromAccessibilityTree": true,
+      "groupChangePanelHeightStableAt390": true
+    },
+    "materialChecks": {
+      "localNoiseBackgroundPresent": true,
+      "lightOpacity": 0.055,
+      "darkOpacity": 0.045
+    },
+    "limitations": [
+      "Preview screenshot capture timed out; these checks are not pixel-difference verification.",
+      "Viewport checks use a real Chromium iframe at the selected widths, not physical phones or Safari.",
+      "The unenhanced browser fixture omits the recommendation initializer; initial-HTML tests separately verify that all six quotes are present without scripting.",
+      "Scrollbar and subpixel rounding explain the difference between requested and observed client widths."
+    ]
+  },
+  "review": {
+    "orchestrationLeads": 4,
+    "freshReferenceReaders": 24,
+    "freshQualityReviewers": 26,
+    "referenceRecords": "recommendations-redesign/lead-1.md through lead-4.md",
+    "qualityRoster": "recommendations-redesign/quality/roster.json"
+  }
+}

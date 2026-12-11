@@ -1,0 +1,3 @@
+The reference keeps each card near 7–12 words: a two- or three-word heading and one short supporting thought. Large internal breathing room and staggered placement make six compact ideas readable without enlarging every heading.
+
+For Work Experience, give all 11 companies equal visibility. Each card should show dates, company, role, and a consistent “More about” control. Keep complete existing history in the expanded details; do not remove companies or invent achievements to fill space. Avoid oversized headlines and repeated promotional summaries. Use Plus Jakarta Sans, 16px for major headings and 14px for every other text element. Let spacing, alignment, and a warm, subtly textured background establish hierarchy.

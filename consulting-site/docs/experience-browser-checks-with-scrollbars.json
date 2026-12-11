@@ -1,0 +1,7427 @@
+[
+  {
+    "requestedWidth": 390,
+    "clientWidth": 371,
+    "theme": "light",
+    "textSize": 16,
+    "fontLoaded": true,
+    "documentOverflow": false,
+    "section": {
+      "x": 23.984375,
+      "y": 23.41796875,
+      "width": 323.28125,
+      "height": 2190.9375,
+      "right": 347.265625,
+      "bottom": 2214.35546875
+    },
+    "grid": {
+      "x": 23.984375,
+      "y": 141.09375,
+      "width": 323.28125,
+      "height": 2073.26171875,
+      "right": 347.265625,
+      "bottom": 2214.35546875
+    },
+    "columns": "323.281px",
+    "cardCount": 6,
+    "recordCount": 7,
+    "cards": [
+      {
+        "box": {
+          "x": 23.984375,
+          "y": 141.09375,
+          "width": 323.28125,
+          "height": 303.984375,
+          "right": 347.265625,
+          "bottom": 445.078125
+        },
+        "company": "LetsAimIt for Personio",
+        "role": "Lead-to-Cash Consultant",
+        "period": "Jul–Dec 2026",
+        "scope": "Renewal pricing",
+        "roleLines": [
+          "Lead-to-Cash Consultant"
+        ],
+        "companyLines": [
+          "LetsAimIt for Personio"
+        ],
+        "dateLines": [
+          "Jul –Dec 2026"
+        ],
+        "scopeLines": [
+          "Renewal pricing"
+        ],
+        "topics": [
+          {
+            "text": "Salesforce CPQ",
+            "lines": [
+              "Salesforce CPQ"
+            ],
+            "box": {
+              "x": 45.234375,
+              "y": 295.390625,
+              "width": 122.1875,
+              "height": 28.96484375,
+              "right": 167.421875,
+              "bottom": 324.35546875
+            }
+          },
+          {
+            "text": "Chargebee",
+            "lines": [
+              "Chargebee"
+            ],
+            "box": {
+              "x": 173.41796875,
+              "y": 295.390625,
+              "width": 92.03125,
+              "height": 28.96484375,
+              "right": 265.44921875,
+              "bottom": 324.35546875
+            }
+          },
+          {
+            "text": "Workato",
+            "lines": [
+              "Workato"
+            ],
+            "box": {
+              "x": 45.234375,
+              "y": 330.3515625,
+              "width": 72.91015625,
+              "height": 28.96484375,
+              "right": 118.14453125,
+              "bottom": 359.31640625
+            }
+          }
+        ],
+        "top": {
+          "x": 45.234375,
+          "y": 162.34375,
+          "width": 280.78125,
+          "height": 43.984375,
+          "right": 326.015625,
+          "bottom": 206.328125
+        },
+        "scopeBox": {
+          "x": 45.234375,
+          "y": 385.5859375,
+          "width": 280.78125,
+          "height": 38.2421875,
+          "right": 326.015625,
+          "bottom": 423.828125
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 23.984375,
+          "y": 461.07421875,
+          "width": 323.28125,
+          "height": 303.984375,
+          "right": 347.265625,
+          "bottom": 765.05859375
+        },
+        "company": "Pebl",
+        "role": "Principal Product Manager",
+        "period": "Nov 2024–Jun 2026",
+        "scope": "AI growth analytics",
+        "roleLines": [
+          "Principal Product Manager"
+        ],
+        "companyLines": [
+          "Pebl"
+        ],
+        "dateLines": [
+          "Nov 2024 –Jun 2026"
+        ],
+        "scopeLines": [
+          "AI growth analytics"
+        ],
+        "topics": [
+          {
+            "text": "Quote-to-Cash",
+            "lines": [
+              "Quote-to-Cash"
+            ],
+            "box": {
+              "x": 45.234375,
+              "y": 615.37109375,
+              "width": 121.19140625,
+              "height": 28.96484375,
+              "right": 166.42578125,
+              "bottom": 644.3359375
+            }
+          },
+          {
+            "text": "Pricing",
+            "lines": [
+              "Pricing"
+            ],
+            "box": {
+              "x": 172.421875,
+              "y": 615.37109375,
+              "width": 61.77734375,
+              "height": 28.96484375,
+              "right": 234.19921875,
+              "bottom": 644.3359375
+            }
+          }
+        ],
+        "top": {
+          "x": 45.234375,
+          "y": 482.32421875,
+          "width": 280.78125,
+          "height": 43.984375,
+          "right": 326.015625,
+          "bottom": 526.30859375
+        },
+        "scopeBox": {
+          "x": 45.234375,
+          "y": 705.56640625,
+          "width": 280.78125,
+          "height": 38.2421875,
+          "right": 326.015625,
+          "bottom": 743.80859375
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 23.984375,
+          "y": 781.0546875,
+          "width": 323.28125,
+          "height": 303.984375,
+          "right": 347.265625,
+          "bottom": 1085.0390625
+        },
+        "company": "Salesforce",
+        "role": "Product Manager",
+        "period": "2021–2024",
+        "scope": "Slack migration",
+        "roleLines": [
+          "Product Manager"
+        ],
+        "companyLines": [
+          "Salesforce"
+        ],
+        "dateLines": [
+          "2021 –2024"
+        ],
+        "scopeLines": [
+          "Slack migration"
+        ],
+        "topics": [
+          {
+            "text": "Billing",
+            "lines": [
+              "Billing"
+            ],
+            "box": {
+              "x": 45.234375,
+              "y": 935.3515625,
+              "width": 55.76171875,
+              "height": 28.96484375,
+              "right": 100.99609375,
+              "bottom": 964.31640625
+            }
+          },
+          {
+            "text": "CPQ platform",
+            "lines": [
+              "CPQ platform"
+            ],
+            "box": {
+              "x": 106.9921875,
+              "y": 935.3515625,
+              "width": 108.02734375,
+              "height": 28.96484375,
+              "right": 215.01953125,
+              "bottom": 964.31640625
+            }
+          }
+        ],
+        "top": {
+          "x": 45.234375,
+          "y": 802.3046875,
+          "width": 280.78125,
+          "height": 43.984375,
+          "right": 326.015625,
+          "bottom": 846.2890625
+        },
+        "scopeBox": {
+          "x": 45.234375,
+          "y": 1025.546875,
+          "width": 280.78125,
+          "height": 38.2421875,
+          "right": 326.015625,
+          "bottom": 1063.7890625
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 23.984375,
+          "y": 1101.03515625,
+          "width": 323.28125,
+          "height": 303.984375,
+          "right": 347.265625,
+          "bottom": 1405.01953125
+        },
+        "company": "DocuSign",
+        "role": "Lead Product Owner",
+        "period": "2019–2021",
+        "scope": "Reseller marketplace",
+        "roleLines": [
+          "Lead Product Owner"
+        ],
+        "companyLines": [
+          "DocuSign"
+        ],
+        "dateLines": [
+          "2019 –2021"
+        ],
+        "scopeLines": [
+          "Reseller marketplace"
+        ],
+        "topics": [
+          {
+            "text": "Partner ecosystem",
+            "lines": [
+              "Partner ecosystem"
+            ],
+            "box": {
+              "x": 45.234375,
+              "y": 1255.33203125,
+              "width": 140.46875,
+              "height": 28.96484375,
+              "right": 185.703125,
+              "bottom": 1284.296875
+            }
+          }
+        ],
+        "top": {
+          "x": 45.234375,
+          "y": 1122.28515625,
+          "width": 280.78125,
+          "height": 43.984375,
+          "right": 326.015625,
+          "bottom": 1166.26953125
+        },
+        "scopeBox": {
+          "x": 45.234375,
+          "y": 1345.52734375,
+          "width": 280.78125,
+          "height": 38.2421875,
+          "right": 326.015625,
+          "bottom": 1383.76953125
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 23.984375,
+          "y": 1421.015625,
+          "width": 323.28125,
+          "height": 303.984375,
+          "right": 347.265625,
+          "bottom": 1725
+        },
+        "company": "Intuit",
+        "role": "Senior Technical PM",
+        "period": "2017–2019",
+        "scope": "Cash reconciliation",
+        "roleLines": [
+          "Senior Technical PM"
+        ],
+        "companyLines": [
+          "Intuit"
+        ],
+        "dateLines": [
+          "2017 –2019"
+        ],
+        "scopeLines": [
+          "Cash reconciliation"
+        ],
+        "topics": [
+          {
+            "text": "Partner channel",
+            "lines": [
+              "Partner channel"
+            ],
+            "box": {
+              "x": 45.234375,
+              "y": 1575.3125,
+              "width": 118.515625,
+              "height": 28.96484375,
+              "right": 163.75,
+              "bottom": 1604.27734375
+            }
+          },
+          {
+            "text": "Order-to-Cash",
+            "lines": [
+              "Order-to-Cash"
+            ],
+            "box": {
+              "x": 169.74609375,
+              "y": 1575.3125,
+              "width": 117.79296875,
+              "height": 28.96484375,
+              "right": 287.5390625,
+              "bottom": 1604.27734375
+            }
+          }
+        ],
+        "top": {
+          "x": 45.234375,
+          "y": 1442.265625,
+          "width": 280.78125,
+          "height": 43.984375,
+          "right": 326.015625,
+          "bottom": 1486.25
+        },
+        "scopeBox": {
+          "x": 45.234375,
+          "y": 1665.5078125,
+          "width": 280.78125,
+          "height": 38.2421875,
+          "right": 326.015625,
+          "bottom": 1703.75
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 23.984375,
+          "y": 1740.99609375,
+          "width": 323.28125,
+          "height": 303.984375,
+          "right": 347.265625,
+          "bottom": 2044.98046875
+        },
+        "company": "Cisco Webex, GoTransverse / Rackspace",
+        "role": "SaaS billing architecture",
+        "period": "2013–2017",
+        "scope": "Pricing catalogs",
+        "roleLines": [
+          "SaaS billing architecture"
+        ],
+        "companyLines": [
+          "Cisco Webex, GoTransverse / Rackspace"
+        ],
+        "dateLines": [
+          "2013 –2017"
+        ],
+        "scopeLines": [
+          "Pricing catalogs"
+        ],
+        "topics": [],
+        "top": {
+          "x": 45.234375,
+          "y": 1762.24609375,
+          "width": 280.78125,
+          "height": 43.984375,
+          "right": 326.015625,
+          "bottom": 1806.23046875
+        },
+        "scopeBox": {
+          "x": 45.234375,
+          "y": 1985.48828125,
+          "width": 280.78125,
+          "height": 38.2421875,
+          "right": 326.015625,
+          "bottom": 2023.73046875
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      }
+    ],
+    "foundation": {
+      "text": "Early career2007–2013Wipro, Bristlecone, Korea TelecomOrder lifecycle and billing integration",
+      "box": {
+        "x": 23.984375,
+        "y": 2068.96484375,
+        "width": 323.28125,
+        "height": 145.390625,
+        "right": 347.265625,
+        "bottom": 2214.35546875
+      },
+      "overflow": false
+    },
+    "sectionTitles": [
+      {
+        "id": "built-at-title",
+        "text": "Built and shipped at",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "22px",
+        "weight": "500",
+        "lineHeight": "29.7px",
+        "tracking": "-0.44px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "experience-title",
+        "text": "Work experience",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "22px",
+        "weight": "500",
+        "lineHeight": "29.7px",
+        "tracking": "-0.44px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "leaks-title",
+        "text": "Where revenue gets stuck",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "22px",
+        "weight": "500",
+        "lineHeight": "29.7px",
+        "tracking": "-0.44px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "services-title",
+        "text": "Services",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "22px",
+        "weight": "500",
+        "lineHeight": "29.7px",
+        "tracking": "-0.44px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "proof-title",
+        "text": "Results",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "22px",
+        "weight": "500",
+        "lineHeight": "29.7px",
+        "tracking": "-0.44px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "personio-title",
+        "text": "Recent work with Personio",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "22px",
+        "weight": "500",
+        "lineHeight": "29.7px",
+        "tracking": "-0.44px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "engage-title",
+        "text": "How we can work together",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "22px",
+        "weight": "500",
+        "lineHeight": "29.7px",
+        "tracking": "-0.44px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "recommendations-title",
+        "text": "What colleagues say",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "22px",
+        "weight": "500",
+        "lineHeight": "29.7px",
+        "tracking": "-0.44px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "contact-title",
+        "text": "Get in touch",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "22px",
+        "weight": "500",
+        "lineHeight": "29.7px",
+        "tracking": "-0.44px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      }
+    ],
+    "headingsMatch": true,
+    "allCardsContained": true,
+    "allCardTextContained": true,
+    "allImagesLoaded": true,
+    "aboutAbsent": true,
+    "aboutLinks": 0,
+    "selectedWorkCaptionAbsent": true,
+    "missingFragmentTargets": []
+  },
+  {
+    "requestedWidth": 320,
+    "clientWidth": 301,
+    "theme": "light",
+    "textSize": 16,
+    "fontLoaded": true,
+    "documentOverflow": false,
+    "section": {
+      "x": 20,
+      "y": 23.45703125,
+      "width": 261.25,
+      "height": 2211.93359375,
+      "right": 281.25,
+      "bottom": 2235.390625
+    },
+    "grid": {
+      "x": 20,
+      "y": 141.1328125,
+      "width": 261.25,
+      "height": 2094.2578125,
+      "right": 281.25,
+      "bottom": 2235.390625
+    },
+    "columns": "261.25px",
+    "cardCount": 6,
+    "recordCount": 7,
+    "cards": [
+      {
+        "box": {
+          "x": 20,
+          "y": 141.1328125,
+          "width": 261.25,
+          "height": 303.984375,
+          "right": 281.25,
+          "bottom": 445.1171875
+        },
+        "company": "LetsAimIt for Personio",
+        "role": "Lead-to-Cash Consultant",
+        "period": "Jul–Dec 2026",
+        "scope": "Renewal pricing",
+        "roleLines": [
+          "Lead-to-Cash Consultant"
+        ],
+        "companyLines": [
+          "LetsAimIt for Personio"
+        ],
+        "dateLines": [
+          "Jul –Dec 2026"
+        ],
+        "scopeLines": [
+          "Renewal pricing"
+        ],
+        "topics": [
+          {
+            "text": "Salesforce CPQ",
+            "lines": [
+              "Salesforce CPQ"
+            ],
+            "box": {
+              "x": 41.25,
+              "y": 295.4296875,
+              "width": 122.1875,
+              "height": 28.96484375,
+              "right": 163.4375,
+              "bottom": 324.39453125
+            }
+          },
+          {
+            "text": "Chargebee",
+            "lines": [
+              "Chargebee"
+            ],
+            "box": {
+              "x": 41.25,
+              "y": 330.390625,
+              "width": 92.03125,
+              "height": 28.96484375,
+              "right": 133.28125,
+              "bottom": 359.35546875
+            }
+          },
+          {
+            "text": "Workato",
+            "lines": [
+              "Workato"
+            ],
+            "box": {
+              "x": 139.27734375,
+              "y": 330.390625,
+              "width": 72.91015625,
+              "height": 28.96484375,
+              "right": 212.1875,
+              "bottom": 359.35546875
+            }
+          }
+        ],
+        "top": {
+          "x": 41.25,
+          "y": 162.3828125,
+          "width": 218.75,
+          "height": 43.984375,
+          "right": 260,
+          "bottom": 206.3671875
+        },
+        "scopeBox": {
+          "x": 41.25,
+          "y": 385.625,
+          "width": 218.75,
+          "height": 38.2421875,
+          "right": 260,
+          "bottom": 423.8671875
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 20,
+          "y": 461.11328125,
+          "width": 261.25,
+          "height": 303.984375,
+          "right": 281.25,
+          "bottom": 765.09765625
+        },
+        "company": "Pebl",
+        "role": "Principal Product Manager",
+        "period": "Nov 2024–Jun 2026",
+        "scope": "AI growth analytics",
+        "roleLines": [
+          "Principal",
+          "Product Manager"
+        ],
+        "companyLines": [
+          "Pebl"
+        ],
+        "dateLines": [
+          "Nov 2024 –Jun 2026"
+        ],
+        "scopeLines": [
+          "AI growth analytics"
+        ],
+        "topics": [
+          {
+            "text": "Quote-to-Cash",
+            "lines": [
+              "Quote-to-Cash"
+            ],
+            "box": {
+              "x": 41.25,
+              "y": 641.50390625,
+              "width": 121.19140625,
+              "height": 28.96484375,
+              "right": 162.44140625,
+              "bottom": 670.46875
+            }
+          },
+          {
+            "text": "Pricing",
+            "lines": [
+              "Pricing"
+            ],
+            "box": {
+              "x": 168.4375,
+              "y": 641.50390625,
+              "width": 61.77734375,
+              "height": 28.96484375,
+              "right": 230.21484375,
+              "bottom": 670.46875
+            }
+          }
+        ],
+        "top": {
+          "x": 41.25,
+          "y": 482.36328125,
+          "width": 218.75,
+          "height": 43.984375,
+          "right": 260,
+          "bottom": 526.34765625
+        },
+        "scopeBox": {
+          "x": 41.25,
+          "y": 705.60546875,
+          "width": 218.75,
+          "height": 38.2421875,
+          "right": 260,
+          "bottom": 743.84765625
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 20,
+          "y": 781.09375,
+          "width": 261.25,
+          "height": 303.984375,
+          "right": 281.25,
+          "bottom": 1085.078125
+        },
+        "company": "Salesforce",
+        "role": "Product Manager",
+        "period": "2021–2024",
+        "scope": "Slack migration",
+        "roleLines": [
+          "Product Manager"
+        ],
+        "companyLines": [
+          "Salesforce"
+        ],
+        "dateLines": [
+          "2021 –2024"
+        ],
+        "scopeLines": [
+          "Slack migration"
+        ],
+        "topics": [
+          {
+            "text": "Billing",
+            "lines": [
+              "Billing"
+            ],
+            "box": {
+              "x": 41.25,
+              "y": 935.390625,
+              "width": 55.76171875,
+              "height": 28.96484375,
+              "right": 97.01171875,
+              "bottom": 964.35546875
+            }
+          },
+          {
+            "text": "CPQ platform",
+            "lines": [
+              "CPQ platform"
+            ],
+            "box": {
+              "x": 103.0078125,
+              "y": 935.390625,
+              "width": 108.02734375,
+              "height": 28.96484375,
+              "right": 211.03515625,
+              "bottom": 964.35546875
+            }
+          }
+        ],
+        "top": {
+          "x": 41.25,
+          "y": 802.34375,
+          "width": 218.75,
+          "height": 43.984375,
+          "right": 260,
+          "bottom": 846.328125
+        },
+        "scopeBox": {
+          "x": 41.25,
+          "y": 1025.5859375,
+          "width": 218.75,
+          "height": 38.2421875,
+          "right": 260,
+          "bottom": 1063.828125
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 20,
+          "y": 1101.07421875,
+          "width": 261.25,
+          "height": 303.984375,
+          "right": 281.25,
+          "bottom": 1405.05859375
+        },
+        "company": "DocuSign",
+        "role": "Lead Product Owner",
+        "period": "2019–2021",
+        "scope": "Reseller marketplace",
+        "roleLines": [
+          "Lead Product Owner"
+        ],
+        "companyLines": [
+          "DocuSign"
+        ],
+        "dateLines": [
+          "2019 –2021"
+        ],
+        "scopeLines": [
+          "Reseller marketplace"
+        ],
+        "topics": [
+          {
+            "text": "Partner ecosystem",
+            "lines": [
+              "Partner ecosystem"
+            ],
+            "box": {
+              "x": 41.25,
+              "y": 1255.37109375,
+              "width": 140.46875,
+              "height": 28.96484375,
+              "right": 181.71875,
+              "bottom": 1284.3359375
+            }
+          }
+        ],
+        "top": {
+          "x": 41.25,
+          "y": 1122.32421875,
+          "width": 218.75,
+          "height": 43.984375,
+          "right": 260,
+          "bottom": 1166.30859375
+        },
+        "scopeBox": {
+          "x": 41.25,
+          "y": 1345.56640625,
+          "width": 218.75,
+          "height": 38.2421875,
+          "right": 260,
+          "bottom": 1383.80859375
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 20,
+          "y": 1421.0546875,
+          "width": 261.25,
+          "height": 303.984375,
+          "right": 281.25,
+          "bottom": 1725.0390625
+        },
+        "company": "Intuit",
+        "role": "Senior Technical PM",
+        "period": "2017–2019",
+        "scope": "Cash reconciliation",
+        "roleLines": [
+          "Senior Technical PM"
+        ],
+        "companyLines": [
+          "Intuit"
+        ],
+        "dateLines": [
+          "2017 –2019"
+        ],
+        "scopeLines": [
+          "Cash reconciliation"
+        ],
+        "topics": [
+          {
+            "text": "Partner channel",
+            "lines": [
+              "Partner channel"
+            ],
+            "box": {
+              "x": 41.25,
+              "y": 1575.3515625,
+              "width": 118.515625,
+              "height": 28.96484375,
+              "right": 159.765625,
+              "bottom": 1604.31640625
+            }
+          },
+          {
+            "text": "Order-to-Cash",
+            "lines": [
+              "Order-to-Cash"
+            ],
+            "box": {
+              "x": 41.25,
+              "y": 1610.3125,
+              "width": 117.79296875,
+              "height": 28.96484375,
+              "right": 159.04296875,
+              "bottom": 1639.27734375
+            }
+          }
+        ],
+        "top": {
+          "x": 41.25,
+          "y": 1442.3046875,
+          "width": 218.75,
+          "height": 43.984375,
+          "right": 260,
+          "bottom": 1486.2890625
+        },
+        "scopeBox": {
+          "x": 41.25,
+          "y": 1665.546875,
+          "width": 218.75,
+          "height": 38.2421875,
+          "right": 260,
+          "bottom": 1703.7890625
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 20,
+          "y": 1741.03515625,
+          "width": 261.25,
+          "height": 303.984375,
+          "right": 281.25,
+          "bottom": 2045.01953125
+        },
+        "company": "Cisco Webex, GoTransverse / Rackspace",
+        "role": "SaaS billing architecture",
+        "period": "2013–2017",
+        "scope": "Pricing catalogs",
+        "roleLines": [
+          "SaaS billing architecture"
+        ],
+        "companyLines": [
+          "Cisco Webex,",
+          "GoTransverse / Rackspace"
+        ],
+        "dateLines": [
+          "2013 –2017"
+        ],
+        "scopeLines": [
+          "Pricing catalogs"
+        ],
+        "topics": [],
+        "top": {
+          "x": 41.25,
+          "y": 1762.28515625,
+          "width": 218.75,
+          "height": 43.984375,
+          "right": 260,
+          "bottom": 1806.26953125
+        },
+        "scopeBox": {
+          "x": 41.25,
+          "y": 1985.52734375,
+          "width": 218.75,
+          "height": 38.2421875,
+          "right": 260,
+          "bottom": 2023.76953125
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      }
+    ],
+    "foundation": {
+      "text": "Early career2007–2013Wipro, Bristlecone, Korea TelecomOrder lifecycle and billing integration",
+      "box": {
+        "x": 20,
+        "y": 2069.00390625,
+        "width": 261.25,
+        "height": 166.38671875,
+        "right": 281.25,
+        "bottom": 2235.390625
+      },
+      "overflow": false
+    },
+    "sectionTitles": [
+      {
+        "id": "built-at-title",
+        "text": "Built and shipped at",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "22px",
+        "weight": "500",
+        "lineHeight": "29.7px",
+        "tracking": "-0.44px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "experience-title",
+        "text": "Work experience",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "22px",
+        "weight": "500",
+        "lineHeight": "29.7px",
+        "tracking": "-0.44px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "leaks-title",
+        "text": "Where revenue gets stuck",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "22px",
+        "weight": "500",
+        "lineHeight": "29.7px",
+        "tracking": "-0.44px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "services-title",
+        "text": "Services",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "22px",
+        "weight": "500",
+        "lineHeight": "29.7px",
+        "tracking": "-0.44px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "proof-title",
+        "text": "Results",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "22px",
+        "weight": "500",
+        "lineHeight": "29.7px",
+        "tracking": "-0.44px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "personio-title",
+        "text": "Recent work with Personio",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "22px",
+        "weight": "500",
+        "lineHeight": "29.7px",
+        "tracking": "-0.44px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "engage-title",
+        "text": "How we can work together",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "22px",
+        "weight": "500",
+        "lineHeight": "29.7px",
+        "tracking": "-0.44px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "recommendations-title",
+        "text": "What colleagues say",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "22px",
+        "weight": "500",
+        "lineHeight": "29.7px",
+        "tracking": "-0.44px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "contact-title",
+        "text": "Get in touch",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "22px",
+        "weight": "500",
+        "lineHeight": "29.7px",
+        "tracking": "-0.44px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      }
+    ],
+    "headingsMatch": true,
+    "allCardsContained": true,
+    "allCardTextContained": true,
+    "allImagesLoaded": true,
+    "aboutAbsent": true,
+    "aboutLinks": 0,
+    "selectedWorkCaptionAbsent": true,
+    "missingFragmentTargets": []
+  },
+  {
+    "requestedWidth": 560,
+    "clientWidth": 541,
+    "theme": "light",
+    "textSize": 16,
+    "fontLoaded": true,
+    "documentOverflow": false,
+    "section": {
+      "x": 23.984375,
+      "y": 24.55078125,
+      "width": 493.28125,
+      "height": 2164.84375,
+      "right": 517.265625,
+      "bottom": 2189.39453125
+    },
+    "grid": {
+      "x": 23.984375,
+      "y": 142.2265625,
+      "width": 493.28125,
+      "height": 2047.16796875,
+      "right": 517.265625,
+      "bottom": 2189.39453125
+    },
+    "columns": "493.281px",
+    "cardCount": 6,
+    "recordCount": 7,
+    "cards": [
+      {
+        "box": {
+          "x": 23.984375,
+          "y": 142.2265625,
+          "width": 493.28125,
+          "height": 303.984375,
+          "right": 517.265625,
+          "bottom": 446.2109375
+        },
+        "company": "LetsAimIt for Personio",
+        "role": "Lead-to-Cash Consultant",
+        "period": "Jul–Dec 2026",
+        "scope": "Renewal pricing",
+        "roleLines": [
+          "Lead-to-Cash Consultant"
+        ],
+        "companyLines": [
+          "LetsAimIt for Personio"
+        ],
+        "dateLines": [
+          "Jul –Dec 2026"
+        ],
+        "scopeLines": [
+          "Renewal pricing"
+        ],
+        "topics": [
+          {
+            "text": "Salesforce CPQ",
+            "lines": [
+              "Salesforce CPQ"
+            ],
+            "box": {
+              "x": 45.234375,
+              "y": 296.5234375,
+              "width": 122.1875,
+              "height": 28.96484375,
+              "right": 167.421875,
+              "bottom": 325.48828125
+            }
+          },
+          {
+            "text": "Chargebee",
+            "lines": [
+              "Chargebee"
+            ],
+            "box": {
+              "x": 173.41796875,
+              "y": 296.5234375,
+              "width": 92.03125,
+              "height": 28.96484375,
+              "right": 265.44921875,
+              "bottom": 325.48828125
+            }
+          },
+          {
+            "text": "Workato",
+            "lines": [
+              "Workato"
+            ],
+            "box": {
+              "x": 271.4453125,
+              "y": 296.5234375,
+              "width": 72.91015625,
+              "height": 28.96484375,
+              "right": 344.35546875,
+              "bottom": 325.48828125
+            }
+          }
+        ],
+        "top": {
+          "x": 45.234375,
+          "y": 163.4765625,
+          "width": 450.78125,
+          "height": 43.984375,
+          "right": 496.015625,
+          "bottom": 207.4609375
+        },
+        "scopeBox": {
+          "x": 45.234375,
+          "y": 386.71875,
+          "width": 450.78125,
+          "height": 38.2421875,
+          "right": 496.015625,
+          "bottom": 424.9609375
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 23.984375,
+          "y": 462.20703125,
+          "width": 493.28125,
+          "height": 303.984375,
+          "right": 517.265625,
+          "bottom": 766.19140625
+        },
+        "company": "Pebl",
+        "role": "Principal Product Manager",
+        "period": "Nov 2024–Jun 2026",
+        "scope": "AI growth analytics",
+        "roleLines": [
+          "Principal Product Manager"
+        ],
+        "companyLines": [
+          "Pebl"
+        ],
+        "dateLines": [
+          "Nov 2024 –Jun 2026"
+        ],
+        "scopeLines": [
+          "AI growth analytics"
+        ],
+        "topics": [
+          {
+            "text": "Quote-to-Cash",
+            "lines": [
+              "Quote-to-Cash"
+            ],
+            "box": {
+              "x": 45.234375,
+              "y": 616.50390625,
+              "width": 121.19140625,
+              "height": 28.96484375,
+              "right": 166.42578125,
+              "bottom": 645.46875
+            }
+          },
+          {
+            "text": "Pricing",
+            "lines": [
+              "Pricing"
+            ],
+            "box": {
+              "x": 172.421875,
+              "y": 616.50390625,
+              "width": 61.77734375,
+              "height": 28.96484375,
+              "right": 234.19921875,
+              "bottom": 645.46875
+            }
+          }
+        ],
+        "top": {
+          "x": 45.234375,
+          "y": 483.45703125,
+          "width": 450.78125,
+          "height": 43.984375,
+          "right": 496.015625,
+          "bottom": 527.44140625
+        },
+        "scopeBox": {
+          "x": 45.234375,
+          "y": 706.69921875,
+          "width": 450.78125,
+          "height": 38.2421875,
+          "right": 496.015625,
+          "bottom": 744.94140625
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 23.984375,
+          "y": 782.1875,
+          "width": 493.28125,
+          "height": 303.984375,
+          "right": 517.265625,
+          "bottom": 1086.171875
+        },
+        "company": "Salesforce",
+        "role": "Product Manager",
+        "period": "2021–2024",
+        "scope": "Slack migration",
+        "roleLines": [
+          "Product Manager"
+        ],
+        "companyLines": [
+          "Salesforce"
+        ],
+        "dateLines": [
+          "2021 –2024"
+        ],
+        "scopeLines": [
+          "Slack migration"
+        ],
+        "topics": [
+          {
+            "text": "Billing",
+            "lines": [
+              "Billing"
+            ],
+            "box": {
+              "x": 45.234375,
+              "y": 936.484375,
+              "width": 55.76171875,
+              "height": 28.96484375,
+              "right": 100.99609375,
+              "bottom": 965.44921875
+            }
+          },
+          {
+            "text": "CPQ platform",
+            "lines": [
+              "CPQ platform"
+            ],
+            "box": {
+              "x": 106.9921875,
+              "y": 936.484375,
+              "width": 108.02734375,
+              "height": 28.96484375,
+              "right": 215.01953125,
+              "bottom": 965.44921875
+            }
+          }
+        ],
+        "top": {
+          "x": 45.234375,
+          "y": 803.4375,
+          "width": 450.78125,
+          "height": 43.984375,
+          "right": 496.015625,
+          "bottom": 847.421875
+        },
+        "scopeBox": {
+          "x": 45.234375,
+          "y": 1026.6796875,
+          "width": 450.78125,
+          "height": 38.2421875,
+          "right": 496.015625,
+          "bottom": 1064.921875
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 23.984375,
+          "y": 1102.16796875,
+          "width": 493.28125,
+          "height": 303.984375,
+          "right": 517.265625,
+          "bottom": 1406.15234375
+        },
+        "company": "DocuSign",
+        "role": "Lead Product Owner",
+        "period": "2019–2021",
+        "scope": "Reseller marketplace",
+        "roleLines": [
+          "Lead Product Owner"
+        ],
+        "companyLines": [
+          "DocuSign"
+        ],
+        "dateLines": [
+          "2019 –2021"
+        ],
+        "scopeLines": [
+          "Reseller marketplace"
+        ],
+        "topics": [
+          {
+            "text": "Partner ecosystem",
+            "lines": [
+              "Partner ecosystem"
+            ],
+            "box": {
+              "x": 45.234375,
+              "y": 1256.46484375,
+              "width": 140.46875,
+              "height": 28.96484375,
+              "right": 185.703125,
+              "bottom": 1285.4296875
+            }
+          }
+        ],
+        "top": {
+          "x": 45.234375,
+          "y": 1123.41796875,
+          "width": 450.78125,
+          "height": 43.984375,
+          "right": 496.015625,
+          "bottom": 1167.40234375
+        },
+        "scopeBox": {
+          "x": 45.234375,
+          "y": 1346.66015625,
+          "width": 450.78125,
+          "height": 38.2421875,
+          "right": 496.015625,
+          "bottom": 1384.90234375
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 23.984375,
+          "y": 1422.1484375,
+          "width": 493.28125,
+          "height": 303.984375,
+          "right": 517.265625,
+          "bottom": 1726.1328125
+        },
+        "company": "Intuit",
+        "role": "Senior Technical PM",
+        "period": "2017–2019",
+        "scope": "Cash reconciliation",
+        "roleLines": [
+          "Senior Technical PM"
+        ],
+        "companyLines": [
+          "Intuit"
+        ],
+        "dateLines": [
+          "2017 –2019"
+        ],
+        "scopeLines": [
+          "Cash reconciliation"
+        ],
+        "topics": [
+          {
+            "text": "Partner channel",
+            "lines": [
+              "Partner channel"
+            ],
+            "box": {
+              "x": 45.234375,
+              "y": 1576.4453125,
+              "width": 118.515625,
+              "height": 28.96484375,
+              "right": 163.75,
+              "bottom": 1605.41015625
+            }
+          },
+          {
+            "text": "Order-to-Cash",
+            "lines": [
+              "Order-to-Cash"
+            ],
+            "box": {
+              "x": 169.74609375,
+              "y": 1576.4453125,
+              "width": 117.79296875,
+              "height": 28.96484375,
+              "right": 287.5390625,
+              "bottom": 1605.41015625
+            }
+          }
+        ],
+        "top": {
+          "x": 45.234375,
+          "y": 1443.3984375,
+          "width": 450.78125,
+          "height": 43.984375,
+          "right": 496.015625,
+          "bottom": 1487.3828125
+        },
+        "scopeBox": {
+          "x": 45.234375,
+          "y": 1666.640625,
+          "width": 450.78125,
+          "height": 38.2421875,
+          "right": 496.015625,
+          "bottom": 1704.8828125
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 23.984375,
+          "y": 1742.12890625,
+          "width": 493.28125,
+          "height": 303.984375,
+          "right": 517.265625,
+          "bottom": 2046.11328125
+        },
+        "company": "Cisco Webex, GoTransverse / Rackspace",
+        "role": "SaaS billing architecture",
+        "period": "2013–2017",
+        "scope": "Pricing catalogs",
+        "roleLines": [
+          "SaaS billing architecture"
+        ],
+        "companyLines": [
+          "Cisco Webex, GoTransverse / Rackspace"
+        ],
+        "dateLines": [
+          "2013 –2017"
+        ],
+        "scopeLines": [
+          "Pricing catalogs"
+        ],
+        "topics": [],
+        "top": {
+          "x": 45.234375,
+          "y": 1763.37890625,
+          "width": 450.78125,
+          "height": 43.984375,
+          "right": 496.015625,
+          "bottom": 1807.36328125
+        },
+        "scopeBox": {
+          "x": 45.234375,
+          "y": 1986.62109375,
+          "width": 450.78125,
+          "height": 38.2421875,
+          "right": 496.015625,
+          "bottom": 2024.86328125
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      }
+    ],
+    "foundation": {
+      "text": "Early career2007–2013Wipro, Bristlecone, Korea TelecomOrder lifecycle and billing integration",
+      "box": {
+        "x": 23.984375,
+        "y": 2070.09765625,
+        "width": 493.28125,
+        "height": 119.296875,
+        "right": 517.265625,
+        "bottom": 2189.39453125
+      },
+      "overflow": false
+    },
+    "sectionTitles": [
+      {
+        "id": "built-at-title",
+        "text": "Built and shipped at",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "22px",
+        "weight": "500",
+        "lineHeight": "29.7px",
+        "tracking": "-0.44px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "experience-title",
+        "text": "Work experience",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "22px",
+        "weight": "500",
+        "lineHeight": "29.7px",
+        "tracking": "-0.44px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "leaks-title",
+        "text": "Where revenue gets stuck",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "22px",
+        "weight": "500",
+        "lineHeight": "29.7px",
+        "tracking": "-0.44px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "services-title",
+        "text": "Services",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "22px",
+        "weight": "500",
+        "lineHeight": "29.7px",
+        "tracking": "-0.44px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "proof-title",
+        "text": "Results",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "22px",
+        "weight": "500",
+        "lineHeight": "29.7px",
+        "tracking": "-0.44px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "personio-title",
+        "text": "Recent work with Personio",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "22px",
+        "weight": "500",
+        "lineHeight": "29.7px",
+        "tracking": "-0.44px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "engage-title",
+        "text": "How we can work together",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "22px",
+        "weight": "500",
+        "lineHeight": "29.7px",
+        "tracking": "-0.44px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "recommendations-title",
+        "text": "What colleagues say",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "22px",
+        "weight": "500",
+        "lineHeight": "29.7px",
+        "tracking": "-0.44px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "contact-title",
+        "text": "Get in touch",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "22px",
+        "weight": "500",
+        "lineHeight": "29.7px",
+        "tracking": "-0.44px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      }
+    ],
+    "headingsMatch": true,
+    "allCardsContained": true,
+    "allCardTextContained": true,
+    "allImagesLoaded": true,
+    "aboutAbsent": true,
+    "aboutLinks": 0,
+    "selectedWorkCaptionAbsent": true,
+    "missingFragmentTargets": []
+  },
+  {
+    "requestedWidth": 561,
+    "clientWidth": 542,
+    "theme": "light",
+    "textSize": 16,
+    "fontLoaded": true,
+    "documentOverflow": false,
+    "section": {
+      "x": 64.00390625,
+      "y": 24.453125,
+      "width": 414.47265625,
+      "height": 2495.72265625,
+      "right": 478.4765625,
+      "bottom": 2520.17578125
+    },
+    "grid": {
+      "x": 64.00390625,
+      "y": 176.85546875,
+      "width": 414.47265625,
+      "height": 2343.3203125,
+      "right": 478.4765625,
+      "bottom": 2520.17578125
+    },
+    "columns": "414.473px",
+    "cardCount": 6,
+    "recordCount": 7,
+    "cards": [
+      {
+        "box": {
+          "x": 64.00390625,
+          "y": 176.85546875,
+          "width": 414.47265625,
+          "height": 351.9921875,
+          "right": 478.4765625,
+          "bottom": 528.84765625
+        },
+        "company": "LetsAimIt for Personio",
+        "role": "Lead-to-Cash Consultant",
+        "period": "Jul–Dec 2026",
+        "scope": "Renewal pricing",
+        "roleLines": [
+          "Lead-to-Cash Consultant"
+        ],
+        "companyLines": [
+          "LetsAimIt for Personio"
+        ],
+        "dateLines": [
+          "Jul –Dec 2026"
+        ],
+        "scopeLines": [
+          "Renewal pricing"
+        ],
+        "topics": [
+          {
+            "text": "Salesforce CPQ",
+            "lines": [
+              "Salesforce CPQ"
+            ],
+            "box": {
+              "x": 85.25390625,
+              "y": 378.2421875,
+              "width": 122.1875,
+              "height": 28.96484375,
+              "right": 207.44140625,
+              "bottom": 407.20703125
+            }
+          },
+          {
+            "text": "Chargebee",
+            "lines": [
+              "Chargebee"
+            ],
+            "box": {
+              "x": 213.4375,
+              "y": 378.2421875,
+              "width": 92.03125,
+              "height": 28.96484375,
+              "right": 305.46875,
+              "bottom": 407.20703125
+            }
+          },
+          {
+            "text": "Workato",
+            "lines": [
+              "Workato"
+            ],
+            "box": {
+              "x": 311.46484375,
+              "y": 378.2421875,
+              "width": 72.91015625,
+              "height": 28.96484375,
+              "right": 384.375,
+              "bottom": 407.20703125
+            }
+          }
+        ],
+        "top": {
+          "x": 85.25390625,
+          "y": 198.10546875,
+          "width": 371.97265625,
+          "height": 43.984375,
+          "right": 457.2265625,
+          "bottom": 242.08984375
+        },
+        "scopeBox": {
+          "x": 85.25390625,
+          "y": 469.35546875,
+          "width": 371.97265625,
+          "height": 38.2421875,
+          "right": 457.2265625,
+          "bottom": 507.59765625
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 64.00390625,
+          "y": 544.84375,
+          "width": 414.47265625,
+          "height": 351.9921875,
+          "right": 478.4765625,
+          "bottom": 896.8359375
+        },
+        "company": "Pebl",
+        "role": "Principal Product Manager",
+        "period": "Nov 2024–Jun 2026",
+        "scope": "AI growth analytics",
+        "roleLines": [
+          "Principal Product Manager"
+        ],
+        "companyLines": [
+          "Pebl"
+        ],
+        "dateLines": [
+          "Nov 2024 –Jun 2026"
+        ],
+        "scopeLines": [
+          "AI growth analytics"
+        ],
+        "topics": [
+          {
+            "text": "Quote-to-Cash",
+            "lines": [
+              "Quote-to-Cash"
+            ],
+            "box": {
+              "x": 85.25390625,
+              "y": 746.23046875,
+              "width": 121.19140625,
+              "height": 28.96484375,
+              "right": 206.4453125,
+              "bottom": 775.1953125
+            }
+          },
+          {
+            "text": "Pricing",
+            "lines": [
+              "Pricing"
+            ],
+            "box": {
+              "x": 212.44140625,
+              "y": 746.23046875,
+              "width": 61.77734375,
+              "height": 28.96484375,
+              "right": 274.21875,
+              "bottom": 775.1953125
+            }
+          }
+        ],
+        "top": {
+          "x": 85.25390625,
+          "y": 566.09375,
+          "width": 371.97265625,
+          "height": 43.984375,
+          "right": 457.2265625,
+          "bottom": 610.078125
+        },
+        "scopeBox": {
+          "x": 85.25390625,
+          "y": 837.34375,
+          "width": 371.97265625,
+          "height": 38.2421875,
+          "right": 457.2265625,
+          "bottom": 875.5859375
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 64.00390625,
+          "y": 912.83203125,
+          "width": 414.47265625,
+          "height": 351.9921875,
+          "right": 478.4765625,
+          "bottom": 1264.82421875
+        },
+        "company": "Salesforce",
+        "role": "Product Manager",
+        "period": "2021–2024",
+        "scope": "Slack migration",
+        "roleLines": [
+          "Product Manager"
+        ],
+        "companyLines": [
+          "Salesforce"
+        ],
+        "dateLines": [
+          "2021 –2024"
+        ],
+        "scopeLines": [
+          "Slack migration"
+        ],
+        "topics": [
+          {
+            "text": "Billing",
+            "lines": [
+              "Billing"
+            ],
+            "box": {
+              "x": 85.25390625,
+              "y": 1114.21875,
+              "width": 55.76171875,
+              "height": 28.96484375,
+              "right": 141.015625,
+              "bottom": 1143.18359375
+            }
+          },
+          {
+            "text": "CPQ platform",
+            "lines": [
+              "CPQ platform"
+            ],
+            "box": {
+              "x": 147.01171875,
+              "y": 1114.21875,
+              "width": 108.02734375,
+              "height": 28.96484375,
+              "right": 255.0390625,
+              "bottom": 1143.18359375
+            }
+          }
+        ],
+        "top": {
+          "x": 85.25390625,
+          "y": 934.08203125,
+          "width": 371.97265625,
+          "height": 43.984375,
+          "right": 457.2265625,
+          "bottom": 978.06640625
+        },
+        "scopeBox": {
+          "x": 85.25390625,
+          "y": 1205.33203125,
+          "width": 371.97265625,
+          "height": 38.2421875,
+          "right": 457.2265625,
+          "bottom": 1243.57421875
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 64.00390625,
+          "y": 1280.8203125,
+          "width": 414.47265625,
+          "height": 351.9921875,
+          "right": 478.4765625,
+          "bottom": 1632.8125
+        },
+        "company": "DocuSign",
+        "role": "Lead Product Owner",
+        "period": "2019–2021",
+        "scope": "Reseller marketplace",
+        "roleLines": [
+          "Lead Product Owner"
+        ],
+        "companyLines": [
+          "DocuSign"
+        ],
+        "dateLines": [
+          "2019 –2021"
+        ],
+        "scopeLines": [
+          "Reseller marketplace"
+        ],
+        "topics": [
+          {
+            "text": "Partner ecosystem",
+            "lines": [
+              "Partner ecosystem"
+            ],
+            "box": {
+              "x": 85.25390625,
+              "y": 1482.20703125,
+              "width": 140.46875,
+              "height": 28.96484375,
+              "right": 225.72265625,
+              "bottom": 1511.171875
+            }
+          }
+        ],
+        "top": {
+          "x": 85.25390625,
+          "y": 1302.0703125,
+          "width": 371.97265625,
+          "height": 43.984375,
+          "right": 457.2265625,
+          "bottom": 1346.0546875
+        },
+        "scopeBox": {
+          "x": 85.25390625,
+          "y": 1573.3203125,
+          "width": 371.97265625,
+          "height": 38.2421875,
+          "right": 457.2265625,
+          "bottom": 1611.5625
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 64.00390625,
+          "y": 1648.80859375,
+          "width": 414.47265625,
+          "height": 351.9921875,
+          "right": 478.4765625,
+          "bottom": 2000.80078125
+        },
+        "company": "Intuit",
+        "role": "Senior Technical PM",
+        "period": "2017–2019",
+        "scope": "Cash reconciliation",
+        "roleLines": [
+          "Senior Technical PM"
+        ],
+        "companyLines": [
+          "Intuit"
+        ],
+        "dateLines": [
+          "2017 –2019"
+        ],
+        "scopeLines": [
+          "Cash reconciliation"
+        ],
+        "topics": [
+          {
+            "text": "Partner channel",
+            "lines": [
+              "Partner channel"
+            ],
+            "box": {
+              "x": 85.25390625,
+              "y": 1850.1953125,
+              "width": 118.515625,
+              "height": 28.96484375,
+              "right": 203.76953125,
+              "bottom": 1879.16015625
+            }
+          },
+          {
+            "text": "Order-to-Cash",
+            "lines": [
+              "Order-to-Cash"
+            ],
+            "box": {
+              "x": 209.765625,
+              "y": 1850.1953125,
+              "width": 117.79296875,
+              "height": 28.96484375,
+              "right": 327.55859375,
+              "bottom": 1879.16015625
+            }
+          }
+        ],
+        "top": {
+          "x": 85.25390625,
+          "y": 1670.05859375,
+          "width": 371.97265625,
+          "height": 43.984375,
+          "right": 457.2265625,
+          "bottom": 1714.04296875
+        },
+        "scopeBox": {
+          "x": 85.25390625,
+          "y": 1941.30859375,
+          "width": 371.97265625,
+          "height": 38.2421875,
+          "right": 457.2265625,
+          "bottom": 1979.55078125
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 64.00390625,
+          "y": 2016.796875,
+          "width": 414.47265625,
+          "height": 351.9921875,
+          "right": 478.4765625,
+          "bottom": 2368.7890625
+        },
+        "company": "Cisco Webex, GoTransverse / Rackspace",
+        "role": "SaaS billing architecture",
+        "period": "2013–2017",
+        "scope": "Pricing catalogs",
+        "roleLines": [
+          "SaaS billing architecture"
+        ],
+        "companyLines": [
+          "Cisco Webex, GoTransverse / Rackspace"
+        ],
+        "dateLines": [
+          "2013 –2017"
+        ],
+        "scopeLines": [
+          "Pricing catalogs"
+        ],
+        "topics": [],
+        "top": {
+          "x": 85.25390625,
+          "y": 2038.046875,
+          "width": 371.97265625,
+          "height": 43.984375,
+          "right": 457.2265625,
+          "bottom": 2082.03125
+        },
+        "scopeBox": {
+          "x": 85.25390625,
+          "y": 2309.296875,
+          "width": 371.97265625,
+          "height": 38.2421875,
+          "right": 457.2265625,
+          "bottom": 2347.5390625
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      }
+    ],
+    "foundation": {
+      "text": "Early career2007–2013Wipro, Bristlecone, Korea TelecomOrder lifecycle and billing integration",
+      "box": {
+        "x": 64.00390625,
+        "y": 2392.7734375,
+        "width": 414.47265625,
+        "height": 127.40234375,
+        "right": 478.4765625,
+        "bottom": 2520.17578125
+      },
+      "overflow": false
+    },
+    "sectionTitles": [
+      {
+        "id": "built-at-title",
+        "text": "Built and shipped at",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "experience-title",
+        "text": "Work experience",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "leaks-title",
+        "text": "Where revenue gets stuck",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "services-title",
+        "text": "Services",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "proof-title",
+        "text": "Results",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "personio-title",
+        "text": "Recent work with Personio",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "engage-title",
+        "text": "How we can work together",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "recommendations-title",
+        "text": "What colleagues say",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "contact-title",
+        "text": "Get in touch",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      }
+    ],
+    "headingsMatch": true,
+    "allCardsContained": true,
+    "allCardTextContained": true,
+    "allImagesLoaded": true,
+    "aboutAbsent": true,
+    "aboutLinks": 0,
+    "selectedWorkCaptionAbsent": true,
+    "missingFragmentTargets": []
+  },
+  {
+    "requestedWidth": 768,
+    "clientWidth": 748,
+    "theme": "light",
+    "textSize": 16,
+    "fontLoaded": true,
+    "documentOverflow": false,
+    "section": {
+      "x": 64.00390625,
+      "y": 23.88671875,
+      "width": 620.72265625,
+      "height": 1344.66796875,
+      "right": 684.7265625,
+      "bottom": 1368.5546875
+    },
+    "grid": {
+      "x": 64.00390625,
+      "y": 176.2890625,
+      "width": 620.72265625,
+      "height": 1192.265625,
+      "right": 684.7265625,
+      "bottom": 1368.5546875
+    },
+    "columns": "302.363px 302.363px",
+    "cardCount": 6,
+    "recordCount": 7,
+    "cards": [
+      {
+        "box": {
+          "x": 64.00390625,
+          "y": 176.2890625,
+          "width": 302.36328125,
+          "height": 351.9921875,
+          "right": 366.3671875,
+          "bottom": 528.28125
+        },
+        "company": "LetsAimIt for Personio",
+        "role": "Lead-to-Cash Consultant",
+        "period": "Jul–Dec 2026",
+        "scope": "Renewal pricing",
+        "roleLines": [
+          "Lead-to-Cash Consultant"
+        ],
+        "companyLines": [
+          "LetsAimIt for Personio"
+        ],
+        "dateLines": [
+          "Jul –Dec 2026"
+        ],
+        "scopeLines": [
+          "Renewal pricing"
+        ],
+        "topics": [
+          {
+            "text": "Salesforce CPQ",
+            "lines": [
+              "Salesforce CPQ"
+            ],
+            "box": {
+              "x": 85.25390625,
+              "y": 377.67578125,
+              "width": 122.1875,
+              "height": 28.96484375,
+              "right": 207.44140625,
+              "bottom": 406.640625
+            }
+          },
+          {
+            "text": "Chargebee",
+            "lines": [
+              "Chargebee"
+            ],
+            "box": {
+              "x": 213.4375,
+              "y": 377.67578125,
+              "width": 92.03125,
+              "height": 28.96484375,
+              "right": 305.46875,
+              "bottom": 406.640625
+            }
+          },
+          {
+            "text": "Workato",
+            "lines": [
+              "Workato"
+            ],
+            "box": {
+              "x": 85.25390625,
+              "y": 412.63671875,
+              "width": 72.91015625,
+              "height": 28.96484375,
+              "right": 158.1640625,
+              "bottom": 441.6015625
+            }
+          }
+        ],
+        "top": {
+          "x": 85.25390625,
+          "y": 197.5390625,
+          "width": 259.86328125,
+          "height": 43.984375,
+          "right": 345.1171875,
+          "bottom": 241.5234375
+        },
+        "scopeBox": {
+          "x": 85.25390625,
+          "y": 468.7890625,
+          "width": 259.86328125,
+          "height": 38.2421875,
+          "right": 345.1171875,
+          "bottom": 507.03125
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 382.36328125,
+          "y": 176.2890625,
+          "width": 302.36328125,
+          "height": 351.9921875,
+          "right": 684.7265625,
+          "bottom": 528.28125
+        },
+        "company": "Pebl",
+        "role": "Principal Product Manager",
+        "period": "Nov 2024–Jun 2026",
+        "scope": "AI growth analytics",
+        "roleLines": [
+          "Principal Product Manager"
+        ],
+        "companyLines": [
+          "Pebl"
+        ],
+        "dateLines": [
+          "Nov 2024 –Jun 2026"
+        ],
+        "scopeLines": [
+          "AI growth analytics"
+        ],
+        "topics": [
+          {
+            "text": "Quote-to-Cash",
+            "lines": [
+              "Quote-to-Cash"
+            ],
+            "box": {
+              "x": 403.61328125,
+              "y": 377.67578125,
+              "width": 121.19140625,
+              "height": 28.96484375,
+              "right": 524.8046875,
+              "bottom": 406.640625
+            }
+          },
+          {
+            "text": "Pricing",
+            "lines": [
+              "Pricing"
+            ],
+            "box": {
+              "x": 530.80078125,
+              "y": 377.67578125,
+              "width": 61.77734375,
+              "height": 28.96484375,
+              "right": 592.578125,
+              "bottom": 406.640625
+            }
+          }
+        ],
+        "top": {
+          "x": 403.61328125,
+          "y": 197.5390625,
+          "width": 259.86328125,
+          "height": 43.984375,
+          "right": 663.4765625,
+          "bottom": 241.5234375
+        },
+        "scopeBox": {
+          "x": 403.61328125,
+          "y": 468.7890625,
+          "width": 259.86328125,
+          "height": 38.2421875,
+          "right": 663.4765625,
+          "bottom": 507.03125
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 64.00390625,
+          "y": 544.27734375,
+          "width": 302.36328125,
+          "height": 351.9921875,
+          "right": 366.3671875,
+          "bottom": 896.26953125
+        },
+        "company": "Salesforce",
+        "role": "Product Manager",
+        "period": "2021–2024",
+        "scope": "Slack migration",
+        "roleLines": [
+          "Product Manager"
+        ],
+        "companyLines": [
+          "Salesforce"
+        ],
+        "dateLines": [
+          "2021 –2024"
+        ],
+        "scopeLines": [
+          "Slack migration"
+        ],
+        "topics": [
+          {
+            "text": "Billing",
+            "lines": [
+              "Billing"
+            ],
+            "box": {
+              "x": 85.25390625,
+              "y": 745.6640625,
+              "width": 55.76171875,
+              "height": 28.96484375,
+              "right": 141.015625,
+              "bottom": 774.62890625
+            }
+          },
+          {
+            "text": "CPQ platform",
+            "lines": [
+              "CPQ platform"
+            ],
+            "box": {
+              "x": 147.01171875,
+              "y": 745.6640625,
+              "width": 108.02734375,
+              "height": 28.96484375,
+              "right": 255.0390625,
+              "bottom": 774.62890625
+            }
+          }
+        ],
+        "top": {
+          "x": 85.25390625,
+          "y": 565.52734375,
+          "width": 259.86328125,
+          "height": 43.984375,
+          "right": 345.1171875,
+          "bottom": 609.51171875
+        },
+        "scopeBox": {
+          "x": 85.25390625,
+          "y": 836.77734375,
+          "width": 259.86328125,
+          "height": 38.2421875,
+          "right": 345.1171875,
+          "bottom": 875.01953125
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 382.36328125,
+          "y": 544.27734375,
+          "width": 302.36328125,
+          "height": 351.9921875,
+          "right": 684.7265625,
+          "bottom": 896.26953125
+        },
+        "company": "DocuSign",
+        "role": "Lead Product Owner",
+        "period": "2019–2021",
+        "scope": "Reseller marketplace",
+        "roleLines": [
+          "Lead Product Owner"
+        ],
+        "companyLines": [
+          "DocuSign"
+        ],
+        "dateLines": [
+          "2019 –2021"
+        ],
+        "scopeLines": [
+          "Reseller marketplace"
+        ],
+        "topics": [
+          {
+            "text": "Partner ecosystem",
+            "lines": [
+              "Partner ecosystem"
+            ],
+            "box": {
+              "x": 403.61328125,
+              "y": 745.6640625,
+              "width": 140.46875,
+              "height": 28.96484375,
+              "right": 544.08203125,
+              "bottom": 774.62890625
+            }
+          }
+        ],
+        "top": {
+          "x": 403.61328125,
+          "y": 565.52734375,
+          "width": 259.86328125,
+          "height": 43.984375,
+          "right": 663.4765625,
+          "bottom": 609.51171875
+        },
+        "scopeBox": {
+          "x": 403.61328125,
+          "y": 836.77734375,
+          "width": 259.86328125,
+          "height": 38.2421875,
+          "right": 663.4765625,
+          "bottom": 875.01953125
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 64.00390625,
+          "y": 912.265625,
+          "width": 302.36328125,
+          "height": 351.9921875,
+          "right": 366.3671875,
+          "bottom": 1264.2578125
+        },
+        "company": "Intuit",
+        "role": "Senior Technical PM",
+        "period": "2017–2019",
+        "scope": "Cash reconciliation",
+        "roleLines": [
+          "Senior Technical PM"
+        ],
+        "companyLines": [
+          "Intuit"
+        ],
+        "dateLines": [
+          "2017 –2019"
+        ],
+        "scopeLines": [
+          "Cash reconciliation"
+        ],
+        "topics": [
+          {
+            "text": "Partner channel",
+            "lines": [
+              "Partner channel"
+            ],
+            "box": {
+              "x": 85.25390625,
+              "y": 1113.65234375,
+              "width": 118.515625,
+              "height": 28.96484375,
+              "right": 203.76953125,
+              "bottom": 1142.6171875
+            }
+          },
+          {
+            "text": "Order-to-Cash",
+            "lines": [
+              "Order-to-Cash"
+            ],
+            "box": {
+              "x": 209.765625,
+              "y": 1113.65234375,
+              "width": 117.79296875,
+              "height": 28.96484375,
+              "right": 327.55859375,
+              "bottom": 1142.6171875
+            }
+          }
+        ],
+        "top": {
+          "x": 85.25390625,
+          "y": 933.515625,
+          "width": 259.86328125,
+          "height": 43.984375,
+          "right": 345.1171875,
+          "bottom": 977.5
+        },
+        "scopeBox": {
+          "x": 85.25390625,
+          "y": 1204.765625,
+          "width": 259.86328125,
+          "height": 38.2421875,
+          "right": 345.1171875,
+          "bottom": 1243.0078125
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 382.36328125,
+          "y": 912.265625,
+          "width": 302.36328125,
+          "height": 351.9921875,
+          "right": 684.7265625,
+          "bottom": 1264.2578125
+        },
+        "company": "Cisco Webex, GoTransverse / Rackspace",
+        "role": "SaaS billing architecture",
+        "period": "2013–2017",
+        "scope": "Pricing catalogs",
+        "roleLines": [
+          "SaaS billing architecture"
+        ],
+        "companyLines": [
+          "Cisco Webex,",
+          "GoTransverse / Rackspace"
+        ],
+        "dateLines": [
+          "2013 –2017"
+        ],
+        "scopeLines": [
+          "Pricing catalogs"
+        ],
+        "topics": [],
+        "top": {
+          "x": 403.61328125,
+          "y": 933.515625,
+          "width": 259.86328125,
+          "height": 43.984375,
+          "right": 663.4765625,
+          "bottom": 977.5
+        },
+        "scopeBox": {
+          "x": 403.61328125,
+          "y": 1204.765625,
+          "width": 259.86328125,
+          "height": 38.2421875,
+          "right": 663.4765625,
+          "bottom": 1243.0078125
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      }
+    ],
+    "foundation": {
+      "text": "Early career2007–2013Wipro, Bristlecone, Korea TelecomOrder lifecycle and billing integration",
+      "box": {
+        "x": 64.00390625,
+        "y": 1288.2421875,
+        "width": 620.72265625,
+        "height": 80.3125,
+        "right": 684.7265625,
+        "bottom": 1368.5546875
+      },
+      "overflow": false
+    },
+    "sectionTitles": [
+      {
+        "id": "built-at-title",
+        "text": "Built and shipped at",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "experience-title",
+        "text": "Work experience",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "leaks-title",
+        "text": "Where revenue gets stuck",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "services-title",
+        "text": "Services",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "proof-title",
+        "text": "Results",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "personio-title",
+        "text": "Recent work with Personio",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "engage-title",
+        "text": "How we can work together",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "recommendations-title",
+        "text": "What colleagues say",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "contact-title",
+        "text": "Get in touch",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      }
+    ],
+    "headingsMatch": true,
+    "allCardsContained": true,
+    "allCardTextContained": true,
+    "allImagesLoaded": true,
+    "aboutAbsent": true,
+    "aboutLinks": 0,
+    "selectedWorkCaptionAbsent": true,
+    "missingFragmentTargets": []
+  },
+  {
+    "requestedWidth": 1024,
+    "clientWidth": 1005,
+    "theme": "light",
+    "textSize": 16,
+    "fontLoaded": true,
+    "documentOverflow": false,
+    "section": {
+      "x": 111.9921875,
+      "y": 24.140625,
+      "width": 780.99609375,
+      "height": 976.6796875,
+      "right": 892.98828125,
+      "bottom": 1000.8203125
+    },
+    "grid": {
+      "x": 111.9921875,
+      "y": 176.54296875,
+      "width": 780.99609375,
+      "height": 824.27734375,
+      "right": 892.98828125,
+      "bottom": 1000.8203125
+    },
+    "columns": "249.668px 249.668px 249.668px",
+    "cardCount": 6,
+    "recordCount": 7,
+    "cards": [
+      {
+        "box": {
+          "x": 111.9921875,
+          "y": 176.54296875,
+          "width": 249.66796875,
+          "height": 351.9921875,
+          "right": 361.66015625,
+          "bottom": 528.53515625
+        },
+        "company": "LetsAimIt for Personio",
+        "role": "Lead-to-Cash Consultant",
+        "period": "Jul–Dec 2026",
+        "scope": "Renewal pricing",
+        "roleLines": [
+          "Lead-to-Cash",
+          "Consultant"
+        ],
+        "companyLines": [
+          "LetsAimIt for Personio"
+        ],
+        "dateLines": [
+          "Jul –Dec 2026"
+        ],
+        "scopeLines": [
+          "Renewal pricing"
+        ],
+        "topics": [
+          {
+            "text": "Salesforce CPQ",
+            "lines": [
+              "Salesforce CPQ"
+            ],
+            "box": {
+              "x": 133.2421875,
+              "y": 377.9296875,
+              "width": 122.1875,
+              "height": 28.96484375,
+              "right": 255.4296875,
+              "bottom": 406.89453125
+            }
+          },
+          {
+            "text": "Chargebee",
+            "lines": [
+              "Chargebee"
+            ],
+            "box": {
+              "x": 133.2421875,
+              "y": 412.890625,
+              "width": 92.03125,
+              "height": 28.96484375,
+              "right": 225.2734375,
+              "bottom": 441.85546875
+            }
+          },
+          {
+            "text": "Workato",
+            "lines": [
+              "Workato"
+            ],
+            "box": {
+              "x": 231.26953125,
+              "y": 412.890625,
+              "width": 72.91015625,
+              "height": 28.96484375,
+              "right": 304.1796875,
+              "bottom": 441.85546875
+            }
+          }
+        ],
+        "top": {
+          "x": 133.2421875,
+          "y": 197.79296875,
+          "width": 207.16796875,
+          "height": 43.984375,
+          "right": 340.41015625,
+          "bottom": 241.77734375
+        },
+        "scopeBox": {
+          "x": 133.2421875,
+          "y": 469.04296875,
+          "width": 207.16796875,
+          "height": 38.2421875,
+          "right": 340.41015625,
+          "bottom": 507.28515625
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 377.65625,
+          "y": 176.54296875,
+          "width": 249.66796875,
+          "height": 351.9921875,
+          "right": 627.32421875,
+          "bottom": 528.53515625
+        },
+        "company": "Pebl",
+        "role": "Principal Product Manager",
+        "period": "Nov 2024–Jun 2026",
+        "scope": "AI growth analytics",
+        "roleLines": [
+          "Principal",
+          "Product Manager"
+        ],
+        "companyLines": [
+          "Pebl"
+        ],
+        "dateLines": [
+          "Nov 2024 –Jun 2026"
+        ],
+        "scopeLines": [
+          "AI growth analytics"
+        ],
+        "topics": [
+          {
+            "text": "Quote-to-Cash",
+            "lines": [
+              "Quote-to-Cash"
+            ],
+            "box": {
+              "x": 398.90625,
+              "y": 377.9296875,
+              "width": 121.19140625,
+              "height": 28.96484375,
+              "right": 520.09765625,
+              "bottom": 406.89453125
+            }
+          },
+          {
+            "text": "Pricing",
+            "lines": [
+              "Pricing"
+            ],
+            "box": {
+              "x": 526.09375,
+              "y": 377.9296875,
+              "width": 61.77734375,
+              "height": 28.96484375,
+              "right": 587.87109375,
+              "bottom": 406.89453125
+            }
+          }
+        ],
+        "top": {
+          "x": 398.90625,
+          "y": 197.79296875,
+          "width": 207.16796875,
+          "height": 43.984375,
+          "right": 606.07421875,
+          "bottom": 241.77734375
+        },
+        "scopeBox": {
+          "x": 398.90625,
+          "y": 469.04296875,
+          "width": 207.16796875,
+          "height": 38.2421875,
+          "right": 606.07421875,
+          "bottom": 507.28515625
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 643.3203125,
+          "y": 176.54296875,
+          "width": 249.66796875,
+          "height": 351.9921875,
+          "right": 892.98828125,
+          "bottom": 528.53515625
+        },
+        "company": "Salesforce",
+        "role": "Product Manager",
+        "period": "2021–2024",
+        "scope": "Slack migration",
+        "roleLines": [
+          "Product Manager"
+        ],
+        "companyLines": [
+          "Salesforce"
+        ],
+        "dateLines": [
+          "2021 –2024"
+        ],
+        "scopeLines": [
+          "Slack migration"
+        ],
+        "topics": [
+          {
+            "text": "Billing",
+            "lines": [
+              "Billing"
+            ],
+            "box": {
+              "x": 664.5703125,
+              "y": 377.9296875,
+              "width": 55.76171875,
+              "height": 28.96484375,
+              "right": 720.33203125,
+              "bottom": 406.89453125
+            }
+          },
+          {
+            "text": "CPQ platform",
+            "lines": [
+              "CPQ platform"
+            ],
+            "box": {
+              "x": 726.328125,
+              "y": 377.9296875,
+              "width": 108.02734375,
+              "height": 28.96484375,
+              "right": 834.35546875,
+              "bottom": 406.89453125
+            }
+          }
+        ],
+        "top": {
+          "x": 664.5703125,
+          "y": 197.79296875,
+          "width": 207.16796875,
+          "height": 43.984375,
+          "right": 871.73828125,
+          "bottom": 241.77734375
+        },
+        "scopeBox": {
+          "x": 664.5703125,
+          "y": 469.04296875,
+          "width": 207.16796875,
+          "height": 38.2421875,
+          "right": 871.73828125,
+          "bottom": 507.28515625
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 111.9921875,
+          "y": 544.53125,
+          "width": 249.66796875,
+          "height": 351.9921875,
+          "right": 361.66015625,
+          "bottom": 896.5234375
+        },
+        "company": "DocuSign",
+        "role": "Lead Product Owner",
+        "period": "2019–2021",
+        "scope": "Reseller marketplace",
+        "roleLines": [
+          "Lead Product Owner"
+        ],
+        "companyLines": [
+          "DocuSign"
+        ],
+        "dateLines": [
+          "2019 –2021"
+        ],
+        "scopeLines": [
+          "Reseller marketplace"
+        ],
+        "topics": [
+          {
+            "text": "Partner ecosystem",
+            "lines": [
+              "Partner ecosystem"
+            ],
+            "box": {
+              "x": 133.2421875,
+              "y": 745.91796875,
+              "width": 140.46875,
+              "height": 28.96484375,
+              "right": 273.7109375,
+              "bottom": 774.8828125
+            }
+          }
+        ],
+        "top": {
+          "x": 133.2421875,
+          "y": 565.78125,
+          "width": 207.16796875,
+          "height": 43.984375,
+          "right": 340.41015625,
+          "bottom": 609.765625
+        },
+        "scopeBox": {
+          "x": 133.2421875,
+          "y": 837.03125,
+          "width": 207.16796875,
+          "height": 38.2421875,
+          "right": 340.41015625,
+          "bottom": 875.2734375
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 377.65625,
+          "y": 544.53125,
+          "width": 249.66796875,
+          "height": 351.9921875,
+          "right": 627.32421875,
+          "bottom": 896.5234375
+        },
+        "company": "Intuit",
+        "role": "Senior Technical PM",
+        "period": "2017–2019",
+        "scope": "Cash reconciliation",
+        "roleLines": [
+          "Senior Technical PM"
+        ],
+        "companyLines": [
+          "Intuit"
+        ],
+        "dateLines": [
+          "2017 –2019"
+        ],
+        "scopeLines": [
+          "Cash reconciliation"
+        ],
+        "topics": [
+          {
+            "text": "Partner channel",
+            "lines": [
+              "Partner channel"
+            ],
+            "box": {
+              "x": 398.90625,
+              "y": 745.91796875,
+              "width": 118.515625,
+              "height": 28.96484375,
+              "right": 517.421875,
+              "bottom": 774.8828125
+            }
+          },
+          {
+            "text": "Order-to-Cash",
+            "lines": [
+              "Order-to-Cash"
+            ],
+            "box": {
+              "x": 398.90625,
+              "y": 780.87890625,
+              "width": 117.79296875,
+              "height": 28.96484375,
+              "right": 516.69921875,
+              "bottom": 809.84375
+            }
+          }
+        ],
+        "top": {
+          "x": 398.90625,
+          "y": 565.78125,
+          "width": 207.16796875,
+          "height": 43.984375,
+          "right": 606.07421875,
+          "bottom": 609.765625
+        },
+        "scopeBox": {
+          "x": 398.90625,
+          "y": 837.03125,
+          "width": 207.16796875,
+          "height": 38.2421875,
+          "right": 606.07421875,
+          "bottom": 875.2734375
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 643.3203125,
+          "y": 544.53125,
+          "width": 249.66796875,
+          "height": 351.9921875,
+          "right": 892.98828125,
+          "bottom": 896.5234375
+        },
+        "company": "Cisco Webex, GoTransverse / Rackspace",
+        "role": "SaaS billing architecture",
+        "period": "2013–2017",
+        "scope": "Pricing catalogs",
+        "roleLines": [
+          "SaaS billing architecture"
+        ],
+        "companyLines": [
+          "Cisco Webex,",
+          "GoTransverse / Rackspace"
+        ],
+        "dateLines": [
+          "2013 –2017"
+        ],
+        "scopeLines": [
+          "Pricing catalogs"
+        ],
+        "topics": [],
+        "top": {
+          "x": 664.5703125,
+          "y": 565.78125,
+          "width": 207.16796875,
+          "height": 43.984375,
+          "right": 871.73828125,
+          "bottom": 609.765625
+        },
+        "scopeBox": {
+          "x": 664.5703125,
+          "y": 837.03125,
+          "width": 207.16796875,
+          "height": 38.2421875,
+          "right": 871.73828125,
+          "bottom": 875.2734375
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      }
+    ],
+    "foundation": {
+      "text": "Early career2007–2013Wipro, Bristlecone, Korea TelecomOrder lifecycle and billing integration",
+      "box": {
+        "x": 111.9921875,
+        "y": 920.5078125,
+        "width": 780.99609375,
+        "height": 80.3125,
+        "right": 892.98828125,
+        "bottom": 1000.8203125
+      },
+      "overflow": false
+    },
+    "sectionTitles": [
+      {
+        "id": "built-at-title",
+        "text": "Built and shipped at",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "experience-title",
+        "text": "Work experience",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "leaks-title",
+        "text": "Where revenue gets stuck",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "services-title",
+        "text": "Services",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "proof-title",
+        "text": "Results",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "personio-title",
+        "text": "Recent work with Personio",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "engage-title",
+        "text": "How we can work together",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "recommendations-title",
+        "text": "What colleagues say",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "contact-title",
+        "text": "Get in touch",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      }
+    ],
+    "headingsMatch": true,
+    "allCardsContained": true,
+    "allCardTextContained": true,
+    "allImagesLoaded": true,
+    "aboutAbsent": true,
+    "aboutLinks": 0,
+    "selectedWorkCaptionAbsent": true,
+    "missingFragmentTargets": []
+  },
+  {
+    "requestedWidth": 1440,
+    "clientWidth": 1421,
+    "theme": "light",
+    "textSize": 16,
+    "fontLoaded": true,
+    "documentOverflow": false,
+    "section": {
+      "x": 310.625,
+      "y": 24.140625,
+      "width": 800,
+      "height": 976.6796875,
+      "right": 1110.625,
+      "bottom": 1000.8203125
+    },
+    "grid": {
+      "x": 310.625,
+      "y": 176.54296875,
+      "width": 800,
+      "height": 824.27734375,
+      "right": 1110.625,
+      "bottom": 1000.8203125
+    },
+    "columns": "255.996px 255.996px 255.996px",
+    "cardCount": 6,
+    "recordCount": 7,
+    "cards": [
+      {
+        "box": {
+          "x": 310.625,
+          "y": 176.54296875,
+          "width": 255.99609375,
+          "height": 351.9921875,
+          "right": 566.62109375,
+          "bottom": 528.53515625
+        },
+        "company": "LetsAimIt for Personio",
+        "role": "Lead-to-Cash Consultant",
+        "period": "Jul–Dec 2026",
+        "scope": "Renewal pricing",
+        "roleLines": [
+          "Lead-to-Cash",
+          "Consultant"
+        ],
+        "companyLines": [
+          "LetsAimIt for Personio"
+        ],
+        "dateLines": [
+          "Jul –Dec 2026"
+        ],
+        "scopeLines": [
+          "Renewal pricing"
+        ],
+        "topics": [
+          {
+            "text": "Salesforce CPQ",
+            "lines": [
+              "Salesforce CPQ"
+            ],
+            "box": {
+              "x": 331.875,
+              "y": 377.9296875,
+              "width": 122.1875,
+              "height": 28.96484375,
+              "right": 454.0625,
+              "bottom": 406.89453125
+            }
+          },
+          {
+            "text": "Chargebee",
+            "lines": [
+              "Chargebee"
+            ],
+            "box": {
+              "x": 331.875,
+              "y": 412.890625,
+              "width": 92.03125,
+              "height": 28.96484375,
+              "right": 423.90625,
+              "bottom": 441.85546875
+            }
+          },
+          {
+            "text": "Workato",
+            "lines": [
+              "Workato"
+            ],
+            "box": {
+              "x": 429.90234375,
+              "y": 412.890625,
+              "width": 72.91015625,
+              "height": 28.96484375,
+              "right": 502.8125,
+              "bottom": 441.85546875
+            }
+          }
+        ],
+        "top": {
+          "x": 331.875,
+          "y": 197.79296875,
+          "width": 213.49609375,
+          "height": 43.984375,
+          "right": 545.37109375,
+          "bottom": 241.77734375
+        },
+        "scopeBox": {
+          "x": 331.875,
+          "y": 469.04296875,
+          "width": 213.49609375,
+          "height": 38.2421875,
+          "right": 545.37109375,
+          "bottom": 507.28515625
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 582.6171875,
+          "y": 176.54296875,
+          "width": 255.99609375,
+          "height": 351.9921875,
+          "right": 838.61328125,
+          "bottom": 528.53515625
+        },
+        "company": "Pebl",
+        "role": "Principal Product Manager",
+        "period": "Nov 2024–Jun 2026",
+        "scope": "AI growth analytics",
+        "roleLines": [
+          "Principal",
+          "Product Manager"
+        ],
+        "companyLines": [
+          "Pebl"
+        ],
+        "dateLines": [
+          "Nov 2024 –Jun 2026"
+        ],
+        "scopeLines": [
+          "AI growth analytics"
+        ],
+        "topics": [
+          {
+            "text": "Quote-to-Cash",
+            "lines": [
+              "Quote-to-Cash"
+            ],
+            "box": {
+              "x": 603.8671875,
+              "y": 377.9296875,
+              "width": 121.19140625,
+              "height": 28.96484375,
+              "right": 725.05859375,
+              "bottom": 406.89453125
+            }
+          },
+          {
+            "text": "Pricing",
+            "lines": [
+              "Pricing"
+            ],
+            "box": {
+              "x": 731.0546875,
+              "y": 377.9296875,
+              "width": 61.77734375,
+              "height": 28.96484375,
+              "right": 792.83203125,
+              "bottom": 406.89453125
+            }
+          }
+        ],
+        "top": {
+          "x": 603.8671875,
+          "y": 197.79296875,
+          "width": 213.49609375,
+          "height": 43.984375,
+          "right": 817.36328125,
+          "bottom": 241.77734375
+        },
+        "scopeBox": {
+          "x": 603.8671875,
+          "y": 469.04296875,
+          "width": 213.49609375,
+          "height": 38.2421875,
+          "right": 817.36328125,
+          "bottom": 507.28515625
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 854.609375,
+          "y": 176.54296875,
+          "width": 255.99609375,
+          "height": 351.9921875,
+          "right": 1110.60546875,
+          "bottom": 528.53515625
+        },
+        "company": "Salesforce",
+        "role": "Product Manager",
+        "period": "2021–2024",
+        "scope": "Slack migration",
+        "roleLines": [
+          "Product Manager"
+        ],
+        "companyLines": [
+          "Salesforce"
+        ],
+        "dateLines": [
+          "2021 –2024"
+        ],
+        "scopeLines": [
+          "Slack migration"
+        ],
+        "topics": [
+          {
+            "text": "Billing",
+            "lines": [
+              "Billing"
+            ],
+            "box": {
+              "x": 875.859375,
+              "y": 377.9296875,
+              "width": 55.76171875,
+              "height": 28.96484375,
+              "right": 931.62109375,
+              "bottom": 406.89453125
+            }
+          },
+          {
+            "text": "CPQ platform",
+            "lines": [
+              "CPQ platform"
+            ],
+            "box": {
+              "x": 937.6171875,
+              "y": 377.9296875,
+              "width": 108.02734375,
+              "height": 28.96484375,
+              "right": 1045.64453125,
+              "bottom": 406.89453125
+            }
+          }
+        ],
+        "top": {
+          "x": 875.859375,
+          "y": 197.79296875,
+          "width": 213.49609375,
+          "height": 43.984375,
+          "right": 1089.35546875,
+          "bottom": 241.77734375
+        },
+        "scopeBox": {
+          "x": 875.859375,
+          "y": 469.04296875,
+          "width": 213.49609375,
+          "height": 38.2421875,
+          "right": 1089.35546875,
+          "bottom": 507.28515625
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 310.625,
+          "y": 544.53125,
+          "width": 255.99609375,
+          "height": 351.9921875,
+          "right": 566.62109375,
+          "bottom": 896.5234375
+        },
+        "company": "DocuSign",
+        "role": "Lead Product Owner",
+        "period": "2019–2021",
+        "scope": "Reseller marketplace",
+        "roleLines": [
+          "Lead Product Owner"
+        ],
+        "companyLines": [
+          "DocuSign"
+        ],
+        "dateLines": [
+          "2019 –2021"
+        ],
+        "scopeLines": [
+          "Reseller marketplace"
+        ],
+        "topics": [
+          {
+            "text": "Partner ecosystem",
+            "lines": [
+              "Partner ecosystem"
+            ],
+            "box": {
+              "x": 331.875,
+              "y": 745.91796875,
+              "width": 140.46875,
+              "height": 28.96484375,
+              "right": 472.34375,
+              "bottom": 774.8828125
+            }
+          }
+        ],
+        "top": {
+          "x": 331.875,
+          "y": 565.78125,
+          "width": 213.49609375,
+          "height": 43.984375,
+          "right": 545.37109375,
+          "bottom": 609.765625
+        },
+        "scopeBox": {
+          "x": 331.875,
+          "y": 837.03125,
+          "width": 213.49609375,
+          "height": 38.2421875,
+          "right": 545.37109375,
+          "bottom": 875.2734375
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 582.6171875,
+          "y": 544.53125,
+          "width": 255.99609375,
+          "height": 351.9921875,
+          "right": 838.61328125,
+          "bottom": 896.5234375
+        },
+        "company": "Intuit",
+        "role": "Senior Technical PM",
+        "period": "2017–2019",
+        "scope": "Cash reconciliation",
+        "roleLines": [
+          "Senior Technical PM"
+        ],
+        "companyLines": [
+          "Intuit"
+        ],
+        "dateLines": [
+          "2017 –2019"
+        ],
+        "scopeLines": [
+          "Cash reconciliation"
+        ],
+        "topics": [
+          {
+            "text": "Partner channel",
+            "lines": [
+              "Partner channel"
+            ],
+            "box": {
+              "x": 603.8671875,
+              "y": 745.91796875,
+              "width": 118.515625,
+              "height": 28.96484375,
+              "right": 722.3828125,
+              "bottom": 774.8828125
+            }
+          },
+          {
+            "text": "Order-to-Cash",
+            "lines": [
+              "Order-to-Cash"
+            ],
+            "box": {
+              "x": 603.8671875,
+              "y": 780.87890625,
+              "width": 117.79296875,
+              "height": 28.96484375,
+              "right": 721.66015625,
+              "bottom": 809.84375
+            }
+          }
+        ],
+        "top": {
+          "x": 603.8671875,
+          "y": 565.78125,
+          "width": 213.49609375,
+          "height": 43.984375,
+          "right": 817.36328125,
+          "bottom": 609.765625
+        },
+        "scopeBox": {
+          "x": 603.8671875,
+          "y": 837.03125,
+          "width": 213.49609375,
+          "height": 38.2421875,
+          "right": 817.36328125,
+          "bottom": 875.2734375
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 854.609375,
+          "y": 544.53125,
+          "width": 255.99609375,
+          "height": 351.9921875,
+          "right": 1110.60546875,
+          "bottom": 896.5234375
+        },
+        "company": "Cisco Webex, GoTransverse / Rackspace",
+        "role": "SaaS billing architecture",
+        "period": "2013–2017",
+        "scope": "Pricing catalogs",
+        "roleLines": [
+          "SaaS billing architecture"
+        ],
+        "companyLines": [
+          "Cisco Webex,",
+          "GoTransverse / Rackspace"
+        ],
+        "dateLines": [
+          "2013 –2017"
+        ],
+        "scopeLines": [
+          "Pricing catalogs"
+        ],
+        "topics": [],
+        "top": {
+          "x": 875.859375,
+          "y": 565.78125,
+          "width": 213.49609375,
+          "height": 43.984375,
+          "right": 1089.35546875,
+          "bottom": 609.765625
+        },
+        "scopeBox": {
+          "x": 875.859375,
+          "y": 837.03125,
+          "width": 213.49609375,
+          "height": 38.2421875,
+          "right": 1089.35546875,
+          "bottom": 875.2734375
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      }
+    ],
+    "foundation": {
+      "text": "Early career2007–2013Wipro, Bristlecone, Korea TelecomOrder lifecycle and billing integration",
+      "box": {
+        "x": 310.625,
+        "y": 920.5078125,
+        "width": 799.98046875,
+        "height": 80.3125,
+        "right": 1110.60546875,
+        "bottom": 1000.8203125
+      },
+      "overflow": false
+    },
+    "sectionTitles": [
+      {
+        "id": "built-at-title",
+        "text": "Built and shipped at",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "experience-title",
+        "text": "Work experience",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "leaks-title",
+        "text": "Where revenue gets stuck",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "services-title",
+        "text": "Services",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "proof-title",
+        "text": "Results",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "personio-title",
+        "text": "Recent work with Personio",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "engage-title",
+        "text": "How we can work together",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "recommendations-title",
+        "text": "What colleagues say",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "contact-title",
+        "text": "Get in touch",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      }
+    ],
+    "headingsMatch": true,
+    "allCardsContained": true,
+    "allCardTextContained": true,
+    "allImagesLoaded": true,
+    "aboutAbsent": true,
+    "aboutLinks": 0,
+    "selectedWorkCaptionAbsent": true,
+    "missingFragmentTargets": []
+  },
+  {
+    "requestedWidth": 390,
+    "clientWidth": 371,
+    "theme": "dark",
+    "textSize": 16,
+    "fontLoaded": true,
+    "documentOverflow": false,
+    "section": {
+      "x": 23.984375,
+      "y": 23.41796875,
+      "width": 323.28125,
+      "height": 2190.9375,
+      "right": 347.265625,
+      "bottom": 2214.35546875
+    },
+    "grid": {
+      "x": 23.984375,
+      "y": 141.09375,
+      "width": 323.28125,
+      "height": 2073.26171875,
+      "right": 347.265625,
+      "bottom": 2214.35546875
+    },
+    "columns": "323.281px",
+    "cardCount": 6,
+    "recordCount": 7,
+    "cards": [
+      {
+        "box": {
+          "x": 23.984375,
+          "y": 141.09375,
+          "width": 323.28125,
+          "height": 303.984375,
+          "right": 347.265625,
+          "bottom": 445.078125
+        },
+        "company": "LetsAimIt for Personio",
+        "role": "Lead-to-Cash Consultant",
+        "period": "Jul–Dec 2026",
+        "scope": "Renewal pricing",
+        "roleLines": [
+          "Lead-to-Cash Consultant"
+        ],
+        "companyLines": [
+          "LetsAimIt for Personio"
+        ],
+        "dateLines": [
+          "Jul –Dec 2026"
+        ],
+        "scopeLines": [
+          "Renewal pricing"
+        ],
+        "topics": [
+          {
+            "text": "Salesforce CPQ",
+            "lines": [
+              "Salesforce CPQ"
+            ],
+            "box": {
+              "x": 45.234375,
+              "y": 295.390625,
+              "width": 122.1875,
+              "height": 28.96484375,
+              "right": 167.421875,
+              "bottom": 324.35546875
+            }
+          },
+          {
+            "text": "Chargebee",
+            "lines": [
+              "Chargebee"
+            ],
+            "box": {
+              "x": 173.41796875,
+              "y": 295.390625,
+              "width": 92.03125,
+              "height": 28.96484375,
+              "right": 265.44921875,
+              "bottom": 324.35546875
+            }
+          },
+          {
+            "text": "Workato",
+            "lines": [
+              "Workato"
+            ],
+            "box": {
+              "x": 45.234375,
+              "y": 330.3515625,
+              "width": 72.91015625,
+              "height": 28.96484375,
+              "right": 118.14453125,
+              "bottom": 359.31640625
+            }
+          }
+        ],
+        "top": {
+          "x": 45.234375,
+          "y": 162.34375,
+          "width": 280.78125,
+          "height": 43.984375,
+          "right": 326.015625,
+          "bottom": 206.328125
+        },
+        "scopeBox": {
+          "x": 45.234375,
+          "y": 385.5859375,
+          "width": 280.78125,
+          "height": 38.2421875,
+          "right": 326.015625,
+          "bottom": 423.828125
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 23.984375,
+          "y": 461.07421875,
+          "width": 323.28125,
+          "height": 303.984375,
+          "right": 347.265625,
+          "bottom": 765.05859375
+        },
+        "company": "Pebl",
+        "role": "Principal Product Manager",
+        "period": "Nov 2024–Jun 2026",
+        "scope": "AI growth analytics",
+        "roleLines": [
+          "Principal Product Manager"
+        ],
+        "companyLines": [
+          "Pebl"
+        ],
+        "dateLines": [
+          "Nov 2024 –Jun 2026"
+        ],
+        "scopeLines": [
+          "AI growth analytics"
+        ],
+        "topics": [
+          {
+            "text": "Quote-to-Cash",
+            "lines": [
+              "Quote-to-Cash"
+            ],
+            "box": {
+              "x": 45.234375,
+              "y": 615.37109375,
+              "width": 121.19140625,
+              "height": 28.96484375,
+              "right": 166.42578125,
+              "bottom": 644.3359375
+            }
+          },
+          {
+            "text": "Pricing",
+            "lines": [
+              "Pricing"
+            ],
+            "box": {
+              "x": 172.421875,
+              "y": 615.37109375,
+              "width": 61.77734375,
+              "height": 28.96484375,
+              "right": 234.19921875,
+              "bottom": 644.3359375
+            }
+          }
+        ],
+        "top": {
+          "x": 45.234375,
+          "y": 482.32421875,
+          "width": 280.78125,
+          "height": 43.984375,
+          "right": 326.015625,
+          "bottom": 526.30859375
+        },
+        "scopeBox": {
+          "x": 45.234375,
+          "y": 705.56640625,
+          "width": 280.78125,
+          "height": 38.2421875,
+          "right": 326.015625,
+          "bottom": 743.80859375
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 23.984375,
+          "y": 781.0546875,
+          "width": 323.28125,
+          "height": 303.984375,
+          "right": 347.265625,
+          "bottom": 1085.0390625
+        },
+        "company": "Salesforce",
+        "role": "Product Manager",
+        "period": "2021–2024",
+        "scope": "Slack migration",
+        "roleLines": [
+          "Product Manager"
+        ],
+        "companyLines": [
+          "Salesforce"
+        ],
+        "dateLines": [
+          "2021 –2024"
+        ],
+        "scopeLines": [
+          "Slack migration"
+        ],
+        "topics": [
+          {
+            "text": "Billing",
+            "lines": [
+              "Billing"
+            ],
+            "box": {
+              "x": 45.234375,
+              "y": 935.3515625,
+              "width": 55.76171875,
+              "height": 28.96484375,
+              "right": 100.99609375,
+              "bottom": 964.31640625
+            }
+          },
+          {
+            "text": "CPQ platform",
+            "lines": [
+              "CPQ platform"
+            ],
+            "box": {
+              "x": 106.9921875,
+              "y": 935.3515625,
+              "width": 108.02734375,
+              "height": 28.96484375,
+              "right": 215.01953125,
+              "bottom": 964.31640625
+            }
+          }
+        ],
+        "top": {
+          "x": 45.234375,
+          "y": 802.3046875,
+          "width": 280.78125,
+          "height": 43.984375,
+          "right": 326.015625,
+          "bottom": 846.2890625
+        },
+        "scopeBox": {
+          "x": 45.234375,
+          "y": 1025.546875,
+          "width": 280.78125,
+          "height": 38.2421875,
+          "right": 326.015625,
+          "bottom": 1063.7890625
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 23.984375,
+          "y": 1101.03515625,
+          "width": 323.28125,
+          "height": 303.984375,
+          "right": 347.265625,
+          "bottom": 1405.01953125
+        },
+        "company": "DocuSign",
+        "role": "Lead Product Owner",
+        "period": "2019–2021",
+        "scope": "Reseller marketplace",
+        "roleLines": [
+          "Lead Product Owner"
+        ],
+        "companyLines": [
+          "DocuSign"
+        ],
+        "dateLines": [
+          "2019 –2021"
+        ],
+        "scopeLines": [
+          "Reseller marketplace"
+        ],
+        "topics": [
+          {
+            "text": "Partner ecosystem",
+            "lines": [
+              "Partner ecosystem"
+            ],
+            "box": {
+              "x": 45.234375,
+              "y": 1255.33203125,
+              "width": 140.46875,
+              "height": 28.96484375,
+              "right": 185.703125,
+              "bottom": 1284.296875
+            }
+          }
+        ],
+        "top": {
+          "x": 45.234375,
+          "y": 1122.28515625,
+          "width": 280.78125,
+          "height": 43.984375,
+          "right": 326.015625,
+          "bottom": 1166.26953125
+        },
+        "scopeBox": {
+          "x": 45.234375,
+          "y": 1345.52734375,
+          "width": 280.78125,
+          "height": 38.2421875,
+          "right": 326.015625,
+          "bottom": 1383.76953125
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 23.984375,
+          "y": 1421.015625,
+          "width": 323.28125,
+          "height": 303.984375,
+          "right": 347.265625,
+          "bottom": 1725
+        },
+        "company": "Intuit",
+        "role": "Senior Technical PM",
+        "period": "2017–2019",
+        "scope": "Cash reconciliation",
+        "roleLines": [
+          "Senior Technical PM"
+        ],
+        "companyLines": [
+          "Intuit"
+        ],
+        "dateLines": [
+          "2017 –2019"
+        ],
+        "scopeLines": [
+          "Cash reconciliation"
+        ],
+        "topics": [
+          {
+            "text": "Partner channel",
+            "lines": [
+              "Partner channel"
+            ],
+            "box": {
+              "x": 45.234375,
+              "y": 1575.3125,
+              "width": 118.515625,
+              "height": 28.96484375,
+              "right": 163.75,
+              "bottom": 1604.27734375
+            }
+          },
+          {
+            "text": "Order-to-Cash",
+            "lines": [
+              "Order-to-Cash"
+            ],
+            "box": {
+              "x": 169.74609375,
+              "y": 1575.3125,
+              "width": 117.79296875,
+              "height": 28.96484375,
+              "right": 287.5390625,
+              "bottom": 1604.27734375
+            }
+          }
+        ],
+        "top": {
+          "x": 45.234375,
+          "y": 1442.265625,
+          "width": 280.78125,
+          "height": 43.984375,
+          "right": 326.015625,
+          "bottom": 1486.25
+        },
+        "scopeBox": {
+          "x": 45.234375,
+          "y": 1665.5078125,
+          "width": 280.78125,
+          "height": 38.2421875,
+          "right": 326.015625,
+          "bottom": 1703.75
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 23.984375,
+          "y": 1740.99609375,
+          "width": 323.28125,
+          "height": 303.984375,
+          "right": 347.265625,
+          "bottom": 2044.98046875
+        },
+        "company": "Cisco Webex, GoTransverse / Rackspace",
+        "role": "SaaS billing architecture",
+        "period": "2013–2017",
+        "scope": "Pricing catalogs",
+        "roleLines": [
+          "SaaS billing architecture"
+        ],
+        "companyLines": [
+          "Cisco Webex, GoTransverse / Rackspace"
+        ],
+        "dateLines": [
+          "2013 –2017"
+        ],
+        "scopeLines": [
+          "Pricing catalogs"
+        ],
+        "topics": [],
+        "top": {
+          "x": 45.234375,
+          "y": 1762.24609375,
+          "width": 280.78125,
+          "height": 43.984375,
+          "right": 326.015625,
+          "bottom": 1806.23046875
+        },
+        "scopeBox": {
+          "x": 45.234375,
+          "y": 1985.48828125,
+          "width": 280.78125,
+          "height": 38.2421875,
+          "right": 326.015625,
+          "bottom": 2023.73046875
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      }
+    ],
+    "foundation": {
+      "text": "Early career2007–2013Wipro, Bristlecone, Korea TelecomOrder lifecycle and billing integration",
+      "box": {
+        "x": 23.984375,
+        "y": 2068.96484375,
+        "width": 323.28125,
+        "height": 145.390625,
+        "right": 347.265625,
+        "bottom": 2214.35546875
+      },
+      "overflow": false
+    },
+    "sectionTitles": [
+      {
+        "id": "built-at-title",
+        "text": "Built and shipped at",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "22px",
+        "weight": "500",
+        "lineHeight": "29.7px",
+        "tracking": "-0.44px",
+        "color": "rgb(243, 243, 241)",
+        "align": "center"
+      },
+      {
+        "id": "experience-title",
+        "text": "Work experience",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "22px",
+        "weight": "500",
+        "lineHeight": "29.7px",
+        "tracking": "-0.44px",
+        "color": "rgb(243, 243, 241)",
+        "align": "center"
+      },
+      {
+        "id": "leaks-title",
+        "text": "Where revenue gets stuck",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "22px",
+        "weight": "500",
+        "lineHeight": "29.7px",
+        "tracking": "-0.44px",
+        "color": "rgb(243, 243, 241)",
+        "align": "center"
+      },
+      {
+        "id": "services-title",
+        "text": "Services",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "22px",
+        "weight": "500",
+        "lineHeight": "29.7px",
+        "tracking": "-0.44px",
+        "color": "rgb(243, 243, 241)",
+        "align": "center"
+      },
+      {
+        "id": "proof-title",
+        "text": "Results",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "22px",
+        "weight": "500",
+        "lineHeight": "29.7px",
+        "tracking": "-0.44px",
+        "color": "rgb(243, 243, 241)",
+        "align": "center"
+      },
+      {
+        "id": "personio-title",
+        "text": "Recent work with Personio",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "22px",
+        "weight": "500",
+        "lineHeight": "29.7px",
+        "tracking": "-0.44px",
+        "color": "rgb(243, 243, 241)",
+        "align": "center"
+      },
+      {
+        "id": "engage-title",
+        "text": "How we can work together",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "22px",
+        "weight": "500",
+        "lineHeight": "29.7px",
+        "tracking": "-0.44px",
+        "color": "rgb(243, 243, 241)",
+        "align": "center"
+      },
+      {
+        "id": "recommendations-title",
+        "text": "What colleagues say",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "22px",
+        "weight": "500",
+        "lineHeight": "29.7px",
+        "tracking": "-0.44px",
+        "color": "rgb(243, 243, 241)",
+        "align": "center"
+      },
+      {
+        "id": "contact-title",
+        "text": "Get in touch",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "22px",
+        "weight": "500",
+        "lineHeight": "29.7px",
+        "tracking": "-0.44px",
+        "color": "rgb(243, 243, 241)",
+        "align": "center"
+      }
+    ],
+    "headingsMatch": true,
+    "allCardsContained": true,
+    "allCardTextContained": true,
+    "allImagesLoaded": true,
+    "aboutAbsent": true,
+    "aboutLinks": 0,
+    "selectedWorkCaptionAbsent": true,
+    "missingFragmentTargets": []
+  },
+  {
+    "requestedWidth": 390,
+    "clientWidth": 371,
+    "theme": "light",
+    "textSize": 32,
+    "fontLoaded": true,
+    "documentOverflow": true,
+    "section": {
+      "x": 23.984375,
+      "y": 23.984375,
+      "width": 323.28125,
+      "height": 4334.4921875,
+      "right": 347.265625,
+      "bottom": 4358.4765625
+    },
+    "grid": {
+      "x": 23.984375,
+      "y": 230.76171875,
+      "width": 323.28125,
+      "height": 4127.71484375,
+      "right": 347.265625,
+      "bottom": 4358.4765625
+    },
+    "columns": "323.281px",
+    "cardCount": 6,
+    "recordCount": 7,
+    "cards": [
+      {
+        "box": {
+          "x": 23.984375,
+          "y": 230.76171875,
+          "width": 323.28125,
+          "height": 607.98828125,
+          "right": 347.265625,
+          "bottom": 838.75
+        },
+        "company": "LetsAimIt for Personio",
+        "role": "Lead-to-Cash Consultant",
+        "period": "Jul–Dec 2026",
+        "scope": "Renewal pricing",
+        "roleLines": [
+          "Lead-to-Cash",
+          "Consultant"
+        ],
+        "companyLines": [
+          "LetsAimIt",
+          "for Personio"
+        ],
+        "dateLines": [
+          "Jul –Dec 2026"
+        ],
+        "scopeLines": [
+          "Renewal pricing"
+        ],
+        "topics": [
+          {
+            "text": "Salesforce CPQ",
+            "lines": [
+              "Salesforce CPQ"
+            ],
+            "box": {
+              "x": 45.234375,
+              "y": 526.38671875,
+              "width": 228.53515625,
+              "height": 49.98046875,
+              "right": 273.76953125,
+              "bottom": 576.3671875
+            }
+          },
+          {
+            "text": "Chargebee",
+            "lines": [
+              "Chargebee"
+            ],
+            "box": {
+              "x": 45.234375,
+              "y": 582.36328125,
+              "width": 168.18359375,
+              "height": 49.98046875,
+              "right": 213.41796875,
+              "bottom": 632.34375
+            }
+          },
+          {
+            "text": "Workato",
+            "lines": [
+              "Workato"
+            ],
+            "box": {
+              "x": 45.234375,
+              "y": 638.33984375,
+              "width": 129.90234375,
+              "height": 49.98046875,
+              "right": 175.13671875,
+              "bottom": 688.3203125
+            }
+          }
+        ],
+        "top": {
+          "x": 45.234375,
+          "y": 252.01171875,
+          "width": 280.78125,
+          "height": 44.00390625,
+          "right": 326.015625,
+          "bottom": 296.015625
+        },
+        "scopeBox": {
+          "x": 45.234375,
+          "y": 758.2421875,
+          "width": 280.78125,
+          "height": 59.2578125,
+          "right": 326.015625,
+          "bottom": 817.5
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "28px",
+          "36px",
+          "28px",
+          "28px",
+          "28px",
+          "28px",
+          "28px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 23.984375,
+          "y": 854.74609375,
+          "width": 323.28125,
+          "height": 607.98828125,
+          "right": 347.265625,
+          "bottom": 1462.734375
+        },
+        "company": "Pebl",
+        "role": "Principal Product Manager",
+        "period": "Nov 2024–Jun 2026",
+        "scope": "AI growth analytics",
+        "roleLines": [
+          "Principal",
+          "Product",
+          "Manager"
+        ],
+        "companyLines": [
+          "Pebl"
+        ],
+        "dateLines": [
+          "Nov 2024",
+          "–Jun 2026"
+        ],
+        "scopeLines": [
+          "AI growth analytics"
+        ],
+        "topics": [
+          {
+            "text": "Quote-to-Cash",
+            "lines": [
+              "Quote-to-Cash"
+            ],
+            "box": {
+              "x": 45.234375,
+              "y": 1202.55859375,
+              "width": 226.54296875,
+              "height": 49.98046875,
+              "right": 271.77734375,
+              "bottom": 1252.5390625
+            }
+          },
+          {
+            "text": "Pricing",
+            "lines": [
+              "Pricing"
+            ],
+            "box": {
+              "x": 45.234375,
+              "y": 1258.53515625,
+              "width": 107.6171875,
+              "height": 49.98046875,
+              "right": 152.8515625,
+              "bottom": 1308.515625
+            }
+          }
+        ],
+        "top": {
+          "x": 45.234375,
+          "y": 875.99609375,
+          "width": 280.78125,
+          "height": 86.015625,
+          "right": 326.015625,
+          "bottom": 962.01171875
+        },
+        "scopeBox": {
+          "x": 45.234375,
+          "y": 1382.2265625,
+          "width": 280.78125,
+          "height": 59.2578125,
+          "right": 326.015625,
+          "bottom": 1441.484375
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "28px",
+          "36px",
+          "28px",
+          "28px",
+          "28px",
+          "28px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 23.984375,
+          "y": 1478.73046875,
+          "width": 323.28125,
+          "height": 607.98828125,
+          "right": 347.265625,
+          "bottom": 2086.71875
+        },
+        "company": "Salesforce",
+        "role": "Product Manager",
+        "period": "2021–2024",
+        "scope": "Slack migration",
+        "roleLines": [
+          "Product",
+          "Manager"
+        ],
+        "companyLines": [
+          "Salesforce"
+        ],
+        "dateLines": [
+          "2021 –2024"
+        ],
+        "scopeLines": [
+          "Slack migration"
+        ],
+        "topics": [
+          {
+            "text": "Billing",
+            "lines": [
+              "Billing"
+            ],
+            "box": {
+              "x": 45.234375,
+              "y": 1732.34375,
+              "width": 95.5859375,
+              "height": 49.98046875,
+              "right": 140.8203125,
+              "bottom": 1782.32421875
+            }
+          },
+          {
+            "text": "CPQ platform",
+            "lines": [
+              "CPQ platform"
+            ],
+            "box": {
+              "x": 45.234375,
+              "y": 1788.3203125,
+              "width": 200.1953125,
+              "height": 49.98046875,
+              "right": 245.4296875,
+              "bottom": 1838.30078125
+            }
+          }
+        ],
+        "top": {
+          "x": 45.234375,
+          "y": 1499.98046875,
+          "width": 280.78125,
+          "height": 44.00390625,
+          "right": 326.015625,
+          "bottom": 1543.984375
+        },
+        "scopeBox": {
+          "x": 45.234375,
+          "y": 2006.2109375,
+          "width": 280.78125,
+          "height": 59.2578125,
+          "right": 326.015625,
+          "bottom": 2065.46875
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "28px",
+          "36px",
+          "28px",
+          "28px",
+          "28px",
+          "28px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 23.984375,
+          "y": 2102.71484375,
+          "width": 323.28125,
+          "height": 607.98828125,
+          "right": 347.265625,
+          "bottom": 2710.703125
+        },
+        "company": "DocuSign",
+        "role": "Lead Product Owner",
+        "period": "2019–2021",
+        "scope": "Reseller marketplace",
+        "roleLines": [
+          "Lead Product",
+          "Owner"
+        ],
+        "companyLines": [
+          "DocuSign"
+        ],
+        "dateLines": [
+          "2019 –2021"
+        ],
+        "scopeLines": [
+          "Reseller marketplace"
+        ],
+        "topics": [
+          {
+            "text": "Partner ecosystem",
+            "lines": [
+              "Partner ecosystem"
+            ],
+            "box": {
+              "x": 45.234375,
+              "y": 2356.328125,
+              "width": 265.13671875,
+              "height": 49.98046875,
+              "right": 310.37109375,
+              "bottom": 2406.30859375
+            }
+          }
+        ],
+        "top": {
+          "x": 45.234375,
+          "y": 2123.96484375,
+          "width": 280.78125,
+          "height": 44.00390625,
+          "right": 326.015625,
+          "bottom": 2167.96875
+        },
+        "scopeBox": {
+          "x": 45.234375,
+          "y": 2630.1953125,
+          "width": 280.78125,
+          "height": 59.2578125,
+          "right": 326.015625,
+          "bottom": 2689.453125
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "28px",
+          "36px",
+          "28px",
+          "28px",
+          "28px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 23.984375,
+          "y": 2726.69921875,
+          "width": 323.28125,
+          "height": 607.98828125,
+          "right": 347.265625,
+          "bottom": 3334.6875
+        },
+        "company": "Intuit",
+        "role": "Senior Technical PM",
+        "period": "2017–2019",
+        "scope": "Cash reconciliation",
+        "roleLines": [
+          "Senior",
+          "Technical PM"
+        ],
+        "companyLines": [
+          "Intuit"
+        ],
+        "dateLines": [
+          "2017 –2019"
+        ],
+        "scopeLines": [
+          "Cash reconciliation"
+        ],
+        "topics": [
+          {
+            "text": "Partner channel",
+            "lines": [
+              "Partner channel"
+            ],
+            "box": {
+              "x": 45.234375,
+              "y": 2980.3125,
+              "width": 221.19140625,
+              "height": 49.98046875,
+              "right": 266.42578125,
+              "bottom": 3030.29296875
+            }
+          },
+          {
+            "text": "Order-to-Cash",
+            "lines": [
+              "Order-to-Cash"
+            ],
+            "box": {
+              "x": 45.234375,
+              "y": 3036.2890625,
+              "width": 219.74609375,
+              "height": 49.98046875,
+              "right": 264.98046875,
+              "bottom": 3086.26953125
+            }
+          }
+        ],
+        "top": {
+          "x": 45.234375,
+          "y": 2747.94921875,
+          "width": 280.78125,
+          "height": 44.00390625,
+          "right": 326.015625,
+          "bottom": 2791.953125
+        },
+        "scopeBox": {
+          "x": 45.234375,
+          "y": 3254.1796875,
+          "width": 280.78125,
+          "height": 59.2578125,
+          "right": 326.015625,
+          "bottom": 3313.4375
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "28px",
+          "36px",
+          "28px",
+          "28px",
+          "28px",
+          "28px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 23.984375,
+          "y": 3350.68359375,
+          "width": 323.28125,
+          "height": 607.98828125,
+          "right": 347.265625,
+          "bottom": 3958.671875
+        },
+        "company": "Cisco Webex, GoTransverse / Rackspace",
+        "role": "SaaS billing architecture",
+        "period": "2013–2017",
+        "scope": "Pricing catalogs",
+        "roleLines": [
+          "SaaS billing",
+          "architecture"
+        ],
+        "companyLines": [
+          "Cisco Webex,",
+          "GoTransverse",
+          "/ Rackspace"
+        ],
+        "dateLines": [
+          "2013 –2017"
+        ],
+        "scopeLines": [
+          "Pricing catalogs"
+        ],
+        "topics": [],
+        "top": {
+          "x": 45.234375,
+          "y": 3371.93359375,
+          "width": 280.78125,
+          "height": 44.00390625,
+          "right": 326.015625,
+          "bottom": 3415.9375
+        },
+        "scopeBox": {
+          "x": 45.234375,
+          "y": 3878.1640625,
+          "width": 280.78125,
+          "height": 59.2578125,
+          "right": 326.015625,
+          "bottom": 3937.421875
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "28px",
+          "36px",
+          "28px",
+          "28px"
+        ],
+        "textContained": true,
+        "overflow": false
+      }
+    ],
+    "foundation": {
+      "text": "Early career2007–2013Wipro, Bristlecone, Korea TelecomOrder lifecycle and billing integration",
+      "box": {
+        "x": 23.984375,
+        "y": 3982.65625,
+        "width": 323.28125,
+        "height": 375.8203125,
+        "right": 347.265625,
+        "bottom": 4358.4765625
+      },
+      "overflow": false
+    },
+    "sectionTitles": [
+      {
+        "id": "built-at-title",
+        "text": "Built and shipped at",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "44px",
+        "weight": "500",
+        "lineHeight": "59.4px",
+        "tracking": "-0.88px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "experience-title",
+        "text": "Work experience",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "44px",
+        "weight": "500",
+        "lineHeight": "59.4px",
+        "tracking": "-0.88px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "leaks-title",
+        "text": "Where revenue gets stuck",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "44px",
+        "weight": "500",
+        "lineHeight": "59.4px",
+        "tracking": "-0.88px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "services-title",
+        "text": "Services",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "44px",
+        "weight": "500",
+        "lineHeight": "59.4px",
+        "tracking": "-0.88px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "proof-title",
+        "text": "Results",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "44px",
+        "weight": "500",
+        "lineHeight": "59.4px",
+        "tracking": "-0.88px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "personio-title",
+        "text": "Recent work with Personio",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "44px",
+        "weight": "500",
+        "lineHeight": "59.4px",
+        "tracking": "-0.88px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "engage-title",
+        "text": "How we can work together",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "44px",
+        "weight": "500",
+        "lineHeight": "59.4px",
+        "tracking": "-0.88px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "recommendations-title",
+        "text": "What colleagues say",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "44px",
+        "weight": "500",
+        "lineHeight": "59.4px",
+        "tracking": "-0.88px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "contact-title",
+        "text": "Get in touch",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "44px",
+        "weight": "500",
+        "lineHeight": "59.4px",
+        "tracking": "-0.88px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      }
+    ],
+    "headingsMatch": true,
+    "allCardsContained": true,
+    "allCardTextContained": true,
+    "allImagesLoaded": true,
+    "aboutAbsent": true,
+    "aboutLinks": 0,
+    "selectedWorkCaptionAbsent": true,
+    "missingFragmentTargets": []
+  },
+  {
+    "requestedWidth": 1440,
+    "clientWidth": 1421,
+    "theme": "light",
+    "textSize": 32,
+    "fontLoaded": true,
+    "documentOverflow": false,
+    "section": {
+      "x": 310.625,
+      "y": 23.45703125,
+      "width": 800,
+      "height": 4713.9453125,
+      "right": 1110.625,
+      "bottom": 4737.40234375
+    },
+    "grid": {
+      "x": 310.625,
+      "y": 208.26171875,
+      "width": 800,
+      "height": 4529.140625,
+      "right": 1110.625,
+      "bottom": 4737.40234375
+    },
+    "columns": "800px",
+    "cardCount": 6,
+    "recordCount": 7,
+    "cards": [
+      {
+        "box": {
+          "x": 310.625,
+          "y": 208.26171875,
+          "width": 800,
+          "height": 703.984375,
+          "right": 1110.625,
+          "bottom": 912.24609375
+        },
+        "company": "LetsAimIt for Personio",
+        "role": "Lead-to-Cash Consultant",
+        "period": "Jul–Dec 2026",
+        "scope": "Renewal pricing",
+        "roleLines": [
+          "Lead-to-Cash Consultant"
+        ],
+        "companyLines": [
+          "LetsAimIt for Personio"
+        ],
+        "dateLines": [
+          "Jul –Dec 2026"
+        ],
+        "scopeLines": [
+          "Renewal pricing"
+        ],
+        "topics": [
+          {
+            "text": "Salesforce CPQ",
+            "lines": [
+              "Salesforce CPQ"
+            ],
+            "box": {
+              "x": 331.875,
+              "y": 503.8671875,
+              "width": 228.53515625,
+              "height": 49.98046875,
+              "right": 560.41015625,
+              "bottom": 553.84765625
+            }
+          },
+          {
+            "text": "Chargebee",
+            "lines": [
+              "Chargebee"
+            ],
+            "box": {
+              "x": 566.40625,
+              "y": 503.8671875,
+              "width": 168.18359375,
+              "height": 49.98046875,
+              "right": 734.58984375,
+              "bottom": 553.84765625
+            }
+          },
+          {
+            "text": "Workato",
+            "lines": [
+              "Workato"
+            ],
+            "box": {
+              "x": 740.5859375,
+              "y": 503.8671875,
+              "width": 129.90234375,
+              "height": 49.98046875,
+              "right": 870.48828125,
+              "bottom": 553.84765625
+            }
+          }
+        ],
+        "top": {
+          "x": 331.875,
+          "y": 229.51171875,
+          "width": 757.5,
+          "height": 44.00390625,
+          "right": 1089.375,
+          "bottom": 273.515625
+        },
+        "scopeBox": {
+          "x": 331.875,
+          "y": 831.73828125,
+          "width": 757.5,
+          "height": 59.2578125,
+          "right": 1089.375,
+          "bottom": 890.99609375
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "28px",
+          "36px",
+          "28px",
+          "28px",
+          "28px",
+          "28px",
+          "28px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 310.625,
+          "y": 928.2421875,
+          "width": 800,
+          "height": 703.984375,
+          "right": 1110.625,
+          "bottom": 1632.2265625
+        },
+        "company": "Pebl",
+        "role": "Principal Product Manager",
+        "period": "Nov 2024–Jun 2026",
+        "scope": "AI growth analytics",
+        "roleLines": [
+          "Principal Product Manager"
+        ],
+        "companyLines": [
+          "Pebl"
+        ],
+        "dateLines": [
+          "Nov 2024 –Jun 2026"
+        ],
+        "scopeLines": [
+          "AI growth analytics"
+        ],
+        "topics": [
+          {
+            "text": "Quote-to-Cash",
+            "lines": [
+              "Quote-to-Cash"
+            ],
+            "box": {
+              "x": 331.875,
+              "y": 1223.84765625,
+              "width": 226.54296875,
+              "height": 49.98046875,
+              "right": 558.41796875,
+              "bottom": 1273.828125
+            }
+          },
+          {
+            "text": "Pricing",
+            "lines": [
+              "Pricing"
+            ],
+            "box": {
+              "x": 564.4140625,
+              "y": 1223.84765625,
+              "width": 107.6171875,
+              "height": 49.98046875,
+              "right": 672.03125,
+              "bottom": 1273.828125
+            }
+          }
+        ],
+        "top": {
+          "x": 331.875,
+          "y": 949.4921875,
+          "width": 757.5,
+          "height": 44.00390625,
+          "right": 1089.375,
+          "bottom": 993.49609375
+        },
+        "scopeBox": {
+          "x": 331.875,
+          "y": 1551.71875,
+          "width": 757.5,
+          "height": 59.2578125,
+          "right": 1089.375,
+          "bottom": 1610.9765625
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "28px",
+          "36px",
+          "28px",
+          "28px",
+          "28px",
+          "28px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 310.625,
+          "y": 1648.22265625,
+          "width": 800,
+          "height": 703.984375,
+          "right": 1110.625,
+          "bottom": 2352.20703125
+        },
+        "company": "Salesforce",
+        "role": "Product Manager",
+        "period": "2021–2024",
+        "scope": "Slack migration",
+        "roleLines": [
+          "Product Manager"
+        ],
+        "companyLines": [
+          "Salesforce"
+        ],
+        "dateLines": [
+          "2021 –2024"
+        ],
+        "scopeLines": [
+          "Slack migration"
+        ],
+        "topics": [
+          {
+            "text": "Billing",
+            "lines": [
+              "Billing"
+            ],
+            "box": {
+              "x": 331.875,
+              "y": 1943.828125,
+              "width": 95.5859375,
+              "height": 49.98046875,
+              "right": 427.4609375,
+              "bottom": 1993.80859375
+            }
+          },
+          {
+            "text": "CPQ platform",
+            "lines": [
+              "CPQ platform"
+            ],
+            "box": {
+              "x": 433.45703125,
+              "y": 1943.828125,
+              "width": 200.1953125,
+              "height": 49.98046875,
+              "right": 633.65234375,
+              "bottom": 1993.80859375
+            }
+          }
+        ],
+        "top": {
+          "x": 331.875,
+          "y": 1669.47265625,
+          "width": 757.5,
+          "height": 44.00390625,
+          "right": 1089.375,
+          "bottom": 1713.4765625
+        },
+        "scopeBox": {
+          "x": 331.875,
+          "y": 2271.69921875,
+          "width": 757.5,
+          "height": 59.2578125,
+          "right": 1089.375,
+          "bottom": 2330.95703125
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "28px",
+          "36px",
+          "28px",
+          "28px",
+          "28px",
+          "28px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 310.625,
+          "y": 2368.203125,
+          "width": 800,
+          "height": 703.984375,
+          "right": 1110.625,
+          "bottom": 3072.1875
+        },
+        "company": "DocuSign",
+        "role": "Lead Product Owner",
+        "period": "2019–2021",
+        "scope": "Reseller marketplace",
+        "roleLines": [
+          "Lead Product Owner"
+        ],
+        "companyLines": [
+          "DocuSign"
+        ],
+        "dateLines": [
+          "2019 –2021"
+        ],
+        "scopeLines": [
+          "Reseller marketplace"
+        ],
+        "topics": [
+          {
+            "text": "Partner ecosystem",
+            "lines": [
+              "Partner ecosystem"
+            ],
+            "box": {
+              "x": 331.875,
+              "y": 2663.80859375,
+              "width": 265.13671875,
+              "height": 49.98046875,
+              "right": 597.01171875,
+              "bottom": 2713.7890625
+            }
+          }
+        ],
+        "top": {
+          "x": 331.875,
+          "y": 2389.453125,
+          "width": 757.5,
+          "height": 44.00390625,
+          "right": 1089.375,
+          "bottom": 2433.45703125
+        },
+        "scopeBox": {
+          "x": 331.875,
+          "y": 2991.6796875,
+          "width": 757.5,
+          "height": 59.2578125,
+          "right": 1089.375,
+          "bottom": 3050.9375
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "28px",
+          "36px",
+          "28px",
+          "28px",
+          "28px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 310.625,
+          "y": 3088.18359375,
+          "width": 800,
+          "height": 703.984375,
+          "right": 1110.625,
+          "bottom": 3792.16796875
+        },
+        "company": "Intuit",
+        "role": "Senior Technical PM",
+        "period": "2017–2019",
+        "scope": "Cash reconciliation",
+        "roleLines": [
+          "Senior Technical PM"
+        ],
+        "companyLines": [
+          "Intuit"
+        ],
+        "dateLines": [
+          "2017 –2019"
+        ],
+        "scopeLines": [
+          "Cash reconciliation"
+        ],
+        "topics": [
+          {
+            "text": "Partner channel",
+            "lines": [
+              "Partner channel"
+            ],
+            "box": {
+              "x": 331.875,
+              "y": 3383.7890625,
+              "width": 221.19140625,
+              "height": 49.98046875,
+              "right": 553.06640625,
+              "bottom": 3433.76953125
+            }
+          },
+          {
+            "text": "Order-to-Cash",
+            "lines": [
+              "Order-to-Cash"
+            ],
+            "box": {
+              "x": 559.0625,
+              "y": 3383.7890625,
+              "width": 219.74609375,
+              "height": 49.98046875,
+              "right": 778.80859375,
+              "bottom": 3433.76953125
+            }
+          }
+        ],
+        "top": {
+          "x": 331.875,
+          "y": 3109.43359375,
+          "width": 757.5,
+          "height": 44.00390625,
+          "right": 1089.375,
+          "bottom": 3153.4375
+        },
+        "scopeBox": {
+          "x": 331.875,
+          "y": 3711.66015625,
+          "width": 757.5,
+          "height": 59.2578125,
+          "right": 1089.375,
+          "bottom": 3770.91796875
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "28px",
+          "36px",
+          "28px",
+          "28px",
+          "28px",
+          "28px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 310.625,
+          "y": 3808.1640625,
+          "width": 800,
+          "height": 703.984375,
+          "right": 1110.625,
+          "bottom": 4512.1484375
+        },
+        "company": "Cisco Webex, GoTransverse / Rackspace",
+        "role": "SaaS billing architecture",
+        "period": "2013–2017",
+        "scope": "Pricing catalogs",
+        "roleLines": [
+          "SaaS billing architecture"
+        ],
+        "companyLines": [
+          "Cisco Webex, GoTransverse / Rackspace"
+        ],
+        "dateLines": [
+          "2013 –2017"
+        ],
+        "scopeLines": [
+          "Pricing catalogs"
+        ],
+        "topics": [],
+        "top": {
+          "x": 331.875,
+          "y": 3829.4140625,
+          "width": 757.5,
+          "height": 44.00390625,
+          "right": 1089.375,
+          "bottom": 3873.41796875
+        },
+        "scopeBox": {
+          "x": 331.875,
+          "y": 4431.640625,
+          "width": 757.5,
+          "height": 59.2578125,
+          "right": 1089.375,
+          "bottom": 4490.8984375
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "28px",
+          "36px",
+          "28px",
+          "28px"
+        ],
+        "textContained": true,
+        "overflow": false
+      }
+    ],
+    "foundation": {
+      "text": "Early career2007–2013Wipro, Bristlecone, Korea TelecomOrder lifecycle and billing integration",
+      "box": {
+        "x": 310.625,
+        "y": 4536.1328125,
+        "width": 800,
+        "height": 201.26953125,
+        "right": 1110.625,
+        "bottom": 4737.40234375
+      },
+      "overflow": false
+    },
+    "sectionTitles": [
+      {
+        "id": "built-at-title",
+        "text": "Built and shipped at",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "48px",
+        "weight": "500",
+        "lineHeight": "64.8px",
+        "tracking": "-0.96px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "experience-title",
+        "text": "Work experience",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "48px",
+        "weight": "500",
+        "lineHeight": "64.8px",
+        "tracking": "-0.96px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "leaks-title",
+        "text": "Where revenue gets stuck",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "48px",
+        "weight": "500",
+        "lineHeight": "64.8px",
+        "tracking": "-0.96px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "services-title",
+        "text": "Services",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "48px",
+        "weight": "500",
+        "lineHeight": "64.8px",
+        "tracking": "-0.96px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "proof-title",
+        "text": "Results",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "48px",
+        "weight": "500",
+        "lineHeight": "64.8px",
+        "tracking": "-0.96px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "personio-title",
+        "text": "Recent work with Personio",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "48px",
+        "weight": "500",
+        "lineHeight": "64.8px",
+        "tracking": "-0.96px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "engage-title",
+        "text": "How we can work together",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "48px",
+        "weight": "500",
+        "lineHeight": "64.8px",
+        "tracking": "-0.96px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "recommendations-title",
+        "text": "What colleagues say",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "48px",
+        "weight": "500",
+        "lineHeight": "64.8px",
+        "tracking": "-0.96px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "contact-title",
+        "text": "Get in touch",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "48px",
+        "weight": "500",
+        "lineHeight": "64.8px",
+        "tracking": "-0.96px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      }
+    ],
+    "headingsMatch": true,
+    "allCardsContained": true,
+    "allCardTextContained": true,
+    "allImagesLoaded": true,
+    "aboutAbsent": true,
+    "aboutLinks": 0,
+    "selectedWorkCaptionAbsent": true,
+    "missingFragmentTargets": []
+  },
+  {
+    "requestedWidth": 800,
+    "clientWidth": 800,
+    "theme": "light",
+    "textSize": 16,
+    "fontLoaded": true,
+    "documentOverflow": false,
+    "section": {
+      "x": 64.00390625,
+      "y": 23.88671875,
+      "width": 671.97265625,
+      "height": 1344.66796875,
+      "right": 735.9765625,
+      "bottom": 1368.5546875
+    },
+    "grid": {
+      "x": 64.00390625,
+      "y": 176.2890625,
+      "width": 671.97265625,
+      "height": 1192.265625,
+      "right": 735.9765625,
+      "bottom": 1368.5546875
+    },
+    "columns": "327.988px 327.988px",
+    "cardCount": 6,
+    "recordCount": 7,
+    "cards": [
+      {
+        "box": {
+          "x": 64.00390625,
+          "y": 176.2890625,
+          "width": 327.98828125,
+          "height": 351.9921875,
+          "right": 391.9921875,
+          "bottom": 528.28125
+        },
+        "company": "LetsAimIt for Personio",
+        "role": "Lead-to-Cash Consultant",
+        "period": "Jul–Dec 2026",
+        "scope": "Renewal pricing",
+        "roleLines": [
+          "Lead-to-Cash Consultant"
+        ],
+        "companyLines": [
+          "LetsAimIt for Personio"
+        ],
+        "dateLines": [
+          "Jul –Dec 2026"
+        ],
+        "scopeLines": [
+          "Renewal pricing"
+        ],
+        "topics": [
+          {
+            "text": "Salesforce CPQ",
+            "lines": [
+              "Salesforce CPQ"
+            ],
+            "box": {
+              "x": 85.25390625,
+              "y": 377.67578125,
+              "width": 122.1875,
+              "height": 28.96484375,
+              "right": 207.44140625,
+              "bottom": 406.640625
+            }
+          },
+          {
+            "text": "Chargebee",
+            "lines": [
+              "Chargebee"
+            ],
+            "box": {
+              "x": 213.4375,
+              "y": 377.67578125,
+              "width": 92.03125,
+              "height": 28.96484375,
+              "right": 305.46875,
+              "bottom": 406.640625
+            }
+          },
+          {
+            "text": "Workato",
+            "lines": [
+              "Workato"
+            ],
+            "box": {
+              "x": 85.25390625,
+              "y": 412.63671875,
+              "width": 72.91015625,
+              "height": 28.96484375,
+              "right": 158.1640625,
+              "bottom": 441.6015625
+            }
+          }
+        ],
+        "top": {
+          "x": 85.25390625,
+          "y": 197.5390625,
+          "width": 285.48828125,
+          "height": 43.984375,
+          "right": 370.7421875,
+          "bottom": 241.5234375
+        },
+        "scopeBox": {
+          "x": 85.25390625,
+          "y": 468.7890625,
+          "width": 285.48828125,
+          "height": 38.2421875,
+          "right": 370.7421875,
+          "bottom": 507.03125
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 407.98828125,
+          "y": 176.2890625,
+          "width": 327.98828125,
+          "height": 351.9921875,
+          "right": 735.9765625,
+          "bottom": 528.28125
+        },
+        "company": "Pebl",
+        "role": "Principal Product Manager",
+        "period": "Nov 2024–Jun 2026",
+        "scope": "AI growth analytics",
+        "roleLines": [
+          "Principal Product Manager"
+        ],
+        "companyLines": [
+          "Pebl"
+        ],
+        "dateLines": [
+          "Nov 2024 –Jun 2026"
+        ],
+        "scopeLines": [
+          "AI growth analytics"
+        ],
+        "topics": [
+          {
+            "text": "Quote-to-Cash",
+            "lines": [
+              "Quote-to-Cash"
+            ],
+            "box": {
+              "x": 429.23828125,
+              "y": 377.67578125,
+              "width": 121.19140625,
+              "height": 28.96484375,
+              "right": 550.4296875,
+              "bottom": 406.640625
+            }
+          },
+          {
+            "text": "Pricing",
+            "lines": [
+              "Pricing"
+            ],
+            "box": {
+              "x": 556.42578125,
+              "y": 377.67578125,
+              "width": 61.77734375,
+              "height": 28.96484375,
+              "right": 618.203125,
+              "bottom": 406.640625
+            }
+          }
+        ],
+        "top": {
+          "x": 429.23828125,
+          "y": 197.5390625,
+          "width": 285.48828125,
+          "height": 43.984375,
+          "right": 714.7265625,
+          "bottom": 241.5234375
+        },
+        "scopeBox": {
+          "x": 429.23828125,
+          "y": 468.7890625,
+          "width": 285.48828125,
+          "height": 38.2421875,
+          "right": 714.7265625,
+          "bottom": 507.03125
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 64.00390625,
+          "y": 544.27734375,
+          "width": 327.98828125,
+          "height": 351.9921875,
+          "right": 391.9921875,
+          "bottom": 896.26953125
+        },
+        "company": "Salesforce",
+        "role": "Product Manager",
+        "period": "2021–2024",
+        "scope": "Slack migration",
+        "roleLines": [
+          "Product Manager"
+        ],
+        "companyLines": [
+          "Salesforce"
+        ],
+        "dateLines": [
+          "2021 –2024"
+        ],
+        "scopeLines": [
+          "Slack migration"
+        ],
+        "topics": [
+          {
+            "text": "Billing",
+            "lines": [
+              "Billing"
+            ],
+            "box": {
+              "x": 85.25390625,
+              "y": 745.6640625,
+              "width": 55.76171875,
+              "height": 28.96484375,
+              "right": 141.015625,
+              "bottom": 774.62890625
+            }
+          },
+          {
+            "text": "CPQ platform",
+            "lines": [
+              "CPQ platform"
+            ],
+            "box": {
+              "x": 147.01171875,
+              "y": 745.6640625,
+              "width": 108.02734375,
+              "height": 28.96484375,
+              "right": 255.0390625,
+              "bottom": 774.62890625
+            }
+          }
+        ],
+        "top": {
+          "x": 85.25390625,
+          "y": 565.52734375,
+          "width": 285.48828125,
+          "height": 43.984375,
+          "right": 370.7421875,
+          "bottom": 609.51171875
+        },
+        "scopeBox": {
+          "x": 85.25390625,
+          "y": 836.77734375,
+          "width": 285.48828125,
+          "height": 38.2421875,
+          "right": 370.7421875,
+          "bottom": 875.01953125
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 407.98828125,
+          "y": 544.27734375,
+          "width": 327.98828125,
+          "height": 351.9921875,
+          "right": 735.9765625,
+          "bottom": 896.26953125
+        },
+        "company": "DocuSign",
+        "role": "Lead Product Owner",
+        "period": "2019–2021",
+        "scope": "Reseller marketplace",
+        "roleLines": [
+          "Lead Product Owner"
+        ],
+        "companyLines": [
+          "DocuSign"
+        ],
+        "dateLines": [
+          "2019 –2021"
+        ],
+        "scopeLines": [
+          "Reseller marketplace"
+        ],
+        "topics": [
+          {
+            "text": "Partner ecosystem",
+            "lines": [
+              "Partner ecosystem"
+            ],
+            "box": {
+              "x": 429.23828125,
+              "y": 745.6640625,
+              "width": 140.46875,
+              "height": 28.96484375,
+              "right": 569.70703125,
+              "bottom": 774.62890625
+            }
+          }
+        ],
+        "top": {
+          "x": 429.23828125,
+          "y": 565.52734375,
+          "width": 285.48828125,
+          "height": 43.984375,
+          "right": 714.7265625,
+          "bottom": 609.51171875
+        },
+        "scopeBox": {
+          "x": 429.23828125,
+          "y": 836.77734375,
+          "width": 285.48828125,
+          "height": 38.2421875,
+          "right": 714.7265625,
+          "bottom": 875.01953125
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 64.00390625,
+          "y": 912.265625,
+          "width": 327.98828125,
+          "height": 351.9921875,
+          "right": 391.9921875,
+          "bottom": 1264.2578125
+        },
+        "company": "Intuit",
+        "role": "Senior Technical PM",
+        "period": "2017–2019",
+        "scope": "Cash reconciliation",
+        "roleLines": [
+          "Senior Technical PM"
+        ],
+        "companyLines": [
+          "Intuit"
+        ],
+        "dateLines": [
+          "2017 –2019"
+        ],
+        "scopeLines": [
+          "Cash reconciliation"
+        ],
+        "topics": [
+          {
+            "text": "Partner channel",
+            "lines": [
+              "Partner channel"
+            ],
+            "box": {
+              "x": 85.25390625,
+              "y": 1113.65234375,
+              "width": 118.515625,
+              "height": 28.96484375,
+              "right": 203.76953125,
+              "bottom": 1142.6171875
+            }
+          },
+          {
+            "text": "Order-to-Cash",
+            "lines": [
+              "Order-to-Cash"
+            ],
+            "box": {
+              "x": 209.765625,
+              "y": 1113.65234375,
+              "width": 117.79296875,
+              "height": 28.96484375,
+              "right": 327.55859375,
+              "bottom": 1142.6171875
+            }
+          }
+        ],
+        "top": {
+          "x": 85.25390625,
+          "y": 933.515625,
+          "width": 285.48828125,
+          "height": 43.984375,
+          "right": 370.7421875,
+          "bottom": 977.5
+        },
+        "scopeBox": {
+          "x": 85.25390625,
+          "y": 1204.765625,
+          "width": 285.48828125,
+          "height": 38.2421875,
+          "right": 370.7421875,
+          "bottom": 1243.0078125
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 407.98828125,
+          "y": 912.265625,
+          "width": 327.98828125,
+          "height": 351.9921875,
+          "right": 735.9765625,
+          "bottom": 1264.2578125
+        },
+        "company": "Cisco Webex, GoTransverse / Rackspace",
+        "role": "SaaS billing architecture",
+        "period": "2013–2017",
+        "scope": "Pricing catalogs",
+        "roleLines": [
+          "SaaS billing architecture"
+        ],
+        "companyLines": [
+          "Cisco Webex, GoTransverse / Rackspace"
+        ],
+        "dateLines": [
+          "2013 –2017"
+        ],
+        "scopeLines": [
+          "Pricing catalogs"
+        ],
+        "topics": [],
+        "top": {
+          "x": 429.23828125,
+          "y": 933.515625,
+          "width": 285.48828125,
+          "height": 43.984375,
+          "right": 714.7265625,
+          "bottom": 977.5
+        },
+        "scopeBox": {
+          "x": 429.23828125,
+          "y": 1204.765625,
+          "width": 285.48828125,
+          "height": 38.2421875,
+          "right": 714.7265625,
+          "bottom": 1243.0078125
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      }
+    ],
+    "foundation": {
+      "text": "Early career2007–2013Wipro, Bristlecone, Korea TelecomOrder lifecycle and billing integration",
+      "box": {
+        "x": 64.00390625,
+        "y": 1288.2421875,
+        "width": 671.97265625,
+        "height": 80.3125,
+        "right": 735.9765625,
+        "bottom": 1368.5546875
+      },
+      "overflow": false
+    },
+    "sectionTitles": [
+      {
+        "id": "built-at-title",
+        "text": "Built and shipped at",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "experience-title",
+        "text": "Work experience",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "leaks-title",
+        "text": "Where revenue gets stuck",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "services-title",
+        "text": "Services",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "proof-title",
+        "text": "Results",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "personio-title",
+        "text": "Recent work with Personio",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "engage-title",
+        "text": "How we can work together",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "recommendations-title",
+        "text": "What colleagues say",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "contact-title",
+        "text": "Get in touch",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      }
+    ],
+    "headingsMatch": true,
+    "allCardsContained": true,
+    "allCardTextContained": true,
+    "allImagesLoaded": true,
+    "aboutAbsent": true,
+    "aboutLinks": 0,
+    "selectedWorkCaptionAbsent": true,
+    "missingFragmentTargets": []
+  },
+  {
+    "requestedWidth": 801,
+    "clientWidth": 801,
+    "theme": "light",
+    "textSize": 16,
+    "fontLoaded": true,
+    "documentOverflow": false,
+    "section": {
+      "x": 111.9921875,
+      "y": 24.140625,
+      "width": 577.24609375,
+      "height": 1344.66796875,
+      "right": 689.23828125,
+      "bottom": 1368.80859375
+    },
+    "grid": {
+      "x": 111.9921875,
+      "y": 176.54296875,
+      "width": 577.24609375,
+      "height": 1192.265625,
+      "right": 689.23828125,
+      "bottom": 1368.80859375
+    },
+    "columns": "280.625px 280.625px",
+    "cardCount": 6,
+    "recordCount": 7,
+    "cards": [
+      {
+        "box": {
+          "x": 111.9921875,
+          "y": 176.54296875,
+          "width": 280.625,
+          "height": 351.9921875,
+          "right": 392.6171875,
+          "bottom": 528.53515625
+        },
+        "company": "LetsAimIt for Personio",
+        "role": "Lead-to-Cash Consultant",
+        "period": "Jul–Dec 2026",
+        "scope": "Renewal pricing",
+        "roleLines": [
+          "Lead-to-Cash Consultant"
+        ],
+        "companyLines": [
+          "LetsAimIt for Personio"
+        ],
+        "dateLines": [
+          "Jul –Dec 2026"
+        ],
+        "scopeLines": [
+          "Renewal pricing"
+        ],
+        "topics": [
+          {
+            "text": "Salesforce CPQ",
+            "lines": [
+              "Salesforce CPQ"
+            ],
+            "box": {
+              "x": 133.2421875,
+              "y": 377.9296875,
+              "width": 122.1875,
+              "height": 28.96484375,
+              "right": 255.4296875,
+              "bottom": 406.89453125
+            }
+          },
+          {
+            "text": "Chargebee",
+            "lines": [
+              "Chargebee"
+            ],
+            "box": {
+              "x": 261.42578125,
+              "y": 377.9296875,
+              "width": 92.03125,
+              "height": 28.96484375,
+              "right": 353.45703125,
+              "bottom": 406.89453125
+            }
+          },
+          {
+            "text": "Workato",
+            "lines": [
+              "Workato"
+            ],
+            "box": {
+              "x": 133.2421875,
+              "y": 412.890625,
+              "width": 72.91015625,
+              "height": 28.96484375,
+              "right": 206.15234375,
+              "bottom": 441.85546875
+            }
+          }
+        ],
+        "top": {
+          "x": 133.2421875,
+          "y": 197.79296875,
+          "width": 238.125,
+          "height": 43.984375,
+          "right": 371.3671875,
+          "bottom": 241.77734375
+        },
+        "scopeBox": {
+          "x": 133.2421875,
+          "y": 469.04296875,
+          "width": 238.125,
+          "height": 38.2421875,
+          "right": 371.3671875,
+          "bottom": 507.28515625
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 408.61328125,
+          "y": 176.54296875,
+          "width": 280.625,
+          "height": 351.9921875,
+          "right": 689.23828125,
+          "bottom": 528.53515625
+        },
+        "company": "Pebl",
+        "role": "Principal Product Manager",
+        "period": "Nov 2024–Jun 2026",
+        "scope": "AI growth analytics",
+        "roleLines": [
+          "Principal Product Manager"
+        ],
+        "companyLines": [
+          "Pebl"
+        ],
+        "dateLines": [
+          "Nov 2024 –Jun 2026"
+        ],
+        "scopeLines": [
+          "AI growth analytics"
+        ],
+        "topics": [
+          {
+            "text": "Quote-to-Cash",
+            "lines": [
+              "Quote-to-Cash"
+            ],
+            "box": {
+              "x": 429.86328125,
+              "y": 377.9296875,
+              "width": 121.19140625,
+              "height": 28.96484375,
+              "right": 551.0546875,
+              "bottom": 406.89453125
+            }
+          },
+          {
+            "text": "Pricing",
+            "lines": [
+              "Pricing"
+            ],
+            "box": {
+              "x": 557.05078125,
+              "y": 377.9296875,
+              "width": 61.77734375,
+              "height": 28.96484375,
+              "right": 618.828125,
+              "bottom": 406.89453125
+            }
+          }
+        ],
+        "top": {
+          "x": 429.86328125,
+          "y": 197.79296875,
+          "width": 238.125,
+          "height": 43.984375,
+          "right": 667.98828125,
+          "bottom": 241.77734375
+        },
+        "scopeBox": {
+          "x": 429.86328125,
+          "y": 469.04296875,
+          "width": 238.125,
+          "height": 38.2421875,
+          "right": 667.98828125,
+          "bottom": 507.28515625
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 111.9921875,
+          "y": 544.53125,
+          "width": 280.625,
+          "height": 351.9921875,
+          "right": 392.6171875,
+          "bottom": 896.5234375
+        },
+        "company": "Salesforce",
+        "role": "Product Manager",
+        "period": "2021–2024",
+        "scope": "Slack migration",
+        "roleLines": [
+          "Product Manager"
+        ],
+        "companyLines": [
+          "Salesforce"
+        ],
+        "dateLines": [
+          "2021 –2024"
+        ],
+        "scopeLines": [
+          "Slack migration"
+        ],
+        "topics": [
+          {
+            "text": "Billing",
+            "lines": [
+              "Billing"
+            ],
+            "box": {
+              "x": 133.2421875,
+              "y": 745.91796875,
+              "width": 55.76171875,
+              "height": 28.96484375,
+              "right": 189.00390625,
+              "bottom": 774.8828125
+            }
+          },
+          {
+            "text": "CPQ platform",
+            "lines": [
+              "CPQ platform"
+            ],
+            "box": {
+              "x": 195,
+              "y": 745.91796875,
+              "width": 108.02734375,
+              "height": 28.96484375,
+              "right": 303.02734375,
+              "bottom": 774.8828125
+            }
+          }
+        ],
+        "top": {
+          "x": 133.2421875,
+          "y": 565.78125,
+          "width": 238.125,
+          "height": 43.984375,
+          "right": 371.3671875,
+          "bottom": 609.765625
+        },
+        "scopeBox": {
+          "x": 133.2421875,
+          "y": 837.03125,
+          "width": 238.125,
+          "height": 38.2421875,
+          "right": 371.3671875,
+          "bottom": 875.2734375
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 408.61328125,
+          "y": 544.53125,
+          "width": 280.625,
+          "height": 351.9921875,
+          "right": 689.23828125,
+          "bottom": 896.5234375
+        },
+        "company": "DocuSign",
+        "role": "Lead Product Owner",
+        "period": "2019–2021",
+        "scope": "Reseller marketplace",
+        "roleLines": [
+          "Lead Product Owner"
+        ],
+        "companyLines": [
+          "DocuSign"
+        ],
+        "dateLines": [
+          "2019 –2021"
+        ],
+        "scopeLines": [
+          "Reseller marketplace"
+        ],
+        "topics": [
+          {
+            "text": "Partner ecosystem",
+            "lines": [
+              "Partner ecosystem"
+            ],
+            "box": {
+              "x": 429.86328125,
+              "y": 745.91796875,
+              "width": 140.46875,
+              "height": 28.96484375,
+              "right": 570.33203125,
+              "bottom": 774.8828125
+            }
+          }
+        ],
+        "top": {
+          "x": 429.86328125,
+          "y": 565.78125,
+          "width": 238.125,
+          "height": 43.984375,
+          "right": 667.98828125,
+          "bottom": 609.765625
+        },
+        "scopeBox": {
+          "x": 429.86328125,
+          "y": 837.03125,
+          "width": 238.125,
+          "height": 38.2421875,
+          "right": 667.98828125,
+          "bottom": 875.2734375
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 111.9921875,
+          "y": 912.51953125,
+          "width": 280.625,
+          "height": 351.9921875,
+          "right": 392.6171875,
+          "bottom": 1264.51171875
+        },
+        "company": "Intuit",
+        "role": "Senior Technical PM",
+        "period": "2017–2019",
+        "scope": "Cash reconciliation",
+        "roleLines": [
+          "Senior Technical PM"
+        ],
+        "companyLines": [
+          "Intuit"
+        ],
+        "dateLines": [
+          "2017 –2019"
+        ],
+        "scopeLines": [
+          "Cash reconciliation"
+        ],
+        "topics": [
+          {
+            "text": "Partner channel",
+            "lines": [
+              "Partner channel"
+            ],
+            "box": {
+              "x": 133.2421875,
+              "y": 1113.90625,
+              "width": 118.515625,
+              "height": 28.96484375,
+              "right": 251.7578125,
+              "bottom": 1142.87109375
+            }
+          },
+          {
+            "text": "Order-to-Cash",
+            "lines": [
+              "Order-to-Cash"
+            ],
+            "box": {
+              "x": 133.2421875,
+              "y": 1148.8671875,
+              "width": 117.79296875,
+              "height": 28.96484375,
+              "right": 251.03515625,
+              "bottom": 1177.83203125
+            }
+          }
+        ],
+        "top": {
+          "x": 133.2421875,
+          "y": 933.76953125,
+          "width": 238.125,
+          "height": 43.984375,
+          "right": 371.3671875,
+          "bottom": 977.75390625
+        },
+        "scopeBox": {
+          "x": 133.2421875,
+          "y": 1205.01953125,
+          "width": 238.125,
+          "height": 38.2421875,
+          "right": 371.3671875,
+          "bottom": 1243.26171875
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      },
+      {
+        "box": {
+          "x": 408.61328125,
+          "y": 912.51953125,
+          "width": 280.625,
+          "height": 351.9921875,
+          "right": 689.23828125,
+          "bottom": 1264.51171875
+        },
+        "company": "Cisco Webex, GoTransverse / Rackspace",
+        "role": "SaaS billing architecture",
+        "period": "2013–2017",
+        "scope": "Pricing catalogs",
+        "roleLines": [
+          "SaaS billing architecture"
+        ],
+        "companyLines": [
+          "Cisco Webex,",
+          "GoTransverse / Rackspace"
+        ],
+        "dateLines": [
+          "2013 –2017"
+        ],
+        "scopeLines": [
+          "Pricing catalogs"
+        ],
+        "topics": [],
+        "top": {
+          "x": 429.86328125,
+          "y": 933.76953125,
+          "width": 238.125,
+          "height": 43.984375,
+          "right": 667.98828125,
+          "bottom": 977.75390625
+        },
+        "scopeBox": {
+          "x": 429.86328125,
+          "y": 1205.01953125,
+          "width": 238.125,
+          "height": 38.2421875,
+          "right": 667.98828125,
+          "bottom": 1243.26171875
+        },
+        "imageLoaded": true,
+        "sizes": [
+          "14px",
+          "18px",
+          "14px",
+          "14px"
+        ],
+        "textContained": true,
+        "overflow": false
+      }
+    ],
+    "foundation": {
+      "text": "Early career2007–2013Wipro, Bristlecone, Korea TelecomOrder lifecycle and billing integration",
+      "box": {
+        "x": 111.9921875,
+        "y": 1288.49609375,
+        "width": 577.24609375,
+        "height": 80.3125,
+        "right": 689.23828125,
+        "bottom": 1368.80859375
+      },
+      "overflow": false
+    },
+    "sectionTitles": [
+      {
+        "id": "built-at-title",
+        "text": "Built and shipped at",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "experience-title",
+        "text": "Work experience",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "leaks-title",
+        "text": "Where revenue gets stuck",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "services-title",
+        "text": "Services",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "proof-title",
+        "text": "Results",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "personio-title",
+        "text": "Recent work with Personio",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "engage-title",
+        "text": "How we can work together",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "recommendations-title",
+        "text": "What colleagues say",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      },
+      {
+        "id": "contact-title",
+        "text": "Get in touch",
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "tracking": "-0.48px",
+        "color": "rgb(32, 32, 32)",
+        "align": "center"
+      }
+    ],
+    "headingsMatch": true,
+    "allCardsContained": true,
+    "allCardTextContained": true,
+    "allImagesLoaded": true,
+    "aboutAbsent": true,
+    "aboutLinks": 0,
+    "selectedWorkCaptionAbsent": true,
+    "missingFragmentTargets": []
+  }
+]

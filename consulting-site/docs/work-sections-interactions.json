@@ -1,0 +1,48 @@
+{
+  "keyboardLinks": [
+    {
+      "fullyVisible": true,
+      "href": "#result-docusign",
+      "outlineColor": "rgb(36, 99, 166)",
+      "outlineStyle": "solid",
+      "outlineWidth": "1.25px",
+      "tag": "A",
+      "text": "DocuSignPartner ordersin less time3 days → <1 hrAverage partner order cycle"
+    },
+    {
+      "fullyVisible": true,
+      "href": "#result-salesforce",
+      "outlineColor": "rgb(36, 99, 166)",
+      "outlineStyle": "solid",
+      "outlineWidth": "1.25px",
+      "tag": "A",
+      "text": "SalesforceSlackBilling onone platform$1.7B migratedSlack invoice contracts"
+    },
+    {
+      "fullyVisible": true,
+      "href": "#result-pebl",
+      "outlineColor": "rgb(36, 99, 166)",
+      "outlineStyle": "solid",
+      "outlineWidth": "1.25px",
+      "tag": "A",
+      "text": "PeblSales quotesin less time50% fasterTime to quote"
+    }
+  ],
+  "resultDestinations": [
+    "#result-docusign",
+    "#result-salesforce",
+    "#result-pebl"
+  ],
+  "allThreeDestinationsVisited": true,
+  "mobileKeyboardScroll": {
+    "before": {
+      "scrollLeft": 271.25,
+      "width": 301
+    },
+    "after": {
+      "scrollLeft": 533.75,
+      "width": 301
+    },
+    "moved": true
+  }
+}

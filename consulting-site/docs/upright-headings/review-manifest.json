@@ -1,0 +1,224 @@
+{
+  "requested": 24,
+  "completed": 24,
+  "reviewsPerNote": 4,
+  "unresolvedFindings": 0,
+  "reviews": [
+    {
+      "number": 1,
+      "note": "quotes",
+      "focus": "composition",
+      "agent": "/root/upright_quotes_composition",
+      "file": "reviews/01-quotes-composition.md",
+      "status": "completed",
+      "method": "Design/source review. Root verified all resulting implementation conditions and browser observations."
+    },
+    {
+      "number": 2,
+      "note": "quotes",
+      "focus": "type",
+      "agent": "/root/upright_quotes_type",
+      "file": "reviews/02-quotes-type.md",
+      "status": "completed",
+      "method": "Design/source review. Root verified all resulting implementation conditions and browser observations."
+    },
+    {
+      "number": 3,
+      "note": "quotes",
+      "focus": "color",
+      "agent": "/root/upright_quotes_color",
+      "file": "reviews/03-quotes-color.md",
+      "status": "completed",
+      "method": "Design/source review. Root verified all resulting implementation conditions and browser observations."
+    },
+    {
+      "number": 4,
+      "note": "quotes",
+      "focus": "access",
+      "agent": "/root/upright_quotes_access",
+      "file": "reviews/04-quotes-access.md",
+      "status": "completed",
+      "method": "Design/source review. Root verified all resulting implementation conditions and browser observations."
+    },
+    {
+      "number": 5,
+      "note": "pricing",
+      "focus": "composition",
+      "agent": "/root/upright_pricing_composition",
+      "file": "reviews/05-pricing-composition.md",
+      "status": "completed",
+      "method": "Design/source review. Root verified all resulting implementation conditions and browser observations."
+    },
+    {
+      "number": 6,
+      "note": "pricing",
+      "focus": "type",
+      "agent": "/root/upright_pricing_type",
+      "file": "reviews/06-pricing-type.md",
+      "status": "completed",
+      "method": "Design/source review. Root verified all resulting implementation conditions and browser observations."
+    },
+    {
+      "number": 7,
+      "note": "pricing",
+      "focus": "color",
+      "agent": "/root/upright_pricing_color",
+      "file": "reviews/07-pricing-color.md",
+      "status": "completed",
+      "method": "Design/source review. Root verified all resulting implementation conditions and browser observations."
+    },
+    {
+      "number": 8,
+      "note": "pricing",
+      "focus": "access",
+      "agent": "/root/upright_pricing_access",
+      "file": "reviews/08-pricing-access.md",
+      "status": "completed",
+      "method": "Design/source review. Root verified all resulting implementation conditions and browser observations."
+    },
+    {
+      "number": 9,
+      "note": "partners",
+      "focus": "composition",
+      "agent": "/root/upright_partners_composition",
+      "file": "reviews/09-partners-composition.md",
+      "status": "completed",
+      "method": "Design/source review. Root verified all resulting implementation conditions and browser observations."
+    },
+    {
+      "number": 10,
+      "note": "partners",
+      "focus": "type",
+      "agent": "/root/upright_partners_type",
+      "file": "reviews/10-partners-type.md",
+      "status": "completed",
+      "method": "Design/source review. Root verified all resulting implementation conditions and browser observations."
+    },
+    {
+      "number": 11,
+      "note": "partners",
+      "focus": "color",
+      "agent": "/root/upright_partners_color",
+      "file": "reviews/11-partners-color.md",
+      "status": "completed",
+      "method": "Design/source review. Root verified all resulting implementation conditions and browser observations."
+    },
+    {
+      "number": 12,
+      "note": "partners",
+      "focus": "access",
+      "agent": "/root/upright_partners_access",
+      "file": "reviews/12-partners-access.md",
+      "status": "completed",
+      "method": "Design/source review. Root verified all resulting implementation conditions and browser observations."
+    },
+    {
+      "number": 13,
+      "note": "invoices",
+      "focus": "composition",
+      "agent": "/root/upright_invoices_composition",
+      "file": "reviews/13-invoices-composition.md",
+      "status": "completed",
+      "method": "Design/source review. Root verified all resulting implementation conditions and browser observations."
+    },
+    {
+      "number": 14,
+      "note": "invoices",
+      "focus": "type",
+      "agent": "/root/upright_invoices_type",
+      "file": "reviews/14-invoices-type.md",
+      "status": "completed",
+      "method": "Design/source review. Root verified all resulting implementation conditions and browser observations."
+    },
+    {
+      "number": 15,
+      "note": "invoices",
+      "focus": "color",
+      "agent": "/root/upright_invoices_color",
+      "file": "reviews/15-invoices-color.md",
+      "status": "completed",
+      "method": "Design/source review. Root verified all resulting implementation conditions and browser observations."
+    },
+    {
+      "number": 16,
+      "note": "invoices",
+      "focus": "access",
+      "agent": "/root/upright_invoices_access",
+      "file": "reviews/16-invoices-access.md",
+      "status": "completed",
+      "method": "Design/source review. Root verified all resulting implementation conditions and browser observations."
+    },
+    {
+      "number": 17,
+      "note": "migration",
+      "focus": "composition",
+      "agent": "/root/upright_migration_composition",
+      "file": "reviews/17-migration-composition.md",
+      "status": "completed",
+      "method": "Design/source review. Root verified all resulting implementation conditions and browser observations."
+    },
+    {
+      "number": 18,
+      "note": "migration",
+      "focus": "type",
+      "agent": "/root/upright_migration_type",
+      "file": "reviews/18-migration-type.md",
+      "status": "completed",
+      "method": "Design/source review. Root verified all resulting implementation conditions and browser observations."
+    },
+    {
+      "number": 19,
+      "note": "migration",
+      "focus": "color",
+      "agent": "/root/upright_migration_color",
+      "file": "reviews/19-migration-color.md",
+      "status": "completed",
+      "method": "Design/source review. Root verified all resulting implementation conditions and browser observations."
+    },
+    {
+      "number": 20,
+      "note": "migration",
+      "focus": "access",
+      "agent": "/root/upright_migration_access",
+      "file": "reviews/20-migration-access.md",
+      "status": "completed",
+      "method": "Design/source review. Root verified all resulting implementation conditions and browser observations."
+    },
+    {
+      "number": 21,
+      "note": "mergers",
+      "focus": "composition",
+      "agent": "/root/upright_mergers_composition",
+      "file": "reviews/21-mergers-composition.md",
+      "status": "completed",
+      "method": "Design/source review. Root verified all resulting implementation conditions and browser observations."
+    },
+    {
+      "number": 22,
+      "note": "mergers",
+      "focus": "type",
+      "agent": "/root/upright_mergers_type",
+      "file": "reviews/22-mergers-type.md",
+      "status": "completed",
+      "method": "Design/source review. Root verified all resulting implementation conditions and browser observations."
+    },
+    {
+      "number": 23,
+      "note": "mergers",
+      "focus": "color",
+      "agent": "/root/upright_mergers_color",
+      "file": "reviews/23-mergers-color.md",
+      "status": "completed",
+      "method": "Design/source review. Root verified all resulting implementation conditions and browser observations."
+    },
+    {
+      "number": 24,
+      "note": "mergers",
+      "focus": "access",
+      "agent": "/root/upright_mergers_access",
+      "file": "reviews/24-mergers-access.md",
+      "status": "completed",
+      "method": "Design/source review. Root verified all resulting implementation conditions and browser observations."
+    }
+  ]
+}

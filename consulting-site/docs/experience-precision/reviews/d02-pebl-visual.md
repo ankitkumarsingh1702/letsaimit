@@ -1,0 +1,3 @@
+# Pebl visual review — pass
+
+Both review sizes preserve three distinct configuration sliders, the accepted-quote checkmark with signature pen, and the self-serve cart. The short central arrow and lower cart connector remain traceable at phone size. Dark contours stay crisp against the amber faces; the shallow offset depth does not merge the objects. Grain remains subtle, with no visible edge distortion or large white document planes. The upper logo band is intentionally empty. The right quote panel ends above the lower-right notch zone, while the cart and its connector remain left of that zone. No visual defects requiring correction were found in either supplied render.

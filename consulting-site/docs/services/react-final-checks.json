@@ -1,0 +1,200 @@
+{
+  "checkedAt": "2026-12-11T09:56:22.268574+00:00",
+  "status": "passed",
+  "nativeRoot": "/workspace/sites/dhiraj-mishra-advisory/.sites-checkout",
+  "reactRoot": "/workspace/scratch/6d3c6cdd8a31/cta-react-export/dhiraj-portfolio-react",
+  "browserValidation": false,
+  "sourceAndBuildValidationOnly": true,
+  "syncedFiles": [
+    {
+      "native": "services.js",
+      "react": "src/gallery/services.js",
+      "bytes": 4907,
+      "sha256": "a5817ce36b39a10becf1a7c925631909a7a2bd2ce5aa5957bd9b3e0fec3018a1"
+    },
+    {
+      "native": "section-headings.js",
+      "react": "src/gallery/section-headings.js",
+      "bytes": 981,
+      "sha256": "30c1725bda969c678565cd13afbeacd7a0c509e771ea7b83d9b81be394becf0e"
+    },
+    {
+      "native": "dist/services-editorial.css",
+      "react": "public/services-editorial.css",
+      "bytes": 13464,
+      "sha256": "54a89f22b52c279582382a1d8085425a990ff81d1549409c65748f8f0d1475e0"
+    },
+    {
+      "native": "dist/services-editorial.css",
+      "react": "reference/current-published/services-editorial.css",
+      "bytes": 13464,
+      "sha256": "54a89f22b52c279582382a1d8085425a990ff81d1549409c65748f8f0d1475e0"
+    },
+    {
+      "native": "dist/index.html",
+      "react": "reference/current-published/index.html",
+      "bytes": 119663,
+      "sha256": "0b49bd8cbf4d83dd3726453a1e5768fa3057d68e15d1a7afb44fc94509248e7b"
+    },
+    {
+      "native": "services.js",
+      "react": "reference/services.js",
+      "bytes": 4907,
+      "sha256": "a5817ce36b39a10becf1a7c925631909a7a2bd2ce5aa5957bd9b3e0fec3018a1"
+    },
+    {
+      "native": "section-headings.js",
+      "react": "reference/section-headings.js",
+      "bytes": 981,
+      "sha256": "30c1725bda969c678565cd13afbeacd7a0c509e771ea7b83d9b81be394becf0e"
+    },
+    {
+      "native": "build.mjs",
+      "react": "reference/build.mjs",
+      "bytes": 18799,
+      "sha256": "4f3f1bbb30cf44e4deeadecf2c1cdcafda891142e1293dba8306b0d1e63ba3f7"
+    }
+  ],
+  "manifest": {
+    "releaseState": "draft",
+    "sourceCommit": "unpublished-services-revision",
+    "savedSiteVersion": null,
+    "assetEntries": 44,
+    "removedPublishedMetadataKeys": [
+      "publishedUrl",
+      "previousSourceCommit",
+      "savedSiteVersionId",
+      "deploymentId",
+      "revisionBaselineVersion",
+      "revisionBaselineCommit",
+      "projectId",
+      "verifiedSectionUrl",
+      "publishedAt"
+    ],
+    "previousReleaseArchive": "/workspace/scratch/6d3c6cdd8a31/cta-react-export/dhiraj-portfolio-react/docs/history/version-23/preservation-manifest.json",
+    "previousReleaseArchiveSha256": "bba39e612699462a8d0cb5a2d86ec21e4791a8bbb5e6e89d4205701c07e7b391",
+    "previousReleaseArchiveUnchanged": true
+  },
+  "protectedSourceHashes": {
+    "src/App.jsx": "a3c77dca7b83a440787439e32b082461a12ec15a6379149b71448f84c1f8d1db",
+    "src/behavior/collage.js": "6060fe685cfec125b8c8fe681ba31d1f673dcf1370bc099aac7c67113b56428b",
+    "src/behavior/portfolio.js": "33659e6256f32bd91214aa2510999780b4bebadcb1da55cc5b1ed97285b47b85",
+    "src/components/Contact.jsx": "a440acbcbba1f7e3cc7a3af19b71008cdae71d8be495422000dd0151acaca1d0",
+    "src/components/Engagements.jsx": "b39c498b46e5e0e17050aadff7075b036d61bde9cda0113f79639d5516af6db5",
+    "src/components/Experience.jsx": "e7a6904d71ad0e89612261a8075248de0b82600577708ed5bbd43689a5bce99c",
+    "src/components/Footer.jsx": "3e29686817d898f2ef3e37cda8bf7d0328280793f358937a9b2b61d97c3550f9",
+    "src/components/Hero.jsx": "73e3f8919a27ead17d626ba9573ba6b331c0e7ff0b6db18b350290b55c04a49b",
+    "src/components/Personio.jsx": "4e4dd29eaced7d1e90d0efb4f731e184cc795f7ce3f5d7fe9eaec48647db8e4d",
+    "src/components/PrivacyDialog.jsx": "c0b4957839a24f0b9633fb01a494195379e61c340a0203f13bdf6500865a3dbf",
+    "src/components/Recommendations.jsx": "0a1a25d8a16f8edbee17913b4ed5949147585a8e64e635ef5c65b09f6173bd8c",
+    "src/components/Results.jsx": "2dde997709c5be2acdd1ac9389ed41a91ee792613922487e4d6c9f0273eb1611",
+    "src/components/RevenueLeaks.jsx": "a57d5c194ab9d5591e45c414752c00b5b2434f80cfc9a6c90686b4eab6b1dcf7",
+    "src/components/SectionTitle.jsx": "767a7d521b20546645272aafec1b522a0bfc61219d223280748b39ff4f6d63fe",
+    "src/components/Services.jsx": "d5b35a6adcdc589e5ac1a207a3af4402afb76a67a88a91e42344e9aaf92ed648",
+    "src/components/SiteHeader.jsx": "27d7fc8be19ac6ae113dbf0c79f33ac722a71388d483815ca92aa485bca8cd27",
+    "src/components/WorkStrip.jsx": "40abfcb9cfd6426695e47ae0cfe1c98fe61e4c488f2c798435795fdad1797172",
+    "src/data/experience-gallery-data.js": "8d2c4d54e6c6481b9a57fd7cd1888f14dfaf406fd8a149f13eb9ca38e0894466",
+    "src/data/experience.js": "7bbb54641e7fd77f19320dc77cdfc47a03cb66d87198db486a2bed066a54d1da",
+    "src/data/service-groups.js": "351ddec79a881642d015b69a105158714ec7f81b40b99f8500026853a5a72fc0",
+    "src/entry-server.jsx": "94322a9da807055ea463ac0a84f358c66b6139a96251f40e4bf8a56efc7dada5",
+    "src/gallery/career-art/bristlecone.js": "4c42bcee65616f3416601ae5a4ffd5854b54b6972cce934205d011f3ab9e0b7c",
+    "src/gallery/career-art/docusign.js": "1f2d18590de6533170923bba52385d1df160efdf7fb2a33eaa61d323edc76043",
+    "src/gallery/career-art/frame.js": "a5903ee897d2adaa308b11a7fd64b6526ac6d316eecaef6e58c53f3f7bd22a17",
+    "src/gallery/career-art/gotransverse.js": "ca12a7ae154cdbbf4bdef48b02ecbeea71177c6076c3d1f1bdd8c37298fedad9",
+    "src/gallery/career-art/intuit.js": "5536619a12a66d83cb1a15f3fcf80a42dfb868cb7ddc13e81ec494253bbe5b3a",
+    "src/gallery/career-art/kt.js": "ee471bee5636e6f671d9fe19c8235181c040053edd7a8ce1765b516ed4ee3d17",
+    "src/gallery/career-art/pebl.js": "d081c21502b2532e6fee75ccfe939966a106b4f62240ecca7d5d0112828ed7f0",
+    "src/gallery/career-art/personio.js": "2064785eba6e7ec8afaa10e63c607e0cdf9f99a6607ed815893b7a1b83462254",
+    "src/gallery/career-art/primitives.js": "1cd2b707eb8f6ef1612257b46c4b74fef90680caf868f7e1ce3179f93a843b01",
+    "src/gallery/career-art/rackspace.js": "e817f2aaba452ffae7c002bc234197e235559b7426ab7e00f4851bbcd6afd7e9",
+    "src/gallery/career-art/salesforce.js": "095f3c5dd58d73546829f1c522538cc3474d1f7a45fa7b202c6513a132ac08e7",
+    "src/gallery/career-art/webex.js": "b3a7118a14b350c71c05d68f3e85b39307f33831cd476bdf40a2042123b00bb8",
+    "src/gallery/career-art/wipro.js": "40b88cf3069081e90aab95da44404c9ef25a531635b743b006e2f1b24d6f6f9c",
+    "src/gallery/experience-gallery-art.js": "98c7b75ad540d61d274e92057816479ab25259a99c18b97c9b3626f8b89f1499",
+    "src/gallery/experience-gallery-render.js": "31592cd3a22373177d1979398590e7bdfcc165cb40a7b71b4017063f8f3bb022",
+    "src/gallery/revenue-notes.js": "54626dd88d3d98d47f86ff0dfe5eb278696d4bf50d68e1de7e248df8900b5b3f",
+    "src/main.jsx": "52e47e7de3643c1e3319c601496dc0a39e44040036f7c9a7401dc10bf064088d"
+  },
+  "serviceDataSha256Before": "351ddec79a881642d015b69a105158714ec7f81b40b99f8500026853a5a72fc0",
+  "commands": [
+    {
+      "command": "npm run build",
+      "startedAt": "2026-12-11T09:56:36.552862+00:00",
+      "finishedAt": "2026-12-11T09:56:38.001726+00:00",
+      "exitCode": 0,
+      "stdout": "\n> dhiraj-portfolio-react@1.0.0 build\n> node scripts/build.mjs\n\nvite v8.4.2 building client environment for production...\ntransforming...\n\u2713 51 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                        2.13 kB \u2502 gzip:  0.96 kB\ndist/react-assets/index-D7IHaUpY.js  289.03 kB \u2502 gzip: 89.60 kB\n\n\u2713 built in 411ms\nvite v8.4.2 building ssr environment for production...\ntransforming...\n\u2713 39 modules transformed.\nrendering chunks...\ncomputing gzip size...\n.ssr/entry-server.mjs  96.47 kB \u2502 gzip: 25.49 kB\n\n\u2713 built in 77ms\nBuilt React components and prerendered the complete original document.\n",
+      "stderr": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n"
+    },
+    {
+      "command": "npm run verify",
+      "startedAt": "2026-12-11T09:56:51.260870+00:00",
+      "finishedAt": "2026-12-11T09:56:52.036687+00:00",
+      "exitCode": 0,
+      "stdout": "\n> dhiraj-portfolio-react@1.0.0 verify\n> node scripts/verify-preservation.mjs\n\n{\n  \"sourceCommit\": \"unpublished-services-revision\",\n  \"bodyMarkupEquivalent\": true,\n  \"comparison\": \"Same element order, attributes, classes, IDs and text. Only formatting whitespace and framework comments are ignored.\",\n  \"exactAssetsAndStylesheets\": 44,\n  \"cssByteForByte\": true,\n  \"assetsByteForByte\": true,\n  \"additionalLayoutWrappers\": 0,\n  \"prerenderedWithoutJavaScript\": true,\n  \"videoElements\": 0\n}\n",
+      "stderr": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n"
+    },
+    {
+      "command": "npm test",
+      "startedAt": "2026-12-11T09:56:51.261610+00:00",
+      "finishedAt": "2026-12-11T09:56:54.944293+00:00",
+      "exitCode": 0,
+      "stdout": "\n> dhiraj-portfolio-react@1.0.0 test\n> node --test tests/*.test.mjs\n\n\u2714 photo motion follows scroll, reverses, settles, respects a changed preference, and cleans up (309.355366ms)\n\u2714 gallery details stay independent and a result link reveals its collapsed destination (467.166209ms)\n\u2714 first visit follows the OS, while a manual appearance choice survives OS changes (195.096704ms)\n\u2714 appearance, disclosures, copy and cleanup retain the original behavior (164.412134ms)\n\u2714 contact form validates, composes the exact email draft, and resets copy state (183.643704ms)\n\u2714 clipboard fallback and privacy dialog handlers remain available (176.568582ms)\n\u2714 prerendered React hydrates without mismatches or additional layout wrappers (375.390916ms)\n\u2714 header navigation supports disclosure, Escape, links, outside dismissal and cleanup (83.243458ms)\n\u2139 tests 8\n\u2139 suites 0\n\u2139 pass 8\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 3296.842383\n",
+      "stderr": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n"
+    }
+  ],
+  "finalizedAt": "2026-12-11T09:57:45.584264+00:00",
+  "commandsPassed": true,
+  "tests": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "kind": "existing behavior and React hydration tests; no new tests added"
+  },
+  "preservationReport": {
+    "sourceCommit": "unpublished-services-revision",
+    "bodyMarkupEquivalent": true,
+    "comparison": "Same element order, attributes, classes, IDs and text. Only formatting whitespace and framework comments are ignored.",
+    "exactAssetsAndStylesheets": 44,
+    "cssByteForByte": true,
+    "assetsByteForByte": true,
+    "additionalLayoutWrappers": 0,
+    "prerenderedWithoutJavaScript": true,
+    "videoElements": 0
+  },
+  "finalParity": {
+    "syncedSourceFilesExact": true,
+    "nativeInputsUnchangedDuringValidation": true,
+    "all44ManifestEntriesMatchNativePublicAndDist": true,
+    "sourceAndBuildBodyEquivalent": true,
+    "reactAndNativeServicesHtmlEquivalentThroughBodyCanonicalization": true,
+    "titleCount": 9,
+    "bulletCount": 27,
+    "titlesVerbatimAndOrdered": true,
+    "bulletsVerbatimAndOrdered": true,
+    "serviceSourceDataUnchanged": true,
+    "unrelatedReactSourceFilesUnchanged": 38,
+    "previousReleaseArchiveUnchanged": true
+  },
+  "limits": [
+    "Source, build and existing JSDOM tests only; no browser or screenshot validation by this agent.",
+    "Native source was not modified.",
+    "README, final published metadata, packaging, ZIP creation and publication remain owned by root.",
+    "The original q21 report remains a pre-sync snapshot; final parity is reconciled in leads/quality-summary.md."
+  ],
+  "relatedEvidence": [
+    {
+      "path": "/workspace/scratch/6d3c6cdd8a31/services-revision/browser-final-checks.json",
+      "sha256": "f731eea9ded91679d7a473688090646e52d537a73a39d1076491bc5b671ab03b",
+      "owner": "root",
+      "reviewedByThisAgent": true
+    },
+    {
+      "path": "/workspace/scratch/6d3c6cdd8a31/services-revision/scope-final-check.json",
+      "sha256": "c818c8f651961c010f7badc00c6d717be4ab97c1811299b78cc2ca8b5a44c105",
+      "owner": "root",
+      "reviewedByThisAgent": true
+    }
+  ],
+  "qualitySummary": "/workspace/scratch/6d3c6cdd8a31/services-revision/leads/quality-summary.md",
+  "q21Disposition": "Pre-sync snapshot retained; all reported source/build parity mismatches resolved by final synchronization and passed validation."
+}

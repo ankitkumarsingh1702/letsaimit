@@ -1,0 +1,5 @@
+# 20 — Disclosure accessibility
+
+Observed: The document reference prioritizes readable headings and uninterrupted text. Current `build.mjs:115–123` hides three results in a shared disclosure and separates Personio; `content.js` contains six narratives and five Personio bullets. Existing summary focus is plum, with forced-color support (`dist/editorial.css:288–328`).
+
+Proposed: Use five company articles with h3 headings and eight metric blocks outside native `<details>`. Give each summary visible “View details” plus a visually hidden company name; retain browser keyboard/state semantics without redundant roles. Keep the target at least 44px, focus unobstructed, and icons decorative. Use wrapping summaries, `min-width:0`, automatic heights and stacked metric pairs at 320px/enlarged text; remove inherited metric nowrap (`dist/style.css:47`). Preserve adjacent Personio qualifiers. Hushh §6 supports 44px targets, 320px reflow and forced colors; implementation still needs keyboard/reflow verification.

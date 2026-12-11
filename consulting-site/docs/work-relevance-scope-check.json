@@ -1,0 +1,51 @@
+{
+  "baselineCommit": "0dd89a13a9921179ffaf47ee4ab2967769ee18ce",
+  "authorizedChanges": [
+    "work-strip inner content and artwork",
+    "company heading typography",
+    "main section heading role",
+    "About section and its navigation entries"
+  ],
+  "outsideAuthorizedDomScopesEqual": true,
+  "otherCssUnchanged": true,
+  "appJsUnchanged": true,
+  "collageJsUnchanged": true,
+  "allPreviousAssetsUnchanged": true,
+  "previousAssets": 25,
+  "aboutAbsent": true,
+  "aboutLinks": 0,
+  "collageFields": 0,
+  "selectedParagraphAbsent": true,
+  "metricContextParagraphs": 3,
+  "sectionTitleCount": 9,
+  "companyHeadingIsH2": true,
+  "experienceImmediatelyFollowsCompanyGrid": true,
+  "workExperienceUnchanged": true,
+  "missingFragmentTargets": [],
+  "workflowSteps": [
+    {
+      "href": "#result-docusign",
+      "steps": [
+        "Price book",
+        "Discount rules",
+        "Order ready"
+      ]
+    },
+    {
+      "href": "#result-salesforce",
+      "steps": [
+        "Slack contracts",
+        "Data checks",
+        "Salesforce Billing"
+      ]
+    },
+    {
+      "href": "#result-pebl",
+      "steps": [
+        "Choose products",
+        "Apply pricing",
+        "Create quote"
+      ]
+    }
+  ]
+}

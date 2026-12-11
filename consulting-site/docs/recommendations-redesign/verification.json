@@ -1,0 +1,57 @@
+{
+  "status": "validated before publication",
+  "baselineVersion": 26,
+  "baselineCommit": "6f1ca1627d3056328d65ee7dd729567e977bc6cb",
+  "changedSection": "#recommendations",
+  "checks": {
+    "nativeBuild": "passed",
+    "reactProductionBuild": "passed",
+    "testsPassed": 11,
+    "testsFailed": 0,
+    "nativeReactBodyEquivalent": true,
+    "exactReactAssetAndStylesheetHashes": 46,
+    "originalNativeProductionFilesUnchanged": 46,
+    "nonRecommendationBehaviorUnchanged": true
+  },
+  "scope": {
+    "baselineCommit": "6f1ca1627d3056328d65ee7dd729567e977bc6cb",
+    "baselineVersion": 26,
+    "changedSection": "recommendations",
+    "engageStillAbsent": true,
+    "unaffectedBodyIdentical": true,
+    "comparison": "Parsed body equivalence after excluding only #recommendations; whitespace and comments ignored.",
+    "recommendations": {
+      "fullQuotesPreserved": 6,
+      "authorsPreserved": 6,
+      "workAttributionsPreserved": 6,
+      "headerPreserved": true,
+      "existingExternalLinkPreserved": true
+    },
+    "services": {
+      "rows": 3,
+      "originalTitlesPreserved": 9,
+      "originalBulletsPreserved": 27
+    },
+    "results": {
+      "sections": 1,
+      "companyRows": 5,
+      "primaryMetrics": 8,
+      "allPrimaryMetricsOutsideDisclosures": true,
+      "originalNarratives": 6,
+      "originalPersonioQualifiers": 2,
+      "originalPersonioWorkBullets": 5,
+      "personioAnchorRetainedAs": "article",
+      "personioTitleRetainedAs": "h3"
+    },
+    "fragmentLinksValid": 20,
+    "duplicateIds": 0
+  },
+  "reviews": {
+    "orchestrationLeads": 4,
+    "freshReferenceReaders": 24,
+    "freshQualityReviewers": 26,
+    "records": "quality/roster.json"
+  },
+  "browserEvidence": "browser-checks.json",
+  "publicVerification": "Pending publication; this report contains pre-publication checks only."
+}

@@ -1,100 +1,94 @@
-# Dhiraj Mishra — React source export
+# Dhiraj Mishra — complete React source
 
-This is the editable React + Vite source for the latest published Lead-to-Cash portfolio. It preserves the existing page rather than introducing another design.
+The full consulting portfolio in React + Vite, with the production build, local font and images, company marks, interactions, artwork, source references and design guidelines.
 
-**Published baseline:** https://dhiraj-mishra-advisory.one92843.chatgpt.site/
+**Contact:** https://dhiraj-mishra-advisory.one92843.chatgpt.site/#contact  
+**Export date:** 11 December 2026  
+**Published Site version:** 28  
+**Source commit:** `4bc4e62934ee4f169821f70a4fb288aceff19ec1`
 
-**Export date:** 9 December 2026  
-**Saved Site version:** 6  
-**Source commit:** `3f945806ecf668e4185477c277fac330a32d2d63`
+Final publication metadata is recorded in `docs/verification.json` and `reference/preservation-manifest.json`.
 
-## Run locally
+## This revision
 
-Use Node.js 22.12 or later. The export was built and checked with Node.js 24.22.3.
+Only **Get in touch** (`#contact`) changes. The supplied Pinterest reference becomes a centered 1:2 composition with a textured plum identity panel, a warm utility panel, compact navigation, the real email address and the original Write a note disclosure. A raised envelope badge supplies the reference’s dimensional accent. Faint envelope-fold linework beneath the panels preserves depth without adding oversized readable type.
+
+The section identifies Dhiraj as an independent advisor and reuses the existing offering: helping software companies connect pricing, sales quotes and billing. Explore points to Services, Results and Work Experience. LinkedIn, email and LetsAimIt use the existing destinations. There are no invented contact channels or newsletter features.
+
+The original four-field form is preserved exactly, including labels, maximum lengths, validation, mailto draft preparation, explanatory text, status and copy fallback. **Prepare email opens a draft for review in the visitor’s email application; it does not send a message to a server.** Until JavaScript enables the fieldset, the scripting-dependent copy/disclosure controls are hidden and the literal email link remains usable.
+
+The entire page body outside `#contact` is equivalent to published version 27. The preceding Recommendations design, Services, Results, Work Experience, hero, header, footer and all existing assets remain intact. The earlier removal of `#engage` stays intact.
+
+## Typography
+
+The locally bundled **Plus Jakarta Sans** remains the only page font. This section follows the existing shared heading schema:
+
+| Role | Desktop | Phone | Weight |
+| --- | --- | --- | --- |
+| Section heading | 24px | 22px | 500 |
+| Dhiraj identity | 16px | 16px | 600 |
+| Body, navigation, email, labels, fields, status and controls | 14px | 14px | 400 / 600 |
+
+Supporting copy has 1.55 line-height. Rem values respect visitor text enlargement. Ordinary words wrap naturally; the email can break within its address when necessary. The section title retains the shared centered frame and highlight.
+
+Read `docs/design-guidelines/contact.md` before editing. Earlier section guidelines are included. The reusable Portfolio Editorial Consistency skill is installed separately with ID `6b1bc3db25848191a9d64103162fd477`; this source remains usable without that personal skill.
+
+## Run and build
+
+Use Node.js 22.12 or later.
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. The development server prerenders the React components and hydrates them in the browser.
-
-## Build and preview
+For a production build:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-The complete production site is in `dist/`. Upload the contents of that directory to a static web host at the domain root. No Node.js server is required after the build. Use a web server; opening `dist/index.html` directly with a `file://` URL does not resolve its root-relative asset paths.
+Serve `dist/` at the domain root over HTTP. Root-relative assets do not resolve by opening HTML as a local file. The complete page is prerendered and readable before JavaScript loads.
 
-This ZIP does not change DNS or connect a custom domain. The existing canonical and social URLs are preserved from the published version. If you later deploy to `consulting.letsaimit.com`, update those URLs in `index.html` as part of that deployment.
-
-## What's included
+## Source map
 
 | Path | Purpose |
 | --- | --- |
-| `src/App.jsx` | Original page structure, composed from editable React components |
-| `src/components/` | Header, hero, every content section, footer and privacy dialog |
-| `src/behavior/portfolio.js` | Existing theme, contact, copy, disclosure and dialog behavior |
-| `public/style.css` | Original stylesheet, copied without changes |
-| `public/assets/` | Original fonts, logos, icons and displayed images |
-| `source-art/` | Full-resolution source artwork already supplied with the site |
-| `dist/` | Ready-to-host production build |
-| `reference/current-published/` | Exact original HTML, CSS and JavaScript used for comparison |
-| `reference/build.mjs` and `reference/content.js` | Original static generator and content retained for provenance |
-| `reference/preservation-manifest.json` | Baseline version and SHA-256 hashes for assets and stylesheet |
-| `docs/` | Asset provenance and preservation results |
-| `scripts/` | Build and preservation verification |
-| `tests/` | Interaction and React hydration checks |
-| `package-lock.json` | Locked dependency versions for reproducible installation |
+| `src/components/Contact.jsx` | Active React contact section |
+| `src/gallery/contact.js` | Renderer shared with the native Site |
+| `src/data/contact-data.js` | Existing email and LinkedIn destination |
+| `public/contact-editorial.css` | Scoped layout, typography, material and responsive states |
+| `src/gallery/section-headings.js` | Shared title words and highlights |
+| `src/behavior/portfolio.js` | Preserved contact/page behavior |
+| `reference/current-published/` | Matching native production files |
+| `docs/history/version-27/` | Previous release baseline and verification |
+| `docs/contact-redesign/` | Reference/quality reviews and browser evidence |
 
-`node_modules/` is intentionally omitted. `npm ci` installs the dependencies from the lockfile.
-
-## Preservation
-
-The original CSS, font file and all bundled assets are byte-for-byte unchanged. The rendered body retains the original element order, text, classes, IDs, links and attributes. There is no additional layout wrapper. The spacing, breakpoints, colors, hover states, transitions and reduced-motion rules remain in the original stylesheet.
-
-The React version prerenders the complete page so its content remains available without JavaScript, as in the original. React-generated image preload hints are placed in the document head. They do not add visual elements.
-
-The original page has no video elements, embedded player, iframe or canvas; no new media has been added to this export.
-
-The current approved design and content are the source of truth. The earlier brief is not reapplied to this export.
-
-## Existing functionality
-
-- Light/dark appearance with the same prepaint script and `letsaimit-appearance` preference key.
-- Native expandable service groups, work details, results and recommendations.
-- Native manually scrollable work strip, initially centered on the same middle image.
-- Email address copying with the original clipboard fallback.
-- Contact form validation and email-draft preparation, including the copy-message fallback.
-- Privacy dialog and original close behavior.
-- Existing external destinations and section anchors.
-
-The form prepares a draft in the visitor's email app. It does not submit a message to a server. The visitor reviews and sends the email themselves; this is the unchanged published behavior.
-
-## Check the export
+## Verification
 
 ```bash
-npm run build
 npm run verify
 npm test
+node scripts/verify-scoped-revision.mjs
 ```
 
-`npm run verify` compares the prerendered body with the original HTML and checks the SHA-256 hashes of every preserved stylesheet/asset in both `public/` and `dist/`. It ignores formatting-only whitespace and framework comments.
+All **11 behavior and hydration tests** pass, including exact email-draft construction, validation, clipboard fallback, disclosure behavior and hydration. The strict preservation check confirms complete native/React body equivalence and **47 exact asset/stylesheet hashes**. A separate scope check confirms that the body outside `#contact` remains equivalent to version 27, with **23 valid fragment links** and no duplicate IDs. Of the 50 previous native production files, 49 remain byte-for-byte unchanged; generated HTML changes only to load the new scoped CSS and replace this section. Existing native interaction code is unchanged.
 
-`npm test` checks theme persistence, disclosures, copy actions and fallback, contact validation and exact draft composition, dialog handlers, listener cleanup, and hydration without recovery errors or extra layout wrappers. Email navigation is captured in memory during tests; tests send no messages.
+Live Chromium viewport checks cover **320, 390, 768, 1024 and 1280** widths, light/dark appearance, the open form and 200% text at 320/768. A narrow identity column at enlarged tablet text was found and fixed by a rem-based container breakpoint. Final repeated cases found no local text overflow. Keyboard Enter opens the disclosure, Tab reaches Name with visible focus, and an empty submit focuses the required Name field. Copy email produced its success feedback. Exact clipboard payload and fallback are covered by the behavior tests.
 
-The supplied verification report records source/DOM/hash checks and four passing automated tests. It does not claim a new screenshot-based pixel comparison.
+A script-disabled browser iframe verified that the literal email and fallback explanation remain visible while the scripting-dependent controls are hidden. No message was sent during verification. Field boundaries use a stronger dedicated border token; panel edges remain subtle.
 
-## Editing
+Local preview screenshot capture timed out. Viewport results are live DOM geometry, computed styles, accessibility and control checks; they are not physical-device, Safari or pixel-difference tests. See `docs/contact-redesign/browser-qa.json` for observations and limitations. The published desktop section was then visually inspected from a successful screenshot. The public page confirmed centered 820px layout, the 24/16/14px schema, loaded brand icon, the exact clipboard email readback, and opening/closing of the original form. See `docs/contact-redesign/public-release-check.json`.
 
-Edit the relevant component in `src/components/` to change content. Edit `public/style.css` only when you intentionally want a design change. Keep the current document structure when retaining fidelity because the stylesheet uses the original hierarchy and classes.
+Four orchestration leads coordinated **24 fresh reference readers** and **26 fresh quality reviewers** for this contact revision. Their exact rosters and original reports are included in `docs/contact-redesign/`. Source-review findings are separate from root build and browser evidence.
 
-The files in `reference/` are a preserved baseline, not the React build entry points. `npm run build` uses `src/`, `index.html`, `public/`, and the Vite configuration.
+## Earlier changes preserved
 
-## Fonts and media
+Recommendations retains all six approved quotations and authors, its selector/toolbar and the original LinkedIn link. Services remains three sequential rows with all nine service titles and 27 capability bullets. Results retains five company rows and all eight visible primary figures. Personio’s EUR 646K remains annual recurring revenue **at stake**; 12,200 remains the scope of the 2027 renewal program. Neither is relabelled as completed sales.
 
-Plus Jakarta Sans is bundled locally. Its license is included at `public/assets/Plus-Jakarta-Sans-OFL.txt`. Existing photo and artwork provenance is retained in `docs/v3-asset-sources.md` and `docs/v3-image-prompts.json`.
+## Editing notes
 
-This source export does not republish or modify the live website.
+Keep new styles scoped to `#contact`. Preserve stylesheet order: base → editorial → experience styles → revenue notes → section headings → services → results → recommendations → contact. Mirror authorized changes in the native/React renderer and stylesheet. Do not add a second font-size system or change other sections to fix a local layout issue.
+
+Existing canonical and social URLs are retained. Connecting `consulting.letsaimit.com` is a separate domain operation.

@@ -1,0 +1,24 @@
+{
+  "baselineCommit": "e9fd682f180dd6f0f05d1e68fb8ebfdd245a9c4f",
+  "baselineVersion": 24,
+  "unaffectedBodyIdentical": true,
+  "comparison": "Parsed body equivalence outside Services and the two authorized Results regions; whitespace and comments ignored.",
+  "services": {
+    "rows": 3,
+    "originalTitlesPreserved": 9,
+    "originalBulletsPreserved": 27
+  },
+  "results": {
+    "sections": 1,
+    "companyRows": 5,
+    "primaryMetrics": 8,
+    "allPrimaryMetricsOutsideDisclosures": true,
+    "originalNarratives": 6,
+    "originalPersonioQualifiers": 2,
+    "originalPersonioWorkBullets": 5,
+    "personioAnchorRetainedAs": "article",
+    "personioTitleRetainedAs": "h3"
+  },
+  "fragmentLinksValid": 22,
+  "duplicateIds": 0
+}

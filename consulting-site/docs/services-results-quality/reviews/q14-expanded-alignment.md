@@ -1,0 +1,4 @@
+# Q14 — Expanded alignment
+
+No defect found in source. `services.js` and `results.js` nest disclosures inside their owning articles, including company narratives and Personio context. `dist/services-editorial.css` and `dist/results-editorial.css` keep detail blocks full-width, left-aligned and naturally sized; no content height/overflow clipping is declared. Grids collapse, summaries become static at narrow/enlarged sizes, and following rows remain in flow. Capability h4s are 1rem (16px); supporting copy is .875rem (14px). Shared `dist/style.css` state rules only switch labels. Supplied `services-rows/browser-checks.json` and `results-merge/browser-checks.json` report expanded/200% reflow without overflow; Results also records no control collision. Action: retain implementation. Source-only review; no own browser inspection or pixel-level visual approval.
+

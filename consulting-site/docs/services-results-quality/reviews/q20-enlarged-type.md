@@ -1,0 +1,3 @@
+# Q20 — 200% enlarged type
+
+No defect found; no code change required. In `dist/services-editorial.css` and `dist/results-editorial.css`, titles/metrics use `1rem`, copy `.875rem`; `em` container rules stack Services diagrams/scope, Results metric pairs/context, and move both controls into static flow. Content can grow; fixed heights are decorative, with no font shrinking. Supplied `services-rows/browser-checks.json` and `results-merge/browser-checks.json` record 24/22px headings, 16px titles/metrics and 14px copy, scaling to 44/32/28px at 320px/200%. Closed and every expanded state report no overflow; controls remain in flow and grow to approximately 62.6px. Source-only audit with supplied evidence: no independent browser tests or pixel inspection performed.

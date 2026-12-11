@@ -13,12 +13,6 @@ export default function Footer() {
         <a href={"#proof"}>
           {"Results"}
         </a>
-        <a href={"#engage"}>
-          {"How I work"}
-        </a>
-        <a href={"#about"}>
-          {"About"}
-        </a>
       </nav>
       <div className={"social-row"}>
         <a className={"nav-icon"} href={"https://www.linkedin.com/in/dhiraj-mishra-20274717"} aria-label={"Dhiraj Mishra on LinkedIn"}>

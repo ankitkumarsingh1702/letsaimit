@@ -1,0 +1,38 @@
+{
+  "phase": "reference-reading",
+  "orchestrationLeads": [
+    "/root/contact_lead_1",
+    "/root/contact_lead_2",
+    "/root/contact_lead_3",
+    "/root/contact_lead_4"
+  ],
+  "freshImageReaders": [
+    "/root/contact_lead_1/background_wordmark",
+    "/root/contact_lead_1/brand_panel_geometry",
+    "/root/contact_lead_1/corner_floating_badge",
+    "/root/contact_lead_1/grid_proportions",
+    "/root/contact_lead_1/utility_panel_layout",
+    "/root/contact_lead_1/whitespace_baselines",
+    "/root/contact_lead_2/color_translation",
+    "/root/contact_lead_2/fine_grain_material",
+    "/root/contact_lead_2/heading_label_alignment",
+    "/root/contact_lead_2/human_taste_fidelity",
+    "/root/contact_lead_2/light_shadow_depth",
+    "/root/contact_lead_2/type_hierarchy",
+    "/root/contact_lead_3/density_line_breaks",
+    "/root/contact_lead_3/form_truthfulness",
+    "/root/contact_lead_3/mail_badge_semantics",
+    "/root/contact_lead_3/name_brand_integrity",
+    "/root/contact_lead_3/navigation_mapping",
+    "/root/contact_lead_3/visitor_meaning",
+    "/root/contact_lead_4/disclosure_expansion_growth",
+    "/root/contact_lead_4/keyboard_focus_clearance",
+    "/root/contact_lead_4/nojs_email_fallback",
+    "/root/contact_lead_4/phone_collapse_order",
+    "/root/contact_lead_4/text_200_wrapping",
+    "/root/contact_lead_4/theme_legibility"
+  ],
+  "count": 24,
+  "sourceImage": "pinterest-reference.png",
+  "evidence": "Each lead report records actual image inspection and six unchanged original reports."
+}
