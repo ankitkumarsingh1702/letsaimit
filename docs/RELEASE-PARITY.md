@@ -1230,4 +1230,19 @@ no captured console errors/warnings. The contact remains a visitor-reviewed
 No backend, credential, OAuth, sender, billing or coaching release changes.
 The existing backend source plan is unchanged:
 `b6910b43f2c44804fb29eb24bded39f505710eab21e3e6fc39d5fcab8a582b1e`.
-Live deployment verification will be recorded after the consulting merge.
+**Synced and verified for consulting:** PR
+[#19](https://github.com/ankitkumarsingh1702/letsaimit/pull/19) merged to
+`consulting` at `bc8dbb15f6f08ee8cecdbce45ecc512d00ae3252`; Vercel deployment
+`dpl_EKrRwGxqf5BBG8Ki3YMkRfXVEqHA` is READY at that SHA. Public HTTPS returns
+200 with the updated portfolio and consulting canonical/Open Graph URLs. All
+50 published files return 200 and match the local build SHA-256 hashes. Sports
+API/admin/register/parent/coach routes return 404; the JavaScript bundle contains
+no detected backend credential/reference. Chrome on the public domain verified
+new desktop/mobile rendering, navigation/contact anchor, appearance switching,
+recommendation advancement and privacy open/close. Mobile width stays 390px;
+no failed loaded images or captured console errors/warnings. Offscreen lazy
+logos load on demand; their HTTP/hash checks passed independently.
+
+[Release evidence](../deployment/release-evidence/2026-12-11-consulting.json)
+records this verified application SHA; subsequent documentation-only descendants
+retain the tested runtime bytes.
