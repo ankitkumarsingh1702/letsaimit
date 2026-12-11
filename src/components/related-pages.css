@@ -4,7 +4,11 @@
 }
 .related-pages > p {
   margin: 0 0 16px;
-  font-size: .875rem;
+  font-family: var(--font-body);
+  font-size: var(--type-label);
+  font-weight: 600;
+  line-height: var(--line-label);
+  letter-spacing: 0;
   color: var(--green, #143e35);
 }
 .related-pages ul {

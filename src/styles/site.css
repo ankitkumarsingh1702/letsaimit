@@ -3580,9 +3580,9 @@ body.form-open {
   min-height: 42px;
   color: var(--green);
   font-family: var(--font-body);
-  font-size: var(--type-caption);
+  font-size: var(--type-label);
   font-weight: 600;
-  line-height: var(--line-caption);
+  line-height: var(--line-label);
   letter-spacing: 0;
   white-space: nowrap;
   border-radius: 999px;
@@ -4015,13 +4015,14 @@ h3,
 .pg-hero-copy > p,
 .co-intro,
 .so-hero-copy > p,
+.facts-intro p,
+.section-aside p,
 .home-coach-copy p {
   font-size: var(--type-intro);
   font-weight: 400;
   line-height: var(--line-intro);
   letter-spacing: 0;
 }
-.section-aside p,
 .co-description,
 .co-experience p,
 .co-credential-intro > p,
@@ -4119,7 +4120,7 @@ figcaption,
 .fm-enroll-price > span {
   font-family: var(--font-body);
   font-size: var(--type-body);
-  font-weight: 500;
+  font-weight: 600;
   line-height: var(--line-action);
   letter-spacing: 0;
   text-transform: none;
@@ -4253,7 +4254,9 @@ figcaption,
   }
 }
 .moment-chip figcaption > span {
+  font-size: var(--type-label);
   font-weight: 600;
+  line-height: var(--line-label);
 }
 .site-header .brand {
   white-space: nowrap;
@@ -4618,8 +4621,11 @@ figcaption,
     border-radius: 999px;
     color: var(--green);
     background: #f2f6ec;
-    font-size: 14px;
+    font-family: var(--font-body);
+    font-size: var(--type-label);
     font-weight: 600;
+    line-height: var(--line-label);
+    letter-spacing: 0;
   }
 
   .facts-mobile-activities svg {
@@ -4745,7 +4751,8 @@ figcaption,
   .facts-mobile-activities span {
     justify-content: center;
     padding-inline: 8px;
-    font-size: 12px;
+    font-size: var(--type-legal);
+    line-height: var(--line-legal);
   }
 
   .facts-mobile-activities svg {
