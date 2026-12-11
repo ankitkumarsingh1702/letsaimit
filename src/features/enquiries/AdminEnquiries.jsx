@@ -1,0 +1,29 @@
+import * as React from 'react';
+import ActionNotice from '../../components/ActionNotice.jsx';
+import { formatIST } from '../admin/admin-model.js';
+import { useAdminEnquiries } from './useAdminEnquiries.js';
+import { ENQUIRY_STATUSES } from './adminEnquiryData.js';
+import EnquiryDetail from './EnquiryDetail.jsx';
+import './admin-enquiries.css';
+const label=value=>value[0].toUpperCase()+value.slice(1);
+export default function AdminEnquiries({auth,headingRef,navigationRef,assignees=[]}) {
+  const [filters,setFilters]=React.useState({formType:'all',status:'all',query:'',page:1}),[search,setSearch]=React.useState(''),[selected,setSelected]=React.useState(null),[notice,setNotice]=React.useState(null);
+  const enquiries=useAdminEnquiries(auth,filters);
+  React.useImperativeHandle(navigationRef,()=>({refresh:enquiries.refresh}),[enquiries.refresh]);
+  const owner=enquiries.identityKey;
+  const selectedRow=selected?.owner===owner?(enquiries.rows.find(row=>row.id===selected.row.id)||selected.row):null;
+  function filter(key,value){setFilters(previous=>({...previous,[key]:value,page:key==='page'?value:1}));}
+  function searchEnquiries(event){event.preventDefault();filter('query',search.trim().slice(0,120));}
+  return <section className="admin-enquiries" aria-label="Admin enquiries">
+    <div className="adm-page-heading"><div><h1 ref={headingRef} tabIndex={-1}>Enquiries</h1><p className="adm-date">Saved school and society enquiries</p></div><button className="adm-button adm-button-white" type="button" onClick={enquiries.refresh}>Refresh enquiries</button></div>
+    <div className="adm-register-toolbar enquiries-toolbar"><div className="adm-type-tabs" role="group" aria-label="Enquiry types">{[['all','All enquiries'],['school','Schools'],['society','Societies']].map(([value,name])=><button key={value} type="button" aria-pressed={filters.formType===value} onClick={()=>filter('formType',value)}>{name}</button>)}</div><label className="adm-field"><span>Enquiry status</span><select value={filters.status} onChange={event=>filter('status',event.target.value)}><option value="all">All statuses</option>{ENQUIRY_STATUSES.map(value=><option key={value} value={value}>{label(value)}</option>)}</select></label></div>
+    <form className="enquiries-search" onSubmit={searchEnquiries}><label className="adm-field"><span>Search enquiries</span><input type="search" maxLength={120} value={search} placeholder="Organisation, contact, place or phone" onChange={event=>setSearch(event.target.value)} /></label><button className="adm-button adm-button-white" type="submit">Search</button>{filters.query&&<button className="adm-text-button" type="button" onClick={()=>{setSearch('');filter('query','');}}>Clear search</button>}</form>
+    {enquiries.error&&<div className="adm-notice adm-notice-error" role="alert"><p>{enquiries.error}{enquiries.loaded?' Showing the previously saved enquiry page.':''}</p><button className="adm-text-button" type="button" onClick={enquiries.refresh}>Retry enquiries</button></div>}
+    <ActionNotice message={notice?.owner===owner?notice.message:''} onDismiss={()=>setNotice(null)} className="enquiries-notice" duration={6000}/>
+    {enquiries.loading&&!enquiries.loaded?<div className="adm-card adm-empty" role="status"><h2>Loading enquiries…</h2></div>:<div className="adm-card adm-register-card">{enquiries.rows.length?<div className="adm-table-wrap" role="region" aria-label="Saved enquiries table, scroll horizontally for all columns" tabIndex={0}><table className="adm-table enquiries-table"><caption className="adm-sr-only">Saved school and society enquiries, newest first. Dates are in India Standard Time.</caption><thead><tr><th scope="col">Organisation</th><th scope="col">Type</th><th scope="col">Contact</th><th scope="col">Phone</th><th scope="col">Location</th><th scope="col">Status</th><th scope="col">Assigned</th><th scope="col">Received</th></tr></thead><tbody>{enquiries.rows.map(row=><tr key={row.id}><td><button className="adm-parent-button" type="button" aria-label={`Open ${row.organizationName} enquiry`} onClick={()=>{setNotice(null);setSelected({owner,row});}}>{row.organizationName}</button></td><td>{label(row.formType)}</td><td>{row.contactName}</td><td className="adm-numeric">{row.phone}</td><td>{row.locality}</td><td><span className={`adm-status adm-status-${row.status}`}>{label(row.status)}</span></td><td>{row.assignee||'Unassigned'}</td><td><time dateTime={row.createdAt}>{formatIST(row.createdAt)}</time></td></tr>)}</tbody></table></div>:<div className="adm-empty"><h2>{enquiries.loaded?'No matching enquiries':'Enquiries not loaded'}</h2><p>{enquiries.loaded?'Saved enquiries matching these filters will appear here.':'Use Retry enquiries when the connection is restored.'}</p></div>}
+      <div className="adm-pagination"><span>{enquiries.rows.length} saved {enquiries.rows.length===1?'enquiry':'enquiries'} on this page</span><div><button type="button" className="adm-button adm-button-white" aria-label="Previous enquiries page" disabled={filters.page===1||enquiries.loading} onClick={()=>filter('page',filters.page-1)}>Previous</button><span>Page {filters.page}</span><button type="button" className="adm-button adm-button-white" aria-label="Next enquiries page" disabled={!enquiries.hasNext||enquiries.loading} onClick={()=>filter('page',filters.page+1)}>Next</button></div></div>
+    </div>}
+    <footer className="adm-footer"><span>{enquiries.lastSynced?`Enquiries checked ${formatIST(enquiries.lastSynced,'time')} IST`:'Waiting for saved enquiries'}</span><span>Asia/Kolkata</span></footer>
+    {selectedRow&&<EnquiryDetail key={`${owner}:${selectedRow.id}`} row={selectedRow} onClose={()=>setSelected(null)} onSave={enquiries.save} onLoadLatest={enquiries.loadLatest} assignees={assignees} onSaved={()=>{setSelected(null);setNotice({owner,message:'Enquiry follow-up saved.'});void enquiries.refresh();}}/>}
+  </section>;
+}
