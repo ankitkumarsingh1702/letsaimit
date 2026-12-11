@@ -74,3 +74,10 @@ test('validated follow-up fields exclude accidental multiline assignees and over
 test('detail reads enforce exact ID and current permissions, never widening to another enquiry',async()=>{
   const f=fixture();assert.equal((await getAdminEnquiry(f,id)).id,id);assert.ok(f.calls.some(x=>x[0]==='eq'&&x[1]==='id'&&x[2]===id));const wrong=fixture({one:{...record,id:submissionId}});await assert.rejects(getAdminEnquiry(wrong,id),error=>error.code==='invalid_response');
 });
+
+
+test('valid database Unicode bounds are counted as codepoints when reading public enquiries and follow-up notes',()=>{
+  const valid={...record,organization_name:'😀'.repeat(120),contact_name:'😀'.repeat(80),locality:'😀'.repeat(100),notes:'😀'.repeat(2000),assignee:'😀'.repeat(254),data:{...record.data,schoolName:'😀'.repeat(120),contactName:'😀'.repeat(80),city:'😀'.repeat(100),needs:'😀'.repeat(500)}};
+  const dto=toAdminEnquiry(valid);assert.equal(Array.from(dto.data.needs).length,500);assert.equal(Array.from(dto.notes).length,2000);assert.equal(Array.from(dto.assignee).length,254);
+  assert.throws(()=>toAdminEnquiry({...valid,data:{...valid.data,needs:'😀'.repeat(501)}}),AdminEnquiryError);
+});

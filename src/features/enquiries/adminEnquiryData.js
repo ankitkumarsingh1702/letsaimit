@@ -1,4 +1,4 @@
-import { boundedEnquiryValues } from '../../lib/publicEnquiry.js';
+import { ENQUIRY_FIELDS } from '../../lib/publicEnquiry.js';
 
 export const ADMIN_ENQUIRY_COLUMNS = 'id,submission_id,form_type,organization_name,locality,contact_name,phone,data,consent_version,consent_recorded_at,created_at,status,notes,assignee,revision,updated_at,updated_by';
 export const ENQUIRY_PAGE_SIZE = 25;
@@ -6,6 +6,8 @@ export const ENQUIRY_STATUSES = Object.freeze(['new','contacted','confirmed','cl
 const uuid = value => typeof value === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
 const date = value => typeof value === 'string' && Number.isFinite(Date.parse(value));
 const text = (value, maximum) => typeof value === 'string' && value.length <= maximum;
+// PostgreSQL char_length counts Unicode codepoints; reads must accept every valid saved row.
+const databaseText = (value, maximum) => typeof value === 'string' && Array.from(value).length <= maximum;
 const messages = Object.freeze({
   identity_changed:'Your account changed. Reopen enquiries for your current account.',
   access_denied:'Current Google admin access is required.',
@@ -21,11 +23,15 @@ export class AdminEnquiryError extends Error {
 }
 export function toAdminEnquiry(record) {
   if (!record || !uuid(record.id) || !uuid(record.submission_id) || !['school','society'].includes(record.form_type) ||
-    !text(record.organization_name,120) || !record.organization_name || !text(record.locality,120) || !text(record.contact_name,80) ||
+    !databaseText(record.organization_name,120) || !record.organization_name || !databaseText(record.locality,120) || !databaseText(record.contact_name,80) ||
     typeof record.phone!=='string' || !/^\+?[0-9]{8,15}$/.test(record.phone) || !ENQUIRY_STATUSES.includes(record.status) ||
-    !text(record.notes,2000) || !text(record.assignee,254) || !Number.isSafeInteger(Number(record.revision)) || Number(record.revision)<1 ||
-    !date(record.created_at) || !date(record.updated_at) || !date(record.consent_recorded_at) || !text(record.updated_by,254) || typeof record.consent_version!=='string') throw new AdminEnquiryError('invalid_response');
-  const data=boundedEnquiryValues(record.form_type,record.data);if(!data)throw new AdminEnquiryError('invalid_response');
+    !databaseText(record.notes,2000) || !databaseText(record.assignee,254) || !Number.isSafeInteger(Number(record.revision)) || Number(record.revision)<1 ||
+    !date(record.created_at) || !date(record.updated_at) || !date(record.consent_recorded_at) || !databaseText(record.updated_by,254) || typeof record.consent_version!=='string') throw new AdminEnquiryError('invalid_response');
+  if(!record.data || typeof record.data!=='object' || Array.isArray(record.data))throw new AdminEnquiryError('invalid_response');
+  const data={};
+  for(const [field,maximum] of Object.entries(ENQUIRY_FIELDS[record.form_type])){
+    const value=record.data[field] ?? '';if(!databaseText(value,maximum))throw new AdminEnquiryError('invalid_response');data[field]=value;
+  }
   return {id:record.id,submissionId:record.submission_id,formType:record.form_type,organizationName:record.organization_name,
     locality:record.locality,contactName:record.contact_name,phone:record.phone,data,status:record.status,notes:record.notes,assignee:record.assignee,
     revision:Number(record.revision),createdAt:record.created_at,updatedAt:record.updated_at,updatedBy:record.updated_by,
