@@ -127,6 +127,7 @@ export default function RequestDetail({
 }) {
   const dialogRef = React.useRef(null);
   const titleRef = React.useRef(null);
+  const errorRef = React.useRef(null);
   const keepEditingRef = React.useRef(null);
   const previousFocusRef = React.useRef(null);
   const editingFocusRef = React.useRef(null);
@@ -212,6 +213,10 @@ export default function RequestDetail({
     if (confirmDiscard) keepEditingRef.current?.focus({ preventScroll: true });
   }, [confirmDiscard]);
 
+  React.useEffect(() => {
+    if (error && !saving) errorRef.current?.focus();
+  }, [error, saving]);
+
   function changeField(key, value) {
     setEdit((previous) => {
       const draft = previous?.id === row?.id ? previous : draftOf(row);
@@ -255,7 +260,7 @@ export default function RequestDetail({
 
   async function saveFollowUp(event) {
     event.preventDefault();
-    if (!canEdit || savingRef.current || saving || reviewBusy || !dirty || !currentEdit || !onSave) return;
+    if (!canEdit || savingRef.current || saving || reviewBusy || conflictLatest || !dirty || !currentEdit || !onSave) return;
     savingRef.current = true;
     const requestSequence = ++saveSequenceRef.current;
     const submittedDraft = { ...currentEdit.values };
@@ -502,7 +507,7 @@ export default function RequestDetail({
               </div>
             ) : (
               <>
-                {error && <p className="adm-detail-error" role="alert">{error}</p>}
+                {error && <p ref={errorRef} tabIndex={-1} className="adm-detail-error" role="alert">{error}</p>}
                 {conflictLatest && <section className="adm-detail-conflict" aria-label="Review another team edit">
                   <p><strong>Latest saved</strong> · {displayTime(conflictLatest.updatedAt)}</p>
                   <dl><dt>Follow-up status</dt><dd>{conflictLatest.status}</dd><dt>Assigned to</dt><dd>{conflictLatest.assignee || "Unassigned"}</dd><dt>Team note</dt><dd>{conflictLatest.adminNotes || "No note"}</dd></dl>

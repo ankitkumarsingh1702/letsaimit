@@ -19,6 +19,7 @@ export default function ReviewDecision({ row, initialDecision, canReview, onRevi
   const sequence = React.useRef(0);
   const lock = React.useRef(false);
   const feeInput = React.useRef(null);
+  const errorRef = React.useRef(null);
   const prefix = React.useId();
   let amountPaise = null;
   let feeError = "";
@@ -29,6 +30,9 @@ export default function ReviewDecision({ row, initialDecision, canReview, onRevi
     setFee(monthlyFeeInput(DEFAULT_MONTHLY_FEE_PAISE)); setTouched(false); setError("");
     return () => { ++sequence.current; };
   }, [row.id, initialDecision, needsConsent]);
+  React.useEffect(() => {
+    if (error && !busy) errorRef.current?.focus();
+  }, [error, busy]);
   async function confirm() {
     if (!canReview || lock.current || !choice || changed || row.reviewDecision !== "pending") return;
     if (choice === "accepted" && enrol && (needsConsent || feeError)) { setTouched(true); feeInput.current?.focus(); return; }
@@ -68,6 +72,6 @@ export default function ReviewDecision({ row, initialDecision, canReview, onRevi
         <div className="adm-detail-footer-actions"><button type="button" className="adm-detail-button adm-detail-button--quiet" disabled={busy} onClick={() => { setDraft(null); setError(""); }}>Cancel</button><button type="button" className="adm-detail-button adm-detail-button--primary" disabled={busy || changed || !canReview || choice === "accepted" && enrol && (needsConsent || Boolean(feeError))} onClick={confirm}>{busy ? "Saving…" : choice === "accepted" && enrol && amountPaise !== null ? `Approve · ${formatMoney(amountPaise)}/month` : choice === "accepted" ? "Confirm acceptance" : "Confirm decline"}</button></div>
       </div> : <div className="adm-review-actions"><button type="button" className="adm-detail-button adm-detail-button--primary" disabled={!canReview || busy || needsConsent} onClick={() => setDraft(captureReviewDraft(row, "accepted"))}>Accept</button><button type="button" className="adm-detail-button adm-detail-button--quiet" disabled={!canReview || busy} onClick={() => setDraft(captureReviewDraft(row, "declined"))}>Decline</button></div>}
     </>}
-    {error && <p className="adm-detail-error" role="alert">{error}</p>}
+    {error && <p ref={errorRef} tabIndex={-1} className="adm-detail-error" role="alert">{error}</p>}
   </section>;
 }
