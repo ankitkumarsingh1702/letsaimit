@@ -10,6 +10,7 @@
   background: #fff;
   box-shadow: 0 14px 36px rgba(20, 62, 53, 0.06);
   color: var(--green);
+  font-family: var(--font-body);
 }
 
 .yt-short-stage {
@@ -67,12 +68,13 @@
   position: absolute;
   top: 12px;
   left: 12px;
-  padding: 5px 10px;
+  padding: 4px 10px;
   border-radius: 999px;
   background: rgba(20, 62, 53, 0.9);
   color: var(--lime);
-  font-size: 11px;
-  font-weight: 700;
+  font-size: var(--type-legal);
+  line-height: var(--line-legal);
+  font-weight: 600;
   letter-spacing: 0.02em;
 }
 
@@ -110,8 +112,9 @@
   bottom: 14px;
   text-align: center;
   color: #fff;
-  font-size: 13px;
-  font-weight: 700;
+  font-size: var(--type-label);
+  line-height: var(--line-label);
+  font-weight: 600;
 }
 
 .yt-short-copy {
@@ -120,8 +123,9 @@
 
 .yt-short-eyebrow {
   margin: 0 0 8px;
-  font-size: 12px;
-  font-weight: 700;
+  font-size: var(--type-legal);
+  line-height: var(--line-legal);
+  font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
@@ -129,8 +133,8 @@
 
 .yt-short-copy h2 {
   margin: 0 0 12px;
-  font-size: clamp(22px, 2.2vw, 28px);
-  line-height: 1.25;
+  font-size: var(--type-editorial-h2);
+  line-height: var(--line-editorial-h2);
   font-weight: 700;
   letter-spacing: -0.025em;
   color: var(--green);
@@ -138,16 +142,18 @@
 
 .yt-short-summary {
   margin: 0 0 14px;
-  font-size: 15px;
-  line-height: 1.65;
+  font-size: var(--type-body);
+  line-height: var(--line-body);
+  font-weight: 400;
   color: #405b50;
 }
 
 .yt-short-highlights {
   margin: 0 0 18px;
   padding-inline-start: 20px;
-  font-size: 14px;
-  line-height: 1.6;
+  font-size: var(--type-caption);
+  line-height: var(--line-caption);
+  font-weight: 400;
   color: var(--green);
 }
 
@@ -172,7 +178,10 @@
   border-radius: 999px;
   background: var(--green);
   color: #fff;
-  font: 600 14px/1 var(--font-body);
+  font-family: var(--font-body);
+  font-size: var(--type-nav);
+  line-height: var(--line-nav);
+  font-weight: 600;
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
@@ -187,7 +196,8 @@
   gap: 8px;
   min-height: 44px;
   color: var(--green);
-  font-size: 14px;
+  font-size: var(--type-nav);
+  line-height: var(--line-nav);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -206,8 +216,9 @@
 
 .yt-short-credit {
   margin: 14px 0 0;
-  font-size: 12px;
-  line-height: 1.55;
+  font-size: var(--type-legal);
+  line-height: var(--line-legal);
+  font-weight: 400;
   color: var(--muted);
 }
 
