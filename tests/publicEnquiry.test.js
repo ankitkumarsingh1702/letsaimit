@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ENQUIRY_CONSENT_VERSION, PublicEnquiryError, submitEnquiry } from '../src/lib/publicEnquiry.js';
-import { ENQUIRY_DRAFT_TTL_MS, clearEnquiryDraft, createEnquiryDraft, createEnquiryMemoryStorage, matchingEnquirySubmissionId, readEnquiryDraft, storeEnquiryDraft } from '../src/features/enquiries/enquiryDraft.js';
+import { ENQUIRY_DRAFT_TTL_MS, clearEnquiryDraft, createEnquiryDraft, createEnquiryMemoryStorage, freshestEnquiryDraft, matchingEnquirySubmissionId, readEnquiryDraft, storeEnquiryDraft } from '../src/features/enquiries/enquiryDraft.js';
 
 const id='dc456832-851f-4872-8774-f8fd2b893996';
 const savedId='4eac548a-80ae-42b2-b5b4-bdfcb07fd5bc';
@@ -102,4 +102,29 @@ test('restricted-browser modal memory keeps a retry through close/reopen without
   // Reopening can cache a persisted snapshot without extending its original expiry.
   storeEnquiryDraft('society',kept.values,{submissionId:kept.submissionId,step:kept.step},memory,kept.savedAt);
   assert.equal(readEnquiryDraft('society',memory,1000+ENQUIRY_DRAFT_TTL_MS),null);
+});
+
+
+test('a readable tab with failed writes cannot roll a newer modal draft and UUID back to an older request',()=>{
+  const disk=storage(), memory=createEnquiryMemoryStorage();
+  const laterId='7dcbe088-e8a2-4cf5-9c46-e17145617e4e';
+  const edited={...society,message:'Newer edited request'};
+  storeEnquiryDraft('society',society,{submissionId:id,step:2},disk,1000);
+  const partial={getItem:disk.getItem,removeItem:disk.removeItem,setItem(){throw new Error('quota');}};
+  assert.equal(storeEnquiryDraft('society',edited,{submissionId:laterId,step:2},memory,2000),true);
+  assert.equal(storeEnquiryDraft('society',edited,{submissionId:laterId,step:2},partial,2000),false);
+  const restored=freshestEnquiryDraft('society',memory,partial,3000);
+  assert.equal(restored.submissionId,laterId);assert.equal(restored.values.message,edited.message);
+  assert.equal(restored.savedAt,2000);assert.equal(restored.expiresAt,2000+ENQUIRY_DRAFT_TTL_MS);
+  assert.equal(readEnquiryDraft('society',disk,3000).submissionId,id,'the stale readable disk fixture remains unchanged');
+  assert.equal(freshestEnquiryDraft('society',memory,partial,2000+ENQUIRY_DRAFT_TTL_MS),null,'restoration never renews either snapshot');
+});
+
+test('memory wins equal timestamps while a genuinely newer valid persisted draft remains authoritative',()=>{
+  const disk=storage(), memory=createEnquiryMemoryStorage();const edited={...society,message:'Latest same-millisecond edit'};
+  storeEnquiryDraft('society',society,{submissionId:id},disk,1000);storeEnquiryDraft('society',edited,{},memory,1000);
+  assert.equal(freshestEnquiryDraft('society',memory,disk,1001).values.message,edited.message);
+  assert.equal(freshestEnquiryDraft('society',memory,disk,1001).submissionId,null,'new edit cannot inherit the old request identity');
+  storeEnquiryDraft('society',society,{submissionId:id},disk,2000);
+  assert.equal(freshestEnquiryDraft('society',memory,disk,2001).submissionId,id);
 });

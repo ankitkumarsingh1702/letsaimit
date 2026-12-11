@@ -1,7 +1,7 @@
 import ParentRegistration from "../features/registration/ParentRegistration.jsx";
 import LeadConsent from "./LeadConsent.jsx";
 import { saveLead, newSubmissionId } from "../lib/leadCapture.js";
-import { clearEnquiryDraft, createEnquiryMemoryStorage, matchingEnquirySubmissionId, readEnquiryDraft, storeEnquiryDraft } from "../features/enquiries/enquiryDraft.js";
+import { clearEnquiryDraft, createEnquiryMemoryStorage, freshestEnquiryDraft, matchingEnquirySubmissionId, storeEnquiryDraft } from "../features/enquiries/enquiryDraft.js";
 import * as React from "react";
 import { createInitialDrafts } from "../lib/formLogic.js";
 import { visibleFieldNames } from "../lib/formLogic.js";
@@ -202,7 +202,7 @@ function ContactDialog({ kind, onClose, onRegistrationSaved }) {
     }
     setErrors({}); setSaveError(""); setStatus("idle");
     if (kind === "society") {
-      const kept = readEnquiryDraft("society") || readEnquiryDraft("society", societyMemory);
+      const kept = freshestEnquiryDraft("society", societyMemory);
       if (kept) storeEnquiryDraft("society", kept.values, { submissionId: kept.submissionId, step: kept.step }, societyMemory, kept.savedAt);
       const next = { ...draftsRef.current, society: kept?.values || createInitialDrafts().society };
       draftsRef.current = next;

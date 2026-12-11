@@ -47,6 +47,13 @@ export function readEnquiryDraft(formType, storage = tabStorage(), now = Date.no
   } catch { clearEnquiryDraft(formType, storage); return null; }
 }
 
+/** A readable but unwritable tab store must not replace a newer in-memory edit. */
+export function freshestEnquiryDraft(formType, memoryStorage, storage = tabStorage(), now = Date.now()) {
+  const persisted = readEnquiryDraft(formType, storage, now);
+  const memory = readEnquiryDraft(formType, memoryStorage, now);
+  return memory && (!persisted || memory.savedAt >= persisted.savedAt) ? memory : persisted;
+}
+
 /** Reuse only an unchanged request's identity; editing never grants another send. */
 export function matchingEnquirySubmissionId(formType, values, storage = tabStorage(), now = Date.now()) {
   const entry = readEnquiryDraft(formType, storage, now);
