@@ -189,7 +189,7 @@ export function OwnRequests({ auth }) {
     if (resume === "enrol") {
       window.location.replace("/register/?resume=enrol");
     } else if (resume === "trial") {
-      if (readRegistrationDraft("trial")) openForm("trial");
+      if (readRegistrationDraft("trial", undefined, undefined, auth.user.id)) openForm("trial");
       else window.history.replaceState(window.history.state, "", "/parent/");
     }
   }, [openForm]);

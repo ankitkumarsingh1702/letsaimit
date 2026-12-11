@@ -6,7 +6,7 @@ import { createRegistrationDraft, nationalPhoneLimit, sanitizePhoneInput } from 
 import { firstInvalidRegistrationField, parentRegistrationResolver } from "./registrationResolver.js";
 import CountryCombobox from "./CountryCombobox.jsx";
 import { useAdminAuth } from "../../context/AdminAuth.jsx";
-import { storeRegistrationDraft, readRegistrationDraft, storeTrialSubmissionIntent, readTrialSubmissionIntent, clearTrialSubmissionIntent, clearRegistrationDraft, clearRegistrationDrafts, shouldClearBoundRegistration, canConfirmRegistrationReceipt } from "./registrationDraft.js";
+import { storeRegistrationDraft, readRegistrationDraft, storeRegistrationRetry, matchingRegistrationRetryId, storeTrialSubmissionIntent, readTrialSubmissionIntent, clearTrialSubmissionIntent, clearRegistrationDraft, clearRegistrationDrafts, shouldClearBoundRegistration, canConfirmRegistrationReceipt } from "./registrationDraft.js";
 import { fetchBillingTerms } from "../billing/billingData.js";
 import "./registration.css";
 
@@ -53,6 +53,7 @@ export default function ParentRegistration({ mode, active, onSaved, onStageChang
   const community = useWatch({ control, name: "community" });
   const [status, setStatus] = useState("idle");
   const [saveError, setSaveError] = useState("");
+  const saveErrorRef = useRef(null);
   const [restored, setRestored] = useState(false);
   const submissionId = useRef(null);
   const submissionUserId = useRef(null);
@@ -61,6 +62,7 @@ export default function ParentRegistration({ mode, active, onSaved, onStageChang
   const requestGeneration = useRef(0);
   const activeRef = useRef(active);
   const boundAccount = useRef(googleUserId);
+  useEffect(() => { if (active && saveError) saveErrorRef.current?.focus(); }, [active, saveError]);
   useEffect(() => {
     if (!active || !isEnrol || !googleUserId) return;
     let current = true;
@@ -75,9 +77,9 @@ export default function ParentRegistration({ mode, active, onSaved, onStageChang
     activeRef.current = active;
     requestGeneration.current += 1;
     if (active) {
-      const kept = isEnrol
-        ? (resumeEnrol ? readRegistrationDraft(mode) : null)
-        : readRegistrationDraft(mode);
+      const kept = !isEnrol || resumeEnrol || googleUserId
+        ? readRegistrationDraft(mode, undefined, undefined, googleUserId)
+        : null;
       if (kept) {
         reset(kept);
         setRestored(true);
@@ -89,7 +91,7 @@ export default function ParentRegistration({ mode, active, onSaved, onStageChang
       setSaveError("");
     }
     return () => { activeRef.current = false; requestGeneration.current += 1; };
-  }, [active, isEnrol, mode, reset, resumeEnrol]);
+  }, [active, isEnrol, mode, reset, resumeEnrol, googleUserId]);
   useLayoutEffect(() => {
     if (shouldClearBoundRegistration(boundAccount.current, googleUserId)) {
       reset(createRegistrationDraft()); clearRegistrationDrafts(); setRestored(false); setReview(false);
@@ -107,7 +109,7 @@ export default function ParentRegistration({ mode, active, onSaved, onStageChang
     requestGeneration.current += 1;
     submissionId.current = null;
     if (!isEnrol) clearTrialSubmissionIntent();
-    if (restored) storeRegistrationDraft(mode, getValues());
+    if (restored) storeRegistrationDraft(mode, getValues(), undefined, undefined, googleUserId);
     setStatus("idle"); setSaveError("");
   }
   function editDetails() {
@@ -141,7 +143,7 @@ export default function ParentRegistration({ mode, active, onSaved, onStageChang
   async function submit(values, authorizedIntent = null) {
     if (!active || pending.current) return;
     if (isEnrol && !reviewing && googleUserId) {
-      if (restored) storeRegistrationDraft(mode, values);
+      if (restored) storeRegistrationDraft(mode, values, undefined, undefined, googleUserId);
       setReview(true);
       return;
     }
@@ -182,7 +184,8 @@ export default function ParentRegistration({ mode, active, onSaved, onStageChang
       }
       if (authorizedIntent?.submissionId && authorizedIntent.userId !== actor.id) throw new Error("Your Google account changed. Confirm consent again before sending.");
       if (submissionUserId.current !== actor.id) { submissionId.current = null; submissionUserId.current = actor.id; }
-      const id = submissionId.current ||= newSubmissionId();
+      const id = submissionId.current ||= matchingRegistrationRetryId(mode, actor.id, data) || newSubmissionId();
+      storeRegistrationRetry(mode, values, { userId: actor.id, submissionId: id, data });
       setStatus("saving");
       const receipt = await saveRegistration(isEnrol ? "enrol" : "trial", data, { agreed: true, guardian: true, terms: isEnrol }, id);
       const currentActor = await auth.verifyGoogleUser();
@@ -200,6 +203,7 @@ export default function ParentRegistration({ mode, active, onSaved, onStageChang
       if (openingGoogle) clearTrialSubmissionIntent();
       if (!activeRef.current || requestGeneration.current !== generation) return;
       if (error.code === "billing_terms_changed") {
+        submissionId.current = null;
         setValue("billingConsent", false); setBillingRetry(value => value + 1);
       }
       if (typeof error.field === "string" && Object.hasOwn(createRegistrationDraft(), error.field)) {
@@ -349,7 +353,7 @@ export default function ParentRegistration({ mode, active, onSaved, onStageChang
             </>}
           </div>
         </>}
-        {saveError && <div className="fm-save-error" role="alert"><p>{saveError}</p></div>}
+        {saveError && <div ref={saveErrorRef} className="fm-save-error" role="alert" tabIndex={-1}><p>{saveError}</p></div>}
         <button className="fm-primary" type="submit" disabled={busy || authBusy || reviewing && !billingTerms}>
           <span>{action}</span><Arrow />
         </button>
