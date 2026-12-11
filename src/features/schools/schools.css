@@ -23,10 +23,10 @@
 
 .sk-page .sk-eyebrow,
 .sk-page .sk-overline {
-  font-size: 13px;
-  line-height: 20px;
+  font-size: var(--type-label);
+  line-height: var(--line-label);
   font-weight: 600;
-  letter-spacing: 0.035em;
+  letter-spacing: 0.02em;
 }
 
 .sk-page .sk-overline {
@@ -39,10 +39,10 @@
 .sk-page .sk-coach-copy h2,
 .sk-page .sk-enquiry-copy h2 {
   font-family: var(--font-display, var(--font-body));
-  font-size: clamp(36px, 4.2vw, 56px);
-  line-height: 1.08;
+  font-size: var(--type-h2);
+  line-height: var(--line-h2);
   font-weight: 700;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
@@ -57,8 +57,8 @@
   border: 1px solid transparent;
   border-radius: 999px;
   font-family: inherit;
-  font-size: 16px;
-  line-height: 24px;
+  font-size: var(--type-action);
+  line-height: var(--line-action);
   font-weight: 600;
   letter-spacing: -0.01em;
   text-align: center;
@@ -165,10 +165,10 @@
   max-width: 12ch;
   color: #fff;
   font-family: var(--font-display, var(--font-body));
-  font-size: clamp(56px, 6.2vw, 84px);
-  font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.05em;
+  font-size: var(--type-h1);
+  font-weight: 800;
+  line-height: var(--line-h1);
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
@@ -176,8 +176,10 @@
   max-width: 31ch;
   margin-top: 23px;
   color: rgba(255, 255, 255, 0.92);
-  font-size: 18px;
-  line-height: 28px;
+  font-size: var(--type-intro);
+  line-height: var(--line-intro);
+  font-weight: 400;
+  letter-spacing: 0;
 }
 
 .sk-page .sk-hero-copy > .sk-button {
@@ -209,9 +211,10 @@
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.88);
   color: var(--sk-forest);
-  font-size: 14px;
+  font-size: var(--type-nav);
   font-weight: 600;
-  line-height: 21px;
+  line-height: var(--line-nav);
+  letter-spacing: 0;
   text-decoration: none;
   transition: background-color 0.18s ease;
   -webkit-backdrop-filter: blur(12px);
@@ -227,8 +230,9 @@
   bottom: 109px;
   max-width: calc(100% - 86px);
   color: rgba(255, 255, 255, 0.94);
-  font-size: 12px;
-  line-height: 18px;
+  font-size: var(--type-legal);
+  line-height: var(--line-legal);
+  font-weight: 400;
   text-align: right;
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
 }
@@ -242,8 +246,10 @@
 .sk-page .sk-section-head > p:not(.sk-overline) {
   margin-top: 18px;
   color: var(--muted, #60736c);
-  font-size: 18px;
-  line-height: 28px;
+  font-size: var(--type-intro);
+  line-height: var(--line-intro);
+  font-weight: 400;
+  letter-spacing: 0;
 }
 .sk-page .sk-service-grid {
   display: grid;
@@ -306,24 +312,25 @@
   right: 28px;
   top: 39px;
   opacity: 0.6;
-  font-size: 13px;
-  line-height: 20px;
-  font-weight: 500;
+  font-size: var(--type-label);
+  line-height: var(--line-label);
+  font-weight: 600;
 }
 .sk-page .sk-service-title {
-  max-width: 13ch;
+  max-width: 15ch;
   margin: 38px 0 13px;
-  font-family: var(--font-display, var(--font-body));
-  font-size: 25px;
-  line-height: 31px;
+  font-family: var(--font-body);
+  font-size: var(--type-h3);
+  line-height: var(--line-h3);
   font-weight: 600;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 .sk-page .sk-service-copy {
   max-width: 26ch;
-  font-size: 16px;
-  line-height: 26px;
+  font-size: var(--type-body);
+  line-height: var(--line-body);
+  font-weight: 400;
 }
 .sk-page .sk-service-card--dark .sk-service-copy {
   color: #dce8e0;
@@ -343,8 +350,9 @@
 .sk-page .sk-service-note {
   margin-top: auto;
   padding-top: 24px;
-  font-size: 12px;
-  line-height: 18px;
+  font-size: var(--type-legal);
+  line-height: var(--line-legal);
+  font-weight: 400;
   opacity: 0.75;
 }
 .sk-page .sk-service-media {
@@ -382,8 +390,9 @@
 .sk-page .sk-approach-head > p {
   max-width: 29ch;
   color: #dce8e0;
-  font-size: 17px;
-  line-height: 28px;
+  font-size: var(--type-intro);
+  line-height: var(--line-intro);
+  font-weight: 400;
 }
 .sk-page .sk-steps {
   display: grid;
@@ -407,24 +416,25 @@
   border: 1px solid rgba(197, 246, 107, 0.3);
   border-radius: 50%;
   color: var(--sk-lime);
-  font-size: 13px;
-  line-height: 20px;
-  font-weight: 500;
+  font-size: var(--type-label);
+  line-height: var(--line-label);
+  font-weight: 600;
 }
 .sk-page .sk-steps h3 {
   margin: 22px 0 10px;
   color: #fff;
-  font-family: var(--font-display, var(--font-body));
-  font-size: 27px;
+  font-family: var(--font-body);
+  font-size: var(--type-h3);
   font-weight: 600;
-  line-height: 34px;
-  letter-spacing: -0.035em;
+  line-height: var(--line-h3);
+  letter-spacing: -0.02em;
 }
 .sk-page .sk-steps p {
   max-width: 28ch;
   color: #dce8e0;
-  font-size: 16px;
-  line-height: 26px;
+  font-size: var(--type-body);
+  line-height: var(--line-body);
+  font-weight: 400;
 }
 
 /* Documentary coach imagery stays separate from school-service claims. */
@@ -448,8 +458,9 @@
 .sk-page .sk-coach-photo figcaption {
   margin-top: 12px;
   color: var(--muted, #60736c);
-  font-size: 13px;
-  line-height: 21px;
+  font-size: var(--type-caption);
+  line-height: var(--line-caption);
+  font-weight: 400;
 }
 .sk-page .sk-coach-copy {
   max-width: 500px;
@@ -461,18 +472,20 @@
   color: var(--muted, #60736c);
 }
 .sk-page .sk-coach-intro {
-  max-width: 30ch;
+  max-width: 32ch;
   margin-top: 22px;
-  font-size: 21px;
-  line-height: 32px;
-  letter-spacing: -0.015em;
+  font-size: var(--type-intro);
+  line-height: var(--line-intro);
+  font-weight: 400;
+  letter-spacing: 0;
 }
 .sk-page .sk-coach-details {
   max-width: 34ch;
   margin-top: 17px;
   color: var(--muted, #60736c);
-  font-size: 16px;
-  line-height: 26px;
+  font-size: var(--type-body);
+  line-height: var(--line-body);
+  font-weight: 400;
 }
 .sk-page .sk-text-link {
   display: inline-flex;
@@ -483,9 +496,10 @@
   padding-block: 7px;
   border-bottom: 1px solid currentColor;
   color: var(--sk-forest);
-  font-size: 16px;
-  line-height: 24px;
+  font-size: var(--type-action);
+  line-height: var(--line-action);
   font-weight: 600;
+  letter-spacing: -0.01em;
   text-decoration: none;
 }
 .sk-page .sk-text-link:hover svg {
@@ -509,8 +523,9 @@
   max-width: 27ch;
   margin-top: 18px;
   color: var(--muted, #60736c);
-  font-size: 18px;
-  line-height: 28px;
+  font-size: var(--type-intro);
+  line-height: var(--line-intro);
+  font-weight: 400;
 }
 .sk-page .sk-contact-links {
   display: flex;
@@ -526,9 +541,10 @@
   max-width: 100%;
   gap: 12px;
   color: var(--sk-forest);
-  font-size: 16px;
-  line-height: 24px;
-  font-weight: 500;
+  font-size: var(--type-action);
+  line-height: var(--line-action);
+  font-weight: 600;
+  letter-spacing: -0.01em;
   overflow-wrap: anywhere;
 }
 .sk-page .sk-contact-links a:hover {
@@ -557,8 +573,8 @@
 }
 .sk-page .sk-field label {
   color: var(--sk-forest);
-  font-size: 14px;
-  line-height: 21px;
+  font-size: var(--type-label);
+  line-height: var(--line-label);
   font-weight: 600;
 }
 .sk-page .sk-optional {
@@ -578,8 +594,9 @@
   background: #fff;
   color: var(--sk-forest);
   font: inherit;
-  font-size: 16px;
-  line-height: 25px;
+  font-size: var(--type-body);
+  line-height: var(--line-action);
+  font-weight: 400;
   transition:
     border-color 0.16s ease,
     box-shadow 0.16s ease;
@@ -603,8 +620,9 @@
 }
 .sk-page .sk-error {
   color: #9b2d22;
-  font-size: 13px;
-  line-height: 20px;
+  font-size: var(--type-caption);
+  line-height: var(--line-caption);
+  font-weight: 400;
 }
 .sk-page .sk-form-actions {
   display: flex;
@@ -616,8 +634,9 @@
 .sk-page .sk-form-note {
   margin: 0;
   color: var(--muted, #60736c);
-  font-size: 13px;
-  line-height: 21px;
+  font-size: var(--type-caption);
+  line-height: var(--line-caption);
+  font-weight: 400;
 }
 .sk-page .sk-privacy {
   display: inline-flex;
@@ -625,8 +644,9 @@
   min-height: 44px;
   margin-top: -4px;
   color: var(--sk-forest);
-  font-size: 13px;
-  line-height: 20px;
+  font-size: var(--type-legal);
+  line-height: var(--line-legal);
+  font-weight: 400;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -637,14 +657,15 @@
   background: #e8efdf;
 }
 .sk-page .sk-handoff p {
-  font-size: 14px;
-  line-height: 22px;
+  font-size: var(--type-caption);
+  line-height: var(--line-caption);
+  font-weight: 400;
 }
 .sk-page .sk-handoff .sk-handoff-link {
   min-height: 44px;
   margin-top: 8px;
-  font-size: 14px;
-  line-height: 22px;
+  font-size: var(--type-nav);
+  line-height: var(--line-nav);
   font-weight: 600;
 }
 
@@ -667,9 +688,6 @@
   }
   .sk-page .sk-hero-content {
     padding: 72px 44px 168px;
-  }
-  .sk-page .sk-hero-title {
-    font-size: clamp(56px, 7.5vw, 76px);
   }
   .sk-page .sk-hero-links {
     left: 28px;
@@ -709,8 +727,6 @@
   }
   .sk-page .sk-approach-head > p {
     max-width: 24ch;
-    font-size: 16px;
-    line-height: 26px;
   }
   .sk-page .sk-steps {
     gap: 25px;
@@ -721,10 +737,6 @@
   }
   .sk-page .sk-coach-copy {
     padding-right: 0;
-  }
-  .sk-page .sk-coach-intro {
-    font-size: 19px;
-    line-height: 30px;
   }
   .sk-page .sk-enquiry {
     gap: 38px;
@@ -746,14 +758,6 @@
   .sk-page .sk-section-head {
     margin-bottom: 28px;
   }
-  .sk-page .sk-section-title,
-  .sk-page .sk-approach-head h2,
-  .sk-page .sk-coach-copy h2,
-  .sk-page .sk-enquiry-copy h2 {
-    font-size: 38px;
-    line-height: 43px;
-    letter-spacing: -0.04em;
-  }
   .sk-page .sk-hero {
     min-height: 650px;
     border-radius: 24px;
@@ -771,14 +775,10 @@
   }
   .sk-page .sk-hero-title {
     max-width: 12ch;
-    font-size: clamp(42px, 8.7vw, 56px);
-    line-height: 1.03;
   }
   .sk-page .sk-hero-intro {
     max-width: 25ch;
     margin-top: 18px;
-    font-size: 17px;
-    line-height: 26px;
   }
   .sk-page .sk-hero-copy > .sk-button {
     margin-top: 22px;
@@ -807,8 +807,8 @@
     min-height: 60px;
     padding: 12px 10px;
     border-radius: 12px;
-    font-size: 13px;
-    line-height: 18px;
+    font-size: var(--type-label);
+    line-height: var(--line-label);
   }
   .sk-page .sk-jump svg {
     width: 16px;
@@ -819,8 +819,6 @@
     right: 22px;
     bottom: 94px;
     max-width: calc(100% - 44px);
-    font-size: 11px;
-    line-height: 17px;
   }
   .sk-page .sk-service-card {
     padding: 25px;
@@ -830,14 +828,6 @@
   .sk-page .sk-service-number {
     top: 36px;
     right: 25px;
-  }
-  .sk-page .sk-service-title {
-    font-size: 24px;
-    line-height: 29px;
-  }
-  .sk-page .sk-service-copy {
-    font-size: 16px;
-    line-height: 25px;
   }
   .sk-page .sk-approach {
     padding: 34px 28px;
@@ -861,8 +851,6 @@
   .sk-page .sk-steps h3 {
     display: inline-block;
     margin: 0 0 0 15px;
-    font-size: 26px;
-    line-height: 36px;
     vertical-align: middle;
   }
   .sk-page .sk-step-number {
@@ -893,8 +881,6 @@
   }
   .sk-page .sk-coach-intro {
     margin-top: 18px;
-    font-size: 19px;
-    line-height: 29px;
   }
   .sk-page .sk-coach-details {
     max-width: 38ch;
@@ -929,13 +915,6 @@
   .sk-page .sk-hero-content {
     padding: 30px 23px 270px;
   }
-  .sk-page .sk-hero-title {
-    font-size: 43px;
-  }
-  .sk-page .sk-hero-intro {
-    font-size: 16px;
-    line-height: 25px;
-  }
   .sk-page .sk-hero .sk-eyebrow {
     min-height: 30px;
     margin-bottom: 18px;
@@ -955,8 +934,8 @@
     flex-direction: column;
     gap: 5px;
     padding: 10px 5px;
-    font-size: 12px;
-    line-height: 17px;
+    font-size: var(--type-legal);
+    line-height: var(--line-legal);
   }
   .sk-page .sk-hero-caption {
     right: 18px;
@@ -994,10 +973,6 @@
   .sk-page .sk-coach-photo img {
     border-radius: 22px;
   }
-  .sk-page .sk-contact-links a {
-    font-size: 15px;
-    line-height: 24px;
-  }
   .sk-page .sk-submit {
     width: 100%;
     gap: 14px;
@@ -1012,25 +987,10 @@
   .sk-page .sk-hero-content {
     padding-inline: 19px;
   }
-  .sk-page .sk-hero-title {
-    font-size: 39px;
-    letter-spacing: -0.055em;
-  }
   .sk-page .sk-hero-links {
     left: 12px;
     right: 12px;
     gap: 6px;
-  }
-  .sk-page .sk-jump {
-    font-size: 11px;
-    line-height: 17px;
-  }
-  .sk-page .sk-section-title,
-  .sk-page .sk-approach-head h2,
-  .sk-page .sk-coach-copy h2,
-  .sk-page .sk-enquiry-copy h2 {
-    font-size: 34px;
-    line-height: 39px;
   }
   .sk-page .sk-enquiry,
   .sk-page .sk-approach {
@@ -1039,7 +999,8 @@
   .sk-page .sk-button {
     gap: 14px;
     padding-inline: 17px;
-    font-size: 15px;
+    font-size: var(--type-nav);
+    line-height: var(--line-nav);
   }
   .sk-page .sk-service-card {
     padding-inline: 23px;
