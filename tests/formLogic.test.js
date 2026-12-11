@@ -83,7 +83,7 @@ test('society message includes the first-step draft and only a nonblank optional
     'Hi Coach Dhiraj, I’d like to discuss sport for our society.',
     'Society: Elm', 'Location: Bengaluru', 'Contact: Asha', 'Role: Resident', 'Phone: +91 98765 43210',
     'Interested children (estimate): 12', 'Available space: Covered court',
-    'Contact consent: agreed. Privacy version: 2026-11-05.',
+    'Contact consent: agreed. Privacy version: 2026-12-11.',
   ].join('\n');
   assert.equal(prepareMessage('society', draft), expected);
   assert.equal(prepareMessage('society', { ...draft, message: '  We have a playing space.  ' }), expected.replace('Contact consent:', 'Message: We have a playing space.\nContact consent:'));
