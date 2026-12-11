@@ -15,11 +15,13 @@ import BillingPanel from "../billing/BillingPanel.jsx";
 import StudentsWorkspace from "../tracker/StudentsWorkspace.jsx";
 import useDialogBackdrop from "../../hooks/useDialogBackdrop.js";
 import ActionNotice from "../../components/ActionNotice.jsx";
+import AdminEnquiries from "../enquiries/AdminEnquiries.jsx";
 
 const VIEWS = [
   { id: "overview", label: "Dashboard", icon: "overview" },
   { id: "students", label: "Students", icon: "team" },
   { id: "register", label: "Register", icon: "register" },
+  { id: "enquiries", label: "Enquiries", icon: "register" },
   { id: "billing", label: "Billing", icon: "billing" },
   { id: "team", label: "Team", icon: "team" },
 ];
@@ -216,7 +218,7 @@ export function AuthorizedAdmin({ auth }) {
   const [view, setView] = React.useState(() => {
     const requestedView = typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("view");
     if (requestedView === "attendance") return "students";
-    return ["billing", "students"].includes(requestedView) ? requestedView : "overview";
+    return ["billing", "students", "enquiries"].includes(requestedView) ? requestedView : "overview";
   });
   const [selectedDetailId, setSelectedDetailId] = React.useState(null);
   const [selectedSnapshot, setSelectedSnapshot] = React.useState(null);
@@ -228,6 +230,7 @@ export function AuthorizedAdmin({ auth }) {
   const hasLoaded = lastSynced !== null;
   const headingRef = React.useRef(null);
   const studentsNavigationRef = React.useRef(null);
+  const enquiriesNavigationRef = React.useRef(null);
   const alive = React.useRef(true);
   const tables = React.useMemo(() => registerTables(rows), [rows]);
   const filteredTables = React.useMemo(() => ({
@@ -258,10 +261,10 @@ export function AuthorizedAdmin({ auth }) {
 
   React.useEffect(() => {
     const url = new URL(window.location.href);
-    if (view === "students" || view === "billing") {
+    if (["students", "billing", "enquiries"].includes(view)) {
       url.searchParams.set("view", view);
-      if (view === "billing") url.searchParams.delete("date");
-    } else if (["attendance", "students", "billing"].includes(url.searchParams.get("view"))) {
+      if (view === "billing" || view === "enquiries") url.searchParams.delete("date");
+    } else if (["attendance", "students", "billing", "enquiries"].includes(url.searchParams.get("view"))) {
       url.searchParams.delete("view");
       url.searchParams.delete("date");
     } else return;
@@ -371,15 +374,15 @@ export function AuthorizedAdmin({ auth }) {
       <a className="adm-brand" href="/" aria-label="LetsAimIt home"><img {...mediaProps("logo.png", "110px")} alt="LetsAimIt" /></a>
       <p className="adm-sidebar-label">MENU</p>
       <nav className="adm-nav" aria-label="Admin navigation">{VIEWS.map(item => <button key={item.id} type="button" aria-current={view === item.id ? "page" : undefined} onClick={() => changeView(item.id)}><AdminIcon name={item.icon} /><span>{item.label}</span>{item.id === "register" && hasLoaded && <span className="adm-nav-count">{rows.length}</span>}</button>)}</nav>
-      <div className="adm-utilities"><p className="adm-sidebar-label">GENERAL</p><a href="/"><AdminIcon name="external" />Website</a><button type="button" onClick={refresh}><AdminIcon name="reset" />Refresh register</button><button type="button" onClick={auth.signOut}><AdminIcon name="exit" />Sign out</button></div>
+      <div className="adm-utilities"><p className="adm-sidebar-label">GENERAL</p><a href="/"><AdminIcon name="external" />Website</a><button type="button" onClick={view === "enquiries" ? () => enquiriesNavigationRef.current?.refresh() : refresh}><AdminIcon name="reset" />{view === "enquiries" ? "Refresh enquiries" : "Refresh register"}</button><button type="button" onClick={auth.signOut}><AdminIcon name="exit" />Sign out</button></div>
     </aside>
     <div className="adm-workspace">
       <header className={`adm-topbar${view === "students" ? " students-topbar" : ""}`}>
-        {view !== "students" && <label className="adm-search adm-global-search"><AdminIcon name="search" /><span className="adm-sr-only">Search requests</span><input type="search" placeholder="Search requests" value={filters.query} onChange={event => searchRequests(event.target.value)} /></label>}
-        <div className="adm-topbar-right"><WorkspaceSwitch current="admin" canAdmin canCoach />{view !== "students" && <span className="adm-live-state" data-state={hasLoaded ? liveState : "not_synced"} role="status">{!hasLoaded ? "Not synced" : liveState === "live" ? "Live" : liveState === "paused" ? "Paused" : liveState === "reconnecting" ? "Reconnecting" : "Connecting"}</span>}<div className="adm-user"><Avatar name={auth.user.displayName || auth.user.email} src={auth.user.avatarUrl} small /><span><strong>{auth.user.displayName || auth.user.email}</strong><span>{auth.user.email}</span></span></div><details className="adm-mobile-tools"><summary aria-label="Workspace actions"><AdminIcon name="more" /></summary><div className="adm-tools-popup"><a href="/"><AdminIcon name="external" />Website</a><button type="button" onClick={refresh}><AdminIcon name="reset" />Refresh register</button><button type="button" onClick={auth.signOut}><AdminIcon name="exit" />Sign out</button></div></details></div>
+        {!["students", "enquiries"].includes(view) && <label className="adm-search adm-global-search"><AdminIcon name="search" /><span className="adm-sr-only">Search requests</span><input type="search" placeholder="Search requests" value={filters.query} onChange={event => searchRequests(event.target.value)} /></label>}
+        <div className="adm-topbar-right"><WorkspaceSwitch current="admin" canAdmin canCoach />{!["students", "enquiries"].includes(view) && <span className="adm-live-state" data-state={hasLoaded ? liveState : "not_synced"} role="status">{!hasLoaded ? "Not synced" : liveState === "live" ? "Live" : liveState === "paused" ? "Paused" : liveState === "reconnecting" ? "Reconnecting" : "Connecting"}</span>}<div className="adm-user"><Avatar name={auth.user.displayName || auth.user.email} src={auth.user.avatarUrl} small /><span><strong>{auth.user.displayName || auth.user.email}</strong><span>{auth.user.email}</span></span></div><details className="adm-mobile-tools"><summary aria-label="Workspace actions"><AdminIcon name="more" /></summary><div className="adm-tools-popup"><a href="/"><AdminIcon name="external" />Website</a><button type="button" onClick={view === "enquiries" ? () => enquiriesNavigationRef.current?.refresh() : refresh}><AdminIcon name="reset" />{view === "enquiries" ? "Refresh enquiries" : "Refresh register"}</button><button type="button" onClick={auth.signOut}><AdminIcon name="exit" />Sign out</button></div></details></div>
       </header>
       <div className="adm-content">
-        {view === "students" ? <StudentsWorkspace auth={auth} headingRef={headingRef} navigationRef={studentsNavigationRef} onOpenBilling={() => changeView("billing")} /> : <>
+        {view === "students" ? <StudentsWorkspace auth={auth} headingRef={headingRef} navigationRef={studentsNavigationRef} onOpenBilling={() => changeView("billing")} /> : view === "enquiries" ? <AdminEnquiries key={auth.user.id} auth={auth} headingRef={headingRef} navigationRef={enquiriesNavigationRef} assignees={members.map(member => member.email)} /> : <>
         <div className="adm-page-heading"><div><h1 ref={headingRef} tabIndex={-1}>{title}</h1><p className="adm-date">{formatIST(referenceIso, "date")} · IST{hasDraft && <span>Unsaved changes</span>}</p></div><div className="adm-page-actions">{["overview", "register"].includes(view) && <FilterSelect label="Period" value={datePreset} onChange={setPeriod}><option value="all">All dates</option><option value="today">Today</option><option value="last7">Last 7 days</option></FilterSelect>}{view === "overview" && hasLoaded && <button className="adm-button adm-button-outline" type="button" onClick={() => exportCsv({ period: filters.period })} disabled={!hasLoaded || exporting || loading}>Export CSV</button>}</div></div>
         {error && <div className="adm-notice adm-notice-error" role="alert"><p>{error}{hasLoaded && ` Showing the last saved snapshot from ${formatIST(lastSynced)} IST.`}</p><button className="adm-text-button" type="button" onClick={refresh}>Retry</button></div>}
         {auth.error && <div className="adm-notice" role="status">{auth.error}</div>}

@@ -31,7 +31,7 @@ export function validateAuthReturnTarget(value) {
   if (url.pathname === "/admin/") {
     if (!entries.length) return "/admin/";
     const view = url.searchParams.get("view");
-    if (entries.length === 1 && view === "billing") return "/admin/?view=billing";
+    if (entries.length === 1 && ["billing", "enquiries"].includes(view)) return `/admin/?view=${view}`;
     if (view === "students" || view === "attendance") {
       if (entries.length === 1) return `/admin/?view=${view}`;
       const date = url.searchParams.get("date");

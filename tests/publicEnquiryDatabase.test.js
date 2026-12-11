@@ -177,8 +177,14 @@ test('public school/society enquiries save in their own private database with du
     assert.deepEqual(await submit(inputs[0]), { ...receipts[0], duplicate: true });
     const otherKind = society(); otherKind.data.phone = '+12025550888';
     assert.equal((await submit(otherKind)).duplicate, false, 'school quota does not block the separate society form');
-    await db.query("update public.enquiries set created_at=clock_timestamp()-interval '16 minutes' where form_type='school' and phone='+12025550888'");
-    assert.equal((await submit(sixth)).duplicate, false, 'quota expires after the fixed window');
-    assert.equal((await db.query("select count(*)::integer as n from public.enquiries where form_type='school' and regexp_replace(phone,'[^0-9]','','g')='12025550888'")).rows[0].n, 6);
+    // Seed aged intake as the table-owner fixture rather than altering immutable
+    // creation dates on already-saved enquiries. App roles cannot do this insert.
+    await db.query(`insert into public.enquiries(submission_id,form_type,organization_name,locality,contact_name,phone,data,consent_version,payload_fingerprint,created_at)
+      select gen_random_uuid(),form_type,organization_name,locality,contact_name,'+12025550899',jsonb_set(data,'{phone}','"+12025550899"'),consent_version,
+        encode(sha256(convert_to(jsonb_build_object('formType',form_type,'consentVersion',consent_version,'data',jsonb_set(data,'{phone}','"+12025550899"'))::text,'UTF8')),'hex'),
+        clock_timestamp()-interval '16 minutes' from public.enquiries where form_type='school' and phone='+12025550888'`);
+    const afterWindow = school(); afterWindow.data.phone = '1 (202) 555-0899';
+    assert.equal((await submit(afterWindow)).duplicate, false, 'rows outside the fixed window do not consume quota');
+    assert.equal((await db.query("select count(*)::integer as n from public.enquiries where form_type='school' and regexp_replace(phone,'[^0-9]','','g')='12025550899'")).rows[0].n, 6);
   });
 });

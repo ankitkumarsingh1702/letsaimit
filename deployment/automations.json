@@ -129,6 +129,8 @@
         "VITE_SUPABASE_PUBLISHABLE_KEY"
       ],
       "publicRpc": "submit_enquiry",
+      "adminRoute": "/admin/?view=enquiries",
+      "followUpRpc": "save_enquiry_follow_up",
       "source": "src/lib/publicEnquiry.js",
       "migration": "supabase/migrations/20261211171640_public_enquiry_database_storage.sql",
       "delivery": "Database save only; no email or WhatsApp message is sent automatically"
