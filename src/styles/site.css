@@ -3912,6 +3912,10 @@ body.form-open {
   --line-h1: 92px;
   --type-h2: 56px;
   --line-h2: 62px;
+  --type-editorial-h1: 44px;
+  --line-editorial-h1: 50px;
+  --type-editorial-h2: 28px;
+  --line-editorial-h2: 36px;
   --type-h3: 20px;
   --line-h3: 28px;
   --type-body: 16px;
@@ -4234,6 +4238,8 @@ figcaption,
     --line-h1: 76px;
     --type-h2: 44px;
     --line-h2: 50px;
+    --type-editorial-h1: 36px;
+    --line-editorial-h1: 42px;
     --type-metric: 60px;
     --line-metric: 64px;
   }
@@ -4244,6 +4250,10 @@ figcaption,
     --line-h1: 52px;
     --type-h2: 36px;
     --line-h2: 42px;
+    --type-editorial-h1: 28px;
+    --line-editorial-h1: 36px;
+    --type-editorial-h2: 24px;
+    --line-editorial-h2: 32px;
     --type-metric: 44px;
     --line-metric: 48px;
     --type-quote: 28px;
