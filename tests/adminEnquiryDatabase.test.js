@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import { PGlite } from '@electric-sql/pglite';
+import { createEnquiryAttempt, enquiryFollowUp, toAdminEnquiry } from '../src/features/enquiries/adminEnquiryData.js';
 
 const safeColumns = ['id','submission_id','form_type','organization_name','locality','contact_name','phone','data',
   'consent_version','consent_recorded_at','created_at','status','notes','assignee','revision','updated_at','updated_by'];
@@ -178,6 +179,32 @@ test('admin enquiry follow-up is identity-bound, revision-safe and separate from
     assert.equal(new Set(saves.map(r=>r.row.updated_at)).size,1);
     await assert.rejects(save(admin,argsFor({id:created.id,notes:'Concurrent different edit'})),{code:'PT409'});
     assert.equal((await row(created.id)).notes,'Synthetic follow-up note');
+  });
+  await t.test('SQL-valid Unicode intake and follow-up survive the real admin DTO and status-only save', async () => {
+    const school = payload();
+    Object.assign(school.data,{schoolName:'😀'.repeat(120),contactName:'😀'.repeat(80),city:'😀'.repeat(100),role:'😀'.repeat(80),needs:'😀'.repeat(500)});
+    const society = payload('society');
+    Object.assign(society.data,{societyName:'😀'.repeat(120),contactName:'😀'.repeat(80),locality:'😀'.repeat(120),role:'😀'.repeat(80),space:'😀'.repeat(120),message:'😀'.repeat(500)});
+    for (const body of [school,society]) {
+      const receipt = await submit(body);
+      // This is the actual admin-safe SQL projection encoded as PostgREST JSON,
+      // passed through the production mapper, rather than a hand-written DTO.
+      const result = await as('authenticated',claims(owner),() => db.query(
+        `select to_jsonb(e) as value from (select ${safeColumns.join(',')} from public.enquiries where id=$1) e`,[receipt.id]));
+      const dto = toAdminEnquiry(result.rows[0].value);
+      assert.equal(dto.organizationName,body.data.schoolName || body.data.societyName);
+      for (const [field,value] of Object.entries(body.data)) assert.equal(dto.data[field],value);
+      const notes = '😀'.repeat(2000), assignee = '😀'.repeat(254);
+      const first = await save(owner,argsFor({id:receipt.id,notes,assignee}));
+      const current = toAdminEnquiry(first.row);
+      assert.equal(current.notes,notes);assert.equal(current.assignee,assignee);
+      const attempt = createEnquiryAttempt(current,{...enquiryFollowUp(current),status:'confirmed'},randomUUID());
+      assert.equal(attempt.expectedRevision,2);assert.equal(attempt.patch.notes,notes);assert.equal(attempt.patch.assignee,assignee);
+      const next = await save(owner,argsFor({id:attempt.id,...attempt.patch,expectedRevision:attempt.expectedRevision,requestId:attempt.requestId}));
+      assert.equal(next.row.revision,3);assert.equal(next.row.status,'confirmed');
+      assert.equal(next.row.notes,notes);assert.equal(next.row.assignee,assignee);
+      assert.equal(toAdminEnquiry(next.row).revision,3);
+    }
   });
   await t.test('follow-up changes roll back atomically and never enqueue mail, billing or registration work', async () => {
     const before = await row(societyReceipt.id); const args = argsFor({id:societyReceipt.id});
