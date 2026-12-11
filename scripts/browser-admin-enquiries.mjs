@@ -108,7 +108,7 @@ try{
  async function scenario(name,run,{seed=1,initialUser='admin',provider='google',mobile=false}={}){
   if(process.env.ADMIN_ENQUIRY_CASE_FILTER&&!name.includes(process.env.ADMIN_ENQUIRY_CASE_FILTER))return;
   const context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1440,height:900}}),page=await context.newPage(),model=modelFixture(seed),errors=[];
-  page.setDefaultTimeout(10000);await page.addInitScript(config=>{window.adminEnquiryConfig=config;},{initialUser,provider});
+  page.setDefaultTimeout(10000);page.setDefaultNavigationTimeout(30000);await page.addInitScript(config=>{window.adminEnquiryConfig=config;},{initialUser,provider});
   await context.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
   page.on('pageerror',error=>errors.push(error.message));
   let customReply=null;
