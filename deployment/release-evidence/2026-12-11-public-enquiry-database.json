@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-11",
+  "timezone": "Asia/Kolkata",
+  "scope": "School and society native database persistence, real Chrome lost-acknowledgement retries, UAT before production",
+  "source": {
+    "applicationCommit": "2f6210ce59def71f309a8704b8150ebfce2677db",
+    "featureHead": "2845690b31661eb74b9631a9617c7a4b3c7f4ece",
+    "pullRequest": "https://github.com/ankitkumarsingh1702/letsaimit/pull/21"
+  },
+  "checks": {
+    "nodeTests": 552,
+    "mountedChromeScenarios": 74,
+    "publicEnquiryScenarios": 19,
+    "registrationScenarios": 16,
+    "build": "passed",
+    "assets": 68,
+    "indexingTests": 13,
+    "githubCi": {
+      "feature": 48838501457,
+      "uat": 48839205064,
+      "production": 48842710431,
+      "conclusion": "success"
+    },
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        844
+      ]
+    ]
+  },
+  "backend": {
+    "sourcePlanScope": "source-plan-only",
+    "artifactDigest": "e13ea96a6000896ec1ff6cf7820c12ba7642915fd2d936a99083fa9c4e7b5633",
+    "sourceMigrationCount": 22,
+    "edgeFunctionCount": 5,
+    "edgeFunctionsChanged": false,
+    "newMigration": {
+      "migration": "supabase/migrations/20261211171640_public_enquiry_database_storage.sql",
+      "sha256": "077321aedd169e3711031c406dc203fdc28ab8c00d79b1be4012d4656d030fe3",
+      "functionBodySha256": {
+        "private.enquiry_text": "85116ef5905ba9734bc2cc8324d65504b4fa3ea104814eae7a736626f1882ade",
+        "public.submit_enquiry": "7df2d3cd8a90fd4a4aa16cbd3819cf6f03c64a3a148a4847739f27ae9b5d30cd"
+      },
+      "implementationCommit": "4f1fb7c498744f49537c56f539386abef3e3a37c"
+    },
+    "appliedTargets": [
+      "nlgfcmywgwibvmbsgkox",
+      "ktsrkjfysdqxangssrbf"
+    ],
+    "application": "Only new forward migration in guarded transaction; no historical replay/history repair",
+    "consentVersion": "2026-12-11",
+    "publicApi": "submit_enquiry(jsonb)",
+    "table": "public.enquiries",
+    "anonymousReads": false,
+    "directAppWrites": false,
+    "approvedGoogleAdminReads": true,
+    "quota": "5 new enquiries per form and normalized phone per 15 minutes; same-ID receipt recovery remains available"
+  },
+  "targets": {
+    "uat": {
+      "origin": "https://uat.letsaimit.com",
+      "projectRef": "nlgfcmywgwibvmbsgkox",
+      "deploymentId": "dpl_SDX1fT5E2cRVHj6R3HsxUyF2r4sR",
+      "readyState": "READY",
+      "applicationCommit": "2f6210ce59def71f309a8704b8150ebfce2677db",
+      "matchingSqlBodies": 2,
+      "rlsAndGrantsVerified": true,
+      "securityAdvisorsMinimumLevel": "error",
+      "securityAdvisorsErrorFindings": 0,
+      "publicRoutes": 16,
+      "viewportsPerRoute": 2,
+      "invalidFormFlows": 4,
+      "publicHttpPages": 47,
+      "unexpectedConsoleOrPageErrors": 0,
+      "appsScriptCalls": 0,
+      "correctBackend": true,
+      "otherBackend": false,
+      "assets": [
+        {
+          "path": "/assets/AdminPage-BVGxB3V2.css",
+          "bytes": 15711,
+          "sha256": "d9f7339fba10557c77507f4eb24f97118e3bdaf03895698c80da6dfacd362909"
+        },
+        {
+          "path": "/assets/AdminPage-DperWqUU.js",
+          "bytes": 63781,
+          "sha256": "673f621cddfd1602a43e5b5cfdc8092923566392ef9d02aafed7496507d483f3"
+        },
+        {
+          "path": "/assets/index-ZhphPd9d.css",
+          "bytes": 245456,
+          "sha256": "f93e9a94b453beb582dd6c3f51c2c5a965469d62494a0d05c98e4b534acd3ec1"
+        },
+        {
+          "path": "/assets/index-dQQTCMj0.js",
+          "bytes": 1484349,
+          "sha256": "4ce3a857dfc7744853c129517de140d66fcc43e44f4cd159dd1b2277b1231af4"
+        }
+      ],
+      "realCommittedEnquiries": 2,
+      "realRpcAttempts": 4,
+      "sameIdDuplicateReceipts": 2,
+      "canonicalRowsReadBack": 2,
+      "oneRowPerSubmission": true,
+      "parentRegistrationsWithTestIds": 0,
+      "syntheticCleanup": {
+        "remainingSyntheticRows": 0,
+        "removedSyntheticRows": 2
+      }
+    },
+    "production": {
+      "origin": "https://letsaimit.com",
+      "projectRef": "ktsrkjfysdqxangssrbf",
+      "deploymentId": "dpl_7XCmemsN7ZQkT5t9TTgq8aoUnEBy",
+      "readyState": "READY",
+      "applicationCommit": "2f6210ce59def71f309a8704b8150ebfce2677db",
+      "matchingSqlBodies": 2,
+      "rlsAndGrantsVerified": true,
+      "securityAdvisorsMinimumLevel": "error",
+      "securityAdvisorsErrorFindings": 0,
+      "publicRoutes": 16,
+      "viewportsPerRoute": 2,
+      "invalidFormFlows": 4,
+      "publicHttpPages": 47,
+      "unexpectedConsoleOrPageErrors": 0,
+      "appsScriptCalls": 0,
+      "correctBackend": true,
+      "otherBackend": false,
+      "assets": [
+        {
+          "path": "/assets/AdminPage-BVGxB3V2.css",
+          "bytes": 15711,
+          "sha256": "d9f7339fba10557c77507f4eb24f97118e3bdaf03895698c80da6dfacd362909"
+        },
+        {
+          "path": "/assets/AdminPage-DtPHoF_p.js",
+          "bytes": 63781,
+          "sha256": "a43125f39a8de15d5ed8a264082e9f3ca9177e28a3abb74a47280b917a3863fc"
+        },
+        {
+          "path": "/assets/index-Cbmx9cMO.js",
+          "bytes": 1484345,
+          "sha256": "6d8f31d760762aedc60a3f1518359eba7aaa6203d3eb668e929ca8a60d53831c"
+        },
+        {
+          "path": "/assets/index-ZhphPd9d.css",
+          "bytes": 245456,
+          "sha256": "f93e9a94b453beb582dd6c3f51c2c5a965469d62494a0d05c98e4b534acd3ec1"
+        }
+      ],
+      "realCommittedEnquiries": 2,
+      "realRpcAttempts": 4,
+      "sameIdDuplicateReceipts": 2,
+      "canonicalRowsReadBack": 2,
+      "oneRowPerSubmission": true,
+      "parentRegistrationsWithTestIds": 0,
+      "syntheticCleanup": {
+        "remainingSyntheticRows": 0,
+        "removedSyntheticRows": 2
+      }
+    }
+  },
+  "preserved": [
+    "Parent Google identity and registration contract",
+    "Parent terms and billing consent versions",
+    "OAuth/Gmail credentials and branding",
+    "SMTP, notification flags and payment activation",
+    "Historical Apps Script endpoints and records"
+  ],
+  "liveTestLimits": {
+    "data": "Only runtime-marked synthetic enquiries; no real contact or child data",
+    "automaticEmailWhatsAppOrPayment": false,
+    "faultInjection": "Actual RPC commits and returns a receipt; browser acknowledgement is then intentionally dropped. Manual UI retry reaches actual same target DB."
+  }
+}
