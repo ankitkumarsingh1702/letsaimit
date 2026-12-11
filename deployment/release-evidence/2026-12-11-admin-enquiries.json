@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "release": "Admin management of saved school and society enquiries",
+  "dateUtc": "2026-12-11",
+  "pullRequest": "https://github.com/ankitkumarsingh1702/letsaimit/pull/22",
+  "featureHead": "19ba677f1ee5168136ad74e64c6a520ed951f16c",
+  "testedUatAndProductionSource": "b3b83af66097e83abcd8c5b17ed36670c1a5dc20",
+  "sameFeatureAndMergeTreeVerified": true,
+  "productionBuiltWithOwnConfiguration": true,
+  "features": [
+    "Separate saved enquiry list with school/society/status filters, search and 25-row native pagination",
+    "Native details drawer: status, assignee and follow-up notes",
+    "Current verified Google admin before/after reads/saves, server RLS and RPC identity checks",
+    "Immutable intake/consent, optimistic revision and exact same-actor operation retry receipts",
+    "Uncertain attempt keeps its UUID/revision/payload despite poll refresh; later edits conflict",
+    "Confirmed receipt closes/resets drawer and shows a timed dismissible page status",
+    "Unicode database codepoint read/edit bounds including real SQL-to-DTO-to-status-only-save regression",
+    "Enquiries deep link preserved through real Google round trip"
+  ],
+  "checks": {
+    "node": 584,
+    "mountedChrome": 89,
+    "buildPrerender": "passed",
+    "assets": 68,
+    "indexing": 13,
+    "featurePushCi": 48851420885,
+    "featurePrCi": 48851433355,
+    "allCiConclusion": "success",
+    "browserHarnessNote": "First aggregate passed original 74 scenarios, then cold Vite navigation in the new script exceeded 10s during concurrent load. Only navigation deadline increased to 30s; latest local 15 and complete GitHub 89 passed. Assertions remain 10s."
+  },
+  "backendSource": {
+    "migration": "20261211182649_admin_enquiry_follow_up.sql",
+    "sha256": "88d2ffb88029da906d07866db2b8512c6784348244f7bb15bcfc088df98cae76",
+    "functionBodyHashes": {
+      "private.guard_enquiry_follow_up": "16f2b76f695e1f02c4954263e938a265b4231f551de20ef1f473ebd524bc2598",
+      "public.save_enquiry_follow_up": "e105c85a558d9dcef11fc0ec9a6c7c88e9160f82f66445b61f92542c4667f47d"
+    },
+    "safeColumns": 17,
+    "protectedColumns": 3
+  },
+  "backendInventory": {
+    "migrations": 23,
+    "unchangedEdgeFunctions": 5,
+    "digest": "28cf9141b03129afdd07809d7c64a7cde592ffaf52cf9c45dfec19bb8e044936",
+    "planIsSourceOnly": true
+  },
+  "targets": {
+    "uat": {
+      "origin": "https://uat.letsaimit.com",
+      "backendRef": "nlgfcmywgwibvmbsgkox",
+      "sourceSha": "b3b83af66097e83abcd8c5b17ed36670c1a5dc20",
+      "deploymentId": "dpl_BWX1jqnESknDgizNbVbDtNxN7VhF",
+      "deploymentState": "READY",
+      "aliasVerified": true,
+      "ciRun": 48851596505,
+      "ciConclusion": "success",
+      "backend": {
+        "target": "uat",
+        "passed": true,
+        "migration": "20261211182649_admin_enquiry_follow_up.sql",
+        "migrationSha256": "88d2ffb88029da906d07866db2b8512c6784348244f7bb15bcfc088df98cae76",
+        "checks": {
+          "adminBoundaryHash": "29018576fec49b19c0b95d84a880fb41",
+          "anonymousColumnReads": 0,
+          "appDirectWrites": false,
+          "existingInitialRowsValid": true,
+          "identityLockHash": "d1100cb5d6068841d9e2118140b494fa",
+          "newFunctionBodyHashes": {
+            "private.guard_enquiry_follow_up": "16f2b76f695e1f02c4954263e938a265b4231f551de20ef1f473ebd524bc2598",
+            "public.save_enquiry_follow_up": "e105c85a558d9dcef11fc0ec9a6c7c88e9160f82f66445b61f92542c4667f47d"
+          },
+          "protectedColumnReads": 0,
+          "publicSubmitAnonymous": true,
+          "publicSubmitBodySha256": "7df2d3cd8a90fd4a4aa16cbd3819cf6f03c64a3a148a4847739f27ae9b5d30cd",
+          "rls": true,
+          "safeColumnCount": 17,
+          "saveAnonymous": false,
+          "saveAuthenticated": true,
+          "saveServiceRole": false,
+          "triggerPresent": true
+        },
+        "securityAdvisorsMinimumLevel": "error",
+        "securityErrorFindings": 0
+      },
+      "realPublicChrome": {
+        "committedEnquiries": 2,
+        "rpcAttempts": 4,
+        "sameIdDuplicateReceipts": 2,
+        "acknowledgementDeliberatelyDroppedAfterCommit": true,
+        "freshConsentAfterSchoolRefresh": true,
+        "societyAutoCloseReset": true
+      },
+      "realGoogleAdminChrome": {
+        "target": "uat",
+        "source": "b3b83af66097e83abcd8c5b17ed36670c1a5dc20",
+        "browser": "Real Chrome owner Google session; no token export or auth simulation",
+        "passed": true,
+        "freshGoogleChooserBrand": "LetsAimIt",
+        "targetCallbackVerified": true,
+        "returnedEnquiriesDeepLink": true,
+        "syntheticRowsVisible": 2,
+        "schoolStatus": "contacted",
+        "societyStatus": "confirmed",
+        "assigneeAndNotesSaved": true,
+        "bothModalAutoCloseAndPageNotice": true,
+        "bothReloadPersistenceRevision": 2,
+        "unchangedReopenedSaveDisabled": true,
+        "consoleWarningsErrors": 0,
+        "actualNativeViewport": {
+          "width": 1470,
+          "height": 867
+        },
+        "viewportNote": "Requested browser viewport override did not alter the existing native tab; reset performed. Exact 1440x900 and390x844 coverage is from installed-Chrome fixtures and anonymous live checks, not this native session."
+      },
+      "sqlIntakeAndFollowUpReadback": {
+        "matchingIntakeRows": 2,
+        "matchingFollowUpRows": 2,
+        "revisions": [
+          2,
+          2
+        ],
+        "statuses": [
+          "contacted",
+          "confirmed"
+        ],
+        "assigneeAndNotesMatch": true,
+        "intakeCreatedAtPreserved": true,
+        "updatedByCurrentApprovedAdmin": true,
+        "parentRegistrations": 0
+      },
+      "cleanup": {
+        "remainingSyntheticRows": 0,
+        "removedSyntheticRows": 2
+      },
+      "readOnlyChrome": {
+        "routes": 16,
+        "viewports": [
+          {
+            "width": 1440,
+            "height": 900
+          },
+          {
+            "width": 390,
+            "height": 844
+          }
+        ],
+        "httpPublicPages": 47,
+        "invalidOrSignedOutJourneys": 5,
+        "privateEnquirySelects": 0,
+        "mutations": 0,
+        "unexpectedConsoleOrPageErrors": 0,
+        "targetSpecificBackend": true,
+        "assetHashes": [
+          {
+            "path": "/assets/AdminPage-B13tCR8S.js",
+            "bytes": 86984,
+            "sha256": "bacd174e876cace880a4a95e98bd6fc17df2e065a8e724723da037191bd8948d"
+          },
+          {
+            "path": "/assets/AdminPage-DogOx_FB.css",
+            "bytes": 16906,
+            "sha256": "4cc9d0efee4e1631b0dee7296d80f0c180faf7a5a97af12544051743255a01f7"
+          },
+          {
+            "path": "/assets/index-B10HOTBq.js",
+            "bytes": 1484376,
+            "sha256": "bf664966f0a33a2c8019b4239b4334f7e73a198141469ff7c934e4dbe77ffc6c"
+          },
+          {
+            "path": "/assets/index-ZhphPd9d.css",
+            "bytes": 245456,
+            "sha256": "f93e9a94b453beb582dd6c3f51c2c5a965469d62494a0d05c98e4b534acd3ec1"
+          }
+        ]
+      }
+    },
+    "production": {
+      "origin": "https://letsaimit.com",
+      "backendRef": "ktsrkjfysdqxangssrbf",
+      "sourceSha": "b3b83af66097e83abcd8c5b17ed36670c1a5dc20",
+      "deploymentId": "dpl_HnAVUKzK2wzCgm7gpahFrzVEyS96",
+      "deploymentState": "READY",
+      "aliasVerified": true,
+      "ciRun": 48852885327,
+      "ciConclusion": "success",
+      "backend": {
+        "target": "production",
+        "passed": true,
+        "migration": "20261211182649_admin_enquiry_follow_up.sql",
+        "migrationSha256": "88d2ffb88029da906d07866db2b8512c6784348244f7bb15bcfc088df98cae76",
+        "checks": {
+          "adminBoundaryHash": "29018576fec49b19c0b95d84a880fb41",
+          "anonymousColumnReads": 0,
+          "appDirectWrites": false,
+          "existingInitialRowsValid": true,
+          "identityLockHash": "d1100cb5d6068841d9e2118140b494fa",
+          "newFunctionBodyHashes": {
+            "private.guard_enquiry_follow_up": "16f2b76f695e1f02c4954263e938a265b4231f551de20ef1f473ebd524bc2598",
+            "public.save_enquiry_follow_up": "e105c85a558d9dcef11fc0ec9a6c7c88e9160f82f66445b61f92542c4667f47d"
+          },
+          "protectedColumnReads": 0,
+          "publicSubmitAnonymous": true,
+          "publicSubmitBodySha256": "7df2d3cd8a90fd4a4aa16cbd3819cf6f03c64a3a148a4847739f27ae9b5d30cd",
+          "rls": true,
+          "safeColumnCount": 17,
+          "saveAnonymous": false,
+          "saveAuthenticated": true,
+          "saveServiceRole": false,
+          "triggerPresent": true
+        },
+        "securityAdvisorsMinimumLevel": "error",
+        "securityErrorFindings": 0
+      },
+      "realPublicChrome": {
+        "committedEnquiries": 2,
+        "rpcAttempts": 4,
+        "sameIdDuplicateReceipts": 2,
+        "acknowledgementDeliberatelyDroppedAfterCommit": true,
+        "freshConsentAfterSchoolRefresh": true,
+        "societyAutoCloseReset": true
+      },
+      "realGoogleAdminChrome": {
+        "target": "production",
+        "source": "b3b83af66097e83abcd8c5b17ed36670c1a5dc20",
+        "browser": "Real Chrome owner Google session; no token export or auth simulation",
+        "passed": true,
+        "freshGoogleChooserBrand": "LetsAimIt",
+        "targetCallbackVerified": true,
+        "returnedEnquiriesDeepLink": true,
+        "syntheticRowsVisible": 2,
+        "schoolStatus": "contacted",
+        "societyStatus": "confirmed",
+        "assigneeAndNotesSaved": true,
+        "bothModalAutoCloseAndPageNotice": true,
+        "bothReloadPersistenceRevision": 2,
+        "unchangedReopenedSaveDisabled": true,
+        "consoleWarningsErrors": 0,
+        "actualNativeViewport": {
+          "width": 1470,
+          "height": 867
+        },
+        "viewportNote": "Real native Chrome at1470x867; exact1440x900 and390x844 coverage is from installed-Chrome fixture/anonymous live checks."
+      },
+      "sqlIntakeAndFollowUpReadback": {
+        "matchingIntakeRows": 2,
+        "matchingFollowUpRows": 2,
+        "revisions": [
+          2,
+          2
+        ],
+        "statuses": [
+          "contacted",
+          "confirmed"
+        ],
+        "assigneeAndNotesMatch": true,
+        "intakeCreatedAtPreserved": true,
+        "updatedByCurrentApprovedAdmin": true,
+        "parentRegistrations": 0
+      },
+      "cleanup": {
+        "remainingSyntheticRows": 0,
+        "removedSyntheticRows": 2
+      },
+      "readOnlyChrome": {
+        "routes": 16,
+        "viewports": [
+          {
+            "width": 1440,
+            "height": 900
+          },
+          {
+            "width": 390,
+            "height": 844
+          }
+        ],
+        "httpPublicPages": 47,
+        "invalidOrSignedOutJourneys": 5,
+        "privateEnquirySelects": 0,
+        "mutations": 0,
+        "unexpectedConsoleOrPageErrors": 0,
+        "targetSpecificBackend": true,
+        "assetHashes": [
+          {
+            "path": "/assets/AdminPage-DYAXPoFI.js",
+            "bytes": 86984,
+            "sha256": "335f79841c3b2f3d401af1f24139e63198e9acf54bf071defd85d93e71fc1acc"
+          },
+          {
+            "path": "/assets/AdminPage-DogOx_FB.css",
+            "bytes": 16906,
+            "sha256": "4cc9d0efee4e1631b0dee7296d80f0c180faf7a5a97af12544051743255a01f7"
+          },
+          {
+            "path": "/assets/index-B0tlj-Lp.js",
+            "bytes": 1484372,
+            "sha256": "556a7d818af56abbf0d9adfcf03e252681bb28b95c118c8eced6200fc98efb5a"
+          },
+          {
+            "path": "/assets/index-ZhphPd9d.css",
+            "bytes": 245456,
+            "sha256": "f93e9a94b453beb582dd6c3f51c2c5a965469d62494a0d05c98e4b534acd3ec1"
+          }
+        ]
+      }
+    }
+  },
+  "boundaries": {
+    "realBusinessRowsEdited": false,
+    "membershipsChanged": false,
+    "oauthOrSmtpCredentialsChanged": false,
+    "notificationsOrMessagesSent": false,
+    "paymentsTriggered": false,
+    "historicalMigrationsReplayed": false,
+    "fabricatedCliHistory": false,
+    "adminNotesStoredInBrowserStorage": false
+  },
+  "limits": [
+    "Hosted admin save fault-injection and concurrent multiple Google admin sessions were not performed; exact retry/conflict sequences passed mounted Chrome and local SQL tests, with lock order independently reviewed.",
+    "Real approved owner account was used for normal admin sign-in and reversible synthetic follow-up; no account deletion/purge occurred.",
+    "Native authenticated viewport was 1470x867. Exact 1440x900 and390x844 checks use isolated installed Chrome; a native viewport override had no effect and was reset."
+  ],
+  "fullReport": "/Users/ankit.kumar/Desktop/LetsAimIt-audit-2026-12-11/admin-enquiries/REPORT.md"
+}
