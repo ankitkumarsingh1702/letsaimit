@@ -1,6 +1,7 @@
 import LeadConsent from "../../components/LeadConsent.jsx";
-import { leadCaptureConfigured, saveLead, newSubmissionId } from "../../lib/leadCapture.js";
-import { trackEvent } from "../../lib/analytics.js";
+import { saveLead, newSubmissionId, ENQUIRY_CONSENT_VERSION } from "../../lib/leadCapture.js";
+import ActionNotice from "../../components/ActionNotice.jsx";
+import { clearEnquiryDraft, matchingEnquirySubmissionId, readEnquiryDraft, storeEnquiryDraft } from "../enquiries/enquiryDraft.js";
 const WHATSAPP_URL = "https://wa.me/918868886074";
 const PRIVACY_URL = "/privacy/";
 
@@ -69,7 +70,7 @@ export function buildSchoolEnquiryUrl(values = {}) {
     `Phone: ${details.phone}`,
     ...(details.needs ? [`Our needs: ${details.needs}`] : []),
     "We would like guidance for our existing PE team.",
-    "Contact consent: agreed. Privacy version: 2026-11-05.",
+    `Contact consent: agreed. Privacy version: ${ENQUIRY_CONSENT_VERSION}.`,
   ].join("\n");
 
   return `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`;
@@ -80,8 +81,11 @@ export function createSchoolEnquiry(React, Arrow) {
 
   return function SchoolEnquiry() {
     const [values, setValues] = React.useState(createSchoolEnquiryDraft);
+    const valuesRef = React.useRef(values);
+    valuesRef.current = values;
     const [errors, setErrors] = React.useState({});
-    const [handoffUrl, setHandoffUrl] = React.useState("");
+    const [notice, setNotice] = React.useState(null);
+    const [restored, setRestored] = React.useState(false);
     const [consent, setConsent] = React.useState(false);
     const [saveStatus, setSaveStatus] = React.useState("idle");
     const [saveError, setSaveError] = React.useState("");
@@ -92,12 +96,22 @@ export function createSchoolEnquiry(React, Arrow) {
     React.useEffect(() => () => { requestGeneration.current += 1; }, []);
     React.useEffect(() => { if (saveError) saveErrorRef.current?.focus(); }, [saveError]);
     const fieldRefs = React.useRef({});
+    React.useLayoutEffect(() => {
+      const kept = readEnquiryDraft("school");
+      if (!kept) return;
+      setValues(kept.values);
+      submissionId.current = kept.submissionId;
+      setConsent(false);
+      setRestored(true);
+    }, []);
 
     function updateField(name, value) {
-      const nextValues = { ...values, [name]: value };
+      const nextValues = { ...valuesRef.current, [name]: value };
+      valuesRef.current = nextValues;
       setValues(nextValues);
-      setHandoffUrl("");
+      setNotice(null);
       setSaveStatus("idle"); setSaveError(""); submissionId.current = null;
+      storeEnquiryDraft("school", nextValues);
       if (errors[name]) {
         const nextError = validateSchoolEnquiry(nextValues)[name];
         setErrors((previous) => {
@@ -111,11 +125,11 @@ export function createSchoolEnquiry(React, Arrow) {
 
     async function submitEnquiry(event) {
       event.preventDefault();
-      if (pending.current || saveStatus === "saving" || saveStatus === "saved") return;
+      if (pending.current || saveStatus === "saving") return;
       const nextErrors = validateSchoolEnquiry(values);
       if (!consent) nextErrors.consent = "Please agree before continuing.";
       setErrors(nextErrors);
-      setHandoffUrl("");
+      setNotice(null);
 
       const invalidField = [...FIELD_ORDER, "consent"].find((name) => nextErrors[name]);
       if (invalidField) {
@@ -130,33 +144,28 @@ export function createSchoolEnquiry(React, Arrow) {
       }
 
       const url = buildSchoolEnquiryUrl(values);
-      setHandoffUrl(url);
       setSaveError("");
-      if (leadCaptureConfigured) {
-        pending.current = true;
-        setSaveStatus("saving");
-        const generation = requestGeneration.current;
-        try {
-          submissionId.current ||= newSubmissionId();
-          await saveLead("school", cleanValues(values), { agreed: true, guardian: false }, submissionId.current);
-          if (requestGeneration.current === generation) {
-            setValues(createSchoolEnquiryDraft());
-            setConsent(false);
-            setErrors({});
-            submissionId.current = null;
-            setSaveStatus("saved");
-          }
-        } catch (error) { if (requestGeneration.current === generation) { setSaveStatus("error"); setSaveError(error.message); } }
-        finally { pending.current = false; }
-        return;
-      }
-      // Opening WhatsApp prepares a message; the visitor still chooses to send it.
+      pending.current = true;
+      setSaveStatus("saving");
+      const generation = requestGeneration.current;
       try {
-        trackEvent("whatsapp_click");
-        window.open(url, "_blank", "noopener,noreferrer");
-      } catch {
-        // The visible link also works when opening a new window is unavailable.
-      }
+        submissionId.current ||= matchingEnquirySubmissionId("school", values) || newSubmissionId();
+        // Persistence is best effort; restricted browsers still retain the in-memory ID.
+        storeEnquiryDraft("school", values, { submissionId: submissionId.current });
+        await saveLead("school", cleanValues(values), { agreed: true }, submissionId.current);
+        if (requestGeneration.current === generation) {
+          clearEnquiryDraft("school");
+          setValues(createSchoolEnquiryDraft());
+          setConsent(false);
+          setErrors({});
+          submissionId.current = null;
+          setRestored(false);
+          setSaveStatus("idle");
+          setNotice({ handoffUrl: url });
+        }
+      } catch (error) {
+        if (requestGeneration.current === generation) { setSaveStatus("error"); setSaveError(error.message); }
+      } finally { pending.current = false; }
     }
 
     function field(name, label, options = {}) {
@@ -207,6 +216,7 @@ export function createSchoolEnquiry(React, Arrow) {
         noValidate: true,
         onSubmit: submitEnquiry,
         "aria-label": "School consultancy enquiry",
+        "aria-busy": saveStatus === "saving" || undefined,
       },
       field("schoolName", "School name", { autoComplete: "organization" }),
       field("contactName", "Your name", { autoComplete: "name" }),
@@ -219,7 +229,7 @@ export function createSchoolEnquiry(React, Arrow) {
       field("needs", "Your needs"),
       h(LeadConsent, {
         id: "school-consent", checked: consent, guardian: false, disabled: saveStatus === "saving",
-        onChange: value => { setConsent(value); setErrors(previous => ({ ...previous, consent: "" })); setSaveStatus("idle"); setHandoffUrl(""); setSaveError(""); submissionId.current = null; },
+        onChange: value => { setConsent(value); setErrors(previous => ({ ...previous, consent: "" })); setSaveStatus("idle"); setNotice(null); setSaveError(""); storeEnquiryDraft("school", values, { submissionId: submissionId.current }); },
         error: errors.consent,
         inputRef: element => { fieldRefs.current.consent = element; },
       }),
@@ -231,15 +241,15 @@ export function createSchoolEnquiry(React, Arrow) {
           {
             className: "btn btn-lime sk-button sk-button-lime sk-submit",
             type: "submit",
-            disabled: saveStatus === "saving" || saveStatus === "saved",
+            disabled: saveStatus === "saving",
           },
-          leadCaptureConfigured ? saveStatus === "saving" ? "Saving…" : saveStatus === "saved" ? "Details saved" : saveError ? "Retry save" : "Send enquiry" : "Continue in WhatsApp",
+          saveStatus === "saving" ? "Saving…" : saveError || submissionId.current ? "Retry save" : "Send enquiry",
           Arrow ? h(Arrow) : null,
         ),
         h(
           "p",
           { className: "sk-form-note" },
-          leadCaptureConfigured ? "Save your details. Then chat, if you like." : "Opens WhatsApp with a pre-filled message. Send it to share your details.",
+          "Send your enquiry to LetsAimIt. WhatsApp is optional after it’s saved.",
         ),
         h(
           "a",
@@ -252,36 +262,15 @@ export function createSchoolEnquiry(React, Arrow) {
           "Privacy policy",
         ),
       ),
-      saveStatus === "saved"
-        ? h("div", { className: "fm-success sk-field-wide", role: "status" },
-            h("h4", null, "Thank you. Details saved."),
-            h("p", null, "We’ll be in touch about your school."),
-            h("a", { href: handoffUrl, target: "_blank", rel: "noopener noreferrer" }, "Continue in WhatsApp"))
-        : saveError
-          ? h("div", { className: "fm-save-error sk-field-wide", role: "alert", tabIndex: -1, ref: saveErrorRef }, h("p", null, saveError), h("a", { href: handoffUrl, target: "_blank", rel: "noopener noreferrer" }, "Contact us in WhatsApp"))
-        : handoffUrl && !leadCaptureConfigured
-        ? h(
-            "div",
-            {
-              className: "sk-handoff sk-field-wide",
-              role: "status",
-              "aria-live": "polite",
-              "aria-atomic": true,
-            },
-            h("p", null, "Your message is ready. Send it in WhatsApp."),
-            h(
-              "a",
-              {
-                className: "sk-handoff-link text-link",
-                href: handoffUrl,
-                target: "_blank",
-                rel: "noopener noreferrer",
-              },
-              "Open WhatsApp",
-              Arrow ? h(Arrow) : null,
-            ),
-          )
-        : null,
+      restored ? h("p", { className: "fm-handoff-note sk-field-wide", role: "status" }, "Your enquiry details are restored. Confirm consent to send or safely retry.") : null,
+      saveError ? h("div", { className: "fm-save-error sk-field-wide", role: "alert", tabIndex: -1, ref: saveErrorRef }, h("p", null, saveError)) : null,
+      h(ActionNotice, {
+        message: notice ? h(React.Fragment, null,
+          h("strong", null, "School enquiry received"), h("br"),
+          "We’ll be in touch about your school. ",
+          h("a", { href: notice.handoffUrl, target: "_blank", rel: "noopener noreferrer" }, "Continue in WhatsApp")) : "",
+        onDismiss: () => setNotice(null), duration: 10000, className: "school-enquiry-notice sk-field-wide",
+      }),
     );
   };
 }

@@ -121,12 +121,17 @@
       "source": "supabase/functions/razorpay-webhook/index.ts"
     },
     "societyAndSchoolEnquiries": {
-      "platform": "Google Apps Script",
-      "trigger": "Society or school form submitted",
-      "destination": "Private Google Sheet",
-      "websiteSettings": ["VITE_LEAD_ENDPOINT"],
-      "scriptProperties": ["LETSAIMIT_LEAD_SHEET_ID"],
-      "source": "integrations/google-sheets/Code.gs"
+      "platform": "Supabase",
+      "trigger": "Consented school or society form submitted",
+      "destination": "public.enquiries (restricted admin reads)",
+      "websiteSettings": [
+        "VITE_SUPABASE_URL",
+        "VITE_SUPABASE_PUBLISHABLE_KEY"
+      ],
+      "publicRpc": "submit_enquiry",
+      "source": "src/lib/publicEnquiry.js",
+      "migration": "supabase/migrations/20261211171640_public_enquiry_database_storage.sql",
+      "delivery": "Database save only; no email or WhatsApp message is sent automatically"
     },
     "searchDiscovery": {
       "platform": "Post-deploy CLI",

@@ -1,3 +1,4 @@
+import { ENQUIRY_CONSENT_VERSION } from "./publicEnquiry.js";
 export const FORM_LINKS = Object.freeze({
   whatsapp: "https://wa.me/918868886074",
   registration: "https://forms.gle/zNEWMbwzLcEiA3Ym8",
@@ -46,7 +47,7 @@ export function prepareMessage(mode, draft) {
     `Contact: ${clean("contactName")}`, `Role: ${clean("role")}`, `Phone: ${clean("phone")}`,
     `Interested children (estimate): ${clean("childrenCount")}`, `Available space: ${clean("space")}`,
     ...(clean("message") ? [`Message: ${clean("message")}`] : []),
-    "Contact consent: agreed. Privacy version: 2026-11-05.",
+    `Contact consent: agreed. Privacy version: ${ENQUIRY_CONSENT_VERSION}.`,
   ].join("\n");
   return [
     mode === "enroll" ? "Hi Coach Dhiraj, I’d like to enrol my child with LetsAimIt." : "Hi Coach Dhiraj, I’d like to book a first free session with LetsAimIt.",

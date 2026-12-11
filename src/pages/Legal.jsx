@@ -31,7 +31,7 @@ function PolicyContact() {
 }
 
 function PolicyLayout({ page, title, intro, summary, children }) {
-  const updated = page === "privacy" ? { label: "10 November 2026", date: "2026-11-10" } :
+  const updated = page === "privacy" ? { label: "11 December 2026", date: "2026-12-11" } :
     { label: POLICY_UPDATED, date: "2026-11-10" };
   return (
     <div className="legal-page wrap">
@@ -112,9 +112,16 @@ function Privacy() {
       </PolicySection>
       <PolicySection title="Forms and messages">
         <p>
-          Trial requests and child registrations are completed inside LetsAimIt
-          and saved to a private register hosted by Supabase. The website shows
-          confirmation only after it receives a saved receipt.
+          Trial requests, child registrations, school enquiries and society
+          enquiries are completed inside LetsAimIt and saved in our Supabase
+          database. Contact details are restricted to approved staff. The website
+          shows confirmation only after it receives a matching saved receipt.
+        </p>
+        <p>
+          To recover an interrupted school or society enquiry, the current
+          browser tab may keep your answers and a retry reference for up to
+          30 minutes. These temporary answers clear after a confirmed save.
+          Restoring them does not restore consent or automatically send a request.
         </p>
         <p>
           Parents and invited staff sign in with Google. We receive their Google account ID
@@ -137,8 +144,7 @@ function Privacy() {
           Card details and payment authentication stay with Razorpay.
         </p>
         <p>
-          WhatsApp is an optional next step after a saved parent request. School
-          and society enquiries may use a prepared WhatsApp message. Opening
+          WhatsApp is an optional next step after a saved request or enquiry. Opening
           WhatsApp does not send a message: you choose whether to press Send.
           WhatsApp and staff sign-in services have their own privacy terms.
         </p>

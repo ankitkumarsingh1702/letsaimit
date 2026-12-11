@@ -46,7 +46,7 @@ establish that production has been configured or these features deployed there.
 | `VITE_SUPABASE_ANON_KEY` | Optional legacy public anon-key fallback. Leave blank when using the publishable key. |
 | `VITE_GA4_ID` | Optional analytics ID; leave blank while analytics is unconfigured. |
 | `VITE_GA4_MANUAL_EVENTS_ONLY_CONFIRMED` | `false` until the documented GA4 configuration is verified. |
-| `VITE_LEAD_ENDPOINT` | Legacy school/society Apps Script setting; leave blank for their existing WhatsApp handoff. Parent registration does not use it. |
+| `VITE_LEAD_ENDPOINT` | Historical Apps Script setting only. Current parent, school and society forms use this environment's Supabase database. |
 | `SUPABASE_URL` | Server-only health setting; the same UAT Supabase URL. Required on the dedicated health project's Production environment. |
 | `SUPABASE_PUBLISHABLE_KEY` | UAT public project key used by the health handler; no service-role privilege is needed. |
 | `CRON_SECRET` | Server-only random secret authorizing the health endpoint. The dedicated service uses its own secret, separate from the website's UAT health secret. |
@@ -119,6 +119,17 @@ On an existing target, compare applied versions first; do not replay its schema:
 18. `supabase/migrations/20261118145719_student_payment_management.sql`
     — one-time charges, unpaid invoice adjustments and automatic-only parent attendance notices.
 
+The current public enquiry persistence change is
+`supabase/migrations/20261211171640_public_enquiry_database_storage.sql`.
+Apply this file only after verifying the existing schema on each target. It adds
+`public.enquiries` and `submit_enquiry(jsonb)` without changing parent registration,
+billing or notification delivery. Anonymous visitors can execute the validated
+submission RPC, but cannot read or directly write the table. Existing approved
+Google admins can read enquiries. A matching UUID and canonical payload return
+the original receipt; a changed payload conflicts. Five new enquiries per form
+and normalized phone are allowed in 15 minutes; duplicate receipt recovery remains
+available after that limit. Adult contact consent version is `2026-12-11`.
+
 Apply the complete migration set in order to a new, empty target. For an existing
 target, verify what is applied and apply only the missing forward migrations.
 Record actual target versions and checks in the release ledger. Never copy UAT
@@ -163,6 +174,7 @@ The checked-in database contract is:
 | Caller | Operations |
 | --- | --- |
 | Anonymous parent | Enter answers locally; final database submission and private reads are denied after migration 5. |
+| Public school/society visitor | Execute the bounded `submit_enquiry` RPC with current contact consent and a submission UUID. Unchanged retries return the original receipt. Direct table writes and anonymous reads are denied. Enquiries stay separate from child registrations and billing. |
 | Google parent | Execute `submit_registration` for a validated save and receipt. `list_my_registrations` returns only that verified user ID's projected requests; it excludes contact details and internal notes. Existing unclaimed rows are not claimed by matching email. |
 | Signed-in, unlisted account | May use the parent flow; no team register or membership access. Google login alone does not establish admin membership. |
 | Allowlisted Google admin | Read registrations and membership; update only status, follow-up notes and assignee directly. Explicit Accept/Decline uses the audited, revision-checked `review_registration` RPC. Invite validated Gmail admins and revoke non-owner access; protected owner and last-admin rules remain enforced. Authorized deletion remains a database capability, not a grid action. |
