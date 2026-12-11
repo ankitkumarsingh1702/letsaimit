@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-11",
+  "timezone": "Asia/Kolkata",
+  "scope": "All 11 December audit findings; UAT verified before production promotion",
+  "source": {
+    "applicationCommit": "4ac3c4b48ee7958c65ea02eeb5d5b56a5c9f4996",
+    "implementationCommit": "b5be8d4",
+    "reviewedFeatureHead": "7d13899eb30f8a36a7dc8416e22482184b190b87",
+    "pullRequest": "https://github.com/ankitkumarsingh1702/letsaimit/pull/17",
+    "uatBranch": "uat",
+    "productionBranch": "main"
+  },
+  "checks": {
+    "nodeTests": 514,
+    "mountedBrowserScenarios": 35,
+    "assets": 68,
+    "indexingTests": 13,
+    "build": "passed",
+    "publicPagesPerTarget": 47,
+    "liveQaChecksPerTarget": 28,
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "githubCi": {
+      "featureRun": 48803569893,
+      "uatRun": 48804023321,
+      "productionRun": 48804985259,
+      "conclusion": "success"
+    }
+  },
+  "backend": {
+    "sourcePlanScope": "source-plan-only",
+    "artifactDigest": "fb5960036df29d0e174fece9815cdbe6009adece1a3b83a8bb5623116f9543e0",
+    "sourceMigrationCount": 21,
+    "sourceFunctionCount": 5,
+    "newMigrations": [
+      {
+        "version": "20261211141650",
+        "path": "supabase/migrations/20261211141650_account_deletion_stalled_status.sql",
+        "sha256": "08f3797f07b1c7bb7915ddd709ed5b214a602bc77077b05e1831f52f79042661"
+      },
+      {
+        "version": "20261211142019",
+        "path": "supabase/migrations/20261211142019_worker_diagnostics.sql",
+        "sha256": "b83f055df6fe7f5deed315ba265e0f28fd66b50676e4128b1ae54af6006a9bfe"
+      }
+    ],
+    "applyBundleSha256": "f8b651ab7b384e3a8ace5caee75f9baca51fa0777b30c0cc5201205337b5abd0",
+    "appliedTargets": {
+      "uat": "nlgfcmywgwibvmbsgkox",
+      "production": "ktsrkjfysdqxangssrbf"
+    },
+    "changedSqlBodiesMatchingSourcePerTarget": 5,
+    "anonymousAndAuthenticatedDirectExecutionDenied": true,
+    "returnedRuntimeConfigFilesMatchingSourcePerTarget": 17,
+    "allFiveRuntimeBundlesEqualAcrossTargets": true,
+    "deployedFunctions": [
+      "delete-account",
+      "admin-notifications",
+      "billing-worker",
+      "coaching-worker"
+    ],
+    "functionVersions": {
+      "uat": {
+        "admin-notifications": {
+          "version": 13,
+          "bundleSha256": "9cdbd823c4fe95c956e752dc027a7789999b4e0b218f61dc47dd9ca90263596f",
+          "verifyJwt": false
+        },
+        "billing-worker": {
+          "version": 16,
+          "bundleSha256": "a3387e3f711a515bd7e5b84cb92bc5f631844a0e24aa1552c8f4177c91c8bd5e",
+          "verifyJwt": false
+        },
+        "coaching-worker": {
+          "version": 14,
+          "bundleSha256": "cf224dcba8f008561cb96d08471e9ec24d269345b714c6af753883a7d523e393",
+          "verifyJwt": false
+        },
+        "razorpay-webhook": {
+          "version": 9,
+          "bundleSha256": "846f34b2548e8716f9e9a4801ba86cd2eb48d65ade7d06944b484dcb98ab53cd",
+          "verifyJwt": false
+        },
+        "delete-account": {
+          "version": 8,
+          "bundleSha256": "6ad4bbb882eca49924a71a62f33cc63ae02835595b18e509a0e041b4275a83e3",
+          "verifyJwt": false
+        }
+      },
+      "production": {
+        "admin-notifications": {
+          "version": 7,
+          "bundleSha256": "9cdbd823c4fe95c956e752dc027a7789999b4e0b218f61dc47dd9ca90263596f",
+          "verifyJwt": false
+        },
+        "razorpay-webhook": {
+          "version": 5,
+          "bundleSha256": "846f34b2548e8716f9e9a4801ba86cd2eb48d65ade7d06944b484dcb98ab53cd",
+          "verifyJwt": false
+        },
+        "delete-account": {
+          "version": 7,
+          "bundleSha256": "6ad4bbb882eca49924a71a62f33cc63ae02835595b18e509a0e041b4275a83e3",
+          "verifyJwt": false
+        },
+        "coaching-worker": {
+          "version": 7,
+          "bundleSha256": "cf224dcba8f008561cb96d08471e9ec24d269345b714c6af753883a7d523e393",
+          "verifyJwt": false
+        },
+        "billing-worker": {
+          "version": 7,
+          "bundleSha256": "a3387e3f711a515bd7e5b84cb92bc5f631844a0e24aa1552c8f4177c91c8bd5e",
+          "verifyJwt": false
+        }
+      }
+    },
+    "jwtPublicSigningAlgorithm": "ES256",
+    "historicalMigrationsReplayed": false,
+    "migrationHistoryFabricated": false,
+    "postApplySecurityAdvisors": {
+      "minimumLevel": "error",
+      "uatErrorCount": 0,
+      "productionErrorCount": 0
+    },
+    "postApplyPreflight": {
+      "privateTablesWithoutRls": 0,
+      "activeWorkerSchedules": 4,
+      "approvedOwnerCount": 1,
+      "stalledStatusPresent": true
+    }
+  },
+  "deployments": {
+    "uat": {
+      "id": "dpl_2LhCQ69bbDW6pYqegHApSFsBAGne",
+      "origin": "https://uat.letsaimit.com",
+      "source": "4ac3c4b48ee7958c65ea02eeb5d5b56a5c9f4996",
+      "state": "READY"
+    },
+    "production": {
+      "id": "dpl_J7E18qkAkSTYgTbfPWGxRxoupGSQ",
+      "origin": "https://letsaimit.com",
+      "source": "4ac3c4b48ee7958c65ea02eeb5d5b56a5c9f4996",
+      "state": "READY"
+    }
+  },
+  "liveVerification": {
+    "googleRoundTrip": "Passed independently on both targets: local sign-out, Google existing-account chooser, target Supabase callback, expected parent account return",
+    "accountDialog": "Opened unchecked; destructive submit disabled; Cancel closed and restored focus on both targets",
+    "publicUi": "Both targets 28/28 checks: routes, CTA/consent, validation, idle modal dismissal/focus/body lock, mobile menu, pending event date",
+    "backendGuards": "No-token workers rejected 401; invalid deletion rejected 400; matching CORS and correlated request IDs",
+    "targetBackendRouting": "Each compiled bundle references only its intended backend"
+  },
+  "preservedBoundaries": [
+    "Google identity and explicit guardian consent",
+    "Owner protection and account-switch isolation",
+    "Target-specific backend, worker and webhook secrets",
+    "Approved Google/Gmail setup",
+    "Paused interactive attendance and existing delivery guarantees"
+  ],
+  "notPerformed": [
+    "Real trial/enrolment test-row submission",
+    "Real account deletion or purge",
+    "Real payment/refund",
+    "Sent test email or WhatsApp message",
+    "Secret or provider branding change"
+  ],
+  "verificationLimits": "Mounted adverse-sequence tests use local provider mocks. Live Google login and safe dialog controls are verified; these do not establish a live registration-save, account purge, inbox delivery or payment journey. Returned runtime/config source and compiled bundle equality exclude local dependency lockfiles omitted by the provider download."
+}
