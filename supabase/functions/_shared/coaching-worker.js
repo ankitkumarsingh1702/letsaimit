@@ -1,3 +1,4 @@
+import { withWorkerDiagnostics } from "./worker-diagnostics.js";
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { isSingleMailbox } from './notification-worker.js';
 import { buildCoachingAttendanceEmail, buildCoachingAttendanceLinkEmail, buildParentAttendanceEmail, coachingSheet, isCoachingUuid, MAX_COACHING_EMAIL_ROWS, validateCoachingActionUrl, validateCoachingDashboardOrigin } from './coaching-email.js';
@@ -90,9 +91,9 @@ export function createCoachingEmailActionHandler({senderEmail,rpc,assertReady=()
 export function createCoachingWorkerHandler({
   secret, signingSecret, senderEmail, actionUrl, dynamicEmailReady=false,
   dashboardOrigin='', sendLinkEmail=null, sendParentAttendanceEmail=null,
-  rpc, sendEmail, assertReady=()=>{}, clock=Date.now, maxJobs=8,
+  rpc, sendEmail, assertReady=()=>{}, clock=Date.now, maxJobs=8, log=(_entry)=>{},
 }){
-  return async request=>{
+  return withWorkerDiagnostics("coaching_worker", async request=>{
     if(request.method!=='POST')return json(405,{ok:false,error:'method_not_allowed'});
     if(typeof secret!=='string'||secret.length<32)return json(503,{ok:false,error:'not_configured'});
     if(!bearer(request.headers.get('Authorization'),secret))return json(401,{ok:false,error:'unauthorized'});
@@ -186,7 +187,7 @@ export function createCoachingWorkerHandler({
       }
       return json(200,{ok:true,...result()});
     }catch{return json(503,{ok:false,error:'worker_unavailable',...result()});}
-  };
+  }, { log, clock });
 }
 
 export function createCoachingHandler(options){

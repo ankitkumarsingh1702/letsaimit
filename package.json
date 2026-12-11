@@ -15,7 +15,8 @@
     "test:indexing": "python3 -m unittest discover -s tests -p force_index_test.py",
     "index:check": "python3 scripts/force-index.py --dry-run",
     "index:submit": "python3 scripts/force-index.py --submit",
-    "discovery:baseline": "node scripts/discovery-baseline.mjs"
+    "discovery:baseline": "node scripts/discovery-baseline.mjs",
+    "test:browser": "node scripts/browser-registration.mjs && node scripts/browser-account-deletion.mjs && node scripts/browser-workspaces.mjs && node scripts/browser-modal-consistency.mjs"
   },
   "engines": {
     "node": ">=22.12.0"
@@ -33,6 +34,7 @@
   "devDependencies": {
     "@electric-sql/pglite": "0.5.15",
     "@vitejs/plugin-react": "6.1.2",
+    "playwright": "1.66.0",
     "vite": "8.3.5"
   }
 }

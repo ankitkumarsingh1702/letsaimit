@@ -22,6 +22,17 @@ export function accountDeletionErrorMessage(cause) {
   return new AccountDeletionError(cause?.code).message;
 }
 
+/** Null auth during our own deletion is expected; another account is a hard boundary. */
+export function createAccountDeletionOperation(userId) {
+  let active = true;
+  return {
+    userId,
+    invalidate() { active = false; },
+    observeUser(nextId) { if (nextId && nextId !== userId) active = false; },
+    allows() { return active; },
+  };
+}
+
 async function responseErrorCode(result) {
   if (result.data?.ok === false) return result.data.code;
   // The SDK puts a non-2xx response in FunctionsHttpError.context.
@@ -34,18 +45,35 @@ async function responseErrorCode(result) {
 }
 
 /** The server verifies identity and permissions; expectedUserId only binds the confirmation. */
-export async function requestAccountDeletion(client, { expectedUserId, confirmPermanent, acceptForfeit } = {}) {
-  if (!uuid(expectedUserId)) throw new AccountDeletionError("identity_changed");
-  if (confirmPermanent !== true || acceptForfeit !== true) throw new AccountDeletionError("confirmation_required");
+async function invokeDeletion(client, body, accessToken) {
   if (typeof client?.functions?.invoke !== "function") throw new AccountDeletionError();
   let result;
   try {
-    result = await client.functions.invoke("delete-account", { body: {
-      expectedUserId, policyVersion: ACCOUNT_DELETION_POLICY_VERSION, confirmPermanent: true, acceptForfeit: true,
-    } });
+    result = await client.functions.invoke("delete-account", { body,
+      ...(accessToken ? { headers: { Authorization: `Bearer ${accessToken}` } } : {}),
+    });
   } catch { throw new AccountDeletionError(); }
   if (!result || result.error || result.data?.ok === false) throw new AccountDeletionError(await responseErrorCode(result || {}));
-  const receipt = result.data;
-  if (receipt?.ok !== true || !["deleted", "deleting"].includes(receipt.status) || receipt.deletedUserId !== expectedUserId) throw new AccountDeletionError();
+  return result.data;
+}
+
+function deletionReceipt(receipt, expectedUserId) {
+  if (receipt?.ok !== true || !["deleted", "deleting", "stalled"].includes(receipt.status) || receipt.deletedUserId !== expectedUserId) throw new AccountDeletionError();
   return { ok: true, status: receipt.status, deletedUserId: receipt.deletedUserId };
+}
+
+/** Read only an existing intent. A retained bearer may recover a lost final response. */
+export async function readAccountDeletionStatus(client, { expectedUserId } = {}, accessToken) {
+  if (!uuid(expectedUserId)) throw new AccountDeletionError("identity_changed");
+  const receipt = await invokeDeletion(client, { mode: "status", expectedUserId }, accessToken);
+  if (receipt?.ok === true && receipt.status === "none" && receipt.deletedUserId === expectedUserId) return null;
+  return deletionReceipt(receipt, expectedUserId);
+}
+
+export async function requestAccountDeletion(client, { expectedUserId, confirmPermanent, acceptForfeit } = {}, accessToken) {
+  if (!uuid(expectedUserId)) throw new AccountDeletionError("identity_changed");
+  if (confirmPermanent !== true || acceptForfeit !== true) throw new AccountDeletionError("confirmation_required");
+  return deletionReceipt(await invokeDeletion(client, {
+    expectedUserId, policyVersion: ACCOUNT_DELETION_POLICY_VERSION, confirmPermanent: true, acceptForfeit: true,
+  }, accessToken), expectedUserId);
 }

@@ -2,7 +2,8 @@ import { timingSafeEqual } from "node:crypto";
 
 export const ACCOUNT_DELETION_POLICY = "2026-11-11";
 const uuid = value => typeof value === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
-const validStatus = value => value === "deleting" || value === "deleted";
+const validStatus = value => ["deleting", "deleted", "stalled"].includes(value);
+const statusCode = status => status === "deleting" ? 202 : 200;
 function workerAuthorized(value, secret) {
   if (typeof secret !== "string" || secret.length < 32 || typeof value !== "string") return false;
   const expected = new TextEncoder().encode(`Bearer ${secret}`), supplied = new TextEncoder().encode(value);
@@ -55,7 +56,8 @@ export function createAccountDeletionHandler({ allowedOrigin, workerSecret, veri
       try { return reply(200, { ok: true, ...await drainAccountDeletions({ rpc, removeAuthUser }) }); }
       catch { return reply(503, { ok: false, code: "deletion_unavailable" }); }
     }
-    if (!uuid(body.expectedUserId) || body.policyVersion !== ACCOUNT_DELETION_POLICY || body.confirmPermanent !== true || body.acceptForfeit !== true) return reply(400, { ok: false, code: "confirmation_required" });
+    const statusOnly = body.mode === "status";
+    if (!uuid(body.expectedUserId) || !statusOnly && (body.policyVersion !== ACCOUNT_DELETION_POLICY || body.confirmPermanent !== true || body.acceptForfeit !== true)) return reply(400, { ok: false, code: "confirmation_required" });
     const token = request.headers.get("authorization")?.match(/^Bearer ([^\s]+)$/i)?.[1];
     if (!token || token.length > 8192) return reply(401, { ok: false, code: "unauthorized" });
     try {
@@ -68,10 +70,16 @@ export function createAccountDeletionHandler({ allowedOrigin, workerSecret, veri
         if (claims.sub !== body.expectedUserId) return reply(409, { ok: false, code: "identity_changed" });
         const existing = await rpc("get_account_deletion_status", { p_user_id: claims.sub });
         if (!existing || !validStatus(existing.status)) return reply(401, { ok: false, code: "unauthorized" });
-        return reply(existing.status === "deleted" ? 200 : 202, { ok: true, status: existing.status, deletedUserId: claims.sub });
+        return reply(statusCode(existing.status), { ok: true, status: existing.status, deletedUserId: claims.sub });
       }
       if (!uuid(actor.id) || actor.app_metadata?.provider !== "google") return reply(401, { ok: false, code: "unauthorized" });
       if (actor.id !== body.expectedUserId) return reply(409, { ok: false, code: "identity_changed" });
+      if (statusOnly) {
+        const existing = await rpc("get_account_deletion_status", { p_user_id: actor.id });
+        if (!existing) return reply(200, { ok: true, status: "none", deletedUserId: actor.id });
+        if (!validStatus(existing.status)) throw new Error("invalid_deletion_status");
+        return reply(statusCode(existing.status), { ok: true, status: existing.status, deletedUserId: actor.id });
+      }
       const prepared = await rpc("prepare_account_deletion", { p_user_id: actor.id, p_policy_version: ACCOUNT_DELETION_POLICY, p_accept_forfeit: true });
       if (!uuid(prepared?.deletion_id) || !validStatus(prepared.status)) throw new Error("invalid_deletion_receipt");
       if (prepared.status !== "deleted") {
@@ -80,7 +88,7 @@ export function createAccountDeletionHandler({ allowedOrigin, workerSecret, veri
       }
       const state = await rpc("get_account_deletion_status", { p_user_id: actor.id });
       if (!state || !validStatus(state.status)) throw new Error("invalid_deletion_status");
-      return reply(state.status === "deleted" ? 200 : 202, { ok: true, status: state.status, deletedUserId: actor.id });
+      return reply(statusCode(state.status), { ok: true, status: state.status, deletedUserId: actor.id });
     } catch (error) {
       if (error?.code === "owner_protected") return reply(409, { ok: false, code: "owner_protected" });
       return reply(503, { ok: false, code: "deletion_unavailable" });

@@ -1,7 +1,9 @@
 import * as React from "react";
 import { asset } from "../lib/assets.js";
+import useDialogBackdrop from "../hooks/useDialogBackdrop.js";
 function MediaDialog({ certificate, onClose }) {
   let dialogRef = React.useRef(null);
+  const backdrop = useDialogBackdrop(onClose);
   React.useEffect(() => {
     let dialog = dialogRef.current;
     certificate
@@ -28,9 +30,7 @@ function MediaDialog({ certificate, onClose }) {
       onClose={() => {
         !dialogRef.current?.open && certificate && onClose();
       }}
-      onClick={(event) => {
-        event.target === event.currentTarget && onClose();
-      }}
+      {...backdrop}
     >
       <button
         type="button"

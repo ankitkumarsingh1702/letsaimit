@@ -10,6 +10,7 @@ import { useParentTracker } from "../tracker/useParentTracker.js";
 import ParentTracker from "./ParentTracker.jsx";
 import BillingPanel from "../billing/BillingPanel.jsx";
 import DeleteAccountPanel, { AccountDeletionNotice } from "../account/DeleteAccountPanel.jsx";
+import { readRegistrationDraft } from "../registration/registrationDraft.js";
 import "./parent-requests.css";
 
 const submittedDate = new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric" });
@@ -188,8 +189,8 @@ export function OwnRequests({ auth }) {
     if (resume === "enrol") {
       window.location.replace("/register/?resume=enrol");
     } else if (resume === "trial") {
-      window.history.replaceState(window.history.state, "", "/parent/");
-      openForm("trial");
+      if (readRegistrationDraft("trial")) openForm("trial");
+      else window.history.replaceState(window.history.state, "", "/parent/");
     }
   }, [openForm]);
 

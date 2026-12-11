@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createClient } from "@supabase/supabase-js";
-import { ACCOUNT_DELETION_POLICY_VERSION, AccountDeletionError, accountDeletionErrorMessage, requestAccountDeletion } from "../src/features/account/accountDeletion.js";
+import { ACCOUNT_DELETION_POLICY_VERSION, AccountDeletionError, accountDeletionErrorMessage, requestAccountDeletion, readAccountDeletionStatus, createAccountDeletionOperation } from "../src/features/account/accountDeletion.js";
 
 const userId = "199e2509-611c-420e-87b0-8d3bdd0223e3";
 const otherId = "6dc48f51-e34c-4d12-be9f-9292835872aa";
@@ -41,9 +41,34 @@ test("success requires a complete matching receipt; a different account or parti
   for (const data of [null, {}, { ok: true }, { ...receipt(), status: "accepted" }, { ...receipt(), deletedUserId: otherId }, { ...receipt(), ok: "true" }]) {
     await assert.rejects(requestAccountDeletion({ functions: { invoke: async () => ({ data }) } }, confirmation), failure("deletion_unavailable"));
   }
-  for (const status of ["deleted", "deleting"]) {
+  for (const status of ["deleted", "deleting", "stalled"]) {
     assert.deepEqual(await requestAccountDeletion({ functions: { invoke: async () => ({ data: { ...receipt(status), private: "not returned" } }) } }, confirmation), receipt(status));
   }
+});
+
+test("deletion completion survives its own auth loss but never a different account or explicit boundary", () => {
+  const operation = createAccountDeletionOperation(userId);
+  operation.observeUser(userId);
+  operation.observeUser(null);
+  operation.observeUser(undefined);
+  assert.equal(operation.allows(), true, "revocation of the deleting session must not discard its receipt");
+  operation.observeUser(otherId);
+  operation.observeUser(userId);
+  assert.equal(operation.allows(), false, "switching back cannot revive an old deletion operation");
+  const signedOut = createAccountDeletionOperation(userId);
+  signedOut.invalidate(); signedOut.observeUser(userId);
+  assert.equal(signedOut.allows(), false);
+});
+
+test("lost-response recovery only reads an identity-bound existing intent with the retained bearer", async () => {
+  const calls = [];
+  const client = { functions: { invoke: async (name, options) => {
+    calls.push({ name, options }); return { data: receipt("stalled") };
+  } } };
+  assert.deepEqual(await readAccountDeletionStatus(client, { expectedUserId: userId }, "retained-fixture-token"), receipt("stalled"));
+  assert.deepEqual(calls, [{ name: "delete-account", options: { body: { mode: "status", expectedUserId: userId }, headers: { Authorization: "Bearer retained-fixture-token" } } }]);
+  assert.equal(await readAccountDeletionStatus({ functions: { invoke: async () => ({ data: { ok: true, status: "none", deletedUserId: userId } }) } }, { expectedUserId: userId }), null);
+  await assert.rejects(readAccountDeletionStatus({ functions: { invoke: async () => ({ data: { ...receipt(), deletedUserId: otherId } }) } }, { expectedUserId: userId }), failure("deletion_unavailable"));
 });
 
 test("an authoritative owner conflict remains a safe refusal through real FunctionsHttpError handling", async () => {
@@ -99,8 +124,10 @@ test("actual deletion components expose one unchecked irreversible confirmation 
     assert.equal(switched, "");
     const deleted = renderToStaticMarkup(React.createElement(AccountDeletionNotice, { status: "deleted" }));
     const pending = renderToStaticMarkup(React.createElement(AccountDeletionNotice, { status: "deleting" }));
+    const stalled = renderToStaticMarkup(React.createElement(AccountDeletionNotice, { status: "stalled" }));
     assert.match(deleted, /Account deleted/); assert.match(deleted, /signed out/);
     assert.match(pending, /deletion is in progress/); assert.doesNotMatch(pending, /Account deleted/);
+    assert.match(stalled, /deletion has paused/); assert.match(stalled, /same Google account/); assert.doesNotMatch(stalled, /in progress|Account deleted/);
     assert.equal(renderToStaticMarkup(React.createElement(AccountDeletionNotice, { status: "failed" })), "");
   } finally { await vite.close(); }
 });

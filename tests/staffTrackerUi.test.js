@@ -142,3 +142,10 @@ test("child, week and view navigation cannot discard a dirty editor without conf
   assert.equal(mayLeaveTrackerEditor({ dirty: false, busy: false }, () => assert.fail("clean drafts do not need confirmation")), true);
   assert.equal(mayLeaveTrackerEditor({ dirty: true, busy: true }, () => assert.fail("an in-flight save must remain bound to its editor")), false);
 }));
+
+test('weekly feedback selection stays within the exact server profile history window', () => withStaffUi(null, async (_, vite) => {
+  const { oldestFeedbackWeek } = await vite.ssrLoadModule('/src/features/tracker/StudentsWorkspace.jsx');
+  assert.equal(oldestFeedbackWeek('2026-12-11'), '2025-12-15');
+  assert.equal(oldestFeedbackWeek('2026-12-13'), '2025-12-15', 'all days in one IST week share its Monday boundary');
+  assert.equal(oldestFeedbackWeek('2026-12-14'), '2025-12-22', 'the lower bound advances by a week');
+}));

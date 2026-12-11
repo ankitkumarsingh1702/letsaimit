@@ -46,5 +46,5 @@ Deno.serve(createNotificationHandler({
     validateMailConfiguration(config);
     if (!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(supabaseUrl) || !serviceKey) throw new Error("configuration_error");
   },
-  rpc, sendEmail,
+  rpc, sendEmail, log: (entry: unknown) => console.info(JSON.stringify(entry)),
 }));
