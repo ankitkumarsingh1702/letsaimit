@@ -5,7 +5,6 @@ export const ENQUIRY_PAGE_SIZE = 25;
 export const ENQUIRY_STATUSES = Object.freeze(['new','contacted','confirmed','closed']);
 const uuid = value => typeof value === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
 const date = value => typeof value === 'string' && Number.isFinite(Date.parse(value));
-const text = (value, maximum) => typeof value === 'string' && value.length <= maximum;
 // PostgreSQL char_length counts Unicode codepoints; reads must accept every valid saved row.
 const databaseText = (value, maximum) => typeof value === 'string' && Array.from(value).length <= maximum;
 const messages = Object.freeze({
@@ -39,7 +38,7 @@ export function toAdminEnquiry(record) {
 }
 export function enquiryFollowUp(row) { return {status:row.status,notes:row.notes,assignee:row.assignee}; }
 export function canonicalEnquiryPatch(values) {
-  if (!values || !ENQUIRY_STATUSES.includes(values.status) || !text(values.notes,2000) || !text(values.assignee,254) ||
+  if (!values || !ENQUIRY_STATUSES.includes(values.status) || !databaseText(values.notes,2000) || !databaseText(values.assignee,254) ||
     /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]/u.test(values.notes) || /[\u0000-\u001F\u007F-\u009F]/u.test(values.assignee)) throw new AdminEnquiryError('validation');
   return {status:values.status,notes:values.notes.trim(),assignee:values.assignee.trim()};
 }

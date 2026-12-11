@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ADMIN_ENQUIRY_COLUMNS, AdminEnquiryError, canonicalEnquiryPatch, createEnquiryAttempt, enquirySearchFilter, getAdminEnquiry, listAdminEnquiries, saveAdminEnquiry, toAdminEnquiry } from '../src/features/enquiries/adminEnquiryData.js';
+import { ADMIN_ENQUIRY_COLUMNS, AdminEnquiryError, canonicalEnquiryPatch, createEnquiryAttempt, enquiryFollowUp, enquirySearchFilter, getAdminEnquiry, listAdminEnquiries, saveAdminEnquiry, toAdminEnquiry } from '../src/features/enquiries/adminEnquiryData.js';
 const id='d996fb1e-45af-4c11-b733-1c6b459f478b',submissionId='a10d97f7-5488-42ac-bd96-7b0cd5fd077c',requestId='581263f4-d75f-4df4-8be9-449253073ccb';
 const actor={id:'admin-a',email:'admin-a@example.test',isGoogle:true};
 const record={id,submission_id:submissionId,form_type:'school',organization_name:'Fixture school',locality:'Bengaluru',contact_name:'Fixture adult',phone:'9876543210',data:{schoolName:'Fixture school',contactName:'Fixture adult',city:'Bengaluru',phone:'9876543210',role:'',needs:'PE support'},consent_version:'2026-12-11',consent_recorded_at:'2026-12-11T12:00:00Z',created_at:'2026-12-11T12:00:00Z',status:'new',notes:'',assignee:'',revision:1,updated_at:'2026-12-11T12:00:00Z',updated_by:''};
@@ -80,4 +80,13 @@ test('valid database Unicode bounds are counted as codepoints when reading publi
   const valid={...record,organization_name:'😀'.repeat(120),contact_name:'😀'.repeat(80),locality:'😀'.repeat(100),notes:'😀'.repeat(2000),assignee:'😀'.repeat(254),data:{...record.data,schoolName:'😀'.repeat(120),contactName:'😀'.repeat(80),city:'😀'.repeat(100),needs:'😀'.repeat(500)}};
   const dto=toAdminEnquiry(valid);assert.equal(Array.from(dto.data.needs).length,500);assert.equal(Array.from(dto.notes).length,2000);assert.equal(Array.from(dto.assignee).length,254);
   assert.throws(()=>toAdminEnquiry({...valid,data:{...valid.data,needs:'😀'.repeat(501)}}),AdminEnquiryError);
+});
+
+
+test('status-only follow-up edits preserve SQL-valid Unicode notes and assignees without truncation',()=>{
+  const saved=toAdminEnquiry({...record,notes:'😀'.repeat(2000),assignee:'😀'.repeat(254)});
+  const attempt=createEnquiryAttempt(saved,{...enquiryFollowUp(saved),status:'contacted'},requestId);
+  assert.equal(attempt.patch.status,'contacted');assert.equal(attempt.patch.notes,saved.notes);assert.equal(attempt.patch.assignee,saved.assignee);
+  assert.throws(()=>createEnquiryAttempt(saved,{...enquiryFollowUp(saved),notes:'😀'.repeat(2001)},requestId),AdminEnquiryError);
+  assert.throws(()=>createEnquiryAttempt(saved,{...enquiryFollowUp(saved),assignee:'😀'.repeat(255)},requestId),AdminEnquiryError);
 });
