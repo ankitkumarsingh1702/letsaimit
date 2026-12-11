@@ -10,7 +10,7 @@ declare production_ref text:=current_setting('letsaimit.production_ref',true);
   uat_ref text:=current_setting('letsaimit.uat_ref',true);
   owner_email text:=lower(btrim(current_setting('letsaimit.approved_owner_email',true)));
   coach_email text:=lower(btrim(current_setting('letsaimit.approved_coach_email',true)));
-  name text;relation regclass;routine regprocedure;
+  name text;column_name text;relation regclass;routine regprocedure;
   rls boolean;n bigint;valid boolean;
   tables text[]:=array['public.allowed_admins','public.registrations','public.enquiries',
     'private.notification_settings','private.notification_digest_windows','private.notification_activity','private.admin_notification_outbox',
@@ -32,6 +32,7 @@ declare production_ref text:=current_setting('letsaimit.production_ref',true);
     'public.read_coaching_email_attendance(uuid,text)','public.save_coaching_email_attendance(uuid,text,jsonb)',
     'public.claim_parent_attendance_email()','public.finish_parent_attendance_email(uuid,uuid,text)'];
   authenticated_rpcs text[]:=array['public.is_admin()','public.submit_registration(jsonb)','public.list_my_registrations()',
+    'public.save_enquiry_follow_up(uuid,text,text,text,bigint,uuid)',
     'public.review_registration(uuid,text,bigint)','public.review_registration(uuid,text,bigint,integer)',
     'public.set_monthly_coaching_fee(uuid,integer,bigint)','public.cancel_billing_account(uuid,bigint)',
     'public.list_my_billing()','public.list_admin_billing()',
@@ -107,10 +108,20 @@ begin
   if has_table_privilege('anon','public.enquiries','SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER')
     or has_any_column_privilege('anon','public.enquiries','SELECT,INSERT,UPDATE,REFERENCES')
     or has_table_privilege('authenticated','public.enquiries','INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER')
-    or has_any_column_privilege('authenticated','public.enquiries','INSERT,UPDATE,REFERENCES')
-    or not has_table_privilege('authenticated','public.enquiries','SELECT') then
+    or has_any_column_privilege('authenticated','public.enquiries','INSERT,UPDATE,REFERENCES') then
     raise exception 'FRESH_BACKEND_ENQUIRY_TABLE_GRANT';
   end if;
+  foreach column_name in array array['id','submission_id','form_type','organization_name','locality','contact_name','phone','data',
+    'consent_version','consent_recorded_at','created_at','status','notes','assignee','revision','updated_at','updated_by'] loop
+    if not has_column_privilege('authenticated','public.enquiries',column_name,'SELECT') then
+      raise exception 'FRESH_BACKEND_ENQUIRY_READ_COLUMN_GRANT: %',column_name;
+    end if;
+  end loop;
+  foreach column_name in array array['payload_fingerprint','last_follow_up_request_id','last_follow_up_actor_id'] loop
+    if has_column_privilege('authenticated','public.enquiries',column_name,'SELECT') then
+      raise exception 'FRESH_BACKEND_ENQUIRY_INTERNAL_COLUMN_GRANT: %',column_name;
+    end if;
+  end loop;
   foreach name in array service_rpcs loop
     routine:=to_regprocedure(name);
     if routine is null or not has_function_privilege('service_role',routine,'EXECUTE')
@@ -150,7 +161,7 @@ begin
     'public.save_coaching_attendance(date,jsonb)','public.save_coaching_feedback(uuid,date,text,text,bigint)',
     'public.send_coaching_attendance_now()',
     'public.save_coaching_practice(uuid,uuid,text,integer,integer,integer)',
-    'private.lock_student_payment_account(uuid)'] loop
+    'private.lock_student_payment_account(uuid)','public.save_enquiry_follow_up(uuid,text,text,text,bigint,uuid)'] loop
     routine:=to_regprocedure(name);
     if routine is null or (select position('private.lock_google_registration_user()' in prosrc) from pg_proc where oid=routine)=0 then
       raise exception 'FRESH_BACKEND_WRITE_IDENTITY_LOCK_MISSING: %',name;

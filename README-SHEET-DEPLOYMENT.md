@@ -130,6 +130,17 @@ the original receipt; a changed payload conflicts. Five new enquiries per form
 and normalized phone are allowed in 15 minutes; duplicate receipt recovery remains
 available after that limit. Adult contact consent version is `2026-12-11`.
 
+`supabase/migrations/20261211182649_admin_enquiry_follow_up.sql` adds the private
+admin follow-up contract for these enquiries. Apply only this forward file on a
+target where the preceding enquiry migration is verified. Approved Google admins
+open `/admin/?view=enquiries` to manage status, assignee and notes through
+`save_enquiry_follow_up(uuid,text,text,text,bigint,uuid)`. Intake and consent stay
+immutable; a revision and per-action UUID protect concurrent edits and lost
+acknowledgements. Admin SELECT is limited to the safe presentation columns;
+internal fingerprints and retry actor/request metadata remain inaccessible to
+application roles. Public submission and parent registration contracts remain
+separate. No notification delivery is added.
+
 Apply the complete migration set in order to a new, empty target. For an existing
 target, verify what is applied and apply only the missing forward migrations.
 Record actual target versions and checks in the release ledger. Never copy UAT

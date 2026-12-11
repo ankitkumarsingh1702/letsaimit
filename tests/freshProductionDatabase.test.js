@@ -27,7 +27,7 @@ test('fresh production acceptance checks the complete migration set without enab
     for(const [,name] of source.matchAll(/create table\s+([\w.]+)/gi))createdTables.push(name);
     await db.exec(source);
   }
-  assert.equal(files.length,22);
+  assert.equal(files.length,23);
   assert.equal(createdTables.length,26);
   for(const table of createdTables)assert.ok(acceptance.includes("'"+table+"'"),'Acceptance covers '+table);
   const bootstrap=await readFile(new URL('../supabase/bootstrap-owner.sql',import.meta.url),'utf8');
@@ -108,6 +108,15 @@ test('fresh production acceptance checks the complete migration set without enab
     await db.exec('revoke execute on function public.submit_enquiry(jsonb) from anon');
     await expectFailure('FRESH_BACKEND_PUBLIC_RPC_GRANT');
     await db.exec('grant execute on function public.submit_enquiry(jsonb) to anon');
+    await db.exec('grant select(payload_fingerprint) on public.enquiries to authenticated');
+    await expectFailure('FRESH_BACKEND_ENQUIRY_INTERNAL_COLUMN_GRANT');
+    await db.exec('revoke select(payload_fingerprint) on public.enquiries from authenticated');
+    await db.exec('revoke select(notes) on public.enquiries from authenticated');
+    await expectFailure('FRESH_BACKEND_ENQUIRY_READ_COLUMN_GRANT');
+    await db.exec('grant select(notes) on public.enquiries to authenticated');
+    await db.exec('grant execute on function public.save_enquiry_follow_up(uuid,text,text,text,bigint,uuid) to anon');
+    await expectFailure('FRESH_BACKEND_AUTHENTICATED_RPC_GRANT');
+    await db.exec('revoke execute on function public.save_enquiry_follow_up(uuid,text,text,text,bigint,uuid) from anon');
     await verify();
   });
 });

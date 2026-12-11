@@ -61,6 +61,12 @@ See [registration deployment and verification](README-SHEET-DEPLOYMENT.md) for t
 
 Society and school forms save to the same environment's Supabase database in a separate `enquiries` table. Public visitors can submit validated, consented enquiries without Google sign-in; only approved Google admins can read saved contact details. Matching receipts confirm saves, and unchanged retries reuse their submission ID. The current tab can retain bounded retry answers for 30 minutes with consent unchecked after restoration; confirmed saves clear them. WhatsApp is optional after saving. The historical Apps Script integration remains documented in [integrations/google-sheets/README.md](integrations/google-sheets/README.md), but these website forms do not use it.
 
+Approved admins manage these saved school and society enquiries at `/admin/?view=enquiries`.
+The Enquiries view supports type/status filters, search, contact details, an
+assignee and follow-up notes. Saves require the current revision and a matching
+receipt; conflicts retain the draft for explicit review. Enquiry follow-up does
+not approve a child registration, start billing or send a message.
+
 ## Configuration
 
 Copy `.env.example` to `.env.local` if changing configuration. These are public build-time settings, not secrets.
