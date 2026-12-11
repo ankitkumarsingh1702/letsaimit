@@ -172,6 +172,7 @@ function ContactDialog({ kind, onClose, onRegistrationSaved }) {
   const [handoffUrl, setHandoffUrl] = React.useState("");
   const [status, setStatus] = React.useState("idle");
   const [saveError, setSaveError] = React.useState("");
+  const saveErrorRef = React.useRef(null);
   const mode = kind || "trial";
   const finalStep = societyStep === 2;
   const isParent = mode !== "society";
@@ -204,6 +205,7 @@ function ContactDialog({ kind, onClose, onRegistrationSaved }) {
     headingRef.current?.focus({ preventScroll: true });
   }, [societyStep]);
   React.useEffect(() => () => document.body.classList.remove("form-open"), []);
+  React.useEffect(() => { if (saveError) saveErrorRef.current?.focus(); }, [saveError]);
   function closeImmediately() {
     if (dialogRef.current?.open) dialogRef.current.close();
     document.body.classList.remove("form-open");
@@ -245,7 +247,7 @@ function ContactDialog({ kind, onClose, onRegistrationSaved }) {
   }
   async function handleSubmit(event) {
     event.preventDefault();
-    if (status === "saving") return;
+    if (societyBusyRef.current || status === "saving") return;
     const nextErrors = validateForm(mode, drafts[mode], societyStep);
     if (finalStep && !consent) nextErrors.consent = "Please agree before continuing.";
     setErrors(nextErrors);
@@ -255,7 +257,8 @@ function ContactDialog({ kind, onClose, onRegistrationSaved }) {
     setHandoffUrl(url); setSaveError("");
     if (!leadCaptureConfigured) {
       trackEvent("whatsapp_click");
-      window.open(url, "_blank", "noopener,noreferrer");
+      try { window.open(url, "_blank", "noopener,noreferrer"); }
+      catch { /* The post-close link still lets the visitor review and send. */ }
       completeSocietySubmission({
         saved: false,
         handoffUrl: url,
@@ -267,9 +270,9 @@ function ContactDialog({ kind, onClose, onRegistrationSaved }) {
     }
     setStatus("saving");
     societyBusyRef.current = true;
-    const id = submissionIds.current[mode] ||= newSubmissionId();
     const generation = requestGeneration.current;
     try {
+      const id = submissionIds.current[mode] ||= newSubmissionId();
       await saveLead("society", drafts.society, { agreed: true }, id);
       if (requestGeneration.current === generation) {
         completeSocietySubmission({
@@ -288,7 +291,7 @@ function ContactDialog({ kind, onClose, onRegistrationSaved }) {
   }
   function result() {
     if (status === "saved") return <div className="fm-success" role="status"><h4>Thank you. Details saved.</h4><p>We’ll be in touch to confirm the next step.</p><a href={handoffUrl} target="_blank" rel="noopener noreferrer">Continue in WhatsApp</a><p className="fm-handoff-note">Opens WhatsApp with a pre-filled message.</p></div>;
-    if (saveError) return <div className="fm-save-error" role="alert"><p>{saveError}</p><a href={handoffUrl} target="_blank" rel="noopener noreferrer">Contact us in WhatsApp</a><p>Send the message to share your details.</p></div>;
+    if (saveError) return <div className="fm-save-error" role="alert" tabIndex={-1} ref={saveErrorRef}><p>{saveError}</p><a href={handoffUrl} target="_blank" rel="noopener noreferrer">Contact us in WhatsApp</a><p>Send the message to share your details.</p></div>;
     if (!leadCaptureConfigured) return <HandoffResult url={handoffUrl} />;
     return null;
   }

@@ -19,6 +19,10 @@ const REQUIRED_MESSAGES = {
   phone: "Enter a phone number.",
 };
 
+function createSchoolEnquiryDraft() {
+  return Object.fromEntries(FIELD_ORDER.map(name => [name, ""]));
+}
+
 function cleanValues(values = {}) {
   return Object.fromEntries(
     FIELD_ORDER.map((name) => [
@@ -75,21 +79,18 @@ export function createSchoolEnquiry(React, Arrow) {
   const h = React.createElement;
 
   return function SchoolEnquiry() {
-    const [values, setValues] = React.useState({
-      schoolName: "",
-      contactName: "",
-      city: "",
-      phone: "",
-      needs: "",
-    });
+    const [values, setValues] = React.useState(createSchoolEnquiryDraft);
     const [errors, setErrors] = React.useState({});
     const [handoffUrl, setHandoffUrl] = React.useState("");
     const [consent, setConsent] = React.useState(false);
     const [saveStatus, setSaveStatus] = React.useState("idle");
     const [saveError, setSaveError] = React.useState("");
     const submissionId = React.useRef(null);
+    const pending = React.useRef(false);
+    const saveErrorRef = React.useRef(null);
     const requestGeneration = React.useRef(0);
     React.useEffect(() => () => { requestGeneration.current += 1; }, []);
+    React.useEffect(() => { if (saveError) saveErrorRef.current?.focus(); }, [saveError]);
     const fieldRefs = React.useRef({});
 
     function updateField(name, value) {
@@ -110,7 +111,7 @@ export function createSchoolEnquiry(React, Arrow) {
 
     async function submitEnquiry(event) {
       event.preventDefault();
-      if (saveStatus === "saving") return;
+      if (pending.current || saveStatus === "saving" || saveStatus === "saved") return;
       const nextErrors = validateSchoolEnquiry(values);
       if (!consent) nextErrors.consent = "Please agree before continuing.";
       setErrors(nextErrors);
@@ -132,13 +133,21 @@ export function createSchoolEnquiry(React, Arrow) {
       setHandoffUrl(url);
       setSaveError("");
       if (leadCaptureConfigured) {
+        pending.current = true;
         setSaveStatus("saving");
-        submissionId.current ||= newSubmissionId();
         const generation = requestGeneration.current;
         try {
+          submissionId.current ||= newSubmissionId();
           await saveLead("school", cleanValues(values), { agreed: true, guardian: false }, submissionId.current);
-          if (requestGeneration.current === generation) setSaveStatus("saved");
+          if (requestGeneration.current === generation) {
+            setValues(createSchoolEnquiryDraft());
+            setConsent(false);
+            setErrors({});
+            submissionId.current = null;
+            setSaveStatus("saved");
+          }
         } catch (error) { if (requestGeneration.current === generation) { setSaveStatus("error"); setSaveError(error.message); } }
+        finally { pending.current = false; }
         return;
       }
       // Opening WhatsApp prepares a message; the visitor still chooses to send it.
@@ -249,7 +258,7 @@ export function createSchoolEnquiry(React, Arrow) {
             h("p", null, "We’ll be in touch about your school."),
             h("a", { href: handoffUrl, target: "_blank", rel: "noopener noreferrer" }, "Continue in WhatsApp"))
         : saveError
-          ? h("div", { className: "fm-save-error sk-field-wide", role: "alert" }, h("p", null, saveError), h("a", { href: handoffUrl, target: "_blank", rel: "noopener noreferrer" }, "Contact us in WhatsApp"))
+          ? h("div", { className: "fm-save-error sk-field-wide", role: "alert", tabIndex: -1, ref: saveErrorRef }, h("p", null, saveError), h("a", { href: handoffUrl, target: "_blank", rel: "noopener noreferrer" }, "Contact us in WhatsApp"))
         : handoffUrl && !leadCaptureConfigured
         ? h(
             "div",
