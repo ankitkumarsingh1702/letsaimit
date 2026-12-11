@@ -1,13 +1,36 @@
-/* The shared brand scale stays in site.css; this compact entry page is scoped. */
-.signin-account { overflow-wrap: anywhere; color: var(--green); font-size: 13px; margin: -20px 0 24px; }
-.signin-access-help { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 12px 0; }
-.signin-text-button { display: block; margin: 12px auto 0; border: 0; background: transparent; color: var(--green); text-decoration: underline; cursor: pointer; font: inherit; font-size: 13px; }
-@font-face {
-  font-family: "Google Sans";
-  src: url("/assets/fonts/google-sans-medium.woff") format("woff");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
+/* The shared brand scale stays in site.css; this compact entry page follows the same tokens. */
+.signin-account {
+  overflow-wrap: anywhere;
+  color: var(--green);
+  font-family: var(--font-body);
+  font-size: var(--type-caption);
+  line-height: var(--line-caption);
+  font-weight: 400;
+  letter-spacing: 0;
+  margin: -20px 0 24px;
+}
+.signin-access-help {
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: var(--type-legal);
+  line-height: var(--line-legal);
+  font-weight: 400;
+  letter-spacing: 0;
+  margin: 12px 0;
+}
+.signin-text-button {
+  display: block;
+  margin: 12px auto 0;
+  border: 0;
+  background: transparent;
+  color: var(--green);
+  text-decoration: underline;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: var(--type-nav);
+  line-height: var(--line-nav);
+  font-weight: 600;
+  letter-spacing: 0;
 }
 
 .signin-page {
@@ -71,9 +94,10 @@
   padding: 16px 20px;
   min-height: 56px;
   font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 24px;
+  font-size: var(--type-action);
+  line-height: var(--line-action);
   font-weight: 600;
+  letter-spacing: -0.01em;
   transition: background 160ms, color 160ms;
 }
 .signin-role-tab:hover:not([aria-selected="true"]) {
@@ -118,7 +142,7 @@
   outline-offset: -10px;
 }
 .signin-content {
-  width: min(356px, 100%);
+  width: min(392px, 100%);
   text-align: center;
 }
 .signin-role-icon {
@@ -142,17 +166,20 @@
 }
 .signin-content h1 {
   font-family: var(--font-display);
-  font-size: 40px;
-  line-height: 48px;
+  font-size: var(--type-h2);
+  line-height: var(--line-h2);
   font-weight: 700;
-  letter-spacing: -1.8px;
+  letter-spacing: -0.035em;
   margin: 0;
   color: var(--green);
 }
 .signin-description {
   margin: 12px 0 38px;
-  font-size: 16px;
-  line-height: 26px;
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: var(--line-body);
+  font-weight: 400;
+  letter-spacing: 0;
   color: var(--muted);
 }
 .signin-google {
@@ -167,10 +194,11 @@
   border-radius: 10px;
   background: #fff;
   color: #1f1f1f;
-  font-family: "Google Sans", Arial, sans-serif;
-  font-size: 16px;
-  line-height: 24px;
-  font-weight: 500;
+  font-family: var(--font-body);
+  font-size: var(--type-action);
+  line-height: var(--line-action);
+  font-weight: 600;
+  letter-spacing: -0.01em;
   transition: background 160ms, box-shadow 160ms;
 }
 .signin-google:hover:not(:disabled) {
@@ -183,8 +211,11 @@
 .signin-status {
   min-height: 48px;
   margin: 12px 0 10px;
-  font-size: 13px;
-  line-height: 20px;
+  font-family: var(--font-body);
+  font-size: var(--type-caption);
+  line-height: var(--line-caption);
+  font-weight: 400;
+  letter-spacing: 0;
   color: var(--muted);
 }
 .signin-legal {
@@ -193,8 +224,11 @@
   justify-content: center;
   gap: 16px;
   color: var(--muted);
-  font-size: 13px;
-  line-height: 20px;
+  font-family: var(--font-body);
+  font-size: var(--type-legal);
+  line-height: var(--line-legal);
+  font-weight: 400;
+  letter-spacing: 0;
 }
 .signin-legal a {
   display: inline-flex;
@@ -212,8 +246,11 @@
   min-height: 44px;
   margin: 24px auto 0;
   color: var(--muted);
-  font-size: 14px;
-  line-height: 22px;
+  font-family: var(--font-body);
+  font-size: var(--type-nav);
+  line-height: var(--line-nav);
+  font-weight: 600;
+  letter-spacing: 0;
 }
 .signin-home svg { width: 17px; height: 17px; }
 .signin-home:hover { color: var(--green); }
@@ -239,13 +276,12 @@
     grid-template-columns: repeat(3, 1fr);
     gap: 4px;
   }
-  .signin-role-tab { min-height: 52px; padding: 14px 8px; border-radius: 18px 18px 0 0; font-size: 14px; line-height: 24px; }
+  .signin-role-tab { min-height: 52px; padding: 14px 8px; border-radius: 18px 18px 0 0; font-size: var(--type-nav); line-height: var(--line-nav); letter-spacing: 0; }
   .signin-role-tab[aria-selected="true"]::before,
   .signin-role-tab[aria-selected="true"]::after { display: none; }
   .signin-panel { padding: 38px 24px 28px; }
   .signin-role-icon { width: 66px; height: 66px; margin-bottom: 20px; }
   .signin-role-icon svg { width: 29px; height: 29px; }
-  .signin-content h1 { font-size: 32px; line-height: 40px; letter-spacing: -1.2px; }
   .signin-description { margin: 10px 0 28px; }
   .signin-status { min-height: 40px; margin-bottom: 0; }
   .signin-home { margin-top: 18px; }
@@ -254,7 +290,7 @@
   .signin-page { padding-inline: 16px; }
   .signin-visual { height: 166px; }
   .signin-panel { padding-inline: 20px; }
-  .signin-google { gap: 10px; padding-inline: 12px; font-size: 15px; }
+  .signin-google { gap: 10px; padding-inline: 12px; font-size: var(--type-nav); line-height: var(--line-nav); letter-spacing: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .signin-role-tab, .signin-google { transition: none; }
