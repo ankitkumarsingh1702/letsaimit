@@ -19,17 +19,17 @@
   scroll-margin-top: calc(var(--header, 88px) + 24px);
 }
 .ev-page .ev-eyebrow {
-  font-size: var(--type-label, 14px);
-  line-height: var(--line-label, 20px);
+  font-size: var(--type-label);
+  line-height: var(--line-label);
   font-weight: 600;
-  letter-spacing: 0.025em;
+  letter-spacing: 0.02em;
 }
 
 .ev-page .ev-section-title {
   font-family: var(--font-display, var(--font-body));
-  font-size: clamp(36px, 4.2vw, 56px);
+  font-size: var(--type-h2);
   font-weight: 700;
-  line-height: 1.11;
+  line-height: var(--line-h2);
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
@@ -126,17 +126,19 @@
 .ev-page .ev-title {
   color: var(--ev-forest);
   font-family: var(--font-display, var(--font-body));
-  font-size: clamp(56px, 6.6vw, 88px);
+  font-size: var(--type-h1);
   font-weight: 800;
-  line-height: 1.045;
-  letter-spacing: -0.045em;
+  line-height: var(--line-h1);
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
 .ev-page .ev-intro {
   margin-top: 18px;
-  font-size: 18px;
-  line-height: 28px;
+  font-size: var(--type-intro);
+  line-height: var(--line-intro);
+  font-weight: 400;
+  letter-spacing: 0;
 }
 .ev-page .ev-hero-actions {
   display: flex;
@@ -164,15 +166,15 @@
 }
 
 .ev-page .ev-date-sticker time {
-  font-size: 23px;
-  line-height: 28px;
+  font-size: var(--type-h3);
+  line-height: var(--line-h3);
   font-weight: 700;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
 }
 .ev-page .ev-date-sticker span {
-  font-size: 12px;
-  line-height: 18px;
-  font-weight: 500;
+  font-size: var(--type-legal);
+  line-height: var(--line-legal);
+  font-weight: 600;
 }
 .ev-page .ev-ball {
   position: absolute;
@@ -223,9 +225,9 @@
 }
 .ev-page .ev-photo-caption {
   margin-top: 9px;
-  font-size: 14px;
-  line-height: 21px;
-  font-weight: 500;
+  font-size: var(--type-nav);
+  line-height: var(--line-nav);
+  font-weight: 600;
 }
 .ev-page .ev-swipe-hint {
   display: none;
@@ -258,21 +260,21 @@
 }
 
 .ev-page .ev-date-day {
-  font-size: 72px;
-  line-height: 76px;
+  font-size: var(--type-metric);
+  line-height: var(--line-metric);
   font-weight: 600;
   font-variant-numeric: lining-nums tabular-nums;
   letter-spacing: -0.045em;
 }
 .ev-page .ev-date-month {
-  font-size: 20px;
-  line-height: 28px;
+  font-size: var(--type-h3);
+  line-height: var(--line-h3);
   font-weight: 600;
 }
 .ev-page .ev-date-year {
-  font-size: 13px;
-  line-height: 20px;
-  font-weight: 500;
+  font-size: var(--type-legal);
+  line-height: var(--line-legal);
+  font-weight: 600;
   color: var(--ev-muted);
 }
 .ev-page .ev-event-copy {
@@ -287,16 +289,16 @@
   border: 1px solid #ccd9c7;
   border-radius: 999px;
   color: var(--ev-forest);
-  font-size: 12px;
-  line-height: 20px;
+  font-size: var(--type-legal);
+  line-height: var(--line-legal);
   font-weight: 600;
 }
 .ev-page .ev-event-copy h3 {
-  font-family: var(--font-display, var(--font-body));
-  font-size: 29px;
-  line-height: 37px;
+  font-family: var(--font-body);
+  font-size: var(--type-h3);
+  line-height: var(--line-h3);
   font-weight: 600;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 .ev-page .ev-event-facts {
@@ -313,15 +315,16 @@
   padding: 4px 12px;
   border-radius: 7px;
   background: #f1f5ea;
-  font-size: 14px;
-  line-height: 22px;
+  font-size: var(--type-label);
+  line-height: var(--line-label);
   font-weight: 600;
 }
 .ev-page .ev-event-copy > p {
   margin-top: 14px;
   color: var(--ev-muted);
-  font-size: 16px;
-  line-height: 26px;
+  font-size: var(--type-body);
+  line-height: var(--line-body);
+  font-weight: 400;
 }
 .ev-page .ev-event-action {
   display: flex;
@@ -336,8 +339,9 @@
 }
 .ev-page .ev-action-note {
   color: var(--ev-muted);
-  font-size: 13px;
-  line-height: 21px;
+  font-size: var(--type-caption);
+  line-height: var(--line-caption);
+  font-weight: 400;
 }
 
 /* The past match is a short story told mostly through its real photographs. */
@@ -369,14 +373,16 @@
   max-width: 33ch;
   margin-top: 23px;
   color: #e2ebe5;
-  font-size: 18px;
-  line-height: 29px;
+  font-size: var(--type-intro);
+  line-height: var(--line-intro);
+  font-weight: 400;
 }
 .ev-page .ev-past .ev-location {
   margin-top: 26px;
   color: #c1d6c8;
-  font-size: 14px;
-  line-height: 22px;
+  font-size: var(--type-caption);
+  line-height: var(--line-caption);
+  font-weight: 400;
 }
 .ev-page .ev-past-photo {
   min-width: 0;
@@ -447,16 +453,17 @@
 .ev-page .ev-format h3 {
   margin-top: 20px;
   font-family: var(--font-body);
-  font-size: 20px;
-  line-height: 28px;
+  font-size: var(--type-h3);
+  line-height: var(--line-h3);
   font-weight: 600;
   letter-spacing: -0.02em;
 }
 .ev-page .ev-format p {
   margin-top: 10px;
   color: var(--ev-muted);
-  font-size: 16px;
-  line-height: 26px;
+  font-size: var(--type-body);
+  line-height: var(--line-body);
+  font-weight: 400;
 }
 
 @media (max-width: 1100px) {
@@ -471,10 +478,6 @@
     right: 5%;
     width: 98px;
     padding: 14px 10px;
-  }
-  .ev-page .ev-date-sticker time {
-    font-size: 21px;
-    line-height: 27px;
   }
   .ev-page .ev-ball {
     top: 119px;
@@ -497,16 +500,8 @@
     grid-template-columns: 120px minmax(0, 1fr) auto;
     gap: 26px;
   }
-  .ev-page .ev-event-copy h3 {
-    font-size: 26px;
-    line-height: 34px;
-  }
   .ev-page .ev-date-block {
     min-height: 166px;
-  }
-  .ev-page .ev-date-day {
-    font-size: 62px;
-    line-height: 68px;
   }
   .ev-page .ev-event-action .ev-button {
     gap: 12px;
@@ -517,14 +512,6 @@
   }
   .ev-page .ev-past-grid {
     gap: 36px;
-  }
-  .ev-page .ev-past .ev-section-title {
-    font-size: 44px;
-    line-height: 50px;
-  }
-  .ev-page .ev-past-copy > p:not(.ev-eyebrow):not(.ev-location) {
-    font-size: 17px;
-    line-height: 28px;
   }
   .ev-page .ev-past-gallery {
     gap: 20px;
@@ -541,10 +528,6 @@
     top: 80px;
     right: 4%;
     width: 88px;
-  }
-  .ev-page .ev-date-sticker time {
-    font-size: 19px;
-    line-height: 25px;
   }
   .ev-page .ev-ball {
     left: 4%;
@@ -571,14 +554,8 @@
     gap: 27px;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   }
-  .ev-page .ev-past .ev-section-title {
-    font-size: 38px;
-    line-height: 44px;
-  }
   .ev-page .ev-past-copy > p:not(.ev-eyebrow):not(.ev-location) {
     margin-top: 18px;
-    font-size: 16px;
-    line-height: 26px;
   }
   .ev-page .ev-past .ev-location {
     margin-top: 18px;
@@ -598,10 +575,6 @@
   .ev-page section[id] {
     scroll-margin-top: calc(var(--header, 76px) + 18px);
   }
-  .ev-page .ev-section-title {
-    font-size: 36px;
-    line-height: 42px;
-  }
   .ev-page .ev-section-head {
     margin-bottom: 28px;
   }
@@ -612,16 +585,9 @@
   .ev-page .ev-hero .ev-eyebrow {
     margin-bottom: 26px;
   }
-  .ev-page .ev-title {
-    font-size: 48px;
-    line-height: 52px;
-    letter-spacing: -0.035em;
-  }
   .ev-page .ev-intro {
     max-width: 24ch;
     margin: 16px auto 0;
-    font-size: 17px;
-    line-height: 26px;
     text-wrap: balance;
   }
   .ev-page .ev-hero-actions {
@@ -650,12 +616,8 @@
     transform: rotate(7deg);
   }
   .ev-page .ev-date-sticker time {
-    font-size: 16px;
-    line-height: 22px;
-  }
-  .ev-page .ev-date-sticker span {
-    font-size: 11px;
-    line-height: 17px;
+    font-size: var(--type-action);
+    line-height: var(--line-action);
   }
   .ev-page .ev-ball {
     top: 24px;
@@ -718,8 +680,8 @@
     display: block;
     margin-top: 3px;
     color: #456f31;
-    font-size: 12px;
-    line-height: 18px;
+    font-size: var(--type-legal);
+    line-height: var(--line-legal);
   }
   .ev-page .ev-upcoming,
   .ev-page .ev-formats {
@@ -733,20 +695,10 @@
     min-height: 154px;
     border-radius: 18px;
   }
-  .ev-page .ev-date-day {
-    font-size: 56px;
-    line-height: 62px;
-  }
-  .ev-page .ev-event-copy h3 {
-    font-size: 25px;
-    line-height: 32px;
-  }
   .ev-page .ev-event-facts {
     margin-top: 15px;
   }
   .ev-page .ev-event-facts span {
-    font-size: 13px;
-    line-height: 21px;
     padding: 4px 10px;
   }
   .ev-page .ev-event-copy > p {
@@ -768,14 +720,10 @@
   }
   .ev-page .ev-past .ev-section-title {
     max-width: 12ch;
-    font-size: 36px;
-    line-height: 42px;
   }
   .ev-page .ev-past-copy > p:not(.ev-eyebrow):not(.ev-location) {
     max-width: 37ch;
     margin-top: 18px;
-    font-size: 17px;
-    line-height: 27px;
   }
   .ev-page .ev-past .ev-location {
     margin-top: 18px;
@@ -834,21 +782,11 @@
     padding: 12px 18px;
     border-radius: 16px;
   }
-  .ev-page .ev-date-day {
-    font-size: 44px;
-    line-height: 48px;
-  }
-  .ev-page .ev-date-month {
-    font-size: 20px;
-    line-height: 28px;
-  }
   .ev-page .ev-date-year {
     margin-left: 2px;
   }
   .ev-page .ev-event-copy h3 {
-    max-width: 17ch;
-    font-size: 28px;
-    line-height: 35px;
+    max-width: 24ch;
   }
   .ev-page .ev-event-action {
     grid-column: 1;
@@ -865,10 +803,6 @@
 @media (max-width: 380px) {
   .ev-page .ev-hero {
     padding-inline: 18px;
-  }
-  .ev-page .ev-title {
-    font-size: 44px;
-    line-height: 48px;
   }
   .ev-page .ev-hero-actions {
     gap: 9px 18px;
@@ -887,10 +821,6 @@
   }
   .ev-page .ev-past {
     padding: 26px 20px;
-  }
-  .ev-page .ev-past .ev-section-title {
-    font-size: 34px;
-    line-height: 40px;
   }
   .ev-page .ev-photo-card {
     flex-basis: 88%;
