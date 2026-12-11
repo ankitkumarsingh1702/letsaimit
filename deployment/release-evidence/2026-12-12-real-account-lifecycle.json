@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "verificationDate": "2026-12-12",
+  "scope": "Real FranTest Google trial, self-deletion and fresh re-login; both targets",
+  "testedApplicationSource": "26f0edf9453fce9efb18864123ab767849d9eebf",
+  "sourceChange": "Verification bookkeeping only; application and backend unchanged",
+  "deploymentsDuringJourneys": [
+    {
+      "host": "uat.letsaimit.com",
+      "id": "dpl_14Qhv2b1b59BVzdKHFTMYuGfqrLD",
+      "state": "READY",
+      "sourceSha": "26f0edf9453fce9efb18864123ab767849d9eebf",
+      "branch": "uat"
+    },
+    {
+      "host": "letsaimit.com",
+      "id": "dpl_EWA4PygQDzJmhieDm2bXsz1wYgoG",
+      "state": "READY",
+      "sourceSha": "26f0edf9453fce9efb18864123ab767849d9eebf",
+      "branch": "main"
+    }
+  ],
+  "targets": {
+    "uat": {
+      "realGoogleTrial": {
+        "sameSelectedGoogleIdentity": true,
+        "matchingTargetCallback": true,
+        "savedTrialDelta": 1,
+        "confirmedModalAutoClose": true,
+        "postCloseNotice": true,
+        "cleanReopenAndUncheckedConsent": true,
+        "reloadPersistence": true
+      },
+      "realSelfDeletion": {
+        "uiSubmits": 1,
+        "userConfirmedPermanentDeletion": true,
+        "confirmationIncludesOlderProductionTrial": false,
+        "oldAuthRows": 0,
+        "oldSessionRows": 0,
+        "activeOwnedRequests": 0,
+        "completedDeletionIntents": 1,
+        "status": "deleted",
+        "scrubbedDetachedRequests": 1,
+        "privateArchivedSnapshots": 1,
+        "signedOutAfterReload": true,
+        "otherDataGuardsUnchanged": 8,
+        "sentAlertHistoryRetained": 4
+      },
+      "realFreshGoogleRelogin": {
+        "googleAuthRows": 1,
+        "sessions": 1,
+        "authIdDiffersFromDeletedAccount": true,
+        "newOwnedRequests": 0,
+        "oldAuthRows": 0,
+        "oldSessionRows": 0,
+        "oldRequestsRelinked": 0,
+        "oldScrubbedDetachedRequests": 1,
+        "oldPrivateArchivedSnapshots": 1,
+        "chromeEmptyState": "No requests yet",
+        "sameEmptyStateAfterReload": true,
+        "otherDataGuardsUnchanged": 8
+      },
+      "chromeConsoleWarningsErrors": 0
+    },
+    "production": {
+      "realGoogleTrial": {
+        "sameSelectedGoogleIdentity": true,
+        "matchingTargetCallback": true,
+        "savedTrialDelta": 1,
+        "confirmedModalAutoClose": true,
+        "postCloseNotice": true,
+        "cleanReopenAndUncheckedConsent": true,
+        "reloadPersistence": true
+      },
+      "realSelfDeletion": {
+        "uiSubmits": 1,
+        "userConfirmedPermanentDeletion": true,
+        "confirmationIncludesOlderProductionTrial": true,
+        "oldAuthRows": 0,
+        "oldSessionRows": 0,
+        "activeOwnedRequests": 0,
+        "completedDeletionIntents": 1,
+        "status": "deleted",
+        "scrubbedDetachedRequests": 2,
+        "privateArchivedSnapshots": 2,
+        "signedOutAfterReload": true,
+        "otherDataGuardsUnchanged": 8,
+        "sentAlertHistoryRetained": 8
+      },
+      "realFreshGoogleRelogin": {
+        "googleAuthRows": 1,
+        "sessions": 1,
+        "authIdDiffersFromDeletedAccount": true,
+        "newOwnedRequests": 0,
+        "oldAuthRows": 0,
+        "oldSessionRows": 0,
+        "oldRequestsRelinked": 0,
+        "oldScrubbedDetachedRequests": 2,
+        "oldPrivateArchivedSnapshots": 2,
+        "chromeEmptyState": "No requests yet",
+        "sameEmptyStateAfterReload": true,
+        "otherDataGuardsUnchanged": 8
+      },
+      "chromeConsoleWarningsErrors": 0
+    }
+  },
+  "verificationBoundaries": {
+    "browserUiPerformedRealAuthSubmitDeleteActions": true,
+    "nativeDatabaseVerificationWasSelectOnly": true,
+    "serviceAuthDeletionOrDirectDmlUsed": false,
+    "sessionTokensOrPasswordsExported": false,
+    "oldDeletionEvidenceOverwritten": false,
+    "googleAccountDeleted": false,
+    "financialActionsPerformed": false,
+    "rolesOrMembershipsChanged": false,
+    "normalAdminAlertDispatchWasAlreadyEnabled": true,
+    "extraEmailOrWorkerTriggerUsed": false
+  },
+  "timingNote": "Production pre-relogin Auth0 captured before its callback. UAT baseline overlapped its callback and saw Auth1; immutable prior deletion proof establishes Auth0/session0. No pristine immediate UAT baseline is claimed.",
+  "retentionNote": "Deletion intentionally retains scrubbed/detached public requests and original private archives. They remain detached from the recreated app identities. Sent admin alert counts include history and do not imply all were newly delivered by this verification.",
+  "reports": {
+    "trialAndDeletion": "/Users/ankit.kumar/Desktop/LetsAimIt-audit-2026-12-12/real-google-trial-deletion/REPORT.md",
+    "freshRelogin": "/Users/ankit.kumar/Desktop/LetsAimIt-audit-2026-12-12/fresh-google-relogin/REPORT.md"
+  }
+}
