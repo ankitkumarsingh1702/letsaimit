@@ -2573,6 +2573,24 @@ button:disabled {
 body.form-open {
   overflow: hidden;
 }
+.action-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.action-notice button {
+  flex-shrink: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  padding: 8px;
+  font-family: var(--font-body);
+  font-size: var(--type-action);
+  line-height: var(--line-action);
+  font-weight: 600;
+}
 .contact-dialog {
   box-sizing: border-box;
   color: #143e35;

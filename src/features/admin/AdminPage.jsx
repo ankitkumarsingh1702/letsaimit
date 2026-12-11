@@ -13,6 +13,8 @@ import { REVIEW_OPTIONS, readReviewIntent } from "./review-contract.js";
 import { consumeAuthReturnTarget } from "../../lib/authReturn.js";
 import BillingPanel from "../billing/BillingPanel.jsx";
 import StudentsWorkspace from "../tracker/StudentsWorkspace.jsx";
+import useDialogBackdrop from "../../hooks/useDialogBackdrop.js";
+import ActionNotice from "../../components/ActionNotice.jsx";
 
 const VIEWS = [
   { id: "overview", label: "Dashboard", icon: "overview" },
@@ -123,6 +125,7 @@ export function Register({ rows, filtered, pagination, table, tableCounts, onTab
 
 function RemoveAccessDialog({ member, self, busy, error, onClose, onConfirm }) {
   const ref = React.useRef(null);
+  const backdrop = useDialogBackdrop(() => { if (!busy) onClose(); });
   const heading = React.useId();
   React.useEffect(() => {
     const dialog = ref.current;
@@ -130,7 +133,7 @@ function RemoveAccessDialog({ member, self, busy, error, onClose, onConfirm }) {
     dialog.showModal();
     return () => { dialog.close(); if (opener?.isConnected) opener.focus(); };
   }, []);
-  return <dialog ref={ref} className="adm-dialog" aria-labelledby={heading} onCancel={event => { event.preventDefault(); if (!busy) onClose(); }}>
+  return <dialog ref={ref} className="adm-dialog" aria-labelledby={heading} {...backdrop} onCancel={event => { event.preventDefault(); if (!busy) onClose(); }}>
     <div className="adm-dialog-inner"><div className="adm-dialog-head"><h2 id={heading}>Remove admin access?</h2><button type="button" className="adm-icon-button" aria-label="Close access removal" disabled={busy} onClick={onClose}><AdminIcon name="close" /></button></div>
       <p className="adm-dialog-copy">{member.email}</p><p className="adm-dialog-note">{self ? "Your admin access will be removed and you will be signed out." : "This account will no longer be able to open the private register."}</p>
       {error && <p className="adm-error" role="alert">{error}</p>}
@@ -184,7 +187,7 @@ function Team({ members, user, onInvite, onRemove }) {
       <div className="adm-field"><label htmlFor={`${prefix}-email`}>Invite a Gmail account</label><input ref={field} id={`${prefix}-email`} name="admin-email" type="email" autoComplete="off" required maxLength={254} placeholder="name@gmail.com" value={email} disabled={Boolean(busy)} aria-invalid={fieldError ? true : undefined} aria-describedby={`${prefix}-hint${fieldError ? ` ${prefix}-error` : ""}`} onBlur={() => setTouched(true)} onChange={event => { setEmail(event.target.value); setInviteError(""); setNotice(""); }} /><p className="adm-dialog-note" id={`${prefix}-hint`}>They can sign in with Google after access is saved.</p>{fieldError && <p className="adm-error" id={`${prefix}-error`} role="alert">{fieldError}</p>}</div>
       <button type="submit" className="adm-button adm-button-dark" disabled={Boolean(busy)}>{busy === "invite" ? "Adding…" : "Add admin"}</button>
     </form>
-    {notice && <p className="adm-team-notice" role="status">{notice}</p>}
+    <ActionNotice message={notice} className="adm-team-notice" onDismiss={() => setNotice("")} />
     <div className="adm-table-wrap adm-team-table-wrap" role="region" aria-label="Team access table, scroll horizontally for all columns" tabIndex={0}>
       <table className="adm-table adm-team-table">
         <caption className="adm-sr-only">Approved admin accounts and saved access history. Times are in India Standard Time.</caption>

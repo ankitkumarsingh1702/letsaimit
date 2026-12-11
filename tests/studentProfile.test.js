@@ -116,3 +116,55 @@ test('payment edits use explicit rupees, a fresh admin check, and a stable retry
   const wrongInvoice = { ...adjust, client: { rpc: async () => ({ data: { id: requestId, invoiceId: invoices[1].id, status: 'applied' } }) } };
   await assert.rejects(adjustStudentPaymentInvoice(wrongInvoice), { code: 'request_uncertain' });
 });
+
+test('post-save account-check failures keep invoice replay uncertain and reuse the same saved request', async () => {
+  for (const adjust of [false, true]) {
+    let verification = 0;
+    const committed = new Map();
+    const calls = [];
+    const change = adjust ? adjustStudentPaymentInvoice : createStudentPaymentInvoice;
+    const input = { registrationId, requestId, userId: actor.id, amountPaise: 500000,
+      dueDate: '2026-12-24', description: 'Camp payment', invoiceId: invoices[0].id,
+      expectedAmountPaise: 70000, reason: 'Updated amount', checkAccess: async () => true,
+      verifyGoogleUser: async () => {
+        if (++verification === 2) throw new Error('Temporary account-check network failure');
+        return actor;
+      },
+      client: { rpc: async (name, params) => {
+        calls.push({ name, params });
+        if (!committed.has(params.p_request_id)) committed.set(params.p_request_id, {
+          id: params.p_request_id, invoiceId: invoices[0].id, replacementInvoiceId: null, status: adjust ? 'pending' : 'applied',
+        });
+        return { data: committed.get(params.p_request_id) };
+      } },
+    };
+    await assert.rejects(change(input), { code: 'request_uncertain', requestUncertain: true });
+    assert.equal(committed.size, 1, 'the failed post-check happened after the server saved');
+    assert.equal((await change(input)).id, requestId);
+    assert.equal(committed.size, 1, 'the retry reconciles the saved operation');
+    assert.deepEqual(calls[1], calls[0], 'retry sends the identical immutable operation');
+  }
+});
+
+test('post-save confirmed identity/access denial remains denied and never returns a success receipt', async () => {
+  for (const failure of ['identity_changed', 'access_denied']) {
+    let verification = 0, access = 0, saved = 0;
+    const input = { registrationId, requestId, userId: actor.id, amountPaise: 500000,
+      dueDate: '2026-12-24', description: 'Camp payment',
+      verifyGoogleUser: async () => ++verification === 2 && failure === 'identity_changed' ? { ...actor, id: 'different-account' } : actor,
+      checkAccess: async () => !(++access === 2 && failure === 'access_denied'),
+      client: { rpc: async () => {
+        ++saved;
+        return { data: { id: requestId, invoiceId: invoices[0].id, status: 'applied' } };
+      } },
+    };
+    await assert.rejects(createStudentPaymentInvoice(input), { code: failure, requestUncertain: true });
+    assert.equal(saved, 1);
+  }
+  let saved = 0;
+  await assert.rejects(createStudentPaymentInvoice({ registrationId, requestId, userId: actor.id,
+    amountPaise: 500000, dueDate: '2026-12-24', description: '', verifyGoogleUser: async () => null,
+    checkAccess: async () => true, client: { rpc: async () => { ++saved; } },
+  }), { code: 'identity_changed' });
+  assert.equal(saved, 0, 'preflight denial still prevents the mutation');
+});

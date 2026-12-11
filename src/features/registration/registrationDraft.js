@@ -1,10 +1,14 @@
 import { AsYouType, getCountries, getCountryCallingCode, Metadata, parsePhoneNumberFromString } from "libphonenumber-js/max";
+import { PARENT_CONSENT_VERSION } from "../../lib/leadCapture.js";
+import { parseRegistration } from "../../lib/registrationSchema.js";
 
 export function createRegistrationDraft() {
   return { childName: "", parentName: "", phone: "", phoneCountry: "IN", age: "", community: "", otherCommunity: "", sport: "", email: "", address: "", note: "", consent: false, terms: false, billingConsent: false, billingTermsVersion: "" };
 }
 
 const DRAFT_AGE_MS = 30 * 60 * 1000;
+const TRIAL_INTENT_KEY = "letsaimit.parent.trial-intent.v1";
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const draftLimits = { childName: 80, parentName: 80, phone: 40, phoneCountry: 2, age: 10, community: 120, otherCommunity: 120, sport: 40, email: 254, address: 500, note: 500 };
 function draftStorage() { try { return typeof window === "undefined" ? null : window.sessionStorage; } catch { return null; } }
 function draftKey(mode) { return ["trial", "enrol", "enroll"].includes(mode) ? `letsaimit.parent.draft.${mode === "trial" ? "trial" : "enrol"}.v1` : null; }
@@ -16,7 +20,8 @@ function boundedDraft(values) {
     clean[key] = values[key];
   }
   if (!getCountries().includes(clean.phoneCountry)) return null;
-  // Consent must be reviewed again after leaving the site for Google.
+  // Draft answers never authorize a send. The separate explicit trial intent
+  // carries its original affirmative consent through the verified Google return.
   clean.consent = false; clean.terms = false; clean.billingConsent = false; clean.billingTermsVersion = "";
   return clean;
 }
@@ -55,8 +60,67 @@ export function consumeRegistrationDraft(mode, storage = draftStorage(), now = D
   return getRegistrationDraft(mode, storage, now, true);
 }
 
+/** A trial send is authorized by the explicit consent + Google-and-send action, not by a restored draft. */
+export function storeTrialSubmissionIntent(values, submissionId, storage = draftStorage(), now = Date.now()) {
+  const draft = boundedDraft(values);
+  if (!storage || !draft || values.consent !== true || !UUID.test(submissionId) || !Number.isFinite(now)) return false;
+  try {
+    parseRegistration("trial", draft);
+    storage.setItem(TRIAL_INTENT_KEY, JSON.stringify({ mode: "trial", createdAt: now, expiresAt: now + DRAFT_AGE_MS,
+      consentVersion: PARENT_CONSENT_VERSION, guardianConsent: true, submissionId, userId: null, values: draft }));
+    return true;
+  } catch { return false; }
+}
+
+export function clearTrialSubmissionIntent(storage = draftStorage()) {
+  try { storage?.removeItem(TRIAL_INTENT_KEY); } catch { /* No persistent fallback. */ }
+}
+
+function trialSubmissionIntent(storage, now) {
+  try {
+    const raw = storage?.getItem(TRIAL_INTENT_KEY);
+    if (!raw) return null;
+    const entry = JSON.parse(raw);
+    const values = boundedDraft(entry?.values);
+    if (!values || entry.mode !== "trial" || entry.guardianConsent !== true || entry.consentVersion !== PARENT_CONSENT_VERSION ||
+      !UUID.test(entry.submissionId) || !Number.isFinite(now) || !Number.isFinite(entry.createdAt) ||
+      entry.expiresAt !== entry.createdAt + DRAFT_AGE_MS || now < entry.createdAt || now >= entry.expiresAt ||
+      !(entry.userId === null || typeof entry.userId === "string" && entry.userId.length > 0 && entry.userId.length <= 200)) {
+      clearTrialSubmissionIntent(storage); return null;
+    }
+    parseRegistration("trial", values);
+    return { mode: "trial", createdAt: entry.createdAt, expiresAt: entry.expiresAt,
+      consentVersion: PARENT_CONSENT_VERSION, guardianConsent: true, submissionId: entry.submissionId, userId: entry.userId, values };
+  } catch { clearTrialSubmissionIntent(storage); return null; }
+}
+
+/** Only the affirmative form caller may carry this newly created intent into Google sign-in. */
+export function hasAwaitingTrialSubmissionIntent(submissionId, storage = draftStorage(), now = Date.now()) {
+  const entry = trialSubmissionIntent(storage, now);
+  return Boolean(entry && entry.userId === null && entry.submissionId === submissionId);
+}
+
+/** Call only after a successful PKCE SIGNED_IN callback and matching remotely verified Google actor. */
+export function authorizeTrialSubmissionIntent(userId, storage = draftStorage(), now = Date.now()) {
+  if (typeof userId !== "string" || !userId || userId.length > 200) return false;
+  const entry = trialSubmissionIntent(storage, now);
+  if (!entry) return false;
+  if (entry.userId && entry.userId !== userId) { clearTrialSubmissionIntent(storage); return false; }
+  try { storage.setItem(TRIAL_INTENT_KEY, JSON.stringify({ ...entry, userId })); return true; }
+  catch { clearTrialSubmissionIntent(storage); return false; }
+}
+
+/** An ordinary draft or generic Google session never authorizes an automatic send. */
+export function readTrialSubmissionIntent(userId, storage = draftStorage(), now = Date.now()) {
+  const entry = trialSubmissionIntent(storage, now);
+  if (!entry || !entry.userId) return null;
+  if (entry.userId !== userId) { clearTrialSubmissionIntent(storage); return null; }
+  return entry;
+}
+
 export function clearRegistrationDraft(mode, storage = draftStorage()) {
   try { const key = draftKey(mode); if (key) storage?.removeItem(key); } catch { /* No persistent fallback. */ }
+  if (mode === "trial") clearTrialSubmissionIntent(storage);
 }
 export function clearRegistrationDrafts(storage = draftStorage()) {
   clearRegistrationDraft("trial", storage); clearRegistrationDraft("enrol", storage);

@@ -1,9 +1,69 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { clearRegistrationDraft, createRegistrationDraft, filterPhoneCountries, nationalPhoneLimit, readRegistrationDraft, sanitizePhoneInput, storeRegistrationDraft } from "../src/features/registration/registrationDraft.js";
+import { authorizeTrialSubmissionIntent, clearRegistrationDraft, clearRegistrationDrafts, createRegistrationDraft, filterPhoneCountries, hasAwaitingTrialSubmissionIntent, nationalPhoneLimit, readRegistrationDraft, readTrialSubmissionIntent, sanitizePhoneInput, storeRegistrationDraft, storeTrialSubmissionIntent } from "../src/features/registration/registrationDraft.js";
 import { firstInvalidRegistrationField, parentRegistrationResolver } from "../src/features/registration/registrationResolver.js";
 
 const complete = { ...createRegistrationDraft(), parentName: "Asha", email: "asha@example.com", phone: "9876543210", age: "8", sport: "Football", community: "Nambiar Ellegenza", consent: true };
+const submissionId = "15b47060-105c-4b70-b734-3a6f00d1df26";
+function tabStorage() {
+  const entries = new Map();
+  return { entries, getItem: key => entries.get(key), setItem: (key, value) => entries.set(key, value), removeItem: key => entries.delete(key) };
+}
+
+test("an ordinary trial draft survives repeated resume reads without granting send consent", () => {
+  const storage = tabStorage();
+  assert.equal(storeRegistrationDraft("trial", complete, storage, 1000), true);
+  for (const now of [1100, 1200, 1300]) {
+    const restored = readRegistrationDraft("trial", storage, now);
+    assert.equal(restored.parentName, complete.parentName);
+    assert.equal(restored.consent, false);
+    assert.equal(readTrialSubmissionIntent("parent-a", storage, now), null);
+  }
+  assert.equal(authorizeTrialSubmissionIntent("parent-a", storage, 1400), false, "Google alone cannot authorize a saved draft");
+  clearRegistrationDraft("trial", storage);
+  assert.equal(readRegistrationDraft("trial", storage, 1500), null);
+});
+
+test("only an explicit valid trial send intent bound by verified OAuth can resume with the same submission id", () => {
+  const storage = tabStorage();
+  assert.equal(storeRegistrationDraft("trial", complete, storage, 1000), true);
+  assert.equal(storeTrialSubmissionIntent({ ...complete, consent: false }, submissionId, storage, 1000), false);
+  assert.equal(storeTrialSubmissionIntent({ ...complete, phone: "123" }, submissionId, storage, 1000), false);
+  assert.equal(storeTrialSubmissionIntent(complete, "invalid-id", storage, 1000), false);
+  assert.equal(storeTrialSubmissionIntent(complete, submissionId, storage, 1000), true);
+  assert.equal(hasAwaitingTrialSubmissionIntent(submissionId, storage, 1100), true);
+  assert.equal(hasAwaitingTrialSubmissionIntent("another-submission", storage, 1100), false);
+  assert.equal(readTrialSubmissionIntent("parent-a", storage, 1100), null, "a generic signed-in session is insufficient");
+  assert.equal(authorizeTrialSubmissionIntent("parent-a", storage, 1200), true);
+  assert.equal(hasAwaitingTrialSubmissionIntent(submissionId, storage, 1250), false, "re-authentication cannot carry an already bound intent");
+  const first = readTrialSubmissionIntent("parent-a", storage, 1300);
+  const refreshed = readTrialSubmissionIntent("parent-a", storage, 1400);
+  assert.equal(first.submissionId, submissionId);
+  assert.deepEqual(refreshed, first, "refresh retries retain the same authorization and deduplication id");
+  assert.equal(first.guardianConsent, true);
+  assert.equal(first.values.consent, false, "ordinary draft answers never carry an unchecked consent as affirmative");
+  assert.equal(readRegistrationDraft("trial", storage, 1400).consent, false);
+  clearRegistrationDraft("trial", storage);
+  assert.equal(readTrialSubmissionIntent("parent-a", storage, 1500), null, "receipt-backed clear removes both draft and send intent");
+});
+
+test("expired, changed-policy, switched-account and signed-out trial intents cannot send", () => {
+  for (const boundary of ["expired", "policy", "account", "signout"]) {
+    const storage = tabStorage();
+    storeRegistrationDraft("trial", complete, storage, 1000);
+    storeTrialSubmissionIntent(complete, submissionId, storage, 1000);
+    authorizeTrialSubmissionIntent("parent-a", storage, 1100);
+    if (boundary === "policy") {
+      const key = "letsaimit.parent.trial-intent.v1";
+      storage.setItem(key, JSON.stringify({ ...JSON.parse(storage.getItem(key)), consentVersion: "obsolete" }));
+    }
+    if (boundary === "signout") clearRegistrationDrafts(storage);
+    const now = boundary === "expired" ? 1000 + 30 * 60 * 1000 : 1200;
+    assert.equal(readTrialSubmissionIntent(boundary === "account" ? "parent-b" : "parent-a", storage, now), null, boundary);
+    assert.equal(storage.getItem("letsaimit.parent.trial-intent.v1"), undefined, boundary);
+    if (boundary !== "signout" && boundary !== "expired") assert.equal(readRegistrationDraft("trial", storage, now).parentName, complete.parentName, "an invalid send intent does not destroy the safe unsent draft");
+  }
+});
 test("enrolment handoff preserves its details through review while trial has its own draft", () => {
   const entries = new Map();
   const storage = { getItem: key => entries.get(key), setItem: (key, value) => entries.set(key, value), removeItem: key => entries.delete(key) };

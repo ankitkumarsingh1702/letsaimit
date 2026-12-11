@@ -35,8 +35,14 @@ export const EVENTS_PHOTOS = [
   },
 ];
 
-const eventEnquiryMessage =
-  "Hi Dhiraj, I’d like details about the football match day planned for 3 December 2026. Please share the venue, timings and age groups for the 4v4 and 6v6 games.";
+export const NEXT_EVENT = Object.freeze({
+  date: null,
+  title: "Next community match day",
+  status: "Date to be announced",
+  description: "We’ll share the date, venue, timings and age groups once confirmed.",
+  enquiry: "Hi Dhiraj, I’d like updates about the next LetsAimIt community football match day. Please share the date, venue, timings and age groups once confirmed.",
+});
+const eventEnquiryMessage = NEXT_EVENT.enquiry;
 export const EVENT_ENQUIRY_URL = `https://wa.me/918868886074?text=${encodeURIComponent(eventEnquiryMessage)}`;
 
 export function scrollToEventsSection(id) {
@@ -222,12 +228,8 @@ export function createEventsPage(React, asset) {
         h(
           "div",
           { className: "ev-date-sticker" },
-          h(
-            "time",
-            { dateTime: "2026-12-03", "aria-label": "3 December 2026" },
-            "03 Dec",
-          ),
-          h("span", null, "Planned"),
+          h("strong", null, "Next match"),
+          h("span", null, NEXT_EVENT.status),
         ),
         h(Football),
         h(
@@ -274,22 +276,15 @@ export function createEventsPage(React, asset) {
             className: "ev-event-row",
             "aria-labelledby": "events-next-match-title",
           },
-          h(
-            "time",
-            {
-              className: "ev-date-block",
-              dateTime: "2026-12-03",
-              "aria-label": "3 December 2026",
-            },
-            h("strong", { className: "ev-date-day" }, "03"),
-            h("span", { className: "ev-date-month" }, "Dec"),
-            h("span", { className: "ev-date-year" }, "2026"),
+          h("div", { className: "ev-date-block", "aria-label": NEXT_EVENT.status },
+            h("strong", { className: "ev-date-month" }, "Date"),
+            h("span", { className: "ev-date-month" }, "to follow"),
           ),
           h(
             "div",
             { className: "ev-event-copy" },
-            h("span", { className: "ev-status" }, "Planned"),
-            h("h3", { id: "events-next-match-title" }, "December Match Day"),
+            h("span", { className: "ev-status" }, NEXT_EVENT.status),
+            h("h3", { id: "events-next-match-title" }, NEXT_EVENT.title),
             h(
               "div",
               {
@@ -300,7 +295,7 @@ export function createEventsPage(React, asset) {
               h("span", null, "6v6"),
               h("span", null, "3 age groups"),
             ),
-            h("p", null, "Venue and timings to follow."),
+            h("p", null, NEXT_EVENT.description),
           ),
           h(
             "div",

@@ -103,7 +103,16 @@ async function submitInvoiceChange(options, name, params, expectedInvoice) {
     result = await client.rpc(name, { p_registration_id: registrationId, ...params, p_request_id: requestId });
   } catch (error) { throw invoiceError(error); }
   if (result.error) throw invoiceError(result.error);
-  await verify();
+  try {
+    await verify();
+  } catch (cause) {
+    // The mutation returned, so a failed identity recheck cannot establish that
+    // nothing was saved. Keep its idempotency key/payload for safe reconciliation.
+    const error = issue('The request may have been saved. Check your account, then retry the same request.',
+      ['identity_changed', 'access_denied'].includes(cause.code) ? cause.code : 'request_uncertain');
+    error.requestUncertain = true;
+    throw error;
+  }
   const receipt = result.data;
   if (receipt?.id !== requestId || !uuid.test(receipt.invoiceId || '') || !optionalId(receipt.replacementInvoiceId)
     || (expectedInvoice ? receipt.invoiceId !== expectedInvoice || !activityStatuses.has(receipt.status) : receipt.status !== 'applied')) throw invoiceError();

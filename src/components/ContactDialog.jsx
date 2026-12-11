@@ -162,6 +162,9 @@ function ContactDialog({ kind, onClose, onRegistrationSaved }) {
   const fieldRefs = React.useRef({});
   const submissionIds = React.useRef({});
   const requestGeneration = React.useRef(0);
+  const parentBusyRef = React.useRef(false);
+  const societyBusyRef = React.useRef(false);
+  const [parentBusy, setParentBusy] = React.useState(false);
   const [drafts, setDrafts] = React.useState(createInitialDrafts);
   const [consent, setConsent] = React.useState(false);
   const [societyStep, setSocietyStep] = React.useState(1);
@@ -172,6 +175,14 @@ function ContactDialog({ kind, onClose, onRegistrationSaved }) {
   const mode = kind || "trial";
   const finalStep = societyStep === 2;
   const isParent = mode !== "society";
+  const busy = parentBusy || status === "saving";
+  const reportParentBusy = React.useCallback(value => {
+    parentBusyRef.current = value;
+    setParentBusy(value);
+  }, []);
+  function requestClose() {
+    if (!parentBusyRef.current && !societyBusyRef.current) onClose();
+  }
 
   React.useLayoutEffect(() => {
     requestGeneration.current += 1;
@@ -209,6 +220,9 @@ function ContactDialog({ kind, onClose, onRegistrationSaved }) {
     delete submissionIds.current.society;
   }
   function completeParentRegistration(savedMode, userId) {
+    if (savedMode === "trial" && window.location.pathname === "/parent/" && new URLSearchParams(window.location.search).get("resume") === "trial") {
+      window.history.replaceState(window.history.state, "", "/parent/");
+    }
     closeImmediately();
     onRegistrationSaved?.({ mode: savedMode, userId });
   }
@@ -252,6 +266,7 @@ function ContactDialog({ kind, onClose, onRegistrationSaved }) {
       return;
     }
     setStatus("saving");
+    societyBusyRef.current = true;
     const id = submissionIds.current[mode] ||= newSubmissionId();
     const generation = requestGeneration.current;
     try {
@@ -266,6 +281,7 @@ function ContactDialog({ kind, onClose, onRegistrationSaved }) {
         });
       }
     } catch (error) { if (requestGeneration.current === generation) { setSaveError(error.message); setStatus("error"); } }
+    finally { societyBusyRef.current = false; }
   }
   function fieldProps(name) {
     return { mode, name, value: drafts[mode][name], onChange: handleChange, error: errors[name], inputRef: element => { fieldRefs.current[name] = element; } };
@@ -277,11 +293,12 @@ function ContactDialog({ kind, onClose, onRegistrationSaved }) {
     return null;
   }
   return <dialog ref={dialogRef} id="contact-dialog" className="contact-dialog" aria-labelledby="fm-dialog-title" data-mode={mode}
-    onCancel={event => { event.preventDefault(); onClose(); }}
+    aria-busy={busy || undefined}
+    onCancel={event => { event.preventDefault(); requestClose(); }}
     onClose={() => { document.body.classList.remove("form-open"); if (kind && !dialogRef.current?.open) onClose(); }}
-    onClick={event => { if (event.target !== event.currentTarget) return; const r = event.currentTarget.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) onClose(); }}>
+    onClick={event => { if (event.target !== event.currentTarget) return; const r = event.currentTarget.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) requestClose(); }}>
     <div className="fm-shell">
-      <button className="fm-close" type="button" aria-label="Close enquiry panel" onClick={onClose}><CloseIcon /></button>
+      <button className="fm-close" type="button" aria-label="Close enquiry panel" disabled={busy} onClick={requestClose}><CloseIcon /></button>
       <FormSidebar mode={mode} societyStep={societyStep} />
       <div className="fm-content">
         <div className="fm-content-top">
@@ -289,7 +306,7 @@ function ContactDialog({ kind, onClose, onRegistrationSaved }) {
           <h3 ref={headingRef} className="fm-main-heading" tabIndex={-1}>{mode === "society" ? (societyStep === 1 ? "Your society" : "Your contact details") : "Session details"}</h3>
           {isParent && <p className="fm-intro">We’ll contact you to confirm a time.</p>}
         </div>
-        <ParentRegistration mode="trial" active={kind === "trial"} onSaved={completeParentRegistration} Arrow={FormArrow} />
+        <ParentRegistration mode="trial" active={kind === "trial"} onSaved={completeParentRegistration} onBusyChange={reportParentBusy} Arrow={FormArrow} />
         {!isParent &&<form className="fm-form" data-form-mode={mode} noValidate onSubmit={handleSubmit}>
           <fieldset className="fm-fieldset" disabled={status === "saving"}>
             <div className="fm-fields">

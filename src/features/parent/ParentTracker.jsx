@@ -2,6 +2,7 @@ import * as React from "react";
 import { useCoachingPractice } from "../tracker/useCoachingPractice.js";
 import { formatPracticeResult, practiceLabel } from "../tracker/practiceData.js";
 import { validTrackerDate } from "../tracker/trackerData.js";
+import useDialogBackdrop from "../../hooks/useDialogBackdrop.js";
 import "./parent-tracker.css";
 
 const attendanceLabels = { present: "Present", absent: "Absent", no_session: "No session", unmarked: "Not marked" };
@@ -30,13 +31,14 @@ function TrackerPagination({ count, page, onPage, label }) {
 
 function FeedbackDetails({ feedback, childName, onClose }) {
   const dialog = React.useRef(null);
+  const backdrop = useDialogBackdrop(onClose);
   const title = React.useId();
   React.useEffect(() => {
     const opener = document.activeElement;
     dialog.current?.showModal();
     return () => { dialog.current?.close(); if (opener?.isConnected) opener.focus({ preventScroll: true }); };
   }, []);
-  return <dialog ref={dialog} className="parent-feedback-dialog" aria-labelledby={title} onCancel={event => { event.preventDefault(); onClose(); }}>
+  return <dialog ref={dialog} className="parent-feedback-dialog" aria-labelledby={title} {...backdrop} onCancel={event => { event.preventDefault(); onClose(); }}>
     <div className="parent-feedback-dialog-heading"><h2 id={title}>Weekly feedback</h2><button type="button" className="parent-dashboard-icon-button" aria-label="Close weekly feedback" onClick={onClose}>×</button></div>
     <dl className="parent-feedback-facts"><dt>Child</dt><dd>{childName || "—"}</dd><dt>Week of</dt><dd>{date(feedback.weekStart)}</dd><dt>Shared by</dt><dd>{feedback.coachName || "—"}</dd><dt>Shared</dt><dd>{date(feedback.publishedAt)}</dd></dl>
     <section><h3>Feedback</h3><p>{feedback.summary}</p></section>

@@ -6,7 +6,7 @@ import { createRegistrationDraft, nationalPhoneLimit, sanitizePhoneInput } from 
 import { firstInvalidRegistrationField, parentRegistrationResolver } from "./registrationResolver.js";
 import CountryCombobox from "./CountryCombobox.jsx";
 import { useAdminAuth } from "../../context/AdminAuth.jsx";
-import { storeRegistrationDraft, readRegistrationDraft, consumeRegistrationDraft, clearRegistrationDraft, clearRegistrationDrafts, shouldClearBoundRegistration, canConfirmRegistrationReceipt } from "./registrationDraft.js";
+import { storeRegistrationDraft, readRegistrationDraft, storeTrialSubmissionIntent, readTrialSubmissionIntent, clearTrialSubmissionIntent, clearRegistrationDraft, clearRegistrationDrafts, shouldClearBoundRegistration, canConfirmRegistrationReceipt } from "./registrationDraft.js";
 import { fetchBillingTerms } from "../billing/billingData.js";
 import "./registration.css";
 
@@ -35,7 +35,7 @@ export function completeVerifiedRegistrationSave({ receipt, submittedUserId, ver
   return true;
 }
 
-export default function ParentRegistration({ mode, active, onSaved, onStageChange, Arrow }) {
+export default function ParentRegistration({ mode, active, onSaved, onStageChange, onBusyChange, Arrow }) {
   const auth = useAdminAuth();
   const isEnrol = mode === "enroll";
   const googleUserId = auth.user?.isGoogle ? auth.user.id : null;
@@ -57,6 +57,7 @@ export default function ParentRegistration({ mode, active, onSaved, onStageChang
   const submissionId = useRef(null);
   const submissionUserId = useRef(null);
   const pending = useRef(false);
+  const attemptedIntent = useRef(null);
   const requestGeneration = useRef(0);
   const activeRef = useRef(active);
   const boundAccount = useRef(googleUserId);
@@ -76,7 +77,7 @@ export default function ParentRegistration({ mode, active, onSaved, onStageChang
     if (active) {
       const kept = isEnrol
         ? (resumeEnrol ? readRegistrationDraft(mode) : null)
-        : consumeRegistrationDraft(mode);
+        : readRegistrationDraft(mode);
       if (kept) {
         reset(kept);
         setRestored(true);
@@ -105,6 +106,8 @@ export default function ParentRegistration({ mode, active, onSaved, onStageChang
   function markEdited() {
     requestGeneration.current += 1;
     submissionId.current = null;
+    if (!isEnrol) clearTrialSubmissionIntent();
+    if (restored) storeRegistrationDraft(mode, getValues());
     setStatus("idle"); setSaveError("");
   }
   function editDetails() {
@@ -135,7 +138,7 @@ export default function ParentRegistration({ mode, active, onSaved, onStageChang
     </div>{errorMessage(name)}</div>;
   }
 
-  async function submit(values) {
+  async function submit(values, authorizedIntent = null) {
     if (!active || pending.current) return;
     if (isEnrol && !reviewing && googleUserId) {
       if (restored) storeRegistrationDraft(mode, values);
@@ -143,8 +146,10 @@ export default function ParentRegistration({ mode, active, onSaved, onStageChang
       return;
     }
     pending.current = true;
+    onBusyChange?.(true);
     setStatus("verifying"); setSaveError("");
     const generation = requestGeneration.current;
+    let openingGoogle = false;
     try {
       if (isEnrol && !reviewing) {
         if (!storeRegistrationDraft(mode, values)) throw new Error("This tab can’t keep your answers for sign-in. Check your browser settings and try again.");
@@ -162,8 +167,11 @@ export default function ParentRegistration({ mode, active, onSaved, onStageChang
       if (!actor) {
         if (auth.user?.isGoogle) throw new Error("Your Google account changed. Sign in again before sending.");
         if (!storeRegistrationDraft(mode, values)) throw new Error("Your browser could not keep these answers for sign-in. Allow this site's session storage and try again.");
+        const intentId = submissionId.current ||= newSubmissionId();
+        if (!storeTrialSubmissionIntent(values, intentId)) throw new Error("Your browser could not keep your send confirmation. Please try again.");
         setStatus("signing_in");
-        await auth.signIn("/parent/?resume=trial");
+        openingGoogle = true;
+        await auth.signIn("/parent/?resume=trial", { trialSubmissionId: intentId });
         return;
       }
       if (!auth.user?.isGoogle || auth.user.id !== actor.id) {
@@ -172,6 +180,7 @@ export default function ParentRegistration({ mode, active, onSaved, onStageChang
         setStatus("idle");
         return;
       }
+      if (authorizedIntent?.submissionId && authorizedIntent.userId !== actor.id) throw new Error("Your Google account changed. Confirm consent again before sending.");
       if (submissionUserId.current !== actor.id) { submissionId.current = null; submissionUserId.current = actor.id; }
       const id = submissionId.current ||= newSubmissionId();
       setStatus("saving");
@@ -188,6 +197,7 @@ export default function ParentRegistration({ mode, active, onSaved, onStageChang
         },
       });
     } catch (error) {
+      if (openingGoogle) clearTrialSubmissionIntent();
       if (!activeRef.current || requestGeneration.current !== generation) return;
       if (error.code === "billing_terms_changed") {
         setValue("billingConsent", false); setBillingRetry(value => value + 1);
@@ -260,7 +270,24 @@ export default function ParentRegistration({ mode, active, onSaved, onStageChang
   </label>{errorMessage("consent")}</div>;
   const busy = ["verifying", "saving", "signing_in"].includes(status);
   const authBusy = ["checking", "signing_in", "signing_out"].includes(auth.phase);
-  let action = googleUserId ? "Send trial request" : "Continue with Google";
+  useLayoutEffect(() => { onBusyChange?.(active && busy); }, [active, busy, onBusyChange]);
+  useEffect(() => {
+    if (!active || isEnrol || !googleUserId || authBusy) return;
+    const intent = readTrialSubmissionIntent(googleUserId);
+    if (!intent || attemptedIntent.current === intent.submissionId) return;
+    // Defer until after the mount effects settle; StrictMode replay cancels its first timer.
+    const timer = window.setTimeout(() => {
+      const currentIntent = readTrialSubmissionIntent(googleUserId);
+      if (pending.current || !currentIntent || currentIntent.submissionId !== intent.submissionId) return;
+      attemptedIntent.current = intent.submissionId;
+      submissionId.current = intent.submissionId; submissionUserId.current = googleUserId;
+      const authorizedValues = { ...currentIntent.values, consent: true };
+      reset(authorizedValues);
+      void submit(authorizedValues, currentIntent);
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [active, isEnrol, googleUserId, authBusy]);
+  let action = googleUserId ? "Send trial request" : isEnrol ? "Continue with Google" : "Continue with Google and send";
   if (isEnrol && googleUserId) action = reviewing ? "Send registration" : "Review registration";
   if (saveError && googleUserId && (!isEnrol || reviewing)) action = "Try again";
   if (status === "signing_in") action = "Opening Google…";
@@ -304,8 +331,9 @@ export default function ParentRegistration({ mode, active, onSaved, onStageChang
       </>}
       <div className="fm-form-footer">
         {!isEnrol && <>
-          {restored && <RegistrationResumeNotice />}
-          {!restored && !googleUserId && <p className="fm-handoff-note">Sign in with Google to send your request.</p>}
+          {busy ? <p className="fm-handoff-note" role="status">{status === "signing_in" ? "Opening Google to confirm your account and send your request…" : "Sending your confirmed trial request…"}</p> : restored && <RegistrationResumeNotice />}
+          {!restored && !googleUserId && <p className="fm-handoff-note">Confirm consent below. Continuing with Google will sign you in and send this trial request.</p>}
+          {googleUserId && <p className="fm-handoff-note">Signed in as <strong>{auth.user.email}</strong></p>}
         </>}
         {(!isEnrol || reviewing) && guardianConsent}
         {reviewing && <>

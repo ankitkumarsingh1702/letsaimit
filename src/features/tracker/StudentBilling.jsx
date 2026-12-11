@@ -43,7 +43,7 @@ function PaymentEditor({ editor, auth, registrationId, account, onSaved, onClose
   const requestId = React.useRef(editor.event?.id ?? null);
   const inFlight = React.useRef(false);
   const mounted = React.useRef(false);
-  const uncertain = error?.code === 'request_uncertain';
+  const uncertain = error?.code === 'request_uncertain' || error?.requestUncertain === true;
   const feeChanged = baseline && (!account || monthlyFeeBaselineChanged(baseline, account));
   function hasChanges(values) {
     return values.amount !== initialAmount || values.dueDate !== initialDate || Boolean(values.description) || values.reason !== initialReason;
@@ -90,8 +90,8 @@ function PaymentEditor({ editor, auth, registrationId, account, onSaved, onClose
       saved = true;
       if (mounted.current) onSaved(receipt);
     } catch (cause) {
-      requestUncertain ||= cause.code === 'request_uncertain';
-      if (mounted.current) setError(requestUncertain ? { code: 'request_uncertain', message: cause.message } : cause);
+      requestUncertain ||= cause.code === 'request_uncertain' || cause.requestUncertain === true;
+      if (mounted.current) setError(requestUncertain ? { code: cause.code, requestUncertain: true, message: cause.message } : cause);
     } finally {
       inFlight.current = false;
       if (mounted.current) {
@@ -102,7 +102,7 @@ function PaymentEditor({ editor, auth, registrationId, account, onSaved, onClose
   }
 
   const disabled = busy || uncertain;
-  const saveBlocked = busy || feeChanged || error?.code === 'conflict' || error?.code === 'access_denied' || !fields.amount.trim()
+  const saveBlocked = busy || feeChanged || ['conflict', 'access_denied', 'identity_changed'].includes(error?.code) || !fields.amount.trim()
     || (adjust && !fields.reason.trim()) || (create && !fields.dueDate);
   const title = retry ? 'Retry adjustment' : create ? 'Create invoice' : adjust ? 'Adjust outstanding' : 'Change monthly fee';
   return <form className="student-billing-editor" onSubmit={submit}>

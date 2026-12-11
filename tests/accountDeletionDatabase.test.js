@@ -223,8 +223,10 @@ test('account deletion archives ownership, blocks stale credentials and preserve
     await db.query('update private.account_deletions set attempts=8 where id=$1',[job.id]);
     await service('finish_account_deletion',[job.id,job.lease_token,false,'auth_unavailable']);
     assert.equal((await db.query('select status from private.account_deletions where id=$1',[job.id])).rows[0].status,'failed');
+    assert.deepEqual(await service('get_account_deletion_status',[admin.id]),{status:'stalled'});
     assert.deepEqual(await service('claim_account_deletions',[job.id,1]),[]);
     assert.deepEqual(await service('prepare_account_deletion',[admin.id,'2026-11-11',true]),d);
+    assert.deepEqual(await service('get_account_deletion_status',[admin.id]),{status:'deleting'},'confirmed retry resumes the same durable intent');
     [job]=await service('claim_account_deletions',[d.deletion_id,1]);assert.ok(job);
     await db.query('delete from auth.users where id=$1',[admin.id]);await service('finish_account_deletion',[job.id,job.lease_token,true,'']);
     const fresh={...admin,id:randomUUID()};await db.query('insert into auth.users values($1,$2)',[fresh.id,fresh.email]);
@@ -265,5 +267,25 @@ test('account deletion archives ownership, blocks stale credentials and preserve
       const row=(await db.query('select * from private.account_deletions where id=$1',[job.id])).rows[0];
       assert.equal(row.status,'completed');assert.ok(row.completed_at);assert.equal(row.lease_token,null);assert.equal(row.lease_until,null);assert.equal(row.error_code,'');
     }
+  });
+  await t.test('eight failed Auth removals expose stalled and only a confirmed retry resets the same intent',async()=>{
+    const user={id:randomUUID(),email:'bounded-retry@example.test'};
+    await db.query('insert into auth.users values($1,$2)',[user.id,user.email]);
+    const original=await service('prepare_account_deletion',[user.id,'2026-11-11',true]);
+    for(let attempt=1;attempt<=8;attempt++){
+      await db.query('update private.account_deletions set next_attempt_at=now() where id=$1',[original.deletion_id]);
+      const [job]=await service('claim_account_deletions',[original.deletion_id,1]);assert.ok(job);
+      assert.equal((await db.query('select attempts from private.account_deletions where id=$1',[job.id])).rows[0].attempts,attempt);
+      await service('finish_account_deletion',[job.id,job.lease_token,false,'auth_delete_failed']);
+      assert.deepEqual(await service('get_account_deletion_status',[user.id]),{status:attempt===8?'stalled':'deleting'});
+    }
+    assert.deepEqual(await service('claim_account_deletions',[original.deletion_id,1]),[],'there is no automatic ninth attempt');
+    await assert.rejects(service('prepare_account_deletion',[user.id,'old',true]),{code:'22023'});
+    await assert.rejects(service('prepare_account_deletion',[user.id,'2026-11-11',false]),{code:'22023'});
+    assert.deepEqual(await service('get_account_deletion_status',[user.id]),{status:'stalled'});
+    assert.deepEqual(await service('prepare_account_deletion',[user.id,'2026-11-11',true]),original);
+    const rows=(await db.query('select id,attempts,status from private.account_deletions where old_auth_user_id=$1',[user.id])).rows;
+    assert.deepEqual(rows,[{id:original.deletion_id,attempts:0,status:'retrying'}]);
+    assert.deepEqual(await service('get_account_deletion_status',[user.id]),{status:'deleting'});
   });
 });

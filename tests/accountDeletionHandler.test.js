@@ -79,17 +79,41 @@ test("temporary Auth failure is a truthful pending deletion, then the protected 
 });
 
 test("lost-response retries may only read their signature-verified tombstone, never select another account", async () => {
-  for (const status of ["deleted", "deleting"]) {
+  for (const status of ["deleted", "deleting", "stalled"]) {
     const calls = [];
     const { handler } = fixture({ verifyUser: async () => null, verifyClaims: async () => ({ sub: userId }), rpc: async (name, args) => { calls.push(name); assert.equal(args.p_user_id, userId); return { status }; } });
     const response = await handler(request());
-    assert.equal(response.status, status === "deleted" ? 200 : 202);
+    assert.equal(response.status, status === "deleting" ? 202 : 200);
     assert.deepEqual(calls, ["get_account_deletion_status"]);
   }
   const mismatched = fixture({ verifyUser: async () => null, verifyClaims: async () => ({ sub: anotherId }) });
   assert.equal((await mismatched.handler(request())).status, 409); assert.deepEqual(mismatched.calls, []);
   const unknown = fixture({ verifyUser: async () => null, verifyClaims: async () => ({ sub: userId }), rpc: async () => null });
   assert.equal((await unknown.handler(request())).status, 401);
+});
+
+test("explicit status recovery cannot archive, revoke, delete, or requeue work", async () => {
+  for (const liveUser of [true, false]) {
+    for (const status of ["deleted", "deleting", "stalled"]) {
+      const calls = [];
+      const { handler } = fixture({
+        verifyUser: async () => liveUser ? { id: userId, app_metadata: { provider: "google" } } : null,
+        verifyClaims: async () => ({ sub: userId }),
+        rpc: async (name, args) => { calls.push(name); assert.equal(name, "get_account_deletion_status"); assert.equal(args.p_user_id, userId); return { status }; },
+        revokeSessions: () => assert.fail("status read must not revoke sessions"),
+        removeAuthUser: () => assert.fail("status read must not remove users"),
+      });
+      const response = await handler(request({ mode: "status", expectedUserId: userId }));
+      assert.equal(response.status, status === "deleting" ? 202 : 200);
+      assert.deepEqual(await response.json(), { ok: true, status, deletedUserId: userId });
+      assert.deepEqual(calls, ["get_account_deletion_status"]);
+    }
+  }
+  const none = fixture({ rpc: async () => null });
+  assert.deepEqual(await (await none.handler(request({ mode: "status", expectedUserId: userId }))).json(), { ok: true, status: "none", deletedUserId: userId });
+  const changed = fixture();
+  assert.equal((await changed.handler(request({ mode: "status", expectedUserId: anotherId }))).status, 409);
+  assert.deepEqual(changed.calls, []);
 });
 
 test("cross-origin/malformed/method requests have no side effects; preflight never starts deletion", async () => {

@@ -2,6 +2,8 @@ import * as React from "react";
 import { BILLING_STATUS_LABELS, billingCsv, filterBillingInvoices, formatMoney, groupParentInvoices, setNextMonthlyFee, stopMonthlyBilling } from "./billingData.js";
 import { captureMonthlyFeeBaseline, monthlyFeeBaselineChanged, monthlyFeeInput, parseMonthlyFeeInput } from "./fee-model.js";
 import { useBilling } from "./useBilling.js";
+import useDialogBackdrop from "../../hooks/useDialogBackdrop.js";
+import ActionNotice from "../../components/ActionNotice.jsx";
 import "./billing.css";
 
 const date = value => value && Number.isFinite(Date.parse(value)) ? new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric" }).format(new Date(value)) : "—";
@@ -15,13 +17,14 @@ function InvoiceLink({ href, children, primary = false }) {
 
 function BillingDialog({ title, onClose, children }) {
   const ref = React.useRef(null);
+  const backdrop = useDialogBackdrop(onClose);
   const heading = React.useId();
   React.useEffect(() => {
     const opener = document.activeElement;
     ref.current?.showModal();
     return () => { ref.current?.close(); if (opener?.isConnected) opener.focus({ preventScroll: true }); };
   }, []);
-  return <dialog ref={ref} className="billing-dialog" aria-labelledby={heading} onCancel={event => { event.preventDefault(); onClose(); }}>
+  return <dialog ref={ref} className="billing-dialog" aria-labelledby={heading} {...backdrop} onCancel={event => { event.preventDefault(); onClose(); }}>
     <div className="billing-dialog-heading"><h2 id={heading}>{title}</h2><button className="billing-close" type="button" aria-label="Close billing details" onClick={onClose}>×</button></div>
     {children}
   </dialog>;
@@ -219,7 +222,7 @@ export default function BillingPanel({ auth, admin = false, onOpenRequest }) {
     {snapshot && !snapshot.settings.enabled && <p className="billing-note">Payment setup pending.</p>}
     {error && <div className="billing-error" role="alert">{error}{snapshot && " Showing the last saved snapshot."}<button className="billing-text-button" type="button" onClick={refresh}>Retry</button></div>}
     {exportError && <p className="billing-error" role="alert">{exportError}</p>}
-    {notice && <p className="billing-notice" role="status">{notice}</p>}
+    <ActionNotice message={notice} className="billing-notice" onDismiss={() => setNotice("")} />
     {!snapshot ? <div className="billing-empty" role="status">{loading ? "Loading saved invoices…" : "Invoices are not loaded."}</div> : <>
       {admin && summary && <dl className="billing-metrics">
         <div><dt>Collected</dt><dd>{formatMoney(summary.capturedPaise)}</dd></div>

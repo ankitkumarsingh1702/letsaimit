@@ -1,3 +1,4 @@
+import { withWorkerDiagnostics } from "./worker-diagnostics.js";
 import { timingSafeEqual } from "node:crypto";
 import { buildNewRequestEmail, buildDigestEmail } from "./notification-email.js";
 
@@ -22,8 +23,8 @@ export function validateMailConfiguration({ smtpHost, smtpPort, smtpUser, smtpPa
 }
 
 /** Authenticated POST drains durable jobs only; the request body never chooses recipients or content. */
-export function createNotificationHandler({ secret, dashboardOrigin, assertReady = () => {}, rpc, sendEmail, clock = Date.now, maxJobs = 8 }) {
-  return async request => {
+export function createNotificationHandler({ secret, dashboardOrigin, assertReady = () => {}, rpc, sendEmail, clock = Date.now, maxJobs = 8, log = (_entry) => {} }) {
+  return withWorkerDiagnostics("notification_worker", async request => {
     if (request.method !== "POST") return response(405, { ok: false, error: "method_not_allowed" });
     if (typeof secret !== "string" || secret.length < 32) return response(503, { ok: false, error: "not_configured" });
     if (!authorized(request.headers.get("authorization"), secret)) return response(401, { ok: false, error: "unauthorized" });
@@ -62,5 +63,5 @@ export function createNotificationHandler({ secret, dashboardOrigin, assertReady
       // No recipient, body, credential, SQL or provider exception is returned/logged.
       return response(503, { ok: false, error: "worker_unavailable", ...counts });
     }
-  };
+  }, { log, clock });
 }

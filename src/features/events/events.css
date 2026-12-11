@@ -165,7 +165,8 @@
   transform: rotate(9deg);
 }
 
-.ev-page .ev-date-sticker time {
+.ev-page .ev-date-sticker time,
+.ev-page .ev-date-sticker > strong {
   font-size: var(--type-h3);
   line-height: var(--line-h3);
   font-weight: 700;
@@ -615,7 +616,8 @@
     border-radius: 11px;
     transform: rotate(7deg);
   }
-  .ev-page .ev-date-sticker time {
+  .ev-page .ev-date-sticker time,
+.ev-page .ev-date-sticker > strong {
     font-size: var(--type-action);
     line-height: var(--line-action);
   }

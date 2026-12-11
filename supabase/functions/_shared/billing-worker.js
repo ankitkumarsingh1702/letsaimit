@@ -1,3 +1,4 @@
+import { withWorkerDiagnostics } from "./worker-diagnostics.js";
 import { timingSafeEqual } from "node:crypto";
 import { isSingleMailbox } from "./notification-worker.js";
 import { buildBillingEmail, buildBillingReminderEmail } from "./billing-email.js";
@@ -11,8 +12,8 @@ function authorized(value, secret) {
 }
 
 /** Requests choose no accounts, amounts or recipients. Only durable service-owned work is processed. */
-export function createBillingWorker({ secret, rpc, provider, sendEmail, dashboardOrigin, assertReady = () => {}, maxJobs = 6, clock = Date.now }) {
-  return async request => {
+export function createBillingWorker({ secret, rpc, provider, sendEmail, dashboardOrigin, assertReady = () => {}, maxJobs = 6, clock = Date.now, log = (_entry) => {} }) {
+  return withWorkerDiagnostics("billing_worker", async (request, diagnostics) => {
     if (request.method !== "POST") return response(405, { ok: false, error: "method_not_allowed" });
     if (!secret || secret.length < 32) return response(503, { ok: false, error: "not_configured" });
     if (!authorized(request.headers.get("authorization"), secret)) return response(401, { ok: false, error: "unauthorized" });
@@ -27,6 +28,7 @@ export function createBillingWorker({ secret, rpc, provider, sendEmail, dashboar
         counts.processed += 1;
         const lease = { p_id: job.id, p_lease_token: job.leaseToken };
         const finish = async (outcome, code = "") => {
+          diagnostics.reason(code);
           const saved = await rpc("finish_billing_job", { ...lease, p_outcome: outcome, p_failure_code: code });
           if (!saved) counts.unconfirmed += 1;
           return saved;
@@ -160,5 +162,5 @@ export function createBillingWorker({ secret, rpc, provider, sendEmail, dashboar
       }
       return response(200, { ok: true, ...counts });
     } catch { return response(503, { ok: false, error: "worker_unavailable", ...counts }); }
-  };
+  }, { log, clock });
 }

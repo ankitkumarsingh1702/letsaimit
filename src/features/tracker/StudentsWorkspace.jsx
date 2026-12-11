@@ -47,9 +47,15 @@ function mondayOf(date) {
   return day.toISOString().slice(0, 10);
 }
 
+export const oldestFeedbackWeek = today => new Date(Date.parse(`${mondayOf(today)}T00:00:00Z`) - 357 * 86_400_000).toISOString().slice(0, 10);
+
 function StudentProfile({ auth, scope, date, student, actions, onClose, onOpenBilling, refreshRoster, navigationRef }) {
   const [section, setSection] = React.useState('overview');
-  const [week, setWeek] = React.useState(() => mondayOf(date));
+  const firstFeedbackWeek = oldestFeedbackWeek(todayIST());
+  const [week, setWeek] = React.useState(() => {
+    const requested = mondayOf(date);
+    return requested < firstFeedbackWeek ? firstFeedbackWeek : requested;
+  });
   const [notice, setNotice] = React.useState('');
   const heading = React.useRef(null);
   const practiceNavigation = React.useRef(null);
@@ -84,6 +90,10 @@ function StudentProfile({ auth, scope, date, student, actions, onClose, onOpenBi
     setNotice('Feedback published.');
     await details.refresh();
   }
+  async function loadLatestFeedback() {
+    const profile = await details.reload();
+    return profile.feedback.find(row => row.weekStart === week) ?? null;
+  }
   async function coachSaved() {
     setNotice('Coach assignment saved.');
     await refreshRoster();
@@ -110,15 +120,15 @@ function StudentProfile({ auth, scope, date, student, actions, onClose, onOpenBi
     {section === 'training' && <StudentPractice auth={auth} registrationId={student.registrationId} scope={scope} navigationRef={practiceNavigation} />}
     {section === 'feedback' && <section className="students-profile-section" aria-label="Weekly feedback">
       <div className="students-feedback-head"><h2>Weekly feedback</h2>
-        <label className="adm-field">Week of<input type="date" value={week} max={todayIST()} onChange={event => {
+        <label className="adm-field">Week of<input type="date" value={week} min={firstFeedbackWeek} max={todayIST()} onChange={event => {
           const next = event.target.value;
-          if (validTrackerDate(next) && next <= todayIST() && mayLeave()) setWeek(mondayOf(next));
+          if (validTrackerDate(next) && next >= firstFeedbackWeek && next <= todayIST() && mayLeave()) setWeek(mondayOf(next));
         }} /></label>
       </div>
       {details.error && !details.profile ? <p className="students-error" role="alert">{details.error} <button type="button" className="adm-text-button" onClick={details.refresh}>Try again</button></p>
         : details.loading ? <p role="status">Loading feedback…</p>
           : <FeedbackEditor key={week} child={student} weekStart={week} saved={feedback.find(row => row.weekStart === week)}
-            auth={auth} onSaved={feedbackSaved} onDraftState={onDraftState} />}
+            auth={auth} onSaved={feedbackSaved} onLoadLatest={loadLatestFeedback} onDraftState={onDraftState} />}
       {feedback.length > 0 && <div className="students-feedback-history">
         <h3>Published feedback</h3>
         <ul>{feedback.map(row => <li key={row.id}>

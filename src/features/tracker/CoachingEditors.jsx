@@ -6,10 +6,11 @@ const weekdays = [1, 2, 3, 4, 5, 6, 7];
 const mutationOptions = auth => ({ client: auth.client, userId: auth.user.id, verifyGoogleUser: auth.verifyGoogleUser, checkAccess: auth.checkAccess });
 export const mayLeaveTrackerEditor = ({ dirty, busy }, confirmDiscard) => !busy && (!dirty || confirmDiscard());
 
-export function FeedbackEditor({ child, weekStart, saved, auth, onSaved, onDraftState }) {
+export function FeedbackEditor({ child, weekStart, saved, auth, onSaved, onLoadLatest, onDraftState }) {
   // This revision belongs to the displayed draft; silent refresh never replaces it.
   const [draft, setDraft] = React.useState(() => ({ summary: saved?.summary || '', nextStep: saved?.nextStep || '', revision: saved?.revision || 0 }));
   const [busy, setBusy] = React.useState(false), [error, setError] = React.useState('');
+  const [reloading, setReloading] = React.useState(false);
   const baseline = React.useRef(draft), lock = React.useRef(false);
   const mounted = React.useRef(false);
   const dirty = draft.summary !== baseline.current.summary || draft.nextStep !== baseline.current.nextStep;
@@ -18,9 +19,22 @@ export function FeedbackEditor({ child, weekStart, saved, auth, onSaved, onDraft
     const next = { ...draft, ...patch }; setDraft(next);
     onDraftState?.({ dirty: next.summary !== baseline.current.summary || next.nextStep !== baseline.current.nextStep, busy: false });
   }
-  function loadLatest() {
-    const next = { summary: saved?.summary || '', nextStep: saved?.nextStep || '', revision: saved?.revision || 0 };
-    baseline.current = next; setDraft(next); setError(''); onDraftState?.({ dirty: false, busy: false });
+  async function loadLatest() {
+    if (lock.current) return;
+    lock.current = true; setBusy(true); setReloading(true); setError('');
+    onDraftState?.({ dirty, busy: true });
+    let loaded = false;
+    try {
+      if (!onLoadLatest) throw new Error('Latest feedback could not load. Reopen the student and retry.');
+      const fresh = await onLoadLatest();
+      if (!mounted.current) return;
+      const next = { summary: fresh?.summary || '', nextStep: fresh?.nextStep || '', revision: fresh?.revision || 0 };
+      baseline.current = next; setDraft(next); loaded = true;
+    } catch (cause) { if (mounted.current) setError(cause.message || 'Latest feedback could not load. Your draft is kept.'); }
+    finally {
+      lock.current = false;
+      if (mounted.current) { setBusy(false); setReloading(false); onDraftState?.({ dirty: loaded ? false : dirty, busy: false }); }
+    }
   }
   async function submit(event) {
     event.preventDefault(); if (lock.current) return;
@@ -38,7 +52,7 @@ export function FeedbackEditor({ child, weekStart, saved, auth, onSaved, onDraft
     <label>Next step<textarea aria-label="Next step" maxLength={500} rows={2} value={draft.nextStep} onChange={event => changeDraft({ nextStep: event.target.value })} disabled={busy} /></label>
     {dirty && <p className="coaching-draft">Unsaved changes</p>}
     {error && <p className="coaching-error" role="alert">{error}</p>}
-    <div className="coaching-actions"><button className="adm-button adm-button-dark" disabled={busy || !draft.summary.trim()}>{busy ? 'Saving…' : 'Publish feedback'}</button><button type="button" className="adm-button adm-button-outline" disabled={busy} onClick={loadLatest}>Load latest</button></div>
+    <div className="coaching-actions"><button className="adm-button adm-button-dark" disabled={busy || !draft.summary.trim()}>{busy && !reloading ? 'Saving…' : 'Publish feedback'}</button><button type="button" className="adm-button adm-button-outline" disabled={busy} onClick={loadLatest}>{reloading ? 'Loading latest…' : 'Load latest'}</button></div>
   </form>;
 }
 
