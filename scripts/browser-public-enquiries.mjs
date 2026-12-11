@@ -169,13 +169,29 @@ try {
   });
 
   for(const kind of ['school','society']) await scenario(kind+' blocked tab storage still permits first submit and same-page safe retry',connected,async({page,origin,calls,storage,setReply})=>{
-    await page.addInitScript(()=>{Object.defineProperty(window,'sessionStorage',{get(){throw new DOMException('Fixture storage blocked','SecurityError');}});});
+    if(kind==='school') await page.addInitScript(()=>{Object.defineProperty(window,'sessionStorage',{get(){throw new DOMException('Fixture storage blocked','SecurityError');}});});
+    else await page.addInitScript(()=>{
+      const now=Date.now()-1000;
+      sessionStorage.setItem('letsaimit.enquiry.draft.society.v1',JSON.stringify({values:{societyName:'Stale fixture society',locality:'Stale city',contactName:'Stale adult',phone:'+12025550199',role:'Manager',childrenCount:'2',space:'Stale court',message:'Stale snapshot'},submissionId:null,signature:null,step:1,savedAt:now,expiresAt:now+30*60*1000}));
+      const originalSet=Storage.prototype.setItem;
+      Storage.prototype.setItem=function(key,value){if(this===window.sessionStorage)throw new DOMException('Fixture write blocked','SecurityError');return originalSet.call(this,key,value);};
+    });
     setReply(async(route,payload)=>{storage.execute(payload);await route.abort('failed');});
     if(kind==='school'){await school(page,origin);await page.locator('.sk-submit').click();}else{await society(page,origin);await page.getByRole('button',{name:'Send enquiry',exact:true}).click();}
     await focusedAlert(page);assert.equal(storage.count(kind),1);
+    if(kind==='society'){
+      assert.equal(calls[0].data.societyName,'Fixture society');
+      await page.getByRole('button',{name:'Close enquiry panel',exact:true}).click();await openSociety(page);
+      assert.equal(await page.locator('#fm-society-contactName').inputValue(),'Fixture adult');
+      assert.equal(await page.locator('#fm-society-message').inputValue(),'Synthetic enquiry; do not contact.');
+      assert.equal(await page.locator('#fm-society-consent').isChecked(),false);
+      assert.equal(calls.length,1,'reopening a draft does not renew consent or send it');
+      await page.locator('#fm-society-consent').check();
+    }
     setReply((route,payload)=>fulfill(route,storage.execute(payload)));await page.getByRole('button',{name:'Retry save',exact:true}).click();
     if(kind==='school')await schoolSaved(page);else await societySaved(page);
     assert.equal(calls.length,2);assert.equal(calls[0].submissionId,calls[1].submissionId);assert.equal(storage.count(kind),1);
+    if(kind==='society')assert.equal(calls[1].data.societyName,'Fixture society','fresh in-memory answers win over the older readable tab snapshot');
   });
 } finally {await connected.server.close();}
 const unavailable=await startServer(false);
