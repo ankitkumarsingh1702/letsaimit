@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-11",
+  "timezone": "Asia/Kolkata",
+  "scope": "Broader submission regression audit; UAT verified before exact source promotion to production",
+  "source": {
+    "applicationCommit": "62d328de4acd64fa3c997560f6e5e36f174b9385",
+    "reviewedFeatureHead": "61d0eb206917676de249311cb021cc576d985ce1",
+    "pullRequest": "https://github.com/ankitkumarsingh1702/letsaimit/pull/18",
+    "uatBranch": "uat",
+    "productionBranch": "main"
+  },
+  "checks": {
+    "nodeTests": 516,
+    "mountedBrowserScenarios": 68,
+    "localBrowser": "installed Google Chrome",
+    "ciBrowser": "Chromium on Linux",
+    "build": "passed",
+    "assets": 68,
+    "indexingTests": 13,
+    "githubCi": {
+      "featureRun": 48824855109,
+      "uatRun": 48825414157,
+      "productionRun": 48826065226,
+      "conclusion": "success"
+    },
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "independentReviewer": {
+      "nodeTests": 36,
+      "adminScenarios": 7,
+      "publicEnquiryScenarios": 12,
+      "dashboardScenarios": 9
+    }
+  },
+  "backend": {
+    "sourcePlanScope": "source-plan-only",
+    "artifactDigest": "fb5960036df29d0e174fece9815cdbe6009adece1a3b83a8bb5623116f9543e0",
+    "changed": false,
+    "newMigrations": [],
+    "changedFunctions": [],
+    "priorLiveEvidence": "deployment/release-evidence/2026-12-11-audit-remediation.json",
+    "note": "No new backend apply or configuration change. Prior live backend evidence is retained; source inventory does not itself reverify live parity."
+  },
+  "targets": {
+    "uat": {
+      "deploymentId": "dpl_DSboJaU62hAVTH9cQUo9giVDGdBm",
+      "origin": "https://uat.letsaimit.com",
+      "applicationCommit": "62d328de4acd64fa3c997560f6e5e36f174b9385",
+      "readyState": "READY",
+      "supabaseProjectRef": "nlgfcmywgwibvmbsgkox",
+      "compiledAsset": "/assets/index-60bO5dR_.js",
+      "correctBackend": true,
+      "otherBackend": false,
+      "routeCount": 16,
+      "viewportsPerRoute": 2,
+      "invalidFormFlows": 3,
+      "publicHttpPages": 47,
+      "browserErrorsOrWarnings": 0,
+      "attemptedBrowserMutations": 0,
+      "realGoogleRoundTrip": true,
+      "safeDeleteDialogCancel": true,
+      "realDeletionRequested": false
+    },
+    "production": {
+      "deploymentId": "dpl_83tz8pCXQ6uKwHDLW9Ry2SNuECVF",
+      "origin": "https://letsaimit.com",
+      "applicationCommit": "62d328de4acd64fa3c997560f6e5e36f174b9385",
+      "readyState": "READY",
+      "supabaseProjectRef": "ktsrkjfysdqxangssrbf",
+      "compiledAsset": "/assets/index-caO7xkbB.js",
+      "correctBackend": true,
+      "otherBackend": false,
+      "routeCount": 16,
+      "viewportsPerRoute": 2,
+      "invalidFormFlows": 3,
+      "publicHttpPages": 47,
+      "browserErrorsOrWarnings": 0,
+      "attemptedBrowserMutations": 0,
+      "realGoogleRoundTrip": true,
+      "safeDeleteDialogCancel": true,
+      "realDeletionRequested": false
+    }
+  },
+  "limits": {
+    "validLiveTrialOrEnrolmentSubmitted": false,
+    "realAccountPurge": false,
+    "fullFreshGoogleTrialPurgeJourney": "Pending an explicitly identified disposable Google test identity",
+    "liveChargeRefundOrTestMessage": false,
+    "publicEnquiryMode": "Existing explicit WhatsApp handoff; Apps Script storage unconfigured in both live bundles",
+    "configuredEnquiryStorageTests": "Actual transport and repository Apps Script doPost/readback in an isolated in-memory workbook; no live Sheet write claimed"
+  }
+}
