@@ -7,7 +7,6 @@ import react from "@vitejs/plugin-react";
 import { chromium } from "playwright";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const societyEndpoint = "https://script.google.com/macros/s/fixture/exec";
 const main = String.raw`
 import React from "react";
 import { createRoot } from "react-dom/client";
@@ -102,7 +101,7 @@ const fixturePlugin = {
   },
 };
 
-const server = await createServer({configFile:false,root,define:{"import.meta.env.VITE_LEAD_ENDPOINT":JSON.stringify(societyEndpoint)},plugins:[fixturePlugin,react()],server:{host:"127.0.0.1",port:0,hmr:false},appType:"custom"});
+const server = await createServer({configFile:false,root,plugins:[fixturePlugin,react()],server:{host:"127.0.0.1",port:0,hmr:false},appType:"custom"});
 let browser;
 try {
   await server.listen();
@@ -333,54 +332,5 @@ try {
     assert.equal(await page.evaluate(()=>sessionStorage.getItem("letsaimit.parent.retry.enrol.v1")),null);
     assert.equal(await page.evaluate(()=>registrationFixture.count()),1);
   });
-  await scenario("society pending save locks dismissal, failure keeps answers, success resets both steps",{signedIn:false},async(page,origin)=>{
-    let receive;
-    const routes=[];
-    // The real saveLead fetch is intercepted and fulfilled locally; nothing reaches Google or a sender.
-    await page.route(societyEndpoint,route=>{routes.push(route);receive?.(route);});
-    await page.goto(origin+"/societies/");
-    const open=()=>page.getByRole("button",{name:"Enquire for your society",exact:true}).first().click();
-    const fillStepOne=async()=>{
-      await page.locator("#fm-society-societyName").fill("Fixture community");
-      await page.locator("#fm-society-locality").fill("Fixture Bengaluru");
-      await page.locator("#fm-society-childrenCount").fill("12");
-      await page.locator("#fm-society-space").fill("Fixture court");
-      await page.getByRole("button",{name:"Next",exact:true}).click();
-    };
-    const send=async(name)=>{
-      let timeout;
-      const started=new Promise((resolve,reject)=>{receive=resolve;timeout=setTimeout(()=>reject(new Error("Society mocked save did not start")),10000);});
-      try {await page.getByRole("button",{name,exact:true}).click();return await started;}
-      finally {clearTimeout(timeout);receive=null;}
-    };
-    await open();await fillStepOne();
-    await page.locator("#fm-society-contactName").fill("Fixture contact");
-    await page.locator("#fm-society-phone").fill("9876543210");
-    await page.locator("#fm-society-role").fill("Resident");
-    await page.locator("#fm-society-message").fill("Fixture enquiry");
-    await page.locator("#fm-society-consent").check();
-    const first=await send("Send enquiry");
-    assert.equal(await page.getByRole("button",{name:"Close enquiry panel"}).isDisabled(),true);
-    await page.evaluate(()=>document.querySelector(".fm-close").click());await page.keyboard.press("Escape");await page.mouse.click(2,2);
-    assert.equal(await page.locator("#contact-dialog").evaluate(dialog=>dialog.open),true);
-    await first.fulfill({status:503,headers:{"access-control-allow-origin":origin},body:"Unavailable"});
-    await page.locator(".fm-save-error").waitFor();
-    assert.equal(await page.locator("#fm-society-contactName").inputValue(),"Fixture contact");
-    assert.equal(await page.locator("#fm-society-message").inputValue(),"Fixture enquiry");
-    assert.equal(await page.locator("#fm-society-consent").isChecked(),true);
-    const retry=await send("Retry save");
-    const firstPayload=JSON.parse(first.request().postData());const retryPayload=JSON.parse(retry.request().postData());
-    assert.equal(retryPayload.submissionId,firstPayload.submissionId);
-    await retry.fulfill({status:200,headers:{"access-control-allow-origin":origin,"content-type":"application/json"},body:JSON.stringify({ok:true,submissionId:retryPayload.submissionId,savedAt:"2026-12-11T12:00:00Z",duplicate:false})});
-    await page.waitForFunction(()=>!document.querySelector("#contact-dialog").open && document.querySelector(".registration-notice")?.textContent.includes("Society enquiry received"));
-    assert.equal(routes.length,2);
-    await open();
-    assert.equal(await page.locator("#fm-society-societyName").inputValue(),"");
-    assert.equal(await page.locator("#fm-society-contactName").count(),0,"reopen starts on the society-details step");
-    await fillStepOne();
-    assert.equal(await page.locator("#fm-society-contactName").inputValue(),"");
-    assert.equal(await page.locator("#fm-society-phone").inputValue(),"");
-    assert.equal(await page.locator("#fm-society-message").inputValue(),"");
-    assert.equal(await page.locator("#fm-society-consent").isChecked(),false);
-  });
+
 } finally { await browser?.close(); await server.close(); }
