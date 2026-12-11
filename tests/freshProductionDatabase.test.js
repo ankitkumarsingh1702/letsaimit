@@ -27,8 +27,8 @@ test('fresh production acceptance checks the complete migration set without enab
     for(const [,name] of source.matchAll(/create table\s+([\w.]+)/gi))createdTables.push(name);
     await db.exec(source);
   }
-  assert.equal(files.length,21);
-  assert.equal(createdTables.length,25);
+  assert.equal(files.length,22);
+  assert.equal(createdTables.length,26);
   for(const table of createdTables)assert.ok(acceptance.includes("'"+table+"'"),'Acceptance covers '+table);
   const bootstrap=await readFile(new URL('../supabase/bootstrap-owner.sql',import.meta.url),'utf8');
   await db.exec(bootstrap.replace('REPLACE_WITH_OWNER_GMAIL',ownerEmail));
@@ -94,6 +94,20 @@ test('fresh production acceptance checks the complete migration set without enab
     await expectFailure('FRESH_BACKEND_VAULT_URL_MISMATCH');
     await db.query('update vault.decrypted_secrets set decrypted_secret=$1 where name=$2',[
       'https://'+productionRef+'.supabase.co/functions/v1/admin-notifications','letsaimit_notification_worker_url']);
+    await verify();
+  });
+  await t.test('public enquiries require RPC-only writes, private reads and an available submission function',async()=>{
+    await db.exec('alter table public.enquiries disable row level security');
+    await expectFailure('FRESH_BACKEND_RLS_MISSING');
+    await db.exec('alter table public.enquiries enable row level security');
+    for(const [role,privilege] of [['anon','select'],['anon','insert'],['authenticated','update']]){
+      await db.exec(`grant ${privilege} on public.enquiries to ${role}`);
+      await expectFailure('FRESH_BACKEND_ENQUIRY_TABLE_GRANT');
+      await db.exec(`revoke ${privilege} on public.enquiries from ${role}`);
+    }
+    await db.exec('revoke execute on function public.submit_enquiry(jsonb) from anon');
+    await expectFailure('FRESH_BACKEND_PUBLIC_RPC_GRANT');
+    await db.exec('grant execute on function public.submit_enquiry(jsonb) to anon');
     await verify();
   });
 });
