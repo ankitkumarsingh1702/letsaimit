@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { authorizeTrialSubmissionIntent, clearRegistrationDraft, clearRegistrationDrafts, createRegistrationDraft, filterPhoneCountries, hasAwaitingTrialSubmissionIntent, nationalPhoneLimit, readRegistrationDraft, readTrialSubmissionIntent, sanitizePhoneInput, storeRegistrationDraft, storeTrialSubmissionIntent } from "../src/features/registration/registrationDraft.js";
+import { authorizeTrialSubmissionIntent, clearRegistrationDraft, clearRegistrationDrafts, createRegistrationDraft, filterPhoneCountries, hasAwaitingTrialSubmissionIntent, matchingRegistrationRetryId, nationalPhoneLimit, readRegistrationDraft, readTrialSubmissionIntent, sanitizePhoneInput, storeRegistrationDraft, storeRegistrationRetry, storeTrialSubmissionIntent } from "../src/features/registration/registrationDraft.js";
+import { parseRegistration } from "../src/lib/registrationSchema.js";
 import { firstInvalidRegistrationField, parentRegistrationResolver } from "../src/features/registration/registrationResolver.js";
 
 const complete = { ...createRegistrationDraft(), parentName: "Asha", email: "asha@example.com", phone: "9876543210", age: "8", sport: "Football", community: "Nambiar Ellegenza", consent: true };
@@ -9,6 +10,46 @@ function tabStorage() {
   const entries = new Map();
   return { entries, getItem: key => entries.get(key), setItem: (key, value) => entries.set(key, value), removeItem: key => entries.delete(key) };
 }
+
+test("uncertain registration retries survive refresh for the same actor and identical canonical request only", () => {
+  for (const mode of ["trial", "enroll"]) {
+    const storage = tabStorage();
+    const values = { ...complete, childName: "Dev", address: "Elm West", terms: true, billingConsent: true };
+    const data = { ...parseRegistration(mode, values), ...(mode === "enroll" ? { billingConsent: true, billingTermsVersion: "billing-current", billingPricingMode: "custom_quote" } : {}) };
+    assert.equal(storeRegistrationRetry(mode, values, { userId: "parent-a", submissionId, data }, storage, 1000), true);
+    const restored = readRegistrationDraft(mode, storage, 1100, "parent-a");
+    assert.equal(restored.parentName, values.parentName);
+    assert.equal(restored.consent, false);
+    assert.equal(restored.terms, false);
+    assert.equal(restored.billingConsent, false);
+    assert.equal(matchingRegistrationRetryId(mode, "parent-a", data, storage, 1200), submissionId);
+    assert.equal(matchingRegistrationRetryId(mode, "parent-a", { ...data, email: data.email.toUpperCase() }, storage, 1200), submissionId, "mailbox casing follows the backend normalization");
+    assert.equal(matchingRegistrationRetryId(mode, "parent-a", { ...data, parentName: "Another parent" }, storage, 1300), null);
+    if (mode === "enroll") assert.equal(matchingRegistrationRetryId(mode, "parent-a", { ...data, billingTermsVersion: "billing-new" }, storage, 1300), null);
+    assert.equal(matchingRegistrationRetryId(mode, "parent-a", data, storage, 1400), submissionId, "mere re-confirmation does not create a new request");
+    clearRegistrationDraft(mode, storage);
+    assert.equal(matchingRegistrationRetryId(mode, "parent-a", data, storage, 1500), null);
+    assert.equal(storage.entries.size, 0);
+  }
+});
+
+test("private retry drafts require their original actor and expire without authorizing a send", () => {
+  const data = parseRegistration("trial", complete);
+  for (const boundary of ["unknown", "switch", "expiry", "signout"]) {
+    const storage = tabStorage();
+    storeRegistrationRetry("trial", complete, { userId: "parent-a", submissionId, data }, storage, 1000);
+    if (boundary === "unknown") {
+      assert.equal(readRegistrationDraft("trial", storage, 1100), null, "wait for identity rather than revealing a bound draft");
+      assert.equal(readRegistrationDraft("trial", storage, 1200, "parent-a").parentName, complete.parentName);
+      continue;
+    }
+    if (boundary === "signout") clearRegistrationDrafts(storage);
+    const actor = boundary === "switch" ? "parent-b" : "parent-a";
+    const now = boundary === "expiry" ? 1000 + 30 * 60 * 1000 : 1100;
+    assert.equal(matchingRegistrationRetryId("trial", actor, data, storage, now), null, boundary);
+    assert.equal(readRegistrationDraft("trial", storage, now, actor), null, boundary);
+  }
+});
 
 test("an ordinary trial draft survives repeated resume reads without granting send consent", () => {
   const storage = tabStorage();

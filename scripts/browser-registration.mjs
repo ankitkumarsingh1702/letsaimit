@@ -38,7 +38,7 @@ const identityReady = callback ? new Promise(resolve => {releaseIdentity=resolve
 let eventScheduled = false;
 const emit = event => { const user=identity(sessionStorage.getItem("fixture.user")); for (const listener of [...listeners]) listener(event,user ? {user} : null); };
 window.registrationFixture = {
-  saveMode: config.saveMode || "success", ids:[],
+  saveMode: config.saveMode || "success", ids:JSON.parse(sessionStorage.getItem("fixture.ids") || "[]"),
   user: () => sessionStorage.getItem("fixture.user"),
   count: () => Number(sessionStorage.getItem("fixture.saveCount") || 0),
   switchUser(id) { sessionStorage.setItem("fixture.user",id); emit("SIGNED_IN"); },
@@ -58,9 +58,11 @@ window.registrationFixtureClient = {
   rpc(name,args) {
     if (name === "is_admin" && config.adminAccessFailure) return Promise.reject(new Error("fixture_admin_access_unavailable"));
     if (name === "is_admin" || name === "has_coaching_assignments") return Promise.resolve({data:false});
+    if (name === "get_billing_terms") return Promise.resolve({data:{enabled:true,pricing_model:"custom_quote",default_amount_paise:600000,due_day:5,late_fees_enabled:false,version:"billing-2026-12-11-"+"a".repeat(64)}});
     if (name === "submit_registration") {
       const actor=fixture.user(); const id=args.payload.metadata.submissionId;
       fixture.ids.push(id);
+      sessionStorage.setItem("fixture.ids",JSON.stringify(fixture.ids));
       sessionStorage.setItem("fixture.saveCount",String(fixture.count()+1));
       const complete=()=>{
         if (fixture.saveMode === "failure") return {data:null,error:{code:"network_error"}};
@@ -69,6 +71,7 @@ window.registrationFixtureClient = {
         const savedAt="2026-12-11T12:00:00.000Z";
         if (!duplicate) existing.push({id:"fixture-request",owner:actor,submission_id:id,created:savedAt,review_decision:"pending",metadata:args.payload.metadata});
         sessionStorage.setItem("fixture.rows",JSON.stringify(existing));
+        if (fixture.saveMode === "lost_ack" && fixture.count() === 1) throw new TypeError("fixture_ack_lost_after_commit");
         return {data:{ok:true,id:"fixture-request",submissionId:id,savedAt,duplicate}};
       };
       return {abortSignal:signal=>fixture.saveMode === "hold" ? new Promise((resolve,reject)=>{fixture.releaseSave=()=>resolve(complete());signal.addEventListener("abort",()=>reject(new DOMException("Aborted","AbortError")),{once:true});}) : Promise.resolve(complete())};
@@ -92,7 +95,7 @@ const fixturePlugin = {
   },
   configureServer(server) {
     server.middlewares.use((request,response,next) => {
-      if (!["/programme/","/societies/","/parent/","/admin/"].includes(new URL(request.url,"http://fixture.invalid").pathname)) return next();
+      if (!["/programme/","/societies/","/register/","/parent/","/admin/"].includes(new URL(request.url,"http://fixture.invalid").pathname)) return next();
       response.setHeader("Content-Type","text/html");
       response.end('<!doctype html><html><head><title>Registration browser regression</title></head><body><div id="root"></div><script type="module" src="/registration-fixture.mjs"></script></body></html>');
     });
@@ -117,7 +120,7 @@ try {
     try { await run(page,origin); assert.deepEqual(errors,[],name+" has no browser runtime errors"); console.log("PASS registration: "+name); }
     finally { await context.close(); }
   }
-  async function beginTrial(page,origin) {
+  async function beginTrial(page,origin,signedIn=false) {
     await page.goto(origin+"/programme/");
     await page.getByRole("button",{name:"Try a free session",exact:true}).first().click();
     await page.locator("#fm-trial-parentName").fill("Fixture parent");
@@ -128,7 +131,26 @@ try {
     await page.locator("#fm-trial-sport").selectOption("Basketball");
     await page.locator("#fm-trial-consent").check();
     if (artifactDirectory) await page.screenshot({path:join(artifactDirectory,`trial-before-google-${page.viewportSize().width}.png`),animations:"disabled"});
-    await page.getByRole("button",{name:"Continue with Google and send",exact:true}).click();
+    await page.getByRole("button",{name:signedIn ? "Send trial request" : "Continue with Google and send",exact:true}).click();
+  }
+  async function beginEnrolment(page,origin,signedIn=false) {
+    await page.goto(origin+"/register/");
+    await page.locator("#fm-enroll-childName").fill("Fixture child");
+    await page.locator("#fm-enroll-age").selectOption("9");
+    await page.locator("#fm-enroll-sport").selectOption("Basketball");
+    await page.locator("#fm-enroll-community").selectOption("Nambiar Ellegenza");
+    await page.locator("#fm-enroll-address").fill("Fixture address");
+    await page.locator("#fm-enroll-parentName").fill("Fixture parent");
+    await page.locator("#fm-enroll-email").fill("parent@example.test");
+    await page.locator("#fm-enroll-phone").fill("9876543210");
+    await page.getByRole("button",{name:signedIn ? "Review registration" : "Continue with Google",exact:true}).click();
+    await page.getByRole("heading",{name:"Review registration",exact:true}).waitFor();
+    await page.locator("#fm-enroll-billingConsent").waitFor();
+  }
+  async function consentToEnrolment(page) {
+    await page.locator("#fm-enroll-consent").check();
+    await page.locator("#fm-enroll-terms").check();
+    await page.locator("#fm-enroll-billingConsent").check();
   }
   async function savedAndClosed(page) {
     await page.waitForFunction(()=>window.registrationFixture?.count()===1 && document.querySelector("#contact-dialog") && !document.querySelector("#contact-dialog").open && Boolean(document.querySelector(".registration-notice")));
@@ -230,6 +252,86 @@ try {
     assert.equal(await page.locator(".registration-notice").count(),0);
     assert.equal(await page.evaluate(()=>registrationFixture.user()),"parent-b");
     assert.equal(await page.locator("#fm-trial-parentName").inputValue(),"");
+  });
+  await scenario("enrolment validates details and fresh Google-return consents before one confirmed save",{signedIn:false},async(page,origin)=>{
+    await page.goto(origin+"/register/");
+    await page.getByRole("button",{name:"Continue with Google",exact:true}).click();
+    await page.waitForFunction(()=>document.activeElement?.id==="fm-enroll-childName");
+    assert.equal(await page.evaluate(()=>registrationFixture.count()),0);
+    await beginEnrolment(page,origin);
+    for (const name of ["consent","terms","billingConsent"]) assert.equal(await page.locator(`#fm-enroll-${name}`).isChecked(),false);
+    assert.equal(await page.evaluate(()=>registrationFixture.count()),0);
+    await page.getByRole("button",{name:"Send registration",exact:true}).click();
+    await page.waitForFunction(()=>document.activeElement?.id==="fm-enroll-consent");
+    assert.equal(await page.evaluate(()=>registrationFixture.count()),0);
+    await consentToEnrolment(page);
+    await page.getByRole("button",{name:"Send registration",exact:true}).click();
+    await page.locator(".parent-request-received").waitFor();
+    assert.equal(await page.evaluate(()=>registrationFixture.count()),1);
+    assert.equal(await page.evaluate(()=>sessionStorage.getItem("letsaimit.parent.draft.enrol.v1")),null);
+    assert.equal(await page.evaluate(()=>sessionStorage.getItem("letsaimit.parent.retry.enrol.v1")),null);
+    await page.goto(origin+"/register/");
+    assert.equal(await page.locator("#fm-enroll-childName").inputValue(),"");
+    await page.getByRole("heading",{name:"Register your child",exact:true}).waitFor();
+  });
+  await scenario("signed-in trial with a lost acknowledgement retries after refresh without a duplicate row",{signedIn:true,saveMode:"lost_ack"},async(page,origin)=>{
+    await beginTrial(page,origin,true);await page.locator(".fm-save-error").waitFor();
+    await page.waitForFunction(()=>document.activeElement?.classList.contains("fm-save-error"));
+    assert.equal(await page.evaluate(()=>JSON.parse(sessionStorage.getItem("fixture.rows")).length),1,"server committed before acknowledgement was lost");
+    await page.reload();
+    await page.getByRole("button",{name:"Try a free session",exact:true}).first().click();
+    await page.waitForFunction(()=>document.querySelector("#fm-trial-parentName")?.value==="Fixture parent");
+    assert.equal(await page.locator("#fm-trial-consent").isChecked(),false);
+    await page.getByRole("button",{name:"Send trial request",exact:true}).click();
+    await page.waitForFunction(()=>document.activeElement?.id==="fm-trial-consent");
+    assert.equal(await page.evaluate(()=>registrationFixture.count()),1,"refresh does not renew consent or send again");
+    await page.locator("#fm-trial-consent").check();
+    await page.getByRole("button",{name:"Send trial request",exact:true}).click();
+    await page.waitForFunction(()=>registrationFixture.count()===2 && !document.querySelector("#contact-dialog").open);
+    const result=await page.evaluate(()=>({ids:registrationFixture.ids,rows:JSON.parse(sessionStorage.getItem("fixture.rows")).length,retry:sessionStorage.getItem("letsaimit.parent.retry.trial.v1")}));
+    assert.equal(result.ids.length,2);assert.equal(result.ids[0],result.ids[1]);assert.equal(result.rows,1);assert.equal(result.retry,null);
+  });
+  await scenario("a refreshed different account cannot read the earlier parent's private retry draft",{signedIn:true,saveMode:"lost_ack"},async(page,origin)=>{
+    await beginTrial(page,origin,true);await page.locator(".fm-save-error").waitFor();
+    await page.evaluate(()=>sessionStorage.setItem("fixture.user","parent-b"));await page.reload();
+    await page.getByRole("button",{name:"Try a free session",exact:true}).first().click();
+    await page.waitForFunction(()=>document.body.innerText.includes("parent-b@example.test"));
+    assert.equal(await page.locator("#fm-trial-parentName").inputValue(),"");
+    assert.equal(await page.locator("#fm-trial-email").inputValue(),"");
+    assert.equal(await page.locator("#fm-trial-consent").isChecked(),false);
+    assert.equal(await page.evaluate(()=>sessionStorage.getItem("letsaimit.parent.retry.trial.v1")),null);
+    assert.equal(await page.evaluate(()=>registrationFixture.count()),1);
+  });
+  await scenario("enrolment lost acknowledgement restores review after refresh and deduplicates the final send",{signedIn:true,saveMode:"lost_ack"},async(page,origin)=>{
+    await beginEnrolment(page,origin,true);await consentToEnrolment(page);
+    await page.getByRole("button",{name:"Send registration",exact:true}).click();await page.locator(".fm-save-error").waitFor();
+    assert.equal(await page.evaluate(()=>JSON.parse(sessionStorage.getItem("fixture.rows")).length),1);
+    await page.reload();
+    await page.getByRole("heading",{name:"Review registration",exact:true}).waitFor();await page.locator("#fm-enroll-billingConsent").waitFor();
+    assert.equal(await page.locator(".registration-review-summary h2").innerText(),"Fixture child");
+    for (const name of ["consent","terms","billingConsent"]) assert.equal(await page.locator(`#fm-enroll-${name}`).isChecked(),false);
+    assert.equal(await page.evaluate(()=>registrationFixture.count()),1);
+    await consentToEnrolment(page);await page.getByRole("button",{name:"Send registration",exact:true}).click();
+    await page.locator(".parent-request-received").waitFor();
+    const result=await page.evaluate(()=>({ids:registrationFixture.ids,rows:JSON.parse(sessionStorage.getItem("fixture.rows")).length,count:registrationFixture.count()}));
+    assert.equal(result.count,2);assert.equal(result.ids[0],result.ids[1]);assert.equal(result.rows,1);
+  });
+  await scenario("editing and reviewing a restored enrolment preserves its original actor binding",{signedIn:true,saveMode:"lost_ack"},async(page,origin)=>{
+    await beginEnrolment(page,origin,true);await consentToEnrolment(page);
+    await page.getByRole("button",{name:"Send registration",exact:true}).click();await page.locator(".fm-save-error").waitFor();
+    await page.reload();await page.getByRole("heading",{name:"Review registration",exact:true}).waitFor();
+    await page.getByRole("button",{name:"Edit details",exact:true}).click();
+    await page.getByRole("button",{name:"Review registration",exact:true}).click();
+    await page.getByRole("heading",{name:"Review registration",exact:true}).waitFor();
+    assert.equal(await page.evaluate(()=>JSON.parse(sessionStorage.getItem("letsaimit.parent.draft.enrol.v1")).userId),"parent-a");
+    await page.evaluate(()=>sessionStorage.setItem("fixture.user","parent-b"));await page.reload();
+    await page.getByRole("heading",{name:"Register your child",exact:true}).waitFor();
+    await page.waitForFunction(()=>window.registrationFixtureClient && document.querySelector(".fm-primary")?.textContent.includes("Review registration"));
+    assert.equal(await page.locator("#fm-enroll-childName").inputValue(),"");
+    assert.equal(await page.locator("#fm-enroll-parentName").inputValue(),"");
+    assert.equal(await page.locator("#fm-enroll-address").inputValue(),"");
+    assert.equal(await page.evaluate(()=>sessionStorage.getItem("letsaimit.parent.retry.enrol.v1")),null);
+    assert.equal(await page.evaluate(()=>registrationFixture.count()),1);
   });
   await scenario("society pending save locks dismissal, failure keeps answers, success resets both steps",{signedIn:false},async(page,origin)=>{
     let receive;

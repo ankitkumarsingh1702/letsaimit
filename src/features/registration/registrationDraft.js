@@ -1,5 +1,5 @@
 import { AsYouType, getCountries, getCountryCallingCode, Metadata, parsePhoneNumberFromString } from "libphonenumber-js/max";
-import { PARENT_CONSENT_VERSION } from "../../lib/leadCapture.js";
+import { CONSENT_VERSION, PARENT_CONSENT_VERSION } from "../../lib/leadCapture.js";
 import { parseRegistration } from "../../lib/registrationSchema.js";
 
 export function createRegistrationDraft() {
@@ -12,6 +12,8 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const draftLimits = { childName: 80, parentName: 80, phone: 40, phoneCountry: 2, age: 10, community: 120, otherCommunity: 120, sport: 40, email: 254, address: 500, note: 500 };
 function draftStorage() { try { return typeof window === "undefined" ? null : window.sessionStorage; } catch { return null; } }
 function draftKey(mode) { return ["trial", "enrol", "enroll"].includes(mode) ? `letsaimit.parent.draft.${mode === "trial" ? "trial" : "enrol"}.v1` : null; }
+function retryKey(mode) { return draftKey(mode)?.replace(".draft.", ".retry.") || null; }
+function validDraftOwner(userId) { return typeof userId === "string" && userId.length > 0 && userId.length <= 200; }
 function boundedDraft(values) {
   if (!values || typeof values !== "object" || Array.isArray(values)) return null;
   const clean = createRegistrationDraft();
@@ -27,14 +29,14 @@ function boundedDraft(values) {
 }
 
 /** Preserve only bounded answers in this tab; never an auth token or a prior consent/save. */
-export function storeRegistrationDraft(mode, values, storage = draftStorage(), now = Date.now()) {
+export function storeRegistrationDraft(mode, values, storage = draftStorage(), now = Date.now(), userId = null) {
   const key = draftKey(mode); const draft = boundedDraft(values);
-  if (!key || !draft || !storage || !Number.isFinite(now)) return false;
-  try { storage.setItem(key, JSON.stringify({ savedAt: now, expiresAt: now + DRAFT_AGE_MS, values: draft })); return true; }
+  if (!key || !draft || !storage || !Number.isFinite(now) || userId !== null && !validDraftOwner(userId)) return false;
+  try { storage.setItem(key, JSON.stringify({ savedAt: now, expiresAt: now + DRAFT_AGE_MS, ...(userId ? { userId } : {}), values: draft })); return true; }
   catch { return false; }
 }
 
-function getRegistrationDraft(mode, storage, now, consume) {
+function getRegistrationDraft(mode, storage, now, consume, userId) {
   const key = draftKey(mode);
   if (!key) return null;
   try {
@@ -42,6 +44,10 @@ function getRegistrationDraft(mode, storage, now, consume) {
     if (consume) storage?.removeItem(key);
     if (!raw || !Number.isFinite(now)) return null;
     const entry = JSON.parse(raw);
+    if (entry?.userId && entry.userId !== userId) {
+      if (userId) clearRegistrationDraft(mode, storage);
+      return null;
+    }
     const validTime = entry && Number.isFinite(entry.savedAt) && entry.expiresAt === entry.savedAt + DRAFT_AGE_MS && now >= entry.savedAt && now < entry.expiresAt;
     const draft = validTime ? boundedDraft(entry.values) : null;
     if (!draft && !consume) clearRegistrationDraft(mode, storage);
@@ -52,12 +58,53 @@ function getRegistrationDraft(mode, storage, now, consume) {
   }
 }
 
-export function readRegistrationDraft(mode, storage = draftStorage(), now = Date.now()) {
-  return getRegistrationDraft(mode, storage, now, false);
+export function readRegistrationDraft(mode, storage = draftStorage(), now = Date.now(), userId = null) {
+  return getRegistrationDraft(mode, storage, now, false, userId);
 }
 
 export function consumeRegistrationDraft(mode, storage = draftStorage(), now = Date.now()) {
   return getRegistrationDraft(mode, storage, now, true);
+}
+
+function registrationRetrySignature(mode, data) {
+  if (!draftKey(mode)) return null;
+  try {
+    const enrol = mode !== "trial";
+    const normalized = parseRegistration(mode, data);
+    normalized.email = normalized.email.toLowerCase();
+    if (enrol && (typeof data.billingConsent !== "boolean" || typeof data.billingTermsVersion !== "string" ||
+      data.billingTermsVersion.length > 160 || data.billingPricingMode !== "custom_quote")) return null;
+    return JSON.stringify({ mode: enrol ? "enrol" : "trial", consentVersion: PARENT_CONSENT_VERSION,
+      termsVersion: enrol ? CONSENT_VERSION : "", data: { ...normalized, ...(enrol ? {
+        billingConsent: data.billingConsent, billingTermsVersion: data.billingTermsVersion, billingPricingMode: "custom_quote",
+      } : {}) } });
+  } catch { return null; }
+}
+
+/** Keep an uncertain save's deduplication identity across refresh; it grants no consent or automatic send. */
+export function storeRegistrationRetry(mode, values, { userId, submissionId, data }, storage = draftStorage(), now = Date.now()) {
+  const key = retryKey(mode); const signature = registrationRetrySignature(mode, data);
+  if (!key || !signature || !validDraftOwner(userId) || !UUID.test(submissionId) || !storage || !Number.isFinite(now)) return false;
+  if (!storeRegistrationDraft(mode, values, storage, now, userId)) return false;
+  try { storage.setItem(key, JSON.stringify({ userId, submissionId, signature, savedAt: now, expiresAt: now + DRAFT_AGE_MS })); return true; }
+  catch { return false; }
+}
+
+export function matchingRegistrationRetryId(mode, userId, data, storage = draftStorage(), now = Date.now()) {
+  const key = retryKey(mode); const signature = registrationRetrySignature(mode, data);
+  if (!key || !signature || !validDraftOwner(userId)) return null;
+  try {
+    const raw = storage?.getItem(key);
+    if (!raw) return null;
+    const entry = JSON.parse(raw);
+    if (!UUID.test(entry?.submissionId) || !Number.isFinite(now) || !Number.isFinite(entry?.savedAt) ||
+      entry.expiresAt !== entry.savedAt + DRAFT_AGE_MS || now < entry.savedAt || now >= entry.expiresAt ||
+      typeof entry.signature !== "string" || entry.signature.length > 5000 || !validDraftOwner(entry.userId)) {
+      storage.removeItem(key); return null;
+    }
+    if (entry.userId !== userId) { clearRegistrationDraft(mode, storage); return null; }
+    return entry.signature === signature ? entry.submissionId : null;
+  } catch { return null; }
 }
 
 /** A trial send is authorized by the explicit consent + Google-and-send action, not by a restored draft. */
@@ -119,7 +166,7 @@ export function readTrialSubmissionIntent(userId, storage = draftStorage(), now 
 }
 
 export function clearRegistrationDraft(mode, storage = draftStorage()) {
-  try { const key = draftKey(mode); if (key) storage?.removeItem(key); } catch { /* No persistent fallback. */ }
+  try { const key = draftKey(mode); if (key) { storage?.removeItem(key); storage?.removeItem(retryKey(mode)); } } catch { /* No persistent fallback. */ }
   if (mode === "trial") clearTrialSubmissionIntent(storage);
 }
 export function clearRegistrationDrafts(storage = draftStorage()) {

@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { COACHING_SOCIETIES } from '../../lib/coachingSocieties.js';
-import { ATTENDANCE_LABELS, saveAttendance, todayIST, validTrackerDate } from './trackerData.js';
+import { ATTENDANCE_LABELS, fetchTracker, saveAttendance, todayIST, validTrackerDate } from './trackerData.js';
 import { useParentTracker } from './useParentTracker.js';
 import { useStudentProfile } from './useStudentProfile.js';
 import { StudentOverview, StudentBilling } from './StudentProfileDetails.jsx';
@@ -98,6 +98,13 @@ function StudentProfile({ auth, scope, date, student, actions, onClose, onOpenBi
     setNotice('Coach assignment saved.');
     await refreshRoster();
   }
+  async function loadLatestAssignment() {
+    const snapshot = await fetchTracker({ client: auth.client, userId: auth.user.id, verifyGoogleUser: auth.verifyGoogleUser,
+      staff: true, date, scope, students: true });
+    const latest = snapshot.children.find(child => child.registrationId === student.registrationId);
+    if (!latest) throw new Error('This student is no longer available. Return to Students and refresh.');
+    return latest;
+  }
 
   return <div className="students-profile">
     <button type="button" className="students-back" onClick={onClose}>← Students</button>
@@ -139,7 +146,7 @@ function StudentProfile({ auth, scope, date, student, actions, onClose, onOpenBi
       </div>}
     </section>}
     {section === 'coach' && scope === 'admin' && <section className="students-profile-section" aria-label="Coach">
-      <AssignmentEditor child={student} auth={auth} onSaved={coachSaved} onDraftState={onDraftState} />
+      <AssignmentEditor child={student} auth={auth} onSaved={coachSaved} onLoadLatest={loadLatestAssignment} onDraftState={onDraftState} />
     </section>}
     {section === 'billing' && scope === 'admin' && <StudentBilling details={details} auth={auth} onOpenBilling={onOpenBilling} onDraftState={onDraftState} />}
   </div>;

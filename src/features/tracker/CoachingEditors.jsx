@@ -56,9 +56,13 @@ export function FeedbackEditor({ child, weekStart, saved, auth, onSaved, onLoadL
   </form>;
 }
 
-export function AssignmentEditor({ child, auth, onSaved, onDraftState }) {
-  const [draft, setDraft] = React.useState(() => ({ email: child.coachEmail, startsOn: child.startsOn || todayIST(), revision: child.assignmentRevision }));
+const assignmentDraft = child => ({ email: child.coachEmail, startsOn: child.startsOn || todayIST(), revision: child.assignmentRevision,
+  weekdays: child.weekdays.length ? [...child.weekdays] : [...weekdays] });
+
+export function AssignmentEditor({ child, auth, onSaved, onLoadLatest, onDraftState }) {
+  const [draft, setDraft] = React.useState(() => assignmentDraft(child));
   const [busy, setBusy] = React.useState(false), [error, setError] = React.useState('');
+  const [reloading, setReloading] = React.useState(false);
   const baseline = React.useRef(draft), lock = React.useRef(false);
   const mounted = React.useRef(false);
   const dirty = draft.email !== baseline.current.email || draft.startsOn !== baseline.current.startsOn;
@@ -67,18 +71,31 @@ export function AssignmentEditor({ child, auth, onSaved, onDraftState }) {
     const next = { ...draft, ...patch }; setDraft(next);
     onDraftState?.({ dirty: next.email !== baseline.current.email || next.startsOn !== baseline.current.startsOn, busy: false });
   }
-  function loadLatest() {
-    const next = { email: child.coachEmail, startsOn: child.startsOn || todayIST(), revision: child.assignmentRevision };
-    baseline.current = next; setDraft(next); setError(''); onDraftState?.({ dirty: false, busy: false });
+  async function loadLatest() {
+    if (lock.current) return;
+    lock.current = true; setBusy(true); setReloading(true); setError('');
+    onDraftState?.({ dirty, busy: true });
+    let loaded = false;
+    try {
+      if (!onLoadLatest) throw new Error('Latest assignment could not load. Reopen the student and retry.');
+      const fresh = await onLoadLatest();
+      if (!mounted.current) return;
+      const next = assignmentDraft(fresh);
+      baseline.current = next; setDraft(next); loaded = true;
+    } catch (cause) { if (mounted.current) setError(cause.message || 'Latest assignment could not load. Your draft is kept.'); }
+    finally {
+      lock.current = false;
+      if (mounted.current) { setBusy(false); setReloading(false); onDraftState?.({ dirty: loaded ? false : dirty, busy: false }); }
+    }
   }
   async function submit(event) {
     event.preventDefault(); if (lock.current) return;
     lock.current = true; setBusy(true); setError(''); onDraftState?.({ dirty, busy: true });
     let confirmed = false;
     try {
-      const saved = await saveCoachAssignment({ ...mutationOptions(auth), registrationId: child.registrationId, coachEmail: draft.email, weekdays: child.weekdays.length ? child.weekdays : weekdays, startsOn: draft.startsOn, expectedRevision: draft.revision });
+      const saved = await saveCoachAssignment({ ...mutationOptions(auth), registrationId: child.registrationId, coachEmail: draft.email, weekdays: draft.weekdays, startsOn: draft.startsOn, expectedRevision: draft.revision });
       confirmed = true;
-      if (mounted.current) { const next = { email: saved.coachEmail, startsOn: saved.startsOn || todayIST(), revision: saved.assignmentRevision }; baseline.current = next; setDraft(next); onSaved(); }
+      if (mounted.current) { const next = assignmentDraft(saved); baseline.current = next; setDraft(next); onSaved(); }
     } catch (cause) { if (mounted.current) setError(cause.message); }
     finally { lock.current = false; if (mounted.current) { setBusy(false); onDraftState?.({ dirty: confirmed ? false : dirty, busy: false }); } }
   }
@@ -87,6 +104,6 @@ export function AssignmentEditor({ child, auth, onSaved, onDraftState }) {
     <label>Starts on<input type="date" required value={draft.startsOn} onChange={event => changeDraft({ startsOn: event.target.value })} disabled={busy} /></label>
     {dirty && <p className="coaching-draft">Unsaved changes</p>}
     <p>Leave the email empty to remove coach access.</p>{error && <p className="coaching-error" role="alert">{error}</p>}
-    <div className="coaching-actions"><button className="adm-button adm-button-dark" disabled={busy}>{busy ? 'Saving…' : 'Save coach'}</button><button type="button" className="adm-button adm-button-outline" disabled={busy} onClick={loadLatest}>Load latest</button></div>
+    <div className="coaching-actions"><button className="adm-button adm-button-dark" disabled={busy}>{busy && !reloading ? 'Saving…' : 'Save coach'}</button><button type="button" className="adm-button adm-button-outline" disabled={busy} onClick={loadLatest}>{reloading ? 'Loading latest…' : 'Load latest'}</button></div>
   </form>;
 }

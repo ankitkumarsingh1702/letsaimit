@@ -16,7 +16,7 @@
     "index:check": "python3 scripts/force-index.py --dry-run",
     "index:submit": "python3 scripts/force-index.py --submit",
     "discovery:baseline": "node scripts/discovery-baseline.mjs",
-    "test:browser": "node scripts/browser-registration.mjs && node scripts/browser-account-deletion.mjs && node scripts/browser-workspaces.mjs && node scripts/browser-modal-consistency.mjs"
+    "test:browser": "node scripts/browser-registration.mjs && node scripts/browser-account-deletion.mjs && node scripts/browser-workspaces.mjs && node scripts/browser-modal-consistency.mjs && node scripts/browser-admin-submissions.mjs && node scripts/browser-public-enquiries.mjs && node scripts/browser-dashboard-submissions.mjs"
   },
   "engines": {
     "node": ">=22.12.0"
