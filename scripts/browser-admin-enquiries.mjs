@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {mkdtemp,mkdir,rm} from 'node:fs/promises';
+import {mkdtemp,mkdir,rm,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -96,7 +96,7 @@ function query(initial){let promise,signal;const state={kind:'query',operation:'
 const client={auth:{getUser:async()=>({data:{user:identity()},error:null}),onAuthStateChange(listener){listeners.add(listener);const timer=setTimeout(()=>{if(listeners.has(listener)){const user=identity();listener(new URL(location.href).searchParams.has('code')?'SIGNED_IN':'INITIAL_SESSION',user?{user}:null);}},0);return {data:{subscription:{unsubscribe(){clearTimeout(timer);listeners.delete(listener);}}}};},async signInWithOAuth(options){sessionStorage.setItem('fixture.admin.user','admin');location.assign(options.options.redirectTo+'?code=fixture-admin-success');return {data:{},error:null};},async signOut(){sessionStorage.setItem('fixture.admin.user','');emit('SIGNED_OUT');return {error:null};}},rpc(name,args){return query({kind:'rpc',name,args});},from(table){return query({table});},channel(){const channel={active:true,callbacks:[],on(_event,_filter,callback){channel.callbacks.push(callback);return channel;},subscribe(callback){channels.add(channel);setTimeout(()=>{if(channel.active)callback?.('SUBSCRIBED');},0);return channel;}};return channel;},removeChannel(channel){channel.active=false;channels.delete(channel);return Promise.resolve('ok');}};
 export const getSupabaseClient=()=>client;
 `;
-const server=await createServer({root,cacheDir,configFile:false,appType:'custom',plugins:[{name:'admin-enquiry-fixture',enforce:'pre',resolveId(id){if(id==='/admin-enquiry-fixture.jsx')return root+'.browser-admin-enquiry-fixture.jsx';if(id.endsWith('/lib/supabase.js')||id==='./supabase.js')return '\0admin-enquiry-supabase';},load(id){if(id===root+'.browser-admin-enquiry-fixture.jsx')return entry;if(id==='\0admin-enquiry-supabase')return clientModule;},configureServer(vite){vite.middlewares.use(async(req,res,next)=>{if(!['/admin/','/schools/','/societies/'].includes(new URL(req.url,'http://fixture.invalid').pathname))return next();res.setHeader('Content-Type','text/html');res.end(await vite.transformIndexHtml(req.url,'<!doctype html><html><head><title>Admin enquiry Chrome regressions</title></head><body><div id="root"></div><script type="module" src="/admin-enquiry-fixture.jsx"></script></body></html>'));});}},react()],server:{host:'127.0.0.1',port:0,hmr:false},logLevel:'error'});
+const server=await createServer({root,cacheDir,configFile:false,appType:'custom',plugins:[{name:'admin-enquiry-fixture',enforce:'pre',resolveId(id){if(id==='/admin-enquiry-fixture.jsx')return root+'.browser-admin-enquiry-fixture.jsx';if(id.endsWith('/lib/supabase.js')||id==='./supabase.js')return '\0admin-enquiry-supabase';},load(id){if(id===root+'.browser-admin-enquiry-fixture.jsx')return entry;if(id==='\0admin-enquiry-supabase')return clientModule;},configureServer(vite){vite.middlewares.use(async(req,res,next)=>{if(!['/admin/','/schools/','/societies/'].includes(new URL(req.url,'http://fixture.invalid').pathname))return next();res.setHeader('Content-Type','text/html');res.end(await vite.transformIndexHtml(req.url,'<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>Admin enquiry Chrome regressions</title></head><body><div id="root"></div><script type="module" src="/admin-enquiry-fixture.jsx"></script></body></html>'));});}},react()],server:{host:'127.0.0.1',port:0,hmr:false},logLevel:'error'});
 let browser,passed=0;
 const artifacts=process.env.BROWSER_ARTIFACT_DIR;if(artifacts)await mkdir(artifacts,{recursive:true});
 async function waitUntil(predicate,message){const deadline=Date.now()+8000;while(!predicate()){if(Date.now()>deadline)throw new Error(message);await new Promise(resolve=>setTimeout(resolve,20));}}
@@ -105,9 +105,9 @@ try{
  await server.listen();const origin=`http://127.0.0.1:${server.httpServer.address().port}`;
  const channel=process.env.PLAYWRIGHT_CHANNEL===undefined?'chrome':process.env.PLAYWRIGHT_CHANNEL;
  browser=await chromium.launch({headless:true,...(channel?{channel}:{})});
- async function scenario(name,run,{seed=1,initialUser='admin',provider='google',mobile=false}={}){
+ async function scenario(name,run,{seed=1,initialUser='admin',provider='google',mobile=false,viewport=mobile?{width:390,height:844}:{width:1440,height:900}}={}){
   if(process.env.ADMIN_ENQUIRY_CASE_FILTER&&!name.includes(process.env.ADMIN_ENQUIRY_CASE_FILTER))return;
-  const context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1440,height:900}}),page=await context.newPage(),model=modelFixture(seed),errors=[];
+  const context=await browser.newContext({viewport,isMobile:mobile,hasTouch:mobile}),page=await context.newPage(),model=modelFixture(seed),errors=[];
   page.setDefaultTimeout(10000);page.setDefaultNavigationTimeout(30000);await page.addInitScript(config=>{window.adminEnquiryConfig=config;},{initialUser,provider});
   await context.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
   page.on('pageerror',error=>errors.push(error.message));
@@ -144,6 +144,42 @@ try{
  async function poll(page,model){const before=reads(model).length;await page.evaluate(()=>window.dispatchEvent(new Event('focus')));await waitUntil(()=>reads(model).length>before,'Background refresh did not read the enquiry source');}
  async function assertFits(page){await page.waitForFunction(()=>{const element=document.querySelector('dialog.enquiry-detail[open]');if(!element)return false;const r=element.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1;});const box=await detail(page).evaluate(element=>{const r=element.getBoundingClientRect();return {left:r.left,right:r.right,width:innerWidth,overflow:element.scrollWidth-element.clientWidth};});assert.ok(box.left>=-1&&box.right<=box.width+1);assert.ok(box.overflow<=1);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=1);}
 
+
+ for(const viewport of [{width:1470,height:900},{width:1440,height:900},{width:390,height:844},{width:360,height:780}]) await scenario(`long enquiry text stays inside its own table cells at ${viewport.width}px`,async({page,model})=>{
+  const spaced=(word,maximum)=>(word+' ').repeat(Math.ceil(maximum/(word.length+1))).slice(0,maximum).trimEnd();
+  const records=['school','society'].map((kind,index)=>{
+   const text=(word,maximum)=>index?word[0].repeat(maximum):spaced(word,maximum);
+   const organization=text('Organisation',120),contact=text('Contact',80),place=text('Location',kind==='school'?100:120),assignee=text('Assigned',254),phone='+123456789012345';
+   const data=kind==='school'?{schoolName:organization,city:place,contactName:contact,phone,role:'',needs:'Synthetic enquiry layout check'}:{societyName:organization,locality:place,contactName:contact,phone,role:'Resident',childrenCount:'12',space:'Synthetic court',message:'Synthetic enquiry layout check'};
+   return model.seed(kind,index+1,{organization_name:organization,contact_name:contact,locality:place,phone,assignee,revision:2,updated_by:email(ADMIN_A),data});
+  });
+  await openList(page);await page.evaluate(()=>document.fonts.ready);
+  const geometry=await page.locator('.enquiries-table').evaluate(table=>{
+   const rect=value=>({left:value.left,right:value.right,top:value.top,bottom:value.bottom});
+   return [...table.tBodies[0].rows].map(row=>[...row.cells].map((cell,column)=>{
+    const bounds=cell.getBoundingClientRect(),style=getComputedStyle(cell),text=[];
+    const nodes=document.createTreeWalker(cell,NodeFilter.SHOW_TEXT);
+    for(let node=nodes.nextNode();node;node=nodes.nextNode()){
+     if(!node.textContent.trim())continue;const range=document.createRange();range.selectNodeContents(node);
+     text.push(...[...range.getClientRects()].filter(value=>value.width&&value.height).map(rect));
+    }
+    const button=cell.querySelector('.adm-parent-button');
+    return {column,cell:rect(bounds),contentLeft:bounds.left+parseFloat(style.paddingLeft),contentRight:bounds.right-parseFloat(style.paddingRight)-parseFloat(style.borderRightWidth),clientWidth:cell.clientWidth,scrollWidth:cell.scrollWidth,text,button:button?{...rect(button.getBoundingClientRect()),overflow:getComputedStyle(button).overflowX,textOverflow:getComputedStyle(button).textOverflow}:null};
+   }));
+  });
+  if(artifacts){await writeFile(join(artifacts,`long-enquiry-cells-${viewport.width}.json`),JSON.stringify(geometry,null,2));await page.screenshot({path:join(artifacts,`long-enquiry-table-${viewport.width}.png`),animations:'disabled'});}
+  for(const row of geometry)for(const cell of row){
+   if(cell.button){assert.equal(cell.button.overflow,'hidden');assert.equal(cell.button.textOverflow,'ellipsis');assert.ok(cell.button.left>=cell.contentLeft-1&&cell.button.right<=cell.contentRight+1,'organisation ellipsis remains inside its cell');}
+   else for(const text of cell.text)assert.ok(text.left>=cell.contentLeft-1&&text.right<=cell.contentRight+1,`column ${cell.column} text paints inside its own cell: ${JSON.stringify(cell)}`);
+  }
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'table scroll stays inside the page');
+  const scroller=page.locator('.admin-enquiries .adm-table-wrap');
+  const scrolling=await scroller.evaluate(element=>({client:element.clientWidth,scroll:element.scrollWidth,viewport:innerWidth}));
+  assert.ok(scrolling.client<=scrolling.viewport);if(viewport.width<700)assert.ok(scrolling.scroll>scrolling.client,'mobile keeps an intentional table scroller');
+  for(const row of records){await openDetail(page,row);await assertFits(page);const full=await detail(page).innerText();assert.ok(full.includes(row.organization_name));assert.ok(full.includes(row.contact_name));assert.ok(full.includes(row.locality));assert.equal(await detail(page).getByLabel('Assigned to',{exact:false}).inputValue(),row.assignee);await detail(page).getByRole('button',{name:'Close enquiry details',exact:true}).click();}
+  await openDetail(page,records[0]);await detail(page).getByLabel('Follow-up notes',{exact:false}).fill('Layout check follow-up');await save(page);await saved(page);assert.equal(model.mutations,1);assert.equal(records[0].notes,'Layout check follow-up');
+  await page.reload();await page.getByRole('heading',{name:'Enquiries',exact:true}).waitFor();await openDetail(page,records[0]);assert.equal(await detail(page).getByLabel('Follow-up notes',{exact:false}).inputValue(),'Layout check follow-up');assert.equal(await detail(page).getByLabel('Assigned to',{exact:false}).inputValue(),records[0].assignee);
+ },{seed:0,viewport,mobile:viewport.width<700});
 
  for(const kind of ['school','society']) await scenario(kind+' public submission enters the approved Google admin list and verified follow-up survives reload',async({page,model})=>{
   const organization=kind==='school'?'Browser school enquiry':'Browser society enquiry';

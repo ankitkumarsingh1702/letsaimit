@@ -35,8 +35,9 @@ function FeedbackDetails({ feedback, childName, onClose }) {
   const title = React.useId();
   React.useEffect(() => {
     const opener = document.activeElement;
-    dialog.current?.showModal();
-    return () => { dialog.current?.close(); if (opener?.isConnected) opener.focus({ preventScroll: true }); };
+    const element = dialog.current;
+    element?.showModal();
+    return () => { element?.close(); if (opener?.isConnected) opener.focus({ preventScroll: true }); };
   }, []);
   return <dialog ref={dialog} className="parent-feedback-dialog" aria-labelledby={title} {...backdrop} onCancel={event => { event.preventDefault(); onClose(); }}>
     <div className="parent-feedback-dialog-heading"><h2 id={title}>Weekly feedback</h2><button type="button" className="parent-dashboard-icon-button" aria-label="Close weekly feedback" onClick={onClose}>×</button></div>
