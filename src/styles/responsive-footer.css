@@ -108,7 +108,8 @@
   .footer-scene-picture .footer-scene-image {
     object-fit: contain;
   }
-  .fm-aside-label {
+  .fm-aside-label,
+  .fm-title {
     padding-right: 48px;
   }
   .facts-grid {

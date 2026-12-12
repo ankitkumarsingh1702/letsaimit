@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdir } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createServer } from "vite";
@@ -96,7 +96,7 @@ const fixturePlugin = {
     server.middlewares.use((request,response,next) => {
       if (!["/programme/","/societies/","/register/","/parent/","/admin/"].includes(new URL(request.url,"http://fixture.invalid").pathname)) return next();
       response.setHeader("Content-Type","text/html");
-      response.end('<!doctype html><html><head><title>Registration browser regression</title></head><body><div id="root"></div><script type="module" src="/registration-fixture.mjs"></script></body></html>');
+      response.end('<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>Registration browser regression</title></head><body><div id="root"></div><script type="module" src="/registration-fixture.mjs"></script></body></html>');
     });
   },
 };
@@ -111,13 +111,42 @@ try {
   const artifactDirectory = process.env.BROWSER_ARTIFACT_DIR;
   if (artifactDirectory) await mkdir(artifactDirectory,{recursive:true});
   async function scenario(name,config,run) {
-    const context = await browser.newContext({viewport:config.viewport || {width:1440,height:900}});
+    if (process.env.REGISTRATION_CASE_FILTER && !name.includes(process.env.REGISTRATION_CASE_FILTER)) return;
+    const context = await browser.newContext({viewport:config.viewport || {width:1440,height:900},isMobile:config.mobile === true,hasTouch:config.mobile === true});
     const page = await context.newPage(); const errors=[];
     page.on("pageerror",error=>errors.push(error.message));
     await page.route("**/*",route=>new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
     await page.addInitScript(value=>{window.registrationFixtureConfig=value;},config);
     try { await run(page,origin); assert.deepEqual(errors,[],name+" has no browser runtime errors"); console.log("PASS registration: "+name); }
     finally { await context.close(); }
+  }
+  async function assertContactHeadingClear(page) {
+    const dialog=page.locator("#contact-dialog[open]");
+    await dialog.evaluate(async element=>{
+      await document.fonts.ready;
+      await Promise.all(element.getAnimations({subtree:true}).map(animation=>animation.finished));
+      element.scrollTop=0;
+    });
+    const geometry=await dialog.evaluate(element=>{
+      const close=element.querySelector(".fm-close").getBoundingClientRect();
+      const rect=value=>({left:value.left,right:value.right,top:value.top,bottom:value.bottom});
+      const text=[];
+      for (const heading of element.querySelectorAll(".fm-title,.fm-aside-label")) {
+        const nodes=document.createTreeWalker(heading,NodeFilter.SHOW_TEXT);
+        for(let node=nodes.nextNode();node;node=nodes.nextNode()) {
+          if(!node.textContent.trim())continue;
+          const range=document.createRange();range.selectNodeContents(node);
+          text.push(...[...range.getClientRects()].filter(value=>value.width&&value.height).map(rect));
+        }
+      }
+      return {mode:element.dataset.mode,close:rect(close),text,overlap:text.some(value=>value.left<close.right&&value.right>close.left&&value.top<close.bottom&&value.bottom>close.top)};
+    });
+    if (artifactDirectory) {
+      const name=`${geometry.mode}-header-${page.viewportSize().width}`;
+      await writeFile(join(artifactDirectory,name+".json"),JSON.stringify(geometry,null,2));
+      await page.screenshot({path:join(artifactDirectory,name+".png"),animations:"disabled"});
+    }
+    assert.equal(geometry.overlap,false,"contact heading text clears the close button: "+JSON.stringify(geometry));
   }
   async function beginTrial(page,origin,signedIn=false) {
     await page.goto(origin+"/programme/");
@@ -223,12 +252,19 @@ try {
     assert.equal(await page.locator("#contact-dialog").evaluate(dialog=>dialog.open),true);
     await page.evaluate(()=>{registrationFixture.saveMode="success";registrationFixture.releaseSave();}); await savedAndClosed(page);
   });
-  await scenario("mobile Google handoff fits the viewport and completes with a closed clean form",{signedIn:false,saveMode:"hold",viewport:{width:390,height:844}},async(page,origin)=>{
+  for (const viewport of [{width:360,height:780},{width:390,height:844},{width:1440,height:900}]) await scenario(`contact heading clears close and Google handoff resets at ${viewport.width}px`,{signedIn:false,saveMode:"hold",viewport,mobile:viewport.width<700},async(page,origin)=>{
+    await page.goto(origin+"/societies/");
+    await page.getByRole("button",{name:"Enquire for your society",exact:true}).first().click();
+    await assertContactHeadingClear(page);
+    await page.getByRole("button",{name:"Close enquiry panel"}).click();
+    await page.goto(origin+"/programme/");
+    await page.getByRole("button",{name:"Try a free session",exact:true}).first().click();
+    await assertContactHeadingClear(page);
     await beginTrial(page,origin); await page.waitForFunction(()=>window.registrationFixture?.count()===1 && typeof window.registrationFixture?.releaseSave==="function");
     const bounds=await page.locator("#contact-dialog").evaluate(dialog=>{const r=dialog.getBoundingClientRect();return {left:r.left,right:r.right,width:innerWidth,scrollWidth:dialog.scrollWidth,clientWidth:dialog.clientWidth};});
     assert.ok(bounds.left>=0 && bounds.right<=bounds.width,"mobile dialog stays within viewport");
     assert.ok(bounds.scrollWidth<=bounds.clientWidth+1,"mobile dialog has no horizontal clipping");
-    if (artifactDirectory) await page.screenshot({path:join(artifactDirectory,"trial-pending-mobile.png"),animations:"disabled"});
+    if (artifactDirectory) await page.screenshot({path:join(artifactDirectory,`trial-pending-${viewport.width}.png`),animations:"disabled"});
     await page.evaluate(()=>{registrationFixture.saveMode="success";registrationFixture.releaseSave();}); await savedAndClosed(page);
   });
   await scenario("failed save retains draft and retries the same authorized submission id",{signedIn:false,saveMode:"failure"},async(page,origin)=>{
