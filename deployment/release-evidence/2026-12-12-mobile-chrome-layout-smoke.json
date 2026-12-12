@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "verificationDate": "2026-12-12",
+  "scope": "Mobile Chrome emulation and three layout/modal fixes; source, mocked automation, actual hosted journeys and SELECT-only readbacks remain distinct.",
+  "testedApplicationSource": "0ce62d03a37c9c9bdcf24e92860ddb6f900b0c26",
+  "testedFeatureSource": "50e4c44455861aa7d862792ca2239cf08dfe7ad9",
+  "testedTree": "d9bf73cbeb52eb6c25a0a35dea98d21f77d86f2f",
+  "sourceChanges": [
+    {
+      "pr": 23,
+      "featureSource": "f3f3acd8cc8a5765bff05c79cb39a06c4ef49448",
+      "uatMerge": "09eb4cee9156b51a98fa4b07765bffa27601a42e",
+      "behavior": "Reserve existing48px close-control text area for mobile titles without changing typography or send flow."
+    },
+    {
+      "pr": 24,
+      "featureSource": "50e4c44455861aa7d862792ca2239cf08dfe7ad9",
+      "uatMerge": "0ce62d03a37c9c9bdcf24e92860ddb6f900b0c26",
+      "behavior": "Contain long enquiry cells and full organisation subtitle, reserve readable fixed-value columns; anchor clipped tracker label and close captured dialog element during cleanup."
+    }
+  ],
+  "automatedChecks": {
+    "node": {
+      "tests": 584,
+      "passed": 584,
+      "failed": 0
+    },
+    "mounted": {
+      "total": 99,
+      "mobile": 96,
+      "explicitDesktopControls": 3,
+      "suiteCounts": {
+        "browser-admin-enquiries": 19,
+        "browser-dashboard-submissions": 9,
+        "browser-registration": 18,
+        "browser-public-enquiries": 19,
+        "browser-account-deletion": 11,
+        "browser-workspaces": 7,
+        "browser-admin-submissions": 7,
+        "browser-modal-consistency": 9
+      }
+    },
+    "contexts": 95,
+    "build": "pass",
+    "assetsVerified": 68,
+    "indexingTests": 13,
+    "settledGeometryFindings": 0,
+    "networkIsolation": {
+      "externalRequestAttempts": 0,
+      "uncaughtPageErrors": 0,
+      "providersMocked": true,
+      "realAuthOrSessionExport": false,
+      "liveProviderBusinessWritesByRunner": false
+    }
+  },
+  "backendInventory": {
+    "migrations": 23,
+    "edgeFunctions": 5,
+    "digest": "28cf9141b03129afdd07809d7c64a7cde592ffaf52cf9c45dfec19bb8e044936",
+    "changed": false,
+    "scope": "Source inventory only. No backend/auth/configuration/credential/dispatch/payment-setting write or migration apply in this release."
+  },
+  "applicationCi": [
+    {
+      "scope": "feature_push",
+      "runId": 49004439172,
+      "conclusion": "success"
+    },
+    {
+      "scope": "pull_request",
+      "runId": 49004479419,
+      "conclusion": "success"
+    },
+    {
+      "scope": "uat_push",
+      "runId": 49004928787,
+      "conclusion": "success"
+    },
+    {
+      "scope": "production_push",
+      "runId": 49005806956,
+      "conclusion": "success"
+    }
+  ],
+  "initialHostedJourneys": {
+    "source": "445b1c740b45c26256efa05a44e97b2fc84f8ef7",
+    "perTarget": "One genuine FranTest Google round trip/trial plus one school and one society save; six actual initial intakes total. Trial and society closed/reset with external notices; school inline form reset. Fresh consent required.",
+    "distinction": "Final header/table and four follow-up updates were repeated on the fixed app source; initial intakes are not relabelled as final-source submissions."
+  },
+  "targets": {
+    "uat": {
+      "branch": "uat",
+      "origin": "https://uat.letsaimit.com",
+      "applicationSource": "0ce62d03a37c9c9bdcf24e92860ddb6f900b0c26",
+      "applicationDeploymentId": "dpl_21fm5Zb7PLEx4TFtqavUKHwMAmzq",
+      "readyAndActualAliasVerified": true,
+      "correctSeparateBackendVerified": true,
+      "desktopTable": {
+        "viewportWidth": 1470,
+        "documentWidth": 1470,
+        "rows": 2,
+        "all16CellScrollWidthsEqualClientWidths": true,
+        "contactClientAndScroll": 180,
+        "locationClientAndScroll": 180,
+        "freeTextWhiteSpace": "normal",
+        "visualOverlapAbsent": true,
+        "nativeGlyphRangeApiUnavailable": "Native DOM read scope has no createTreeWalker; actual glyph bounds verified separately in local mounted regression."
+      },
+      "mobileTable": {
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "containerClientWidth": 366,
+        "containerScrollWidth": 1040,
+        "nativeHorizontalScrollReached": 674,
+        "returnedToFirstColumn": true,
+        "cdpSwipeAttempt": "Initial un-timed touch-event batch did not scroll. Chrome Input.synthesizeScrollGesture with gestureSourceType touch subsequently scrolled the correct region 0\u2192221 and reverse returned0; document stayed390.",
+        "chromeSynthesizedTouchGestureReached": 221,
+        "touchReverseReturnedToFirstColumn": true
+      },
+      "trialHeader": {
+        "viewportWidth": 360,
+        "paddingRight": "48px",
+        "visuallyClearFromCloseControl": true,
+        "closeTargetPx": 44,
+        "actualTouchClose": true,
+        "openerFocusRestored": true,
+        "bodyScrollUnlocked": true,
+        "noNewTrialSubmitted": true
+      },
+      "warningsAndErrors": {
+        "admin": 0,
+        "programme": 0
+      },
+      "adminFollowUp": {
+        "matchingEnquiries": 2,
+        "schoolViewportWidth": 360,
+        "societyViewportWidth": 390,
+        "status": "contacted",
+        "revision": 2,
+        "singleSaveAutoCloseOutsideNoticeFocusReloadNoopDisabled": true,
+        "exactAssigneeAndNotesVerifiedBySelectOnlyReadback": true,
+        "intakeConsentIdsAndTimestampsUnchanged": true,
+        "approvedGoogleActorAndMatchingOperationReceipt": true
+      },
+      "unchangedSelectedTrialRows": 1,
+      "adjustedUnrelatedGuardBoundariesUnchanged": 13,
+      "priorCleanedQaEnquiriesRemainAbsent": true,
+      "assets": [
+        {
+          "path": "/assets/AdminPage-CFVTGPke.css",
+          "bytes": 17316,
+          "sha256": "b95bf4b1db758f295706f2de784a83581d395ac499d941d1954323323e9dd6be"
+        },
+        {
+          "path": "/assets/AdminPage-CeqjkPOI.js",
+          "bytes": 86984,
+          "sha256": "01e29df2cfd496719839dce7c202fa112ea564be41b6022f22d2b747391c2539"
+        },
+        {
+          "path": "/assets/index-D8j-RA3z.js",
+          "bytes": 1484372,
+          "sha256": "8ed077535168ce400bcf69a2796c6f864134c33e848eea5e1430b062b543a6ba"
+        },
+        {
+          "path": "/assets/index-XG1eWxP6.css",
+          "bytes": 245479,
+          "sha256": "d04f60bbfade2e2515c399d3bdb02495e894dcb246979bae1e7d5866ea17e4dc"
+        }
+      ]
+    },
+    "production": {
+      "branch": "main",
+      "origin": "https://letsaimit.com",
+      "applicationSource": "0ce62d03a37c9c9bdcf24e92860ddb6f900b0c26",
+      "applicationDeploymentId": "dpl_DFosMQorap8YYWqWntHJmjK5cZe6",
+      "readyAndActualAliasVerified": true,
+      "correctSeparateBackendVerified": true,
+      "desktopTable": {
+        "viewportWidth": 1470,
+        "documentWidth": 1470,
+        "rows": 2,
+        "all16CellScrollWidthsEqualClientWidths": true,
+        "contactClientAndScroll": 180,
+        "locationClientAndScroll": 180,
+        "freeTextWhiteSpace": "normal",
+        "visualOverlapAbsent": true,
+        "nativeGlyphRangeApiUnavailable": "Native DOM read scope has no createTreeWalker; actual glyph bounds verified separately in local mounted regression."
+      },
+      "mobileTable": {
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "containerClientWidth": 366,
+        "containerScrollWidth": 1040,
+        "nativeHorizontalScrollReached": 674,
+        "returnedToFirstColumn": true,
+        "chromeSynthesizedTouchGestureReached": 220.5,
+        "touchReverseReturnedToFirstColumn": true,
+        "touchReverseAndNativeScrollReturnedToFirstColumn": true
+      },
+      "trialHeader": {
+        "viewportWidth": 360,
+        "paddingRight": "48px",
+        "visuallyClearFromCloseControl": true,
+        "closeTargetPx": 44,
+        "actualTouchClose": true,
+        "openerFocusRestored": true,
+        "bodyScrollUnlocked": true,
+        "noNewTrialSubmitted": true
+      },
+      "warningsAndErrors": {
+        "admin": 0,
+        "programme": 0
+      },
+      "adminFollowUp": {
+        "matchingEnquiries": 2,
+        "schoolViewportWidth": 360,
+        "societyViewportWidth": 390,
+        "status": "contacted",
+        "revision": 2,
+        "singleSaveAutoCloseOutsideNoticeFocusReloadNoopDisabled": true,
+        "exactAssigneeAndNotesVerifiedBySelectOnlyReadback": true,
+        "intakeConsentIdsAndTimestampsUnchanged": true,
+        "approvedGoogleActorAndMatchingOperationReceipt": true
+      },
+      "unchangedSelectedTrialRows": 1,
+      "adjustedUnrelatedGuardBoundariesUnchanged": 13,
+      "priorCleanedQaEnquiriesRemainAbsent": true,
+      "assets": [
+        {
+          "path": "/assets/AdminPage-BC5aSFuR.js",
+          "bytes": 86984,
+          "sha256": "6524dcd62a9fb52e0abb8f435fffe738d819092198d31720cd0f8aada4f92642"
+        },
+        {
+          "path": "/assets/AdminPage-CFVTGPke.css",
+          "bytes": 17316,
+          "sha256": "b95bf4b1db758f295706f2de784a83581d395ac499d941d1954323323e9dd6be"
+        },
+        {
+          "path": "/assets/index-CjnoVktz.js",
+          "bytes": 1484368,
+          "sha256": "85af7e171caae9dbe99dcaa0d8e2b0e86e6fea06c24b9a16f03290af2db143c7"
+        },
+        {
+          "path": "/assets/index-XG1eWxP6.css",
+          "bytes": 245479,
+          "sha256": "d04f60bbfade2e2515c399d3bdb02495e894dcb246979bae1e7d5866ea17e4dc"
+        }
+      ]
+    }
+  },
+  "verificationBoundaries": {
+    "browser": "Connected installed desktop Chrome with mobile metrics/touch emulation; isolated local Chrome fixtures separately.",
+    "physicalHandsetOrSoftwareKeyboardVerified": false,
+    "hostedNativeGlyphRangeApiAvailable": false,
+    "glyphProof": "True text-range bounds in mounted tests; hosted Chrome cell scroll/client widths plus observed visuals.",
+    "liveEnrolmentSuccessOrFinancialMutationVerified": false,
+    "enrolmentReview": "Reached review and rejected missing guardian/programme/billing consents; no live enrolment sent.",
+    "populatedParentFeedbackLiveVerified": false,
+    "populatedFeedbackProof": "Actual component with synthetic props at360x780,390x844,360x420,844x390.",
+    "accountDeletionThisSmoke": "Acknowledgement Cancel/reopen only; historical real purge/relogin evidence remains separate.",
+    "manualEmailNewRoleOrRealStudentMutation": false,
+    "existingTrialNotificationAutomationUnchanged": true,
+    "browserOverridesRestored": true,
+    "qaRetention": "Current approved test accounts/trials and four new enquiry rows retained; no cleanup requested. Prior four cleaned QA enquiries remain absent.",
+    "sensitiveEmailsAuthTokensOrReceiptIdsIncluded": false
+  },
+  "metadataOnlyDescendants": "The IDs above identify the app actually tested. Later documentation-only descendants need separate READY/actual-alias and unchanged four-asset digest verification; they do not imply another live journey.",
+  "reports": {
+    "root": "/Users/ankit.kumar/Desktop/LetsAimIt-audit-2026-12-12/mobile-final-smoke/REPORT.md",
+    "uatChrome": "/Users/ankit.kumar/Desktop/LetsAimIt-audit-2026-12-12/mobile-final-smoke/uat-final-chrome-checkpoint.json",
+    "productionChrome": "/Users/ankit.kumar/Desktop/LetsAimIt-audit-2026-12-12/mobile-final-smoke/production-final-chrome-checkpoint.json",
+    "nativeDigest": "/Users/ankit.kumar/Desktop/LetsAimIt-audit-2026-12-12/mobile-final-smoke/native-verification-final-digest.json",
+    "combinedLocal": "/Users/ankit.kumar/Desktop/LetsAimIt-audit-2026-12-12/mobile-final-smoke/final-combined/verification-summary.json",
+    "release": "/Users/ankit.kumar/Desktop/LetsAimIt-audit-2026-12-12/mobile-final-smoke/release"
+  }
+}
