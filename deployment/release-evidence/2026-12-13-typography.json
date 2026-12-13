@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-13",
+  "featureSource": "dc31ddd86813051dc0ab21846ca0d5ed98b8d97a",
+  "applicationTree": "b84392bdeb44248ed10026d3856388b5154aacdc",
+  "uat": {
+    "pr": 25,
+    "source": "f11e109e38249a8ed7c1e50c077b6c40417c72bf",
+    "deployment": "dpl_9gcEzgKowUhqs69z9d3vDD1s9Wtf",
+    "origin": "https://uat.letsaimit.com",
+    "chrome": "pass",
+    "http": "pass",
+    "ciRun": 49108362930
+  },
+  "production": {
+    "pr": 26,
+    "source": "5ee0b9e7edcc8dc3548c5276c27bf546f4f04487",
+    "deployment": "dpl_5ShdZnenLkTFmbc7pfzsYRNf7pHd",
+    "origin": "https://letsaimit.com",
+    "chrome": "pass",
+    "http": "pass",
+    "ciRun": 49109154092
+  },
+  "counts": {
+    "node": 585,
+    "browserScenarios": 129,
+    "assets": 68,
+    "indexing": 13
+  },
+  "cssSha256": "d5cd491da40bd9190d0d6e62f458ce3048809eb1edc8d47e34d08bb780edaf3b",
+  "backend": {
+    "changed": false,
+    "migrations": 23,
+    "functions": 5,
+    "inventoryDigest": "28cf9141b03129afdd07809d7c64a7cde592ffaf52cf9c45dfec19bb8e044936"
+  },
+  "chrome": {
+    "browser": "installed Chrome connected FranTest profile",
+    "viewports": [
+      "1440x900",
+      "390x844 touch/mobile emulation"
+    ],
+    "surfaces": [
+      "Home",
+      "Blog index/article",
+      "Register details/validation/read-only review",
+      "Free Trial validation/X/Escape/focus"
+    ],
+    "warnings": 0,
+    "errors": 0,
+    "newBusinessSubmissions": 0,
+    "limits": "No new live OAuth roundtrip, confirmed form save, payment, email or deletion. Auto-close/retry success scenarios use mocked provider responses. No physical handset/browser-zoom claim."
+  },
+  "evidenceDirectory": "/Users/ankit.kumar/Desktop/LetsAimIt-audit-2026-12-13/typography-release",
+  "maintenance": "Documentation-only descendants retain this exact application; deployment metadata and artifact checks are recorded separately."
+}
