@@ -18,7 +18,7 @@ function actionRequest(values=fields(),{method='POST',headers={'AMP-Email-Sender
 function fixture({prepare=prepared,setToken=true,send={accepted:true},finish=true,ready=()=>{},overrides={}}={}){
   const calls=[],sent=[];let claimed=false;
   const handler=createCoachingWorkerHandler({secret,signingSecret,senderEmail,actionUrl:`${url}/attendance`,dynamicEmailReady:true,clock:()=>Date.parse('2026-11-11T15:31:00Z'),assertReady:ready,
-    rpc:async(name,args)=>{calls.push({name,args});if(name==='enqueue_coaching_attendance')return 4;if(name==='claim_coaching_email'){if(claimed)return null;claimed=true;return {id:ticketId,leaseToken};}if(name==='prepare_coaching_email')return prepare;if(name==='set_coaching_email_token')return setToken;if(name==='finish_coaching_email')return finish;throw new Error('unexpected RPC');},sendEmail:async message=>{sent.push(message);if(send instanceof Error)throw send;return send;},...overrides});
+    rpc:async(name,args)=>{calls.push({name,args});if(name==='enqueue_coaching_attendance')return 4;if(name==='claim_coaching_email'){if(claimed)return null;claimed=true;return {id:ticketId,leaseToken};}if(name==='prepare_coaching_email')return prepare;if(name==='set_coaching_email_token')return setToken;if(name==='begin_coaching_email_send')return true;if(name==='finish_coaching_email')return finish;throw new Error('unexpected RPC');},sendEmail:async message=>{sent.push(message);if(send instanceof Error)throw send;return send;},...overrides});
   return {handler,calls,sent};
 }
 
@@ -32,7 +32,7 @@ test('worker uses the persisted recipient and stable hashed token before deliver
   assert.equal(result.status,200);assert.equal((await result.json()).sent,1);assert.equal(f.sent[0].recipientEmail,recipientEmail);
   assert.equal(f.sent[0].messageId,`<coaching-${ticketId}@letsaimit.com>`);assert.match(f.sent[0].amp,/action-xhr=/);assert.match(f.sent[0].text,/read|controls/);
   const store=f.calls.find(call=>call.name==='set_coaching_email_token');assert.equal(store.args.p_token_hash,coachingTokenHash(token));assert.equal(store.args.p_token_hash.length,64);assert.notEqual(store.args.p_token_hash,token);
-  assert.deepEqual(f.calls.map(call=>call.name),['enqueue_coaching_attendance','claim_coaching_email','prepare_coaching_email','set_coaching_email_token','finish_coaching_email','claim_coaching_email']);
+  assert.deepEqual(f.calls.map(call=>call.name),['enqueue_coaching_attendance','claim_coaching_email','prepare_coaching_email','set_coaching_email_token','begin_coaching_email_send','finish_coaching_email','claim_coaching_email']);
   assert.equal(deriveCoachingEmailToken(signingSecret,ticketId),token);assert.notEqual(deriveCoachingEmailToken(`${signingSecret}different`,ticketId),token);
 });
 
@@ -42,8 +42,8 @@ test('revoked recipients are skipped, self-addressed AMP and expired tickets can
   const lostLease=fixture({setToken:false});await lostLease.handler(workerRequest());assert.equal(lostLease.sent.length,0);
 });
 
-test('SMTP failure and ambiguous acknowledgement keep durable retry state and never leak private content',async()=>{
-  const f=fixture({send:new Error('smtp password private-example-value admin@example.test')});const response=await f.handler(workerRequest());const body=await response.text();assert.equal(JSON.parse(body).sent,0);assert.doesNotMatch(body,/password|private-example|admin@example/);assert.equal(f.calls.find(call=>call.name==='finish_coaching_email').args.p_outcome,'retry');
+test('Uncertain SMTP failure and acknowledgement never request a resend and never leak private content',async()=>{
+  const f=fixture({send:new Error('smtp password private-example-value admin@example.test')});const response=await f.handler(workerRequest());const body=await response.text();assert.equal(JSON.parse(body).sent,0);assert.doesNotMatch(body,/password|private-example|admin@example/);assert.equal(f.calls.find(call=>call.name==='finish_coaching_email').args.p_outcome,'unconfirmed');
   const ambiguous=fixture({finish:false});const result=await ambiguous.handler(workerRequest());assert.equal((await result.json()).unconfirmed,1);
 });
 

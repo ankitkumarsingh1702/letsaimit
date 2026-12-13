@@ -57,3 +57,20 @@ test('a throwing or rejecting logger cannot change worker success or trigger a r
  }
  await new Promise(resolve=>setTimeout(resolve,0));
 });
+
+test('provider diagnostics accept only fixed billing operations/codes/statuses and bound distinct failures',async()=>{
+ const logs=[];
+ const handler=withWorkerDiagnostics('billing_worker',async(_request,diagnostics)=>{
+  diagnostics.providerFailure('reconcile',{code:'provider_rejected',status:401,message:'private body',invoice:'secret',validationReason:'private reason',requestStage:'private-stage'});
+  diagnostics.providerFailure('reconcile',{code:'provider_rejected',status:401});
+  diagnostics.providerFailure('reconcile',{code:'invalid_provider_snapshot',status:0,validationReason:'receipt',requestStage:'invoice_fetch'});
+  diagnostics.providerFailure('private-operation',{code:'provider_rejected',status:403});
+  diagnostics.providerFailure('create',{code:'private-error',status:404});
+  for(let status=400;status<420;status++)diagnostics.providerFailure('cancel',{code:'provider_rejected',status});
+  return Response.json({ok:true,processed:1,deferred:1});
+ },{log:entry=>logs.push(entry)});
+ await handler(request());assert.equal(logs[0].providerFailures.length,6);
+ assert.deepEqual(logs[0].providerFailures[0],{operation:'reconcile',code:'provider_rejected',status:401,count:2});
+ assert.deepEqual(logs[0].providerFailures[1],{operation:'reconcile',code:'invalid_provider_snapshot',status:0,validationReason:'receipt',requestStage:'invoice_fetch',count:1});
+ assert.doesNotMatch(JSON.stringify(logs),/private|secret/);
+});

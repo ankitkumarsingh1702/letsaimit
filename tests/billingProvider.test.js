@@ -91,6 +91,90 @@ test("invoice creation transport failures, 5xx and malformed success are ambiguo
   }
 });
 
+test('snapshot validation emits fixed causal tags without changing rejection or adding provider reads',async()=>{
+  for(const [changes,expected,local]of [
+    [{entity:'payment'},'snapshot_shape',{}],[{id:'inv_OtherSynthetic'},'invoice_identity',{}],
+    [{receipt:'other'},'receipt',{}],[{currency:'USD'},'currency',{}],[{amount:200},'amount',{}],
+    [{status:'unknown'},'status',{}],[{notes:{billing_id:'20000000-0000-4000-8000-000000000001'}},'notes',{}],
+    [{order_id:'order_OtherSynthetic'},'order',{provider_order_id:'order_12345678901234'}],
+    [{amount_paid:1,amount_due:100},'balance',{}],[{short_url:'https://private.example.test'},'url',{}],
+    [{status:'paid',amount_paid:100,amount_due:0,payment_id:null},'payment_status',{}],
+  ]){
+    const f=clientFixture([invoice(changes)]);
+    await assert.rejects(f.client.reconcileInvoice({...bill,provider_invoice_id:'inv_12345678901234',...local}),error=>error.code==='invalid_provider_snapshot'&&error.validationReason===expected);
+    assert.equal(f.calls.length,1,expected);
+  }
+  for(const [changes,expected]of [[{entity:'invoice'},'payment_entity'],[{id:'pay_OtherSynthetic'},'payment_identity'],[{invoice_id:'inv_OtherSynthetic'},'payment_invoice_mismatch'],[{order_id:null},'payment_order_missing'],[{order_id:'order_OtherSynthetic'},'payment_order_mismatch'],[{currency:'USD'},'currency'],[{amount:200},'payment_amount']]){
+    const f=clientFixture([invoice({payment_id:'pay_12345678901234'}),payment(changes)]);
+    await assert.rejects(f.client.reconcileInvoice({...bill,provider_invoice_id:'inv_12345678901234'}),error=>error.code==='invalid_provider_snapshot'&&error.validationReason===expected);
+    assert.equal(f.calls.length,2,expected);
+  }
+  assert.equal(new BillingProviderError('invalid_provider_snapshot',{validationReason:'private-invoice-value'}).validationReason,'');
+});
+
+test('existing provider request errors retain a fixed request stage without additional API requests',async()=>{
+  for(const [stage,replies,run,count]of [
+    ['invoice_fetch',[json({private:'hidden'},403)],f=>f.client.reconcileInvoice({...bill,provider_invoice_id:'inv_12345678901234'}),1],
+    ['payment_fetch',[invoice({payment_id:'pay_12345678901234'}),json({private:'hidden'},403)],f=>f.client.reconcileInvoice({...bill,provider_invoice_id:'inv_12345678901234'}),2],
+    ['refund_list',[invoice({payment_id:'pay_12345678901234'}),payment(),json({private:'hidden'},403)],f=>f.client.reconcileInvoice({...bill,provider_invoice_id:'inv_12345678901234'}),3],
+    ['receipt_search',[json({private:'hidden'},403)],f=>f.client.findByReceipt(bill),1],
+    ['invoice_create',[json({private:'hidden'},403)],f=>f.client.createInvoice(bill),1],
+  ]){
+    const f=clientFixture(replies);await assert.rejects(run(f),error=>error.code==='provider_rejected'&&error.status===403&&error.requestStage===stage);
+    assert.equal(f.calls.length,count,stage);
+  }
+  const mismatch=clientFixture([invoice({payment_id:'pay_12345678901234'}),payment({invoice_id:'inv_OtherSynthetic'})]);
+  await assert.rejects(mismatch.client.reconcileInvoice({...bill,provider_invoice_id:'inv_12345678901234'}),error=>error.validationReason==='payment_invoice_mismatch'&&error.requestStage==='payment_fetch');
+  assert.equal(mismatch.calls.length,2,'a conflicting binding still fails closed without a refund lookup');
+  assert.equal(new BillingProviderError('provider_rejected',{requestStage:'private-provider-id'}).requestStage,'');
+});
+
+test('nullable payment back-references rely on the owned invoice payment and current order, never a conflicting reference or saved fallback',async()=>{
+  const owned={...bill,provider_invoice_id:'inv_12345678901234',refunded_paise:0};
+  for(const invoiceId of [null,undefined]){
+    const f=clientFixture([invoice({status:'paid',amount_paid:100,amount_due:0,payment_id:'pay_12345678901234'}),payment({invoice_id:invoiceId}),{items:[]}]);
+    const result=await f.client.reconcileInvoice(owned);assert.equal(result.captured,true);assert.equal(result.paid_paise,100);assert.equal(f.calls.length,3);
+  }
+  for(const changes of [{invoice_id:'inv_OtherSynthetic'},{invoice_id:''},{invoice_id:17},{id:'pay_OtherSynthetic'},{order_id:'order_OtherSynthetic'},{order_id:null}]){
+    const f=clientFixture([invoice({status:'paid',amount_paid:100,amount_due:0,payment_id:'pay_12345678901234'}),payment({invoice_id:null,...changes})]);
+    await assert.rejects(f.client.reconcileInvoice(owned),error=>error.code==='invalid_provider_snapshot');assert.equal(f.calls.length,2);
+  }
+  const missingCurrent=clientFixture([invoice({status:'cancelled',amount_paid:100,amount_due:0,payment_id:'pay_12345678901234',order_id:null,short_url:null}),payment({invoice_id:null})]);
+  await assert.rejects(missingCurrent.client.reconcileInvoice({...owned,provider_order_id:'order_12345678901234'}),error=>error.validationReason==='payment_order_missing');
+  assert.equal(missingCurrent.calls.length,2,'a historical saved order cannot replace the current nullable-reference proof');
+  const explicitReference=clientFixture([invoice({status:'cancelled',amount_paid:100,amount_due:0,payment_id:'pay_12345678901234',order_id:null,short_url:null}),payment(),{items:[]}]);
+  assert.equal((await explicitReference.client.reconcileInvoice({...owned,provider_order_id:'order_12345678901234'})).paid_paise,100,'an explicit matching back-reference retains the existing closed-invoice order fallback');
+});
+
+test('verified explicit zero refunds avoid the unnecessary denied listing while identity and capture checks still fail closed',async()=>{
+  const owned={...bill,provider_invoice_id:'inv_12345678901234',refunded_paise:0};
+  for(const invoiceId of ['inv_12345678901234',null]){
+    const f=clientFixture([invoice({status:'paid',amount_paid:100,amount_due:0,payment_id:'pay_12345678901234'}),payment({invoice_id:invoiceId,amount_refunded:0,refund_status:null}),json({error:{description:'denied'}},403)]);
+    const result=await f.client.reconcileInvoice(owned);assert.equal(result.paid_paise,100);assert.equal(result.refunded_paise,0);assert.equal(f.calls.length,2);
+    assert.equal(f.calls.some(({url})=>url.includes('/refunds')),false);
+  }
+  for(const changes of [{entity:'invoice'},{id:'pay_OtherSynthetic'},{invoice_id:'inv_OtherSynthetic'},{order_id:'order_OtherSynthetic'},{currency:'USD'},{amount:101},{captured:false},{status:'authorized'}]){
+    const f=clientFixture([invoice({status:'paid',amount_paid:100,amount_due:0,payment_id:'pay_12345678901234'}),payment({amount_refunded:0,refund_status:null,...changes})]);
+    await assert.rejects(f.client.reconcileInvoice(owned),error=>error.code==='invalid_provider_snapshot');assert.equal(f.calls.length,2);
+  }
+  const split=clientFixture([invoice({status:'partially_paid',amount_paid:50,amount_due:50,payment_id:'pay_12345678901234'}),payment({amount_refunded:0,refund_status:null})]);
+  await assert.rejects(split.client.reconcileInvoice(owned),error=>error.validationReason==='balance');assert.equal(split.calls.length,2);
+});
+
+test('nonzero, unknown, inconsistent or previously recorded refunds still require bounded processed-only listing and never convert a denied read to zero',async()=>{
+  const one={id:'rfnd_11111111111111',payment_id:'pay_12345678901234',currency:'INR',amount:20,status:'processed'};
+  const cases=[{},{amount_refunded:0},{amount_refunded:'0',refund_status:null},{amount_refunded:-1,refund_status:null},{amount_refunded:0,refund_status:'partial'},{amount_refunded:20,refund_status:'partial'},{amount_refunded:0,refund_status:null,status:'refunded'}];
+  for(const [changes,local]of [...cases.map(value=>[value,0]),[{amount_refunded:0,refund_status:null},10],[{amount_refunded:0,refund_status:null},undefined]]){
+    const owned={...bill,provider_invoice_id:'inv_12345678901234',refunded_paise:local};
+    const replies=()=>[invoice({status:'paid',amount_paid:100,amount_due:0,payment_id:'pay_12345678901234'}),payment(changes)];
+    const f=clientFixture([...replies(),{items:[one,{...one,id:'rfnd_22222222222222',amount:30,status:'pending'},{...one,id:'rfnd_33333333333333',amount:10,status:'failed'}]}]);
+    const result=await f.client.reconcileInvoice(owned);assert.equal(result.refunded_paise,20);assert.equal(f.calls.length,3);
+    const denied=clientFixture([...replies(),json({error:{description:'private denied refund permission'}},403)]);
+    await assert.rejects(denied.client.reconcileInvoice(owned),error=>error.code==='provider_rejected'&&error.status===403&&error.requestStage==='refund_list');
+    assert.equal(denied.calls.length,3);
+  }
+});
+
 test("definitive provider rejection and rate limit stay separate from ambiguous creation", async () => {
   for (const [status, code] of [[400, "provider_rejected"], [401, "provider_rejected"], [429, "provider_retry"]]) {
     const { client } = clientFixture([json({ error: { description: "private secret customer email" } }, status)]);

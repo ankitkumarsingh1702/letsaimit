@@ -30,7 +30,7 @@ test('admin send → real coaching SQL → SMTP alternatives → Gmail POST → 
     await authenticated(admins[0],'review_registration',[receipt.id,'accepted',1,null]);ids.push(receipt.id);
   }
   const {today}=(await db.query("select (now() at time zone 'Asia/Kolkata')::date::text today")).rows[0];
-  const allowed=new Set(['enqueue_coaching_attendance','claim_coaching_email','claim_coaching_email_for_modes','prepare_coaching_email','set_coaching_email_token','finish_coaching_email','read_coaching_email_attendance','save_coaching_email_attendance','claim_parent_attendance_email','finish_parent_attendance_email']);
+  const allowed=new Set(['enqueue_coaching_attendance','claim_coaching_email','claim_coaching_email_for_modes','prepare_coaching_email','begin_coaching_email_send','set_coaching_email_token','finish_coaching_email','read_coaching_email_attendance','save_coaching_email_attendance','claim_parent_attendance_email','finish_parent_attendance_email']);
   const rpc=async(name,args)=>{
     assert.ok(allowed.has(name));const entries=Object.entries(args);
     return as('service_role',null,async()=> (await db.query(`select public.${name}(${entries.map(([key],i)=>`${key} => $${i+1}`).join(',')}) value`,entries.map(([key,value])=>key!=='p_modes' && value && typeof value==='object'?JSON.stringify(value):value))).rows[0].value);
@@ -55,7 +55,7 @@ test('admin send → real coaching SQL → SMTP alternatives → Gmail POST → 
           returns bigint language sql as $$insert into private.test_coaching_wake(url) values ($1) returning id$$;
         update private.coaching_settings set manual_email_enabled=true;
       `);
-      const expected = {sessionDate:today,emailEnabled:true,scheduledEnabled:false,deliveryMode:'link',queued:4,pending:4,sent:0,failed:0};
+      const expected = {sessionDate:today,emailEnabled:true,scheduledEnabled:false,deliveryMode:'link',queued:4,pending:4,sent:0,failed:0,unconfirmed:0};
       assert.equal((await db.query('select private.enqueue_coaching_attendance_at($1) n',[`${today}T21:00:00+05:30`])).rows[0].n,0);
       assert.deepEqual(await authenticated(admins[0],'send_coaching_attendance_now'), expected);
       assert.deepEqual(await authenticated(admins[1],'send_coaching_attendance_now'), { ...expected, queued:0 });
@@ -98,7 +98,7 @@ test('admin send → real coaching SQL → SMTP alternatives → Gmail POST → 
   });
 
   await db.exec('update private.coaching_settings set email_enabled=true');
-  const queued={sessionDate:today,emailEnabled:true,scheduledEnabled:true,deliveryMode:'interactive',queued:4,pending:4,sent:0,failed:0};
+  const queued={sessionDate:today,emailEnabled:true,scheduledEnabled:true,deliveryMode:'interactive',queued:4,pending:4,sent:0,failed:0,unconfirmed:0};
   assert.deepEqual(await authenticated(admins[0],'send_coaching_attendance_now'),queued);
   assert.equal((await db.query('select private.enqueue_coaching_attendance_at($1) n',[`${today}T21:00:00+05:30`])).rows[0].n,0);
   const worker=createCoachingWorkerHandler({secret,signingSecret,senderEmail,actionUrl:endpoint,dynamicEmailReady:true,rpc,sendEmail:async message=>{sent.push(message);return {accepted:true};}});

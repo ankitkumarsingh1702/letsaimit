@@ -139,25 +139,27 @@ test('full migration chain protects parent ownership and admin decisions, with d
     assert.equal(await service('claim_admin_notification'),null);assert.equal(await service('enqueue_admin_notification_digests'),0);
     assert.ok((await db.query('select attempts from private.admin_notification_outbox')).rows.every(row=>row.attempts===0));
   });
-  await context.test('claims use exclusive leases; retries are bounded and stale workers cannot acknowledge another lease',async()=>{
+  await context.test('claims are exclusive; expired unknown delivery is quarantined and proven rejection retries stay bounded',async()=>{
     await db.exec('delete from private.admin_notification_outbox; update private.notification_settings set dispatch_enabled=true where id');
     const fresh=await as('authenticated',parentA,()=>submit(input()));
     const claimsNow=await as('service_role',null,()=>Promise.all([rpc('claim_admin_notification'),rpc('claim_admin_notification')]));
     assert.equal(new Set(claimsNow.map(job=>job.id)).size,2);
     const firstJob=claimsNow[0];
     await db.query("update private.admin_notification_outbox set lease_until=now()-interval '1 second' where id=$1",[firstJob.id]);
-    const reclaimed=await service('claim_admin_notification');assert.equal(reclaimed.id,firstJob.id);assert.notEqual(reclaimed.leaseToken,firstJob.leaseToken);assert.equal(reclaimed.attempt,2);
+    assert.equal(await service('claim_admin_notification'),null);
+    assert.equal((await db.query('select state from private.admin_notification_outbox where id=$1',[firstJob.id])).rows[0].state,'unconfirmed');
     assert.equal(await service('finish_admin_notification',[firstJob.id,firstJob.leaseToken,'sent','']),false);
-    assert.equal(await service('finish_admin_notification',[reclaimed.id,reclaimed.leaseToken,'retry','transport_failure']),true);
-    const pending=(await db.query('select state,attempts,extract(epoch from(next_attempt_at-now()))::float8 as delay from private.admin_notification_outbox where id=$1',[firstJob.id])).rows[0];
-    assert.equal(pending.state,'pending');assert.equal(pending.attempts,2);assert.ok(pending.delay>118&&pending.delay<=120);
-    await db.query('delete from private.admin_notification_outbox where id<>$1',[firstJob.id]);
-    for(let attempt=3;attempt<=5;attempt++){
-      await db.query("update private.admin_notification_outbox set next_attempt_at=now()-interval '1 second' where id=$1",[firstJob.id]);
+    const retryJob=claimsNow[1];
+    assert.equal(await service('finish_admin_notification',[retryJob.id,retryJob.leaseToken,'not_sent','transport_failure']),true);
+    const pending=(await db.query('select state,attempts,extract(epoch from(next_attempt_at-now()))::float8 as delay from private.admin_notification_outbox where id=$1',[retryJob.id])).rows[0];
+    assert.equal(pending.state,'pending');assert.equal(pending.attempts,1);assert.ok(pending.delay>28&&pending.delay<=30);
+    await db.query('delete from private.admin_notification_outbox where id<>$1',[retryJob.id]);
+    for(let attempt=2;attempt<=5;attempt++){
+      await db.query("update private.admin_notification_outbox set next_attempt_at=now()-interval '1 second' where id=$1",[retryJob.id]);
       const job=await service('claim_admin_notification');assert.equal(job.attempt,attempt);
-      assert.equal(await service('finish_admin_notification',[job.id,job.leaseToken,'retry','transport_failure']),true);
+      assert.equal(await service('finish_admin_notification',[job.id,job.leaseToken,'not_sent','transport_failure']),true);
     }
-    assert.equal((await db.query('select state from private.admin_notification_outbox where id=$1',[firstJob.id])).rows[0].state,'failed');
+    assert.equal((await db.query('select state from private.admin_notification_outbox where id=$1',[retryJob.id])).rows[0].state,'failed');
     assert.equal(await service('claim_admin_notification'),null);
     assert.equal((await db.query('select count(*)::int as n from public.registrations where id=$1',[fresh.id])).rows[0].n,1);
   });

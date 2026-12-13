@@ -43,6 +43,27 @@ test('parent data is sent to the submission RPC and a durable receipt is awaited
   assert.deepEqual(saved, ['trial']);
 });
 
+test('a throwing saved-event observer cannot undo a matching confirmed registration receipt', async () => {
+  const events = [];
+  const result = await submitRegistration(request, {
+    client: client(async () => response(receipt)),
+    onSaved: kind => { events.push(kind); throw new Error('synthetic analytics failure'); },
+  });
+  assert.deepEqual(result, receipt);
+  assert.deepEqual(events, ['trial']);
+});
+
+test('a duplicate receipt never invokes even a throwing saved-event observer', async () => {
+  const duplicate = { ...receipt, duplicate: true };
+  let calls = 0;
+  const result = await submitRegistration(request, {
+    client: client(async () => response(duplicate)),
+    onSaved: () => { calls++; throw new Error('synthetic analytics failure'); },
+  });
+  assert.deepEqual(result, duplicate);
+  assert.equal(calls, 0);
+});
+
 test('identical retries use the same id and duplicate receipt does not count another saved lead', async () => {
   const ids = [];
   const saved = [];

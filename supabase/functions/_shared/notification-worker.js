@@ -1,6 +1,7 @@
 import { withWorkerDiagnostics } from "./worker-diagnostics.js";
 import { timingSafeEqual } from "node:crypto";
 import { buildNewRequestEmail, buildDigestEmail } from "./notification-email.js";
+import { isDefiniteSmtpRejection } from "./smtp-delivery.js";
 
 const response = (status, value) => new Response(JSON.stringify(value), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 function authorized(value, secret) {
@@ -37,6 +38,7 @@ export function createNotificationHandler({ secret, dashboardOrigin, assertReady
         const job = await rpc("claim_admin_notification", {});
         if (!job) break;
         counts.processed += 1;
+        let outcome = "not_sent", accepted = false, sendStarted = false;
         try {
           // This immediately preceding read checks CURRENT membership, not the enqueue-time recipient snapshot.
           const prepared = await rpc("prepare_admin_notification", { p_id: job.id, p_lease_token: job.leaseToken });
@@ -45,16 +47,23 @@ export function createNotificationHandler({ secret, dashboardOrigin, assertReady
             ? buildNewRequestEmail({ request: prepared.content, dashboardOrigin })
             : prepared.kind === "digest" ? buildDigestEmail({ summary: prepared.content, dashboardOrigin }) : null;
           if (!message || !isSingleMailbox(prepared.recipientEmail)) throw new Error("invalid_job");
+          // A lost begin acknowledgement may have committed. This worker has
+          // not invoked SMTP yet, so explicit not_sent can safely release it.
+          if (await rpc("begin_admin_notification_send", { p_id: job.id, p_lease_token: job.leaseToken }) !== true) throw new Error("send_not_authorized");
+          sendStarted = true; outcome = "unconfirmed";
           const delivered = await sendEmail({ ...message, recipientEmail: prepared.recipientEmail, messageId: `<${job.id}@letsaimit.com>` });
-          if (delivered?.accepted !== true) throw new Error("transport_failure");
+          if (delivered?.accepted !== true) { if (delivered?.accepted === false) outcome = "not_sent"; throw new Error("transport_failure"); }
+          accepted = true;
           const saved = await rpc("finish_admin_notification", { p_id: job.id, p_lease_token: job.leaseToken, p_outcome: "sent", p_failure_code: "" });
           if (saved) counts.sent += 1;
           else counts.unconfirmed += 1;
-        } catch {
-          counts.failedAttempts += 1;
+        } catch (error) {
+          if (!sendStarted) outcome = "not_sent";
+          if (!accepted) counts.failedAttempts += 1;
+          if (!accepted && outcome === "unconfirmed" && isDefiniteSmtpRejection(error)) outcome = "not_sent";
           try {
-            const saved = await rpc("finish_admin_notification", { p_id: job.id, p_lease_token: job.leaseToken, p_outcome: "retry", p_failure_code: "transport_failure" });
-            if (!saved) counts.unconfirmed += 1;
+            const saved = await rpc("finish_admin_notification", { p_id: job.id, p_lease_token: job.leaseToken, p_outcome: outcome, p_failure_code: outcome === "unconfirmed" ? "delivery_unconfirmed" : "transport_failure" });
+            if (!saved || outcome === "unconfirmed") counts.unconfirmed += 1;
           } catch { counts.unconfirmed += 1; }
         }
       }
