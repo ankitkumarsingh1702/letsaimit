@@ -1,54 +1,22 @@
-/* Home is the first typography rollout. Shared tokens on other routes stay intact.
- * Sizes are rem; unitless leading grows with the user's preferred text size.
- * Display / section / small heading / intro / body / action / label / caption.
- */
+/* Home-specific typography and reflow; shared roles live in type-scale.css. */
 body[data-page="home"] {
-  --type-h1: 5.5rem;
-  --line-h1: 1.045455;
-  --type-h2: 3.5rem;
-  --line-h2: 1.107143;
-  --type-h3: 1.25rem;
-  --line-h3: 1.4;
-  --type-body: 1rem;
-  --line-body: 1.625;
-  --type-intro: 1.125rem;
-  --line-intro: 1.555556;
-  --type-action: 1rem;
-  --line-action: 1.5;
-  --type-nav: .875rem;
-  --line-nav: 1.5;
-  --type-label: .875rem;
-  --line-label: 1.428571;
-  --type-caption: .875rem;
-  --line-caption: 1.5;
-  --type-legal: .75rem;
-  --line-legal: 1.5;
-  --type-metric: 4.5rem;
-  --line-metric: 1.055556;
-  --type-quote: 3rem;
-  --line-quote: 1.166667;
-  --home-weight-body: 400;
-  --home-weight-action: 600;
-  --home-weight-heading: 700;
-  --home-weight-display: 800;
   --home-copy-measure: 35rem;
   --home-copy-gap: 1rem;
   --home-action-gap: 1.25rem;
-  font-weight: var(--home-weight-body);
 }
 
 body[data-page="home"] .home-title {
-  font-weight: var(--home-weight-display);
+  font-weight: var(--weight-display);
 }
 
 body[data-page="home"] :is(.facts-intro h2, .home-gallery .section-head h2, .home-coach-copy h2, .ps-head h2, .home-society h2) {
-  font-weight: var(--home-weight-heading);
+  font-weight: var(--weight-heading);
   letter-spacing: -.035em;
   overflow-wrap: anywhere;
 }
 
 body[data-page="home"] :is(.home-intro p, .facts-intro p, .section-aside p, .home-coach-copy p) {
-  font-weight: var(--home-weight-body);
+  font-weight: var(--weight-body);
   letter-spacing: 0;
 }
 
@@ -68,20 +36,9 @@ body[data-page="home"] .home-coach-copy p {
   margin-block: var(--home-copy-gap) var(--home-action-gap);
 }
 
-/* Identical actions have one size, including the narrow header CTA. */
-body[data-page="home"] :is(.btn, .text-link),
-body[data-page="home"] .site-header .header-trial {
-  font-size: var(--type-action);
-  font-weight: var(--home-weight-action);
-  line-height: var(--line-action);
-  letter-spacing: -.01em;
-  overflow-wrap: anywhere;
-  min-inline-size: 0;
-}
-
 body[data-page="home"] :is(.hero-activities, .facts-mobile-activities span, .coach-feature-chip) {
   font-size: var(--type-label);
-  font-weight: var(--home-weight-action);
+  font-weight: var(--weight-action);
   line-height: var(--line-label);
   letter-spacing: 0;
 }
@@ -95,40 +52,6 @@ body[data-page="home"] .fact-card .fact-value {
 }
 
 /* Let larger text use space, rather than reduce one label's size to make it fit. */
-body[data-page="home"] .site-header {
-  height: auto;
-  min-height: var(--header);
-}
-
-body[data-page="home"] .header-inner {
-  height: auto;
-  min-height: var(--header);
-}
-
-body[data-page="home"] :is(.desktop-nav, .header-actions) {
-  min-inline-size: 0;
-}
-
-body[data-page="home"] .desktop-nav {
-  flex-wrap: wrap;
-}
-
-body[data-page="home"] .social-dock {
-  --home-dock-gap: 16px;
-  top: calc(var(--home-header-height, var(--header)) + var(--home-dock-gap));
-}
-
-body[data-page="home"] .social-dock[data-compact="true"] {
-  --home-dock-gap: 12px;
-}
-
-body[data-page="home"] .social-dock[data-expanded="true"] .social-panel {
-  max-height: calc(100dvh - var(--home-header-height, var(--header)) - var(--home-dock-gap) - max(48px, var(--type-nav) * 1.5 + 24px) - 24px - env(safe-area-inset-bottom));
-}
-
-body[data-page="home"] .menu-toggle {
-  flex: 0 0 44px;
-}
 
 body[data-page="home"] .hero-line {
   flex-wrap: wrap;
@@ -173,51 +96,7 @@ body[data-page="home"] .ps-section .ps-author {
   overflow-wrap: anywhere;
 }
 
-body[data-page="home"] .football-footer .footer-scene {
-  height: auto;
-  min-height: clamp(340px, 33.333vw, 560px);
-}
-
-body[data-page="home"] .footer-scene-inner {
-  flex-wrap: wrap;
-  padding-bottom: 42px;
-}
-
-body[data-page="home"] .footer-trial {
-  flex-shrink: 1;
-}
-
-@media (max-width: 1023px) {
-  body[data-page="home"] {
-    --type-h1: 4.5rem;
-    --line-h1: 1.055556;
-    --type-h2: 2.75rem;
-    --line-h2: 1.136364;
-    --type-metric: 3.75rem;
-    --line-metric: 1.066667;
-  }
-}
-
 @media (max-width: 700px) {
-  body[data-page="home"] {
-    --type-h1: 3rem;
-    --line-h1: 1.083333;
-    --type-h2: 2.25rem;
-    --line-h2: 1.166667;
-    --type-metric: 2.75rem;
-    --line-metric: 1.090909;
-    --type-quote: 1.75rem;
-    --line-quote: 1.357143;
-  }
-
-  body[data-page="home"] .header-actions {
-    flex: 1 1 auto;
-    justify-content: flex-end;
-  }
-
-  body[data-page="home"] .mobile-nav {
-    max-height: calc(100dvh - 9rem);
-  }
 
   body[data-page="home"] .facts-mobile-activities {
     display: flex;
@@ -244,14 +123,4 @@ body[data-page="home"] .footer-trial {
     margin-right: -20px;
   }
 
-  body[data-page="home"] .football-footer .footer-scene {
-    min-height: clamp(360px, 100vw, 480px);
-  }
-}
-
-@media (max-width: 380px) {
-  body[data-page="home"] {
-    --type-h1: 2.75rem;
-    --line-h1: 1.090909;
-  }
 }

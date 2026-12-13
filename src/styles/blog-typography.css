@@ -1,0 +1,178 @@
+/* Blog rollout: reuse the shared scale; reading copy uses the existing 18/28 role. */
+body:is([data-page="blogs"], [data-page^="blog-"]) .blogs-surface {
+  font-family: var(--font-body);
+  font-weight: var(--weight-body);
+  letter-spacing: 0;
+}
+
+body:is([data-page="blogs"], [data-page^="blog-"]) :is(.blog-grid-summary, .blog-table, .yt-short-highlights) {
+  font-size: var(--type-body);
+  line-height: var(--line-body);
+  letter-spacing: 0;
+}
+
+body[data-page="blogs"] .blog-hub-head h1 {
+  overflow-wrap: anywhere;
+}
+
+body[data-page^="blog-"] .blog-article-body {
+  inline-size: 100%;
+  max-inline-size: min(65ch, 40rem, 100%);
+  font-size: var(--type-intro);
+  line-height: var(--line-intro);
+  overflow-wrap: anywhere;
+}
+
+body[data-page^="blog-"] .blog-article-faq details p {
+  font-size: var(--type-intro);
+  line-height: var(--line-intro);
+}
+
+body:is([data-page="blogs"], [data-page^="blog-"]) :is(.blog-hub-subtitle, .blog-section-subtitle, .blog-article-description) {
+  max-inline-size: 65ch;
+  margin-inline: auto;
+}
+
+body:is([data-page="blogs"], [data-page^="blog-"]) :is(.blog-read-time, .blog-author-date, .blog-banner-caption) {
+  font-size: var(--type-caption);
+  line-height: var(--line-caption);
+}
+
+body:is([data-page="blogs"], [data-page^="blog-"]) :is(.blog-pill, .blog-read-time) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+body:is([data-page="blogs"], [data-page^="blog-"]) .blog-pill {
+  font-size: var(--type-label);
+  line-height: var(--line-label);
+}
+
+body:is([data-page="blogs"], [data-page^="blog-"]) :is(.blog-read-time, .blog-author-date, .blog-table) {
+  font-variant-numeric: tabular-nums;
+}
+
+body:is([data-page="blogs"], [data-page^="blog-"]) .blog-table {
+  font-kerning: none;
+}
+
+body:is([data-page="blogs"], [data-page^="blog-"]) :is(.blog-eyebrow, .blog-article-contents > p, .yt-short-eyebrow) {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+body:is([data-page="blogs"], [data-page^="blog-"]) :is(.blog-card-stretch, .blog-more-link, .blog-back-pill) {
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-offset: .16em;
+}
+
+body:is([data-page="blogs"], [data-page^="blog-"]) :is(.blog-inline-cta, .blog-more-link, .blog-back-pill, .yt-short-btn-play, .yt-short-link) {
+  font-size: var(--type-action);
+  line-height: var(--line-action);
+  white-space: normal;
+}
+
+/* Even a white image behind this copy leaves white text above 9:1 contrast. */
+body[data-page="blogs"] .blog-bento-lead-copy {
+  background: rgb(20 62 53 / .94);
+}
+
+body[data-page="blogs"] .blog-read-time--light {
+  color: #fff;
+}
+
+body[data-page="blogs"] .blog-bento-lead a:focus-visible {
+  outline-color: var(--lime);
+}
+
+body[data-page^="blog-"] .blog-author-pill {
+  flex-wrap: wrap;
+  gap: .75rem;
+  max-inline-size: 100%;
+  border-radius: 1.25rem;
+}
+
+body[data-page^="blog-"] .blog-author-identity {
+  flex: 1 1 11rem;
+}
+
+body[data-page^="blog-"] .blog-author-name {
+  overflow-wrap: anywhere;
+}
+
+body[data-page^="blog-"] .blog-author-links {
+  flex-wrap: wrap;
+  gap: .5rem;
+  max-inline-size: 100%;
+}
+
+body[data-page^="blog-"] .blog-author-links a {
+  flex: 0 0 auto;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+}
+
+body:is([data-page="blogs"], [data-page^="blog-"]) .blog-filters button {
+  min-block-size: 2.75rem;
+}
+
+body[data-page^="blog-"] .blog-article-section {
+  margin-block: 2.5rem;
+}
+
+body[data-page^="blog-"] :is(.blog-article-section p + p, .blog-article-section ul) {
+  margin-block-start: 1rem;
+}
+
+body[data-page^="blog-"] .blog-article-section li + li {
+  margin-block-start: .5rem;
+}
+
+body[data-page^="blog-"] .blog-article-faq summary {
+  gap: 1rem;
+  overflow-wrap: anywhere;
+}
+
+body[data-page^="blog-"] .blog-article-faq summary span {
+  flex: 0 0 auto;
+  min-inline-size: 1em;
+}
+
+body[data-page^="blog-"] .blog-table-wrap {
+  max-inline-size: 100%;
+}
+
+/* Article contact links scroll with the page instead of covering reading copy.
+ * Match SocialDock's compact query so prerendered desktop HTML adds no row. */
+body[data-page^="blog-"] .social-dock[data-inline="true"] {
+  display: none;
+}
+
+@media (max-width: 900px), (max-height: 520px), (hover: none) {
+  body[data-page^="blog-"] .social-dock[data-inline="true"] {
+    display: flex;
+    position: relative;
+    inset: auto;
+    z-index: auto;
+    inline-size: 100%;
+    max-inline-size: none;
+    padding: .75rem max(20px, env(safe-area-inset-right)) .75rem max(20px, env(safe-area-inset-left));
+    background: #f6f8f5;
+    animation: none;
+  }
+
+  body[data-page^="blog-"] .social-dock[data-inline="true"][data-expanded="true"] .social-panel {
+    position: static;
+    inline-size: min(22rem, 100%);
+    max-inline-size: 100%;
+    max-block-size: none;
+    overflow: visible;
+    overscroll-behavior: auto;
+  }
+}
+
+body[data-page^="blog-"] .social-dock[data-inline="true"][hidden],
+body[data-page^="blog-"]:has(dialog[open]) .social-dock[data-inline="true"] {
+  display: none;
+}

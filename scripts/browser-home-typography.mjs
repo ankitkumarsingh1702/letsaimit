@@ -19,7 +19,7 @@ const cacheDir = await mkdtemp(join(tmpdir(), 'letsaimit-home-type-'));
 const sourceSha = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
 const dirtyFiles = execFileSync('git', ['diff', '--name-only'], { cwd: root, encoding: 'utf8' }).trim().split('\n').filter(Boolean);
 const sourceDigests = {};
-for (const name of ['src/main.jsx', 'src/components/Header.jsx', 'src/styles/home-typography.css', 'scripts/browser-home-typography.mjs']) {
+for (const name of ['src/main.jsx', 'src/components/Header.jsx', 'src/components/SocialDock.jsx', 'src/styles/type-scale.css', 'src/styles/home-typography.css', 'src/styles/blog-typography.css', 'src/styles/registration-typography.css', 'scripts/browser-home-typography.mjs']) {
   try { sourceDigests[name] = createHash('sha256').update(await readFile(join(root, name))).digest('hex'); } catch (error) { if (error.code !== 'ENOENT') throw error; }
 }
 const server = await createServer({ root, cacheDir, configFile: false, appType: 'custom',
@@ -31,7 +31,7 @@ const server = await createServer({ root, cacheDir, configFile: false, appType: 
     async load(id) {
       if (id === '\0home-null-provider') return 'export const getSupabaseClient=()=>null;';
       if (id === '\0home-no-analytics') return 'export const analyticsConfigured=false; export const installClickAnalytics=()=>()=>{}; export const startAnalytics=()=>{};';
-      if (baseline && id === join(root, 'src/main.jsx')) return (await readFile(id, 'utf8')).replace(/^import\s+["']\.\/styles\/home-typography\.css["'];?\s*$/gm, '');
+      if (baseline && id === join(root, 'src/main.jsx')) return (await readFile(id, 'utf8')).replace(/^import\s+["']\.\/styles\/(?:type-scale|home-typography|blog-typography|registration-typography)\.css["'];?\s*$/gm, '');
     },
     configureServer(vite) { vite.middlewares.use(async (req, res, next) => {
       if (new URL(req.url, 'http://fixture.invalid').pathname !== '/') return next();
@@ -156,7 +156,7 @@ try {
       check(geometry.stories.length === 8, 'all eight real parent story cards are checked');
       for (const story of geometry.stories) {
         check(story.quoteAuthorClear && story.tagQuoteClear && story.authorFits && story.authorContentFits, `story text/author overlap or clipping: ${story.author}`);
-        check(near(story.quoteStyle.size, 16 * scale) && near(story.quoteStyle.line, 26 * scale), 'story body scales with preferred text size');
+        check(near(story.quoteStyle.size, 16 * scale) && near(story.quoteStyle.line, 24 * scale), 'story body scales with preferred text size');
         check(near(story.authorStyle.size, 16 * scale) && near(story.authorStyle.line, 24 * scale), 'story author scales with action role');
         check(near(story.relationshipStyle.size, 14 * scale) && near(story.relationshipStyle.line, 21 * scale), 'story caption scales with preferred text size');
       }
@@ -248,9 +248,9 @@ try {
     console.log(`${failures.length ? 'FAIL' : 'PASS'} Home typography ${name}${failures.length ? ': ' + failures.join('; ') : ''}`);
     await context.close();
   }
-  // The first rollout is Home only: loading its sheet must not change another
+  // The rollout is Home/Blog plus shared registration components: it must not change another
   // actual route's computed typography. Compare the same live DOM with that
-  // one stylesheet enabled/disabled, rather than snapshotting unrelated CSS.
+  // rollout stylesheets enabled/disabled, rather than snapshotting unrelated CSS.
   {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
     await context.route('**/*', route => new URL(route.request().url()).origin === origin && ['GET','HEAD'].includes(route.request().method()) ? route.continue() : route.abort());
@@ -263,12 +263,12 @@ try {
       const snapshot = () => [...document.querySelectorAll('#programme-heading, .pg-hero-copy > p, .header-trial, .footer-trial, .pg-session-steps h3, .pg-facts dd')].map(element => {
         const s = getComputedStyle(element); return { text: element.textContent.trim(), family: s.fontFamily, size: s.fontSize, line: s.lineHeight, weight: s.fontWeight, spacing: s.letterSpacing };
       });
-      const loaded = snapshot(), sheet = [...document.styleSheets].find(sheet => sheet.ownerNode?.dataset?.viteDevId?.endsWith('/src/styles/home-typography.css'));
-      if (sheet) sheet.disabled = true;
+      const loaded = snapshot(), sheets = [...document.styleSheets].filter(sheet => /\/src\/styles\/(type-scale|home-typography|blog-typography|registration-typography)\.css$/.test(sheet.ownerNode?.dataset?.viteDevId || ''));
+      sheets.forEach(sheet => { sheet.disabled = true; });
       await new Promise(resolve => requestAnimationFrame(resolve));
       const omitted = snapshot();
-      if (sheet) sheet.disabled = false;
-      return { sheetPresent: !!sheet, homeHeaderHeightInline: document.body.style.getPropertyValue('--home-header-height'), loaded, omitted, equal: JSON.stringify(loaded) === JSON.stringify(omitted) };
+      sheets.forEach(sheet => { sheet.disabled = false; });
+      return { sheetPresent: sheets.length >= 2, homeHeaderHeightInline: document.body.style.getPropertyValue('--typography-header-height'), loaded, omitted, equal: JSON.stringify(loaded) === JSON.stringify(omitted) };
     });
     scopeIsolation = isolation;
     if (artifacts) await writeFile(join(artifacts, 'programme-scope-isolation.json'), JSON.stringify(isolation, null, 2));

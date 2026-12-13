@@ -11,7 +11,10 @@ import "./styles/social-dock.css";
 import "./features/stories/parent-stories.css";
 import "./features/stories/coach-story.css";
 import "./styles/site-updates.css";
+import "./styles/type-scale.css";
 import "./styles/home-typography.css";
+import "./styles/blog-typography.css";
+import "./styles/registration-typography.css";
 
 const root = document.getElementById("root");
 const app = <React.StrictMode><App /></React.StrictMode>;

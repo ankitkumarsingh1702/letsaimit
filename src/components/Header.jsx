@@ -52,10 +52,11 @@ function Header({ page, onSkipToContent }) {
   let { phase, user } = useAdminAuth();
   const registering = page === "register";
   React.useLayoutEffect(() => {
-    if (page !== "home" || !headerRef.current) return;
+    if (!["home", "blogs", "register"].includes(page) && !page.startsWith("blog-")) return;
+    if (!headerRef.current) return;
     const header = headerRef.current;
     const updateHeight = () => document.body.style.setProperty(
-      "--home-header-height", `${Math.ceil(header.getBoundingClientRect().height)}px`,
+      "--typography-header-height", `${Math.ceil(header.getBoundingClientRect().height)}px`,
     );
     updateHeight();
     const observer = typeof ResizeObserver === "function" ? new ResizeObserver(updateHeight) : null;
@@ -64,7 +65,7 @@ function Header({ page, onSkipToContent }) {
     return () => {
       observer?.disconnect();
       window.removeEventListener("resize", updateHeight);
-      document.body.style.removeProperty("--home-header-height");
+      document.body.style.removeProperty("--typography-header-height");
     };
   }, [page]);
   let actionKind =

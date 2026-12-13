@@ -65,6 +65,7 @@ export default function SocialDock({ page, suspended = false }) {
   const dockRef = React.useRef(null);
   const triggerRef = React.useRef(null);
   const panelRef = React.useRef(null);
+  const inline = compact && page?.startsWith("blog-");
 
   // Use a disclosure on phones, touch devices and short landscape screens.
   React.useEffect(() => {
@@ -81,8 +82,8 @@ export default function SocialDock({ page, suspended = false }) {
     return () => query.removeEventListener("change", updateLayout);
   }, []);
 
-  // Keep the initial HTML deterministic for prerendering. The dock appears
-  // after one viewport of scrolling, without measuring or moving page content.
+  // Floating docks appear after one viewport. Compact article docks stay in
+  // document flow from the start, so this threshold never moves reading copy.
   React.useEffect(() => {
     let frame = 0;
     function update() {
@@ -163,8 +164,9 @@ export default function SocialDock({ page, suspended = false }) {
       className="social-dock"
       data-expanded={expanded}
       data-compact={compact}
+      data-inline={inline}
       data-hints-suppressed={hintsSuppressed}
-      hidden={suspended || !(pastFirstScreen || expanded || hasFocus)}
+      hidden={suspended || !(inline || pastFirstScreen || expanded || hasFocus)}
       onFocusCapture={() => setHasFocus(true)}
       onBlurCapture={handleBlur}
       onKeyDown={handleKeyDown}
