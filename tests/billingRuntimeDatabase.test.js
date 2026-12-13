@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import { PGlite } from '@electric-sql/pglite';
+import { billingReceipt, createRazorpayClient } from '../supabase/functions/_shared/razorpay-billing.js';
 
 const migrations=new URL('../supabase/migrations/',import.meta.url);
 const names=(await readdir(migrations)).filter(name=>name.endsWith('.sql')).sort();
@@ -164,4 +165,41 @@ test('full migrations quarantine uncertain billing mail and preserve current eli
       await assert.rejects(db.query('update private.billing_invoices set reconcile_retry_after=null'),{code:'42501'});
     });
   });
+});
+
+test('verified nullable payment and explicit zero refunds later record only new processed refund deltas',async t=>{
+  const {db,service,invoice,bill}=await setup(t);
+  let phase='zero';const requests=[];
+  const paymentId='pay_RuntimeAccounting',orderId='order_RuntimeAccounting';
+  const paidAt=Math.floor(Date.now()/1000)-60;
+  const processed={id:'rfnd_RuntimeFirst',payment_id:paymentId,currency:'INR',amount:100000,status:'processed'};
+  const client=createRazorpayClient({keyId:'rzp_live_synthetic',keySecret:'synthetic-provider-secret',fetch:async(url,options)=>{
+    assert.equal(options.method,'GET','reconciliation never creates a payment, refund or invoice');
+    const path=new URL(url).pathname;requests.push(path);
+    if(path==='/v1/invoices/inv_RuntimeSynthetic')return Response.json({entity:'invoice',id:'inv_RuntimeSynthetic',receipt:billingReceipt(invoice.id),currency:'INR',amount:600000,amount_paid:600000,amount_due:0,status:'paid',payment_id:paymentId,order_id:orderId,short_url:'https://rzp.io/i/synthetic',notes:{billing_id:invoice.id},paid_at:paidAt});
+    if(path===`/v1/payments/${paymentId}`)return Response.json({entity:'payment',id:paymentId,invoice_id:null,order_id:orderId,currency:'INR',amount:600000,captured:true,status:phase==='full'?'refunded':'captured',amount_refunded:phase==='partial'||phase==='denied'?100000:phase==='full'?600000:0,refund_status:phase==='partial'||phase==='denied'?'partial':phase==='full'?'full':null,created_at:paidAt});
+    if(path===`/v1/payments/${paymentId}/refunds`){
+      if(phase==='denied')return Response.json({error:{description:'synthetic permission denied'}},{status:403});
+      assert.notEqual(phase,'zero','an explicit verified zero needs no refund permission');
+      return Response.json({items:[processed,...(phase==='full'?[{...processed,id:'rfnd_RuntimeSecond',amount:500000}]:[]),{...processed,id:'rfnd_RuntimePending',amount:50000,status:'pending'},{...processed,id:'rfnd_RuntimeFailed',amount:20000,status:'failed'}]});
+    }
+    throw new Error('unexpected provider request');
+  }});
+  const reconcile=async()=>client.reconcileInvoice((await db.query('select private.billing_invoice_dto($1) value',[invoice.id])).rows[0].value);
+  const save=async snapshot=>{
+    assert.equal(await service('save_billing_provider_snapshot',[invoice.id,JSON.stringify(snapshot)]),true);
+    assert.equal(await service('save_billing_provider_snapshot',[invoice.id,JSON.stringify(snapshot)]),true,'duplicate verified snapshots do not duplicate money or mail jobs');
+  };
+  const movements=async()=>(await db.query('select kind,amount_paise,cumulative_paise from private.billing_ledger where invoice_id=$1 order by id',[invoice.id])).rows;
+  let snapshot=await reconcile();assert.equal(snapshot.captured,true);assert.equal(snapshot.refunded_paise,0);assert.equal(requests.length,2);
+  await save(snapshot);assert.deepEqual(await movements(),[{kind:'capture',amount_paise:600000,cumulative_paise:600000}]);
+  assert.equal((await db.query("select count(*)::int n from private.billing_jobs where invoice_id=$1 and kind='send_receipt'",[invoice.id])).rows[0].n,1);
+  phase='partial';requests.length=0;snapshot=await reconcile();assert.equal(snapshot.refunded_paise,100000);assert.equal(requests.length,3);await save(snapshot);
+  phase='stale-zero';requests.length=0;snapshot=await reconcile();assert.equal(snapshot.refunded_paise,100000);assert.equal(requests.length,3,'a positive local refund retains authoritative listing despite stale zero aggregate fields');await save(snapshot);
+  phase='full';requests.length=0;snapshot=await reconcile();assert.equal(snapshot.refunded_paise,600000);assert.equal(requests.length,3);await save(snapshot);
+  assert.deepEqual(await movements(),[{kind:'capture',amount_paise:600000,cumulative_paise:600000},{kind:'refund',amount_paise:100000,cumulative_paise:100000},{kind:'refund',amount_paise:500000,cumulative_paise:600000}]);
+  const final=await bill();assert.equal(final.paid_paise,600000);assert.equal(final.refunded_paise,600000);assert.equal(final.status,'refunded');
+  assert.equal((await db.query("select count(*)::int n from private.billing_jobs where invoice_id=$1 and kind='send_refund'",[invoice.id])).rows[0].n,2);
+  phase='denied';await assert.rejects(reconcile(),error=>error.code==='provider_rejected'&&error.status===403&&error.requestStage==='refund_list');
+  assert.deepEqual(await bill(),final,'a denied nonzero refund read never fabricates a zero or mutates existing accounting');
 });

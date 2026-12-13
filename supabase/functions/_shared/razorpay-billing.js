@@ -118,7 +118,7 @@ function baseSnapshot(entity, bill) {
     provider_invoice_id: providerInvoiceId, receipt: stableReceipt, currency: "INR", amount_paise: amount,
     paid_paise: 0, refunded_paise: 0, provider_status: entity.status, provider_payment_id: paymentId,
     payment_url: url, invoice_url: url, paid_at: null, captured: false,
-  }, orderId, reportedPaid: paid, entity };
+  }, orderId, reportedOrderId, reportedPaid: paid, entity };
 }
 
 /**
@@ -188,8 +188,11 @@ export function createRazorpayClient({ keyId, keySecret, fetch: fetcher = global
     const payment = await call(`payments/${encodeURIComponent(snapshot.provider_payment_id)}`, { requestStage: "payment_fetch" });
     if (payment.entity !== "payment") invalid("payment_entity");
     if (id(payment.id, "pay", false, "payment_identity") !== snapshot.provider_payment_id) invalid("payment_identity");
-    if (payment.invoice_id == null) invalid("payment_invoice_missing");
-    if (payment.invoice_id !== snapshot.provider_invoice_id) invalid("payment_invoice_mismatch");
+    // The authenticated owned invoice names this exact payment. An absent
+    // reverse reference also requires its current order, never a saved fallback.
+    if (payment.invoice_id == null) {
+      if (!checked.reportedOrderId) invalid("payment_order_missing");
+    } else if (payment.invoice_id !== snapshot.provider_invoice_id) invalid("payment_invoice_mismatch");
     if (!checked.orderId || payment.order_id == null) invalid("payment_order_missing");
     if (payment.order_id !== checked.orderId) invalid("payment_order_mismatch");
     if (payment.currency !== "INR") invalid("currency");
@@ -200,7 +203,11 @@ export function createRazorpayClient({ keyId, keySecret, fetch: fetcher = global
     }
     // Partial payment is disabled on our invoices. Unexpected split collections need reconciliation, not invented totals.
     if (checked.reportedPaid !== 0 && checked.reportedPaid !== payment.amount) invalid("balance");
-    const refunded = await refundsFor(payment.id, payment.amount);
+    // Only explicit current zero plus known local zero avoids enumeration.
+    // Unknown/nonzero refund evidence still requires processed refund records.
+    const explicitZeroRefund = payment.status === "captured" && payment.amount_refunded === 0
+      && payment.refund_status === null && bill.refunded_paise === 0;
+    const refunded = explicitZeroRefund ? 0 : await refundsFor(payment.id, payment.amount);
     return { ...snapshot, paid_paise: payment.amount, refunded_paise: refunded, captured: true, paid_at: boundedTimestamp(entity.paid_at || payment.created_at) };
     });
   }
