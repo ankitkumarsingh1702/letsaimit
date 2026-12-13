@@ -1,0 +1,126 @@
+/* Home-specific typography and reflow; shared roles live in type-scale.css. */
+body[data-page="home"] {
+  --home-copy-measure: 35rem;
+  --home-copy-gap: 1rem;
+  --home-action-gap: 1.25rem;
+}
+
+body[data-page="home"] .home-title {
+  font-weight: var(--weight-display);
+}
+
+body[data-page="home"] :is(.facts-intro h2, .home-gallery .section-head h2, .home-coach-copy h2, .ps-head h2, .home-society h2) {
+  font-weight: var(--weight-heading);
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+}
+
+body[data-page="home"] :is(.home-intro p, .facts-intro p, .section-aside p, .home-coach-copy p) {
+  font-weight: var(--weight-body);
+  letter-spacing: 0;
+}
+
+body[data-page="home"] :is(.home-intro p, .facts-intro p) {
+  max-inline-size: min(var(--home-copy-measure), 100%);
+}
+
+body[data-page="home"] .facts-intro p {
+  margin-block-start: var(--home-copy-gap);
+}
+
+body[data-page="home"] .home-gallery .section-aside p {
+  margin-block-end: var(--home-action-gap);
+}
+
+body[data-page="home"] .home-coach-copy p {
+  margin-block: var(--home-copy-gap) var(--home-action-gap);
+}
+
+body[data-page="home"] :is(.hero-activities, .facts-mobile-activities span, .coach-feature-chip) {
+  font-size: var(--type-label);
+  font-weight: var(--weight-action);
+  line-height: var(--line-label);
+  letter-spacing: 0;
+}
+
+body[data-page="home"] .fact-card .fact-value {
+  font-size: var(--type-metric);
+  line-height: var(--line-metric);
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Let larger text use space, rather than reduce one label's size to make it fit. */
+
+body[data-page="home"] .hero-line {
+  flex-wrap: wrap;
+  white-space: normal;
+}
+
+body[data-page="home"] .hero-line > span {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+body[data-page="home"] .facts-grid {
+  grid-template-rows: minmax(13.75rem, auto) minmax(9.875rem, auto);
+}
+
+body[data-page="home"] :is(.fact-label, .fact-location, .coach-feature-chip) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+body[data-page="home"] .ps-section .ps-card {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  min-height: 14.75rem;
+  padding-bottom: 0;
+}
+
+body[data-page="home"] .ps-story-tag {
+  align-self: flex-start;
+  white-space: normal;
+}
+
+body[data-page="home"] .ps-section .ps-author {
+  position: relative;
+  align-self: flex-end;
+  flex-shrink: 0;
+  width: min(11rem, 100%);
+  margin-top: auto;
+  margin-right: -24px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+
+  body[data-page="home"] .facts-mobile-activities {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  body[data-page="home"] .facts-mobile-activities span {
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  body[data-page="home"] .facts-grid {
+    grid-template-rows: minmax(11rem, auto) minmax(11rem, auto) minmax(9.375rem, auto) minmax(9.375rem, auto);
+  }
+
+  body[data-page="home"] .ps-section .ps-card {
+    min-height: 16.25rem;
+  }
+
+  body[data-page="home"] .ps-section .ps-author {
+    margin-right: -20px;
+  }
+
+}

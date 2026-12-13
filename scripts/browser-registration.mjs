@@ -21,6 +21,9 @@ import "/src/styles/social-dock.css";
 import "/src/features/stories/parent-stories.css";
 import "/src/features/stories/coach-story.css";
 import "/src/styles/site-updates.css";
+import "/src/styles/type-scale.css";
+import "/src/styles/home-typography.css";
+import "/src/styles/registration-typography.css";
 const config = window.registrationFixtureConfig;
 const identity = id => id ? {id, email: id + "@example.test", app_metadata: {provider: "google"}} : null;
 const values = {...createRegistrationDraft(), parentName:"Fixture parent", email:"parent@example.test", phone:"9876543210", age:"9", community:"Nambiar Ellegenza", sport:"Basketball", consent:true};
@@ -188,6 +191,131 @@ try {
     assert.equal(await page.evaluate(()=>sessionStorage.getItem("letsaimit.parent.draft.trial.v1")),null);
     assert.equal(new URL(page.url()).search,"");
   }
+  async function preferredText(page, scale) {
+    await page.evaluate(async scale => {
+      document.documentElement.style.fontSize = `${scale * 100}%`;
+      await document.fonts.ready;
+      await Promise.all(document.getAnimations().filter(animation => Number.isFinite(animation.effect?.getComputedTiming().endTime)).map(animation => animation.finished.catch(() => {})));
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    }, scale);
+  }
+  async function assertReadingTypography(page, scale, stage, modal = false) {
+    const geometry = await page.locator(modal ? '#contact-dialog[open]' : '.registration-page').evaluate((container, { scale, stage, modal }) => {
+      const box = element => { const r = element.getBoundingClientRect(); return { left: r.left, top: r.top, right: r.right, bottom: r.bottom }; };
+      const visible = element => element.getClientRects().length > 0 && getComputedStyle(element).visibility !== 'hidden';
+      const style = element => { const s = getComputedStyle(element); return { size: parseFloat(s.fontSize), line: parseFloat(s.lineHeight), weight: s.fontWeight, font: s.fontFamily }; };
+      const roles = {
+        reading: '.fm-consent, .fm-handoff-note, .fm-save-error, .fm-error:not(:empty), .registration-billing p, .registration-billing .fm-consent > span',
+        labels: '.fm-field > label',
+        inputs: '.fm-field input:not([type="checkbox"]), .fm-field select, .fm-field textarea',
+        headings: '.registration-detail-groups h2, .registration-review-summary h2, .fm-main-heading',
+        primary: '.fm-primary',
+      };
+      const values = Object.fromEntries(Object.entries(roles).map(([role, selector]) => [role, [...container.querySelectorAll(selector)].filter(visible).map(element => ({ style: style(element), selector: element.className || element.id, box: box(element) }))]));
+      const text = [...container.querySelectorAll('.fm-consent > span, .fm-handoff-note, .fm-save-error p, .fm-error:not(:empty), .registration-billing p, .registration-review-summary p, .registration-detail-groups h2, .registration-review-summary h2, .fm-main-heading, .fm-primary > span, .fm-title, .registration-page > h1')].filter(visible).map(element => {
+        const bounds = element.getBoundingClientRect(), walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT), ranges = [];
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          if (!node.textContent.trim()) continue;
+          const range = document.createRange(); range.selectNodeContents(node); ranges.push(...[...range.getClientRects()].filter(r => r.width && r.height));
+        }
+        return { selector: element.className || element.id, fits: ranges.every(r => r.left >= bounds.left - 1 && r.right <= bounds.right + 1) };
+      });
+      const summary = container.querySelector('.registration-review-summary p');
+      const luminance = value => {
+        const channels = value.match(/[\d.]+/g).slice(0,3).map(Number).map(channel => channel / 255).map(channel => channel <= .04045 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4);
+        return channels[0] * .2126 + channels[1] * .7152 + channels[2] * .0722;
+      };
+      let contrast = null;
+      if (summary) { const foreground = luminance(getComputedStyle(summary).color), background = luminance(getComputedStyle(summary.closest('.registration-review-summary')).backgroundColor); contrast = (Math.max(foreground, background) + .05) / (Math.min(foreground, background) + .05); }
+      const title = modal ? container.querySelector('.fm-title') : container.querySelector(':scope > h1');
+      return { scale, stage, modal, viewport: document.documentElement.clientWidth, documentWidth: document.documentElement.scrollWidth, container: box(container), title: style(title), values, text, contrast,
+        fontLoaded: [...document.fonts].some(face => face.family.includes('Plus Jakarta Sans') && face.status === 'loaded') };
+    }, { scale, stage, modal });
+    const near = (actual, expected) => Math.abs(actual - expected) < .2;
+    assert.equal(geometry.fontLoaded, true, 'registration uses the loaded Plus Jakarta Sans face');
+    assert.ok(geometry.documentWidth <= geometry.viewport + 1, 'registration does not expand the document viewport');
+    assert.ok(geometry.container.left >= -1 && geometry.container.right <= geometry.viewport + 1, 'registration container fits the viewport');
+    const expected = { reading: [16,24,'400'], labels: [14,20,'600'], inputs: [16,24,'400'], headings: [20,28,'600'], primary: [16,24,'600'] };
+    for (const [role, values] of Object.entries(geometry.values)) {
+      for (const value of values) {
+        const [size,line,weight] = expected[role];
+        assert.ok(near(value.style.size,size*scale) && near(value.style.line,line*scale), `${stage} ${role} retains scalable ${size}/${line}: ${JSON.stringify(value.style)}`);
+        assert.equal(value.style.weight,weight,stage+' '+role+' weight');
+        assert.ok(value.style.font.includes('Plus Jakarta Sans'),stage+' '+role+' font');
+      }
+    }
+    assert.ok(geometry.values.primary.length === 1, 'the real registration submit control is checked');
+    for (const value of geometry.text) assert.equal(value.fits,true,stage+' reading text stays inside its own box: '+value.selector);
+    if (geometry.contrast !== null) assert.ok(geometry.contrast >= 4.5,'review summary contrast is at least 4.5: '+geometry.contrast);
+    const width = geometry.viewport;
+    const [titleSize,titleLine] = modal ? width <= 700 ? [36,42] : width <= 1023 ? [44,50] : [56,62] : width <= 700 ? [28,36] : width <= 1023 ? [36,42] : [44,50];
+    assert.ok(near(geometry.title.size,titleSize*scale) && near(geometry.title.line,titleLine*scale),'registration title uses its own editorial/modal role');
+    assert.equal(geometry.title.weight,'700','registration title retains a declared heading weight');
+    if (artifactDirectory) await writeFile(join(artifactDirectory,`registration-typography-${modal?'trial':'enrol'}-${width}-${scale*100}-${stage}.json`),JSON.stringify(geometry,null,2));
+  }
+  for (const viewport of [{width:360,height:780},{width:390,height:844},{width:768,height:1024},{width:1440,height:900},{width:320,height:780,scale:2},{width:1440,height:900,scale:2}]) {
+    const scale = viewport.scale || 1;
+    await scenario(`typography trial ${viewport.width}px ${scale*100}% keeps consent and failures readable, then resets on receipt`,{signedIn:true,saveMode:'failure',viewport:{width:viewport.width,height:viewport.height},mobile:viewport.width<768},async(page,origin)=>{
+      await page.goto(origin+'/programme/');
+      const opener = page.getByRole('button',{name:'Try a free session',exact:true}).first();
+      await opener.click(); await preferredText(page,scale);
+      await assertContactHeadingClear(page); await assertReadingTypography(page,scale,'details',true);
+      const country = page.locator('#fm-trial-phoneCountry'); await country.click();
+      const popup = page.getByRole('listbox',{name:'Phone country',exact:true}); await popup.waitFor();
+      const inputBox = await country.boundingBox(), popupBox = await popup.boundingBox();
+      assert.ok(popupBox.y >= inputBox.y + inputBox.height - 1,'country suggestions follow the enlarged input');
+      await page.keyboard.press('Escape');
+      await page.locator('.fm-close').click(); await page.locator('#contact-dialog[open]').waitFor({state:'hidden'});
+      await page.waitForFunction(()=>document.activeElement?.textContent.includes('Try a free session'));
+      await opener.click();
+      await page.locator('#fm-trial-parentName').fill('Fixture parent'); await page.locator('#fm-trial-email').fill('parent@example.test');
+      await page.locator('#fm-trial-phone').fill('9876543210'); await page.locator('#fm-trial-age').selectOption('9');
+      await page.locator('#fm-trial-community').selectOption('Nambiar Ellegenza'); await page.locator('#fm-trial-sport').selectOption('Basketball');
+      await page.locator('#fm-trial-consent').check(); await page.getByRole('button',{name:'Send trial request',exact:true}).click();
+      await page.locator('.fm-save-error').waitFor(); await assertReadingTypography(page,scale,'error',true);
+      await page.waitForFunction(()=>document.activeElement?.classList.contains('fm-save-error'));
+      assert.equal(await page.locator('#fm-trial-parentName').inputValue(),'Fixture parent','failure preserves the entered draft');
+      await page.evaluate(()=>{registrationFixture.saveMode='hold';}); await page.getByRole('button',{name:'Try again',exact:true}).click();
+      await page.waitForFunction(()=>Boolean(registrationFixture.releaseSave));
+      assert.equal(await page.locator('.fm-close').isDisabled(),true,'close stays locked while saving');
+      await page.keyboard.press('Escape'); assert.equal(await page.locator('#contact-dialog[open]').count(),1,'Escape cannot discard the pending request');
+      await page.evaluate(()=>{registrationFixture.saveMode='success';registrationFixture.releaseSave();});
+      await page.locator('#contact-dialog[open]').waitFor({state:'hidden'}); await page.locator('.registration-notice').waitFor();
+      await page.waitForFunction(()=>document.activeElement?.textContent.includes('Try a free session'));
+      await opener.click();
+      assert.equal(await page.locator('#fm-trial-parentName').inputValue(),''); assert.equal(await page.locator('#fm-trial-consent').isChecked(),false);
+      await assertReadingTypography(page,scale,'reset',true);
+      if (artifactDirectory) await page.screenshot({path:join(artifactDirectory,`trial-typography-${viewport.width}-${scale*100}.png`),animations:'disabled'});
+    });
+    await scenario(`typography enrol ${viewport.width}px ${scale*100}% keeps details and review consent readable`,{signedIn:true,viewport:{width:viewport.width,height:viewport.height},mobile:viewport.width<768},async(page,origin)=>{
+      await page.goto(origin+'/register/'); await preferredText(page,scale); await assertReadingTypography(page,scale,'details');
+      await page.locator('#fm-enroll-childName').fill('Fixture child'); await page.locator('#fm-enroll-age').selectOption('9');
+      await page.locator('#fm-enroll-sport').selectOption('Basketball'); await page.locator('#fm-enroll-community').selectOption('Nambiar Ellegenza');
+      await page.locator('#fm-enroll-address').fill('Fixture address'); await page.locator('#fm-enroll-parentName').fill('Fixture parent');
+      await page.locator('#fm-enroll-email').fill('parent@example.test'); await page.locator('#fm-enroll-phone').fill('9876543210');
+      await page.getByRole('button',{name:'Review registration',exact:true}).click(); await page.locator('#fm-enroll-billingConsent').waitFor();
+      await assertReadingTypography(page,scale,'review');
+      assert.equal(await page.locator('#fm-enroll-consent').isChecked(),false,'review keeps affirmative consent unchecked');
+      assert.equal(await page.evaluate(()=>registrationFixture.count()),0,'reading the registration review performs no submission');
+      if (artifactDirectory) await page.screenshot({path:join(artifactDirectory,`enrol-typography-${viewport.width}-${scale*100}.png`),animations:'disabled',fullPage:true});
+    });
+  }
+  await scenario('typography Google return keeps the parent-route trial scalable and retries the authorized receipt safely',{signedIn:true,intent:true,saveMode:'hold',viewport:{width:320,height:780},mobile:true},async(page,origin)=>{
+    await page.goto(origin+'/parent/?resume=trial&code=fixture-success');
+    await page.waitForFunction(()=>Boolean(registrationFixture.releaseSave));
+    await preferredText(page,2); await assertReadingTypography(page,2,'google-return',true);
+    assert.equal(await page.locator('body').getAttribute('data-page'),'parent','the real callback uses the Parent route');
+    assert.equal(await page.locator('.fm-close').isDisabled(),true,'authorized callback is saving before any success is claimed');
+    await page.evaluate(()=>{registrationFixture.saveMode='failure';registrationFixture.releaseSave();});
+    await page.locator('.fm-save-error').waitFor(); await assertReadingTypography(page,2,'google-return-error',true);
+    await page.evaluate(()=>{registrationFixture.saveMode='success';});
+    await page.getByRole('button',{name:'Try again',exact:true}).click();
+    await page.locator('#contact-dialog[open]').waitFor({state:'hidden'}); await page.locator('.registration-notice').waitFor();
+    assert.equal(await page.locator('#fm-trial-parentName').inputValue(),'');
+    assert.equal(await page.locator('#fm-trial-consent').isChecked(),false);
+    assert.equal(await page.evaluate(()=>registrationFixture.ids[0]===registrationFixture.ids[1]),true,'return failure retains the authorized submission identity');
+    assert.equal(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('fixture.rows')).length),1,'retry has one confirmed local row');
+  });
   await scenario("explicit consent + Google callback saves once, closes, resets and confirms",{signedIn:false},async(page,origin)=>{
     await beginTrial(page,origin); await savedAndClosed(page);
     await page.goto(origin+"/programme/"); await page.getByRole("button",{name:"Try a free session",exact:true}).first().click();

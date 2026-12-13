@@ -1,0 +1,83 @@
+/* The requested registration components keep the same reading roles on every
+ * route, including the verified Google return. Business and consent state stay
+ * in their existing components. Shared scalable tokens live in type-scale.css. */
+.registration-page,
+.registration-form,
+.contact-dialog[data-mode="trial"] {
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  font-weight: var(--weight-body);
+  line-height: var(--line-body);
+  letter-spacing: 0;
+}
+
+.registration-page > h1 {
+  max-inline-size: 100%;
+  font-size: var(--type-editorial-h1);
+  font-weight: var(--weight-heading);
+  line-height: var(--line-editorial-h1);
+  overflow-wrap: anywhere;
+}
+
+/* Consent, the Google-send explanation and failures are reading copy, rather
+ * than photo captions or short field-format hints. */
+.registration-form :is(.fm-consent, .fm-handoff-note, .fm-save-error, .fm-error),
+.registration-form .registration-billing :is(p, .fm-consent > span, .fm-error),
+.registration-form[data-form-mode="enroll"] .registration-billing :is(p, .fm-consent > span, .fm-error) {
+  font-size: var(--type-body);
+  font-weight: var(--weight-body);
+  line-height: var(--line-body);
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+.registration-form :is(.fm-consent > span, .fm-handoff-note, .fm-save-error p) {
+  min-inline-size: 0;
+  max-inline-size: 65ch;
+}
+
+.registration-form .registration-review-summary p {
+  color: #53675d;
+}
+
+.registration-form .fm-primary > span {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.registration-form .fm-select-wrap > svg {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* The input grows with text. Its popup must follow that height, rather than
+ * begin at the old 49px input edge and obscure an enlarged country query. */
+.registration-form .registration-countries {
+  top: 100%;
+  max-height: min(13.75rem, 40dvh);
+}
+
+.registration-form .registration-countries li {
+  overflow-wrap: anywhere;
+}
+
+.contact-dialog[data-mode="trial"] .fm-shell {
+  grid-template-columns: minmax(0, 31%) minmax(0, 1fr);
+}
+
+.contact-dialog[data-mode="trial"] .fm-title {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 740px) {
+  .contact-dialog[data-mode="trial"] .fm-shell,
+  .contact-dialog[data-mode="trial"] .fm-aside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-dialog[data-mode="trial"] .fm-title {
+    padding-inline-end: 48px;
+  }
+}
