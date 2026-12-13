@@ -12,7 +12,7 @@ const options = client => ({ client, userId: actor.id, verifyGoogleUser: verify,
 
 test('manual email dispatch takes no client roster or recipients and distinguishes queue from send', async () => {
   const calls = [];
-  const value = { sessionDate: '2026-11-11', emailEnabled: true, scheduledEnabled: false, deliveryMode: 'link', queued: 4, pending: 4, sent: 0, failed: 0 };
+  const value = { sessionDate: '2026-11-11', emailEnabled: true, scheduledEnabled: false, deliveryMode: 'link', queued: 4, pending: 4, sent: 0, failed: 0, unconfirmed: 0 };
   const config = options({ rpc(...args) { calls.push(args); return { data: { ...value, recipientEmail: 'private@example.test' } }; } });
   assert.deepEqual(await coachingEmailStatus(config, { send: true }), value);
   assert.deepEqual(calls, [['send_coaching_attendance_now']]);
@@ -26,6 +26,15 @@ test('email send rejects changed identity and malformed or denied receipts', asy
   assert.equal(calls, 0);
   await assert.rejects(coachingEmailStatus(options(client), { send: true }), /Send was not confirmed/);
   await assert.rejects(coachingEmailStatus(options({ rpc: () => ({ error: { code: '42501' } }) }), { send: true }), { code: 'access_denied' });
+});
+
+test('staff email status preserves uncertain delivery separately from sent/failed and validates its count', async () => {
+  const receipt = { sessionDate: '2026-11-11', emailEnabled: true, scheduledEnabled: false, deliveryMode: 'link', queued: 0, pending: 0, sent: 0, failed: 0, unconfirmed: 2 };
+  const result = await coachingEmailStatus(options({ rpc: async () => ({ data: receipt }) }));
+  assert.equal(result.unconfirmed, 2); assert.equal(result.sent, 0); assert.equal(result.failed, 0);
+  for (const unconfirmed of [-1, 1.5, '2', null]) await assert.rejects(coachingEmailStatus(options({ rpc: async () => ({ data: { ...receipt, unconfirmed } }) })), /Email status is unavailable/);
+  const { unconfirmed: _removed, ...legacy } = receipt;
+  assert.equal((await coachingEmailStatus(options({ rpc: async () => ({ data: legacy }) }))).unconfirmed, 0);
 });
 
 test('tracker view model retains explicit No session and excludes private fields and unrelated ownership', () => {

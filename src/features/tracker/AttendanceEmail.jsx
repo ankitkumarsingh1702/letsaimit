@@ -46,7 +46,7 @@ export default function AttendanceEmail({ auth, date, hasChildren, active = true
       if (generation !== scope.current) return;
       setStatus(result); setReadFailed(false);
       if (result.emailEnabled && !result.queued) {
-        setNotice(result.pending || result.sent || result.failed ? 'No additional emails queued for today.' : 'No attendance email was queued.');
+        setNotice(result.pending || result.sent || result.failed || result.unconfirmed ? 'No additional emails queued for today.' : 'No attendance email was queued.');
       }
     } catch (cause) {
       if (generation === scope.current) setError(cause.message);
@@ -61,7 +61,7 @@ export default function AttendanceEmail({ auth, date, hasChildren, active = true
     <div><h2 id="coaching-email-title">Staff attendance email</h2>
       <p>Today’s sheet · Approved admins{current?.scheduledEnabled && ' · Daily at 9 PM IST'}</p>
       {paused ? <p>Attendance email is turned off.</p> : date !== today ? <p>Select today to send.</p> : !hasChildren ? <p>No approved children to include.</p> : current?.deliveryMode === 'link' ? <p>Email includes a link to mark attendance.</p> : null}
-      {!paused && <p role="status">{current ? `${current.pending} queued · ${current.sent} sent${current.failed ? ` · ${current.failed} failed` : ''}` : readFailed ? 'Email status unavailable.' : 'Checking email status…'}{notice && ` ${notice}`}</p>}
+      {!paused && <p role="status">{current ? `${current.pending} queued · ${current.sent} sent${current.failed ? ` · ${current.failed} failed` : ''}${current.unconfirmed ? ` · ${current.unconfirmed} delivery unconfirmed; not resent automatically.` : ''}` : readFailed ? 'Email status unavailable.' : 'Checking email status…'}{notice && ` ${notice}`}</p>}
       {error && <p className="coaching-email-error" role="alert">{error}</p>}
     </div>
     <button type="button" className="adm-button adm-button-outline" onClick={send} disabled={!canSend || busy}>{busy ? 'Queuing…' : 'Email staff'}</button>

@@ -4,19 +4,22 @@ const RECEIPT = /^[A-Za-z0-9_-]{1,40}$/;
 const STATES = new Set(["draft", "issued", "partially_paid", "paid", "cancelled", "expired", "deleted"]);
 const CLOSED_STATES = new Set(["cancelled", "expired", "deleted"]);
 const encoder = new TextEncoder();
+export const BILLING_VALIDATION_REASONS = Object.freeze(['snapshot_shape','invoice_identity','receipt','currency','amount','status','notes','order','balance','url','payment_binding','payment_amount','payment_status','refund_binding','refund_amount','timestamp']);
+const VALIDATION_REASONS = new Set(BILLING_VALIDATION_REASONS);
 
 /** Deliberately excludes provider response text, customer details and credentials. */
 export class BillingProviderError extends Error {
-  constructor(code, { status = 0, ambiguous = false } = {}) {
+  constructor(code, { status = 0, ambiguous = false, validationReason = "" } = {}) {
     super(code); this.name = "BillingProviderError"; this.code = code; this.status = status; this.ambiguous = ambiguous;
+    this.validationReason = VALIDATION_REASONS.has(validationReason) ? validationReason : "";
   }
 }
 
-function invalid() { throw new BillingProviderError("invalid_provider_snapshot"); }
-function money(value) { if (!Number.isSafeInteger(value) || value < 0 || value > 4294967295) invalid(); return value; }
+function invalid(validationReason = "snapshot_shape") { throw new BillingProviderError("invalid_provider_snapshot", { validationReason }); }
+function money(value, reason = "amount") { if (!Number.isSafeInteger(value) || value < 0 || value > 4294967295) invalid(reason); return value; }
 function id(value, prefix, optional = false) {
   if (optional && (value == null || value === "")) return null;
-  if (typeof value !== "string" || !PROVIDER_ID.test(value) || !value.startsWith(`${prefix}_`)) invalid();
+  if (typeof value !== "string" || !PROVIDER_ID.test(value) || !value.startsWith(`${prefix}_`)) invalid(prefix === "inv" ? "invoice_identity" : prefix === "order" ? "order" : prefix === "rfnd" ? "refund_binding" : "payment_binding");
   return value;
 }
 function receipt(value) { if (typeof value !== "string" || !RECEIPT.test(value)) throw new BillingProviderError("invalid_bill"); return value; }
@@ -33,11 +36,11 @@ function invoiceBillingId(entity) {
   const match = typeof value === "string" ? /^LAI([0-9a-f]{32})$/.exec(value) : null;
   const fromReceipt = match ? match[1].replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, "$1-$2-$3-$4-$5") : null;
   const note = entity?.notes?.billing_id;
-  if (note != null && (typeof note !== "string" || !UUID.test(note))) invalid();
+  if (note != null && (typeof note !== "string" || !UUID.test(note))) invalid("notes");
   const fromNote = typeof note === "string" ? note.toLowerCase() : null;
-  if (typeof value === "string" && /^LAI/i.test(value) && !fromReceipt) invalid();
-  if (fromReceipt && fromNote && fromReceipt !== fromNote) invalid();
-  if (fromNote && value != null && value !== "" && !fromReceipt) invalid();
+  if (typeof value === "string" && /^LAI/i.test(value) && !fromReceipt) invalid("receipt");
+  if (fromReceipt && fromNote && fromReceipt !== fromNote) invalid("notes");
+  if (fromNote && value != null && value !== "" && !fromReceipt) invalid("receipt");
   return fromReceipt ?? fromNote;
 }
 
@@ -48,9 +51,9 @@ function explicitForeignReceipt(entity) {
 
 /** Only URLs returned by the configured provider are suitable for billing emails. */
 export function safeRazorpayUrl(value) {
-  if (typeof value !== "string" || value !== value.trim() || /[\u0000-\u0020\u007f\\]/u.test(value)) invalid();
-  let url; try { url = new URL(value); } catch { invalid(); }
-  if (url.protocol !== "https:" || !["rzp.io", "razorpay.com"].includes(url.hostname) || url.username || url.password || url.port || url.hash) invalid();
+  if (typeof value !== "string" || value !== value.trim() || /[\u0000-\u0020\u007f\\]/u.test(value)) invalid("url");
+  let url; try { url = new URL(value); } catch { invalid("url"); }
+  if (url.protocol !== "https:" || !["rzp.io", "razorpay.com"].includes(url.hostname) || url.username || url.password || url.port || url.hash) invalid("url");
   return url.href;
 }
 
@@ -82,28 +85,32 @@ export function isTerminalInvoiceSnapshot(snapshot) {
 
 function boundedTimestamp(value) {
   if (value == null || value === "") return null;
-  if (!Number.isSafeInteger(value) || value <= 0 || value > 253402300799) invalid();
+  if (!Number.isSafeInteger(value) || value <= 0 || value > 253402300799) invalid("timestamp");
   return new Date(value * 1000).toISOString();
 }
 
 function baseSnapshot(entity, bill) {
   const { amount, stableReceipt } = validateBill(bill);
-  if (!entity || typeof entity !== "object" || entity.entity !== "invoice") invalid();
+  if (!entity || typeof entity !== "object" || entity.entity !== "invoice") invalid("snapshot_shape");
   const providerInvoiceId = id(entity.id, "inv");
-  if (bill.provider_invoice_id && providerInvoiceId !== bill.provider_invoice_id) invalid();
-  if (entity.receipt !== stableReceipt || entity.currency !== "INR" || money(entity.amount) !== amount || !STATES.has(entity.status)) invalid();
-  if (entity.notes?.billing_id && entity.notes.billing_id !== bill.id) invalid();
+  if (bill.provider_invoice_id && providerInvoiceId !== bill.provider_invoice_id) invalid("invoice_identity");
+  if (entity.receipt !== stableReceipt) invalid("receipt");
+  if (entity.currency !== "INR") invalid("currency");
+  if (money(entity.amount) !== amount) invalid("amount");
+  if (!STATES.has(entity.status)) invalid("status");
+  if (entity.notes?.billing_id && entity.notes.billing_id !== bill.id) invalid("notes");
   const reportedOrderId = id(entity.order_id, "order", true);
   const savedOrderId = id(bill.provider_order_id, "order", true);
   // Razorpay can omit the order when it closes an invoice. Keep a previously verified order for payment matching.
   const orderId = reportedOrderId ?? (CLOSED_STATES.has(entity.status) ? savedOrderId : null);
-  if (savedOrderId && orderId !== savedOrderId) invalid();
-  const paid = money(entity.amount_paid ?? 0), due = money(entity.amount_due ?? (amount - paid));
+  if (savedOrderId && orderId !== savedOrderId) invalid("order");
+  const paid = money(entity.amount_paid ?? 0, "balance"), due = money(entity.amount_due ?? (amount - paid), "balance");
   // A cancelled/expired invoice may have no collectible balance. Its original amount remains immutable.
-  if (paid > amount || due > amount || (["issued", "partially_paid", "paid"].includes(entity.status) && paid + due !== amount)) invalid();
+  if (paid > amount || due > amount || (["issued", "partially_paid", "paid"].includes(entity.status) && paid + due !== amount)) invalid("balance");
   const paymentId = id(entity.payment_id, "pay", true);
   const url = entity.short_url ? safeRazorpayUrl(entity.short_url) : null;
-  if (["issued", "partially_paid", "paid"].includes(entity.status) && (!orderId || !url)) invalid();
+  if (["issued", "partially_paid", "paid"].includes(entity.status) && !orderId) invalid("order");
+  if (["issued", "partially_paid", "paid"].includes(entity.status) && !url) invalid("url");
   return { snapshot: {
     provider_invoice_id: providerInvoiceId, receipt: stableReceipt, currency: "INR", amount_paise: amount,
     paid_paise: 0, refunded_paise: 0, provider_status: entity.status, provider_payment_id: paymentId,
@@ -144,14 +151,14 @@ export function createRazorpayClient({ keyId, keySecret, fetch: fetcher = global
     let refunded = 0; const seen = new Set();
     for (let page = 0; page < maxPages; page += 1) {
       const result = await call(`payments/${encodeURIComponent(paymentId)}/refunds?count=100&skip=${page * 100}`);
-      if (!Array.isArray(result.items) || result.items.length > 100) invalid();
+      if (!Array.isArray(result.items) || result.items.length > 100) invalid("refund_binding");
       for (const refund of result.items) {
         const refundId = id(refund?.id, "rfnd");
-        if (seen.has(refundId) || refund.payment_id !== paymentId || refund.currency !== "INR" || !["pending", "processed", "failed"].includes(refund.status)) invalid();
+        if (seen.has(refundId) || refund.payment_id !== paymentId || refund.currency !== "INR" || !["pending", "processed", "failed"].includes(refund.status)) invalid("refund_binding");
         seen.add(refundId);
-        const amount = money(refund.amount);
+        const amount = money(refund.amount, "refund_amount");
         if (refund.status === "processed") refunded += amount;
-        if (!Number.isSafeInteger(refunded) || refunded > expectedAmount) invalid();
+        if (!Number.isSafeInteger(refunded) || refunded > expectedAmount) invalid("refund_amount");
       }
       if (result.items.length < 100) return refunded;
     }
@@ -161,17 +168,19 @@ export function createRazorpayClient({ keyId, keySecret, fetch: fetcher = global
   async function canonical(entity, bill) {
     const checked = baseSnapshot(entity, bill), snapshot = checked.snapshot;
     if (!snapshot.provider_payment_id) {
-      if (checked.reportedPaid > 0 || entity.status === "paid") invalid();
+      if (checked.reportedPaid > 0 || entity.status === "paid") invalid("payment_status");
       return snapshot;
     }
     const payment = await call(`payments/${encodeURIComponent(snapshot.provider_payment_id)}`);
-    if (payment.entity !== "payment" || id(payment.id, "pay") !== snapshot.provider_payment_id || payment.invoice_id !== snapshot.provider_invoice_id || !checked.orderId || payment.order_id !== checked.orderId || payment.currency !== "INR" || money(payment.amount) !== snapshot.amount_paise) invalid();
+    if (payment.entity !== "payment" || id(payment.id, "pay") !== snapshot.provider_payment_id || payment.invoice_id !== snapshot.provider_invoice_id || !checked.orderId || payment.order_id !== checked.orderId) invalid("payment_binding");
+    if (payment.currency !== "INR") invalid("currency");
+    if (money(payment.amount, "payment_amount") !== snapshot.amount_paise) invalid("payment_amount");
     if (payment.captured !== true || !["captured", "refunded"].includes(payment.status)) {
-      if (checked.reportedPaid > 0 || entity.status === "paid") invalid();
+      if (checked.reportedPaid > 0 || entity.status === "paid") invalid("payment_status");
       return { ...snapshot, provider_payment_id: null };
     }
     // Partial payment is disabled on our invoices. Unexpected split collections need reconciliation, not invented totals.
-    if (checked.reportedPaid !== 0 && checked.reportedPaid !== payment.amount) invalid();
+    if (checked.reportedPaid !== 0 && checked.reportedPaid !== payment.amount) invalid("balance");
     const refunded = await refundsFor(payment.id, payment.amount);
     return { ...snapshot, paid_paise: payment.amount, refunded_paise: refunded, captured: true, paid_at: boundedTimestamp(entity.paid_at || payment.created_at) };
   }
@@ -234,7 +243,7 @@ export function createRazorpayClient({ keyId, keySecret, fetch: fetcher = global
     let matched = null;
     for (let page = 0; page < maxPages; page += 1) {
       const result = await call(`invoices?count=100&skip=${page * 100}&from=${from}`);
-      if (!Array.isArray(result.items) || result.items.length > 100) invalid();
+      if (!Array.isArray(result.items) || result.items.length > 100) invalid("snapshot_shape");
       for (const candidate of result.items) {
         if (candidate?.receipt !== bill.receipt) continue;
         if (matched) throw new BillingProviderError("provider_duplicate_invoice");

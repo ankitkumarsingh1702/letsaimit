@@ -3,6 +3,7 @@ import { timingSafeEqual } from "node:crypto";
 import { isSingleMailbox } from "./notification-worker.js";
 import { buildBillingEmail, buildBillingReminderEmail } from "./billing-email.js";
 import { isLateFeeInvoice, isTerminalInvoiceSnapshot } from "./razorpay-billing.js";
+import { isDefiniteSmtpRejection } from "./smtp-delivery.js";
 
 const response = (status, body) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 function authorized(value, secret) {
@@ -27,10 +28,13 @@ export function createBillingWorker({ secret, rpc, provider, sendEmail, dashboar
         if (!job) break;
         counts.processed += 1;
         const lease = { p_id: job.id, p_lease_token: job.leaseToken };
+        let emailAccepted = false, unconfirmedRecorded = false;
+        const unconfirmed = () => { if (!unconfirmedRecorded) { counts.unconfirmed += 1; unconfirmedRecorded = true; } };
         const finish = async (outcome, code = "") => {
           diagnostics.reason(code);
           const saved = await rpc("finish_billing_job", { ...lease, p_outcome: outcome, p_failure_code: code });
-          if (!saved) counts.unconfirmed += 1;
+          if (!saved || outcome === "unconfirmed") unconfirmed();
+          if (saved && outcome === "done" && emailAccepted) counts.sent += 1;
           return saved;
         };
         let stage = "prepare";
@@ -39,11 +43,13 @@ export function createBillingWorker({ secret, rpc, provider, sendEmail, dashboar
           if (!work) { counts.skipped += 1; continue; }
           const save = async (invoice, snapshot) => rpc("save_billing_provider_snapshot", { p_invoice_id: invoice.id, p_snapshot: snapshot });
           const deliver=async(recipientEmail,message)=>{
-            stage="email";
+            stage="email_prepare";
             if(!isSingleMailbox(recipientEmail)) throw Object.assign(new Error("invalid_recipient"),{code:"invalid_bill"});
+            if (!await rpc("begin_billing_email_send", lease)) throw new Error("delivery_not_started");
+            stage="email";
             const result=await sendEmail({...message,recipientEmail,messageId:`<billing-${job.id}@letsaimit.com>`});
-            if(result?.accepted!==true) throw new Error("transport_failure");
-            counts.sent+=1;
+            if(result?.accepted!==true) throw Object.assign(new Error("transport_rejected"),{definiteRejection:result?.accepted===false});
+            emailAccepted=true;
           };
           if(work.kind==="cancel_invoice") {
             // Recover the original provider identity after an ambiguous creation response.
@@ -148,6 +154,15 @@ export function createBillingWorker({ secret, rpc, provider, sendEmail, dashboar
           if (await finish("done")) counts.completed += 1;
         } catch (error) {
           counts.deferred += 1;
+          if (stage === "email") {
+            // Once SMTP starts, timeout/lost acknowledgement cannot establish non-delivery.
+            const rejected = error?.definiteRejection === true || isDefiniteSmtpRejection(error);
+            if (!rejected || emailAccepted) unconfirmed();
+            try { await finish(rejected && !emailAccepted ? "not_sent" : "unconfirmed", rejected && !emailAccepted ? "send_failure" : "delivery_unconfirmed"); }
+            catch { unconfirmed(); }
+            continue;
+          }
+          diagnostics.providerFailure(stage, error);
           // A timed-out create or lost save acknowledgement may already have created a payable bill.
           // Always reconcile by stable receipt next. Never repeat that POST blindly.
           const definiteFailure = ["provider_rejected", "invalid_bill", "provider_not_configured", "invalid_provider_snapshot", "provider_duplicate_invoice"].includes(error?.code);
@@ -155,8 +170,8 @@ export function createBillingWorker({ secret, rpc, provider, sendEmail, dashboar
           const outcome = ambiguous ? "ambiguous" : definiteFailure ? "failed" : "retry";
           const code = ambiguous ? "creation_ambiguous" : definiteFailure
             ? ["invalid_bill", "provider_not_configured"].includes(error?.code) ? "configuration_error" : "provider_mismatch"
-            : stage === "email" ? "send_failure" : "provider_unavailable";
-          try { await finish(outcome, code); }
+            : stage === "email_prepare" ? "send_failure" : "provider_unavailable";
+          try { await finish(stage === "email_prepare" && outcome === "retry" ? "not_sent" : outcome, code); }
           catch { counts.unconfirmed += 1; }
         }
       }
