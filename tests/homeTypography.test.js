@@ -49,3 +49,29 @@ test("Home post-hero sections use unified typography tokens without hardcoded fo
   assert.match(siteCss, /\.facts-mobile-activities span\s*\{[^}]*font-size:\s*var\(--type-label\);[^}]*font-weight:\s*600;[^}]*line-height:\s*var\(--line-label\);/s);
   assert.match(siteCss, /\.facts-mobile-activities span\s*\{[^}]*font-size:\s*var\(--type-legal\);[^}]*line-height:\s*var\(--line-legal\);/s);
 });
+
+test("Home-first rollout keeps scalable typography tokens inside its route boundary", async () => {
+  const [css, main] = await Promise.all([
+    readFile(new URL("../src/styles/home-typography.css", import.meta.url), "utf8"),
+    readFile(new URL("../src/main.jsx", import.meta.url), "utf8"),
+  ]);
+  const clean = css.replace(/\/\*[\s\S]*?\*\//g, "");
+  const rules = [...clean.matchAll(/([^{}]+)\{([^{}]*)\}/g)];
+  assert.ok(rules.length > 0, "the Home rollout has actual style rules");
+  for (const [, selector, declarations] of rules) {
+    // Split selector lists only outside :is(...)/attribute arguments.
+    let depth = 0, start = 0;
+    const selectors = [];
+    for (let index = 0; index < selector.length; index++) {
+      if (selector[index] === "(" || selector[index] === "[") depth++;
+      if (selector[index] === ")" || selector[index] === "]") depth--;
+      if (selector[index] === "," && depth === 0) { selectors.push(selector.slice(start, index)); start = index + 1; }
+    }
+    selectors.push(selector.slice(start));
+    for (const item of selectors) assert.ok(item.trim().startsWith('body[data-page="home"]'), `rule must stay scoped to Home: ${item.trim()}`);
+    for (const [, token, value] of declarations.matchAll(/(--(?:type|line)-[\w-]+)\s*:\s*([^;]+);/g)) {
+      assert.match(value.trim(), token.startsWith("--type-") ? /^\d*\.?\d+rem$/ : /^\d*\.?\d+$/, `${token} must scale with preferred text size`);
+    }
+  }
+  assert.ok(main.indexOf('"./styles/home-typography.css"') > main.indexOf('"./styles/site-updates.css"'), "Home overrides load after shared production CSS");
+});
