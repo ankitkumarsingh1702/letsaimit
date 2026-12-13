@@ -49,3 +49,34 @@ test("Home post-hero sections use unified typography tokens without hardcoded fo
   assert.match(siteCss, /\.facts-mobile-activities span\s*\{[^}]*font-size:\s*var\(--type-label\);[^}]*font-weight:\s*600;[^}]*line-height:\s*var\(--line-label\);/s);
   assert.match(siteCss, /\.facts-mobile-activities span\s*\{[^}]*font-size:\s*var\(--type-legal\);[^}]*line-height:\s*var\(--line-legal\);/s);
 });
+
+test("Two-page typography rollout keeps rem tokens and shared form components inside explicit boundaries", async () => {
+  const [homeCss, scaleCss, main] = await Promise.all([
+    readFile(new URL("../src/styles/home-typography.css", import.meta.url), "utf8"),
+    readFile(new URL("../src/styles/type-scale.css", import.meta.url), "utf8"),
+    readFile(new URL("../src/main.jsx", import.meta.url), "utf8"),
+  ]);
+  const pageBoundary = 'body:is([data-page="home"], [data-page="blogs"], [data-page^="blog-"], [data-page="register"])';
+  let tokenCount = 0;
+  for (const [css, allowed] of [[homeCss, ['body[data-page="home"]']], [scaleCss, [pageBoundary, '.registration-page', '.registration-form', '.contact-dialog[data-mode="trial"]']]]) {
+    const rules = [...css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{([^{}]*)\}/g)];
+    assert.ok(rules.length > 0, "each rollout sheet has actual style rules");
+    for (const [, selector, declarations] of rules) {
+      let depth = 0, start = 0;
+      const selectors = [];
+      for (let index = 0; index < selector.length; index++) {
+        if (selector[index] === "(" || selector[index] === "[") depth++;
+        if (selector[index] === ")" || selector[index] === "]") depth--;
+        if (selector[index] === "," && depth === 0) { selectors.push(selector.slice(start, index)); start = index + 1; }
+      }
+      selectors.push(selector.slice(start));
+      for (const item of selectors) assert.ok(allowed.some(prefix => item.trim().startsWith(prefix)), `rule must stay inside accepted pages/components: ${item.trim()}`);
+      for (const [, token, value] of declarations.matchAll(/(--(?:type|line)-[\w-]+)\s*:\s*([^;]+);/g)) {
+        tokenCount++;
+        assert.match(value.trim(), token.startsWith("--type-") ? /^\d*\.?\d+rem$/ : /^\d*\.?\d+$/, `${token} must scale with preferred text size`);
+      }
+    }
+  }
+  assert.ok(tokenCount > 30, "shared roles are actually checked");
+  for (const sheet of ["type-scale", "home-typography"]) assert.ok(main.indexOf(`"./styles/${sheet}.css"`) > main.indexOf('"./styles/site-updates.css"'), "scoped overrides load after legacy production CSS");
+});

@@ -1,0 +1,155 @@
+/* Home, Blog and their registration flow share one scalable role ladder.
+ * Other pages keep their existing scale; trial/registration components retain
+ * these roles across their existing Google return route. */
+body:is([data-page="home"], [data-page="blogs"], [data-page^="blog-"], [data-page="register"]),
+.registration-page,
+.registration-form,
+.contact-dialog[data-mode="trial"] {
+  --type-h1: 5.5rem;
+  --line-h1: 1.045455;
+  --type-h2: 3.5rem;
+  --line-h2: 1.107143;
+  --type-editorial-h1: 2.75rem;
+  --line-editorial-h1: 1.136364;
+  --type-editorial-h2: 1.75rem;
+  --line-editorial-h2: 1.285714;
+  --type-h3: 1.25rem;
+  --line-h3: 1.4;
+  --type-body: 1rem;
+  --line-body: 1.5;
+  --type-intro: 1.125rem;
+  --line-intro: 1.555556;
+  --type-action: 1rem;
+  --line-action: 1.5;
+  --type-nav: .875rem;
+  --line-nav: 1.5;
+  --type-label: .875rem;
+  --line-label: 1.428571;
+  --type-caption: .875rem;
+  --line-caption: 1.5;
+  --type-legal: .75rem;
+  --line-legal: 1.5;
+  --type-metric: 4.5rem;
+  --line-metric: 1.055556;
+  --type-quote: 3rem;
+  --line-quote: 1.166667;
+  --weight-body: 400;
+  --weight-action: 600;
+  --weight-heading: 700;
+  --weight-display: 800;
+  font-weight: var(--weight-body);
+}
+
+body:is([data-page="home"], [data-page="blogs"], [data-page^="blog-"], [data-page="register"]) :is(.btn, .text-link),
+body:is([data-page="home"], [data-page="blogs"], [data-page^="blog-"], [data-page="register"]) .site-header .header-trial {
+  font-size: var(--type-action);
+  font-weight: var(--weight-action);
+  line-height: var(--line-action);
+  letter-spacing: -.01em;
+  overflow-wrap: anywhere;
+  min-inline-size: 0;
+}
+
+body:is([data-page="home"], [data-page="blogs"], [data-page^="blog-"], [data-page="register"]) .site-header,
+body:is([data-page="home"], [data-page="blogs"], [data-page^="blog-"], [data-page="register"]) .header-inner {
+  height: auto;
+  min-height: var(--header);
+}
+
+body:is([data-page="home"], [data-page="blogs"], [data-page^="blog-"], [data-page="register"]) :is(.desktop-nav, .header-actions) {
+  min-inline-size: 0;
+}
+
+body:is([data-page="home"], [data-page="blogs"], [data-page^="blog-"], [data-page="register"]) .desktop-nav {
+  flex-wrap: wrap;
+}
+
+body:is([data-page="home"], [data-page="blogs"], [data-page^="blog-"], [data-page="register"]) .menu-toggle {
+  flex: 0 0 44px;
+}
+
+body:is([data-page="home"], [data-page="blogs"], [data-page^="blog-"], [data-page="register"]) .social-dock {
+  --scale-dock-gap: 16px;
+  top: calc(var(--typography-header-height, var(--header)) + var(--scale-dock-gap));
+}
+
+body:is([data-page="home"], [data-page="blogs"], [data-page^="blog-"], [data-page="register"]) .social-dock[data-compact="true"] {
+  --scale-dock-gap: 12px;
+}
+
+body:is([data-page="home"], [data-page="blogs"], [data-page^="blog-"], [data-page="register"]) .social-dock[data-expanded="true"] .social-panel {
+  max-height: calc(100dvh - var(--typography-header-height, var(--header)) - var(--scale-dock-gap) - max(48px, var(--type-nav) * 1.5 + 24px) - 24px - env(safe-area-inset-bottom));
+}
+
+body:is([data-page="home"], [data-page="blogs"], [data-page^="blog-"], [data-page="register"]) .football-footer .footer-scene {
+  height: auto;
+  min-height: clamp(340px, 33.333vw, 560px);
+}
+
+body:is([data-page="home"], [data-page="blogs"], [data-page^="blog-"], [data-page="register"]) .footer-scene-inner {
+  flex-wrap: wrap;
+  padding-bottom: 42px;
+}
+
+body:is([data-page="home"], [data-page="blogs"], [data-page^="blog-"], [data-page="register"]) .footer-trial {
+  flex-shrink: 1;
+}
+
+@media (max-width: 1023px) {
+  body:is([data-page="home"], [data-page="blogs"], [data-page^="blog-"], [data-page="register"]),
+.registration-page,
+.registration-form,
+.contact-dialog[data-mode="trial"] {
+    --type-h1: 4.5rem;
+    --line-h1: 1.055556;
+    --type-h2: 2.75rem;
+    --line-h2: 1.136364;
+    --type-editorial-h1: 2.25rem;
+    --line-editorial-h1: 1.166667;
+    --type-metric: 3.75rem;
+    --line-metric: 1.066667;
+  }
+}
+
+@media (max-width: 700px) {
+  body:is([data-page="home"], [data-page="blogs"], [data-page^="blog-"], [data-page="register"]),
+.registration-page,
+.registration-form,
+.contact-dialog[data-mode="trial"] {
+    --type-h1: 3rem;
+    --line-h1: 1.083333;
+    --type-h2: 2.25rem;
+    --line-h2: 1.166667;
+    --type-editorial-h1: 1.75rem;
+    --line-editorial-h1: 1.285714;
+    --type-editorial-h2: 1.5rem;
+    --line-editorial-h2: 1.333333;
+    --type-metric: 2.75rem;
+    --line-metric: 1.090909;
+    --type-quote: 1.75rem;
+    --line-quote: 1.357143;
+  }
+
+  body:is([data-page="home"], [data-page="blogs"], [data-page^="blog-"], [data-page="register"]) .header-actions {
+    flex: 1 1 auto;
+    justify-content: flex-end;
+  }
+
+  body:is([data-page="home"], [data-page="blogs"], [data-page^="blog-"], [data-page="register"]) .mobile-nav {
+    max-height: calc(100dvh - 9rem);
+  }
+
+  body:is([data-page="home"], [data-page="blogs"], [data-page^="blog-"], [data-page="register"]) .football-footer .footer-scene {
+    min-height: clamp(360px, 100vw, 480px);
+  }
+}
+
+@media (max-width: 380px) {
+  body:is([data-page="home"], [data-page="blogs"], [data-page^="blog-"], [data-page="register"]),
+.registration-page,
+.registration-form,
+.contact-dialog[data-mode="trial"] {
+    --type-h1: 2.75rem;
+    --line-h1: 1.090909;
+  }
+}
