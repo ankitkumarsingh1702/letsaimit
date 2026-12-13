@@ -104,12 +104,29 @@ test('snapshot validation emits fixed causal tags without changing rejection or 
     await assert.rejects(f.client.reconcileInvoice({...bill,provider_invoice_id:'inv_12345678901234',...local}),error=>error.code==='invalid_provider_snapshot'&&error.validationReason===expected);
     assert.equal(f.calls.length,1,expected);
   }
-  for(const [changes,expected]of [[{invoice_id:'inv_OtherSynthetic'},'payment_binding'],[{currency:'USD'},'currency'],[{amount:200},'payment_amount']]){
+  for(const [changes,expected]of [[{entity:'invoice'},'payment_entity'],[{id:'pay_OtherSynthetic'},'payment_identity'],[{invoice_id:null},'payment_invoice_missing'],[{invoice_id:'inv_OtherSynthetic'},'payment_invoice_mismatch'],[{order_id:null},'payment_order_missing'],[{order_id:'order_OtherSynthetic'},'payment_order_mismatch'],[{currency:'USD'},'currency'],[{amount:200},'payment_amount']]){
     const f=clientFixture([invoice({payment_id:'pay_12345678901234'}),payment(changes)]);
     await assert.rejects(f.client.reconcileInvoice({...bill,provider_invoice_id:'inv_12345678901234'}),error=>error.code==='invalid_provider_snapshot'&&error.validationReason===expected);
     assert.equal(f.calls.length,2,expected);
   }
   assert.equal(new BillingProviderError('invalid_provider_snapshot',{validationReason:'private-invoice-value'}).validationReason,'');
+});
+
+test('existing provider request errors retain a fixed request stage without additional API requests',async()=>{
+  for(const [stage,replies,run,count]of [
+    ['invoice_fetch',[json({private:'hidden'},403)],f=>f.client.reconcileInvoice({...bill,provider_invoice_id:'inv_12345678901234'}),1],
+    ['payment_fetch',[invoice({payment_id:'pay_12345678901234'}),json({private:'hidden'},403)],f=>f.client.reconcileInvoice({...bill,provider_invoice_id:'inv_12345678901234'}),2],
+    ['refund_list',[invoice({payment_id:'pay_12345678901234'}),payment(),json({private:'hidden'},403)],f=>f.client.reconcileInvoice({...bill,provider_invoice_id:'inv_12345678901234'}),3],
+    ['receipt_search',[json({private:'hidden'},403)],f=>f.client.findByReceipt(bill),1],
+    ['invoice_create',[json({private:'hidden'},403)],f=>f.client.createInvoice(bill),1],
+  ]){
+    const f=clientFixture(replies);await assert.rejects(run(f),error=>error.code==='provider_rejected'&&error.status===403&&error.requestStage===stage);
+    assert.equal(f.calls.length,count,stage);
+  }
+  const mismatch=clientFixture([invoice({payment_id:'pay_12345678901234'}),payment({invoice_id:null})]);
+  await assert.rejects(mismatch.client.reconcileInvoice({...bill,provider_invoice_id:'inv_12345678901234'}),error=>error.validationReason==='payment_invoice_missing'&&error.requestStage==='payment_fetch');
+  assert.equal(mismatch.calls.length,2,'a missing binding still fails closed without a refund lookup');
+  assert.equal(new BillingProviderError('provider_rejected',{requestStage:'private-provider-id'}).requestStage,'');
 });
 
 test("definitive provider rejection and rate limit stay separate from ambiguous creation", async () => {
