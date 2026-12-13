@@ -4,22 +4,25 @@ const RECEIPT = /^[A-Za-z0-9_-]{1,40}$/;
 const STATES = new Set(["draft", "issued", "partially_paid", "paid", "cancelled", "expired", "deleted"]);
 const CLOSED_STATES = new Set(["cancelled", "expired", "deleted"]);
 const encoder = new TextEncoder();
-export const BILLING_VALIDATION_REASONS = Object.freeze(['snapshot_shape','invoice_identity','receipt','currency','amount','status','notes','order','balance','url','payment_binding','payment_amount','payment_status','refund_binding','refund_amount','timestamp']);
+export const BILLING_VALIDATION_REASONS = Object.freeze(['snapshot_shape','invoice_identity','receipt','currency','amount','status','notes','order','balance','url','payment_binding','payment_entity','payment_identity','payment_invoice_missing','payment_invoice_mismatch','payment_order_missing','payment_order_mismatch','payment_amount','payment_status','refund_binding','refund_amount','timestamp']);
 const VALIDATION_REASONS = new Set(BILLING_VALIDATION_REASONS);
+export const BILLING_REQUEST_STAGES = Object.freeze(['invoice_fetch','payment_fetch','refund_list','receipt_search','invoice_create','invoice_cancel']);
+const REQUEST_STAGES = new Set(BILLING_REQUEST_STAGES);
 
 /** Deliberately excludes provider response text, customer details and credentials. */
 export class BillingProviderError extends Error {
-  constructor(code, { status = 0, ambiguous = false, validationReason = "" } = {}) {
+  constructor(code, { status = 0, ambiguous = false, validationReason = "", requestStage = "" } = {}) {
     super(code); this.name = "BillingProviderError"; this.code = code; this.status = status; this.ambiguous = ambiguous;
     this.validationReason = VALIDATION_REASONS.has(validationReason) ? validationReason : "";
+    this.requestStage = REQUEST_STAGES.has(requestStage) ? requestStage : "";
   }
 }
 
 function invalid(validationReason = "snapshot_shape") { throw new BillingProviderError("invalid_provider_snapshot", { validationReason }); }
 function money(value, reason = "amount") { if (!Number.isSafeInteger(value) || value < 0 || value > 4294967295) invalid(reason); return value; }
-function id(value, prefix, optional = false) {
+function id(value, prefix, optional = false, reason) {
   if (optional && (value == null || value === "")) return null;
-  if (typeof value !== "string" || !PROVIDER_ID.test(value) || !value.startsWith(`${prefix}_`)) invalid(prefix === "inv" ? "invoice_identity" : prefix === "order" ? "order" : prefix === "rfnd" ? "refund_binding" : "payment_binding");
+  if (typeof value !== "string" || !PROVIDER_ID.test(value) || !value.startsWith(`${prefix}_`)) invalid(reason ?? (prefix === "inv" ? "invoice_identity" : prefix === "order" ? "order" : prefix === "rfnd" ? "refund_binding" : "payment_binding"));
   return value;
 }
 function receipt(value) { if (typeof value !== "string" || !RECEIPT.test(value)) throw new BillingProviderError("invalid_bill"); return value; }
@@ -127,14 +130,22 @@ export function createRazorpayClient({ keyId, keySecret, fetch: fetcher = global
   if (typeof fetcher !== "function" || !Number.isSafeInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 30000 || !Number.isSafeInteger(maxPages) || maxPages < 1 || maxPages > 10) throw new BillingProviderError("provider_not_configured");
   const authorization = `Basic ${btoa(`${keyId}:${keySecret}`)}`;
 
-  async function call(path, { method = "GET", body, signal } = {}) {
+  async function atRequestStage(requestStage, action) {
+    try { return await action(); }
+    catch (error) {
+      if (error instanceof BillingProviderError && !error.requestStage && REQUEST_STAGES.has(requestStage)) error.requestStage = requestStage;
+      throw error;
+    }
+  }
+
+  async function call(path, { method = "GET", body, signal, requestStage = "" } = {}) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
       const result = await fetcher(`https://api.razorpay.com/v1/${path}`, { method, headers: { Authorization: authorization, Accept: "application/json", ...(body ? { "Content-Type": "application/json" } : {}) }, signal: signal ? AbortSignal.any([controller.signal, signal]) : controller.signal, ...(body ? { body: JSON.stringify(body) } : {}) });
       if (!result.ok) {
         const ambiguous = method === "POST" && (result.status >= 500 || result.status === 408);
-        throw new BillingProviderError(ambiguous ? "provider_ambiguous" : result.status === 429 ? "provider_retry" : "provider_rejected", { status: result.status, ambiguous });
+        throw new BillingProviderError(ambiguous ? "provider_ambiguous" : result.status === 429 ? "provider_retry" : "provider_rejected", { status: result.status, ambiguous, requestStage });
       }
       const raw = await result.text();
       if (raw.length > 1024 * 1024) throw new Error("oversize");
@@ -143,14 +154,15 @@ export function createRazorpayClient({ keyId, keySecret, fetch: fetcher = global
       return value;
     } catch (error) {
       if (error instanceof BillingProviderError) throw error;
-      throw new BillingProviderError(method === "POST" ? "provider_ambiguous" : "provider_unavailable", { ambiguous: method === "POST" });
+      throw new BillingProviderError(method === "POST" ? "provider_ambiguous" : "provider_unavailable", { ambiguous: method === "POST", requestStage });
     } finally { clearTimeout(timer); }
   }
 
   async function refundsFor(paymentId, expectedAmount) {
+    return atRequestStage('refund_list', async () => {
     let refunded = 0; const seen = new Set();
     for (let page = 0; page < maxPages; page += 1) {
-      const result = await call(`payments/${encodeURIComponent(paymentId)}/refunds?count=100&skip=${page * 100}`);
+      const result = await call(`payments/${encodeURIComponent(paymentId)}/refunds?count=100&skip=${page * 100}`, { requestStage: "refund_list" });
       if (!Array.isArray(result.items) || result.items.length > 100) invalid("refund_binding");
       for (const refund of result.items) {
         const refundId = id(refund?.id, "rfnd");
@@ -163,16 +175,23 @@ export function createRazorpayClient({ keyId, keySecret, fetch: fetcher = global
       if (result.items.length < 100) return refunded;
     }
     throw new BillingProviderError("provider_scan_incomplete");
+    });
   }
 
-  async function canonical(entity, bill) {
-    const checked = baseSnapshot(entity, bill), snapshot = checked.snapshot;
+  async function canonical(entity, bill, invoiceStage = "invoice_fetch") {
+    const checked = await atRequestStage(invoiceStage, () => baseSnapshot(entity, bill)), snapshot = checked.snapshot;
     if (!snapshot.provider_payment_id) {
       if (checked.reportedPaid > 0 || entity.status === "paid") invalid("payment_status");
       return snapshot;
     }
-    const payment = await call(`payments/${encodeURIComponent(snapshot.provider_payment_id)}`);
-    if (payment.entity !== "payment" || id(payment.id, "pay") !== snapshot.provider_payment_id || payment.invoice_id !== snapshot.provider_invoice_id || !checked.orderId || payment.order_id !== checked.orderId) invalid("payment_binding");
+    return atRequestStage('payment_fetch', async () => {
+    const payment = await call(`payments/${encodeURIComponent(snapshot.provider_payment_id)}`, { requestStage: "payment_fetch" });
+    if (payment.entity !== "payment") invalid("payment_entity");
+    if (id(payment.id, "pay", false, "payment_identity") !== snapshot.provider_payment_id) invalid("payment_identity");
+    if (payment.invoice_id == null) invalid("payment_invoice_missing");
+    if (payment.invoice_id !== snapshot.provider_invoice_id) invalid("payment_invoice_mismatch");
+    if (!checked.orderId || payment.order_id == null) invalid("payment_order_missing");
+    if (payment.order_id !== checked.orderId) invalid("payment_order_mismatch");
     if (payment.currency !== "INR") invalid("currency");
     if (money(payment.amount, "payment_amount") !== snapshot.amount_paise) invalid("payment_amount");
     if (payment.captured !== true || !["captured", "refunded"].includes(payment.status)) {
@@ -183,6 +202,7 @@ export function createRazorpayClient({ keyId, keySecret, fetch: fetcher = global
     if (checked.reportedPaid !== 0 && checked.reportedPaid !== payment.amount) invalid("balance");
     const refunded = await refundsFor(payment.id, payment.amount);
     return { ...snapshot, paid_paise: payment.amount, refunded_paise: refunded, captured: true, paid_at: boundedTimestamp(entity.paid_at || payment.created_at) };
+    });
   }
 
   async function createInvoice(bill) {
@@ -199,17 +219,17 @@ export function createRazorpayClient({ keyId, keySecret, fetch: fetcher = global
       line_items: [{ name: oneOffDescription ?? "Monthly coaching", amount, currency: "INR", quantity: 1 }],
       sms_notify: false, email_notify: false, currency: "INR", notes: { billing_id: bill.id },
     };
-    const entity = await call("invoices", { method: "POST", body });
-    try { return await canonical(entity, bill); } catch (error) {
+    const entity = await call("invoices", { method: "POST", body, requestStage: "invoice_create" });
+    try { return await canonical(entity, bill, "invoice_create"); } catch (error) {
       // An invoice may already exist even if its response cannot safely be saved.
-      throw new BillingProviderError("provider_ambiguous", { status: error?.status || 0, ambiguous: true });
+      throw new BillingProviderError("provider_ambiguous", { status: error?.status || 0, ambiguous: true, requestStage: error?.requestStage || "invoice_create", validationReason: error?.validationReason });
     }
   }
 
   async function reconcileInvoice(bill) {
     validateBill(bill);
     const invoiceId = id(bill.provider_invoice_id, "inv");
-    return canonical(await call(`invoices/${encodeURIComponent(invoiceId)}`), bill);
+    return canonical(await call(`invoices/${encodeURIComponent(invoiceId)}`, { requestStage: "invoice_fetch" }), bill);
   }
 
   /** Close a known unpaid invoice, never its payment or refund history. Every retry starts with GET. */
@@ -221,7 +241,7 @@ export function createRazorpayClient({ keyId, keySecret, fetch: fetcher = global
     if (!["draft", "issued"].includes(before.provider_status)) invalid();
     const path = `invoices/${encodeURIComponent(before.provider_invoice_id)}/cancel`;
     try {
-      const cancelled = await canonical(await call(path, { method: "POST" }), bill);
+      const cancelled = await canonical(await call(path, { method: "POST", requestStage: "invoice_cancel" }), bill, "invoice_cancel");
       if (isTerminalInvoiceSnapshot(cancelled)) return cancelled;
     } catch {
       // A concurrent payment or a lost cancellation response must be resolved from the provider.
@@ -242,7 +262,7 @@ export function createRazorpayClient({ keyId, keySecret, fetch: fetcher = global
     }
     let matched = null;
     for (let page = 0; page < maxPages; page += 1) {
-      const result = await call(`invoices?count=100&skip=${page * 100}&from=${from}`);
+      const result = await call(`invoices?count=100&skip=${page * 100}&from=${from}`, { requestStage: "receipt_search" });
       if (!Array.isArray(result.items) || result.items.length > 100) invalid("snapshot_shape");
       for (const candidate of result.items) {
         if (candidate?.receipt !== bill.receipt) continue;
@@ -250,7 +270,7 @@ export function createRazorpayClient({ keyId, keySecret, fetch: fetcher = global
         matched = candidate;
       }
       // Finish the bounded scan before returning a match so duplicated provider records cannot be hidden.
-      if (result.items.length < 100) return matched ? canonical(matched, bill) : null;
+      if (result.items.length < 100) return matched ? canonical(matched, bill, "receipt_search") : null;
     }
     throw new BillingProviderError("provider_scan_incomplete");
   }
@@ -260,14 +280,14 @@ export function createRazorpayClient({ keyId, keySecret, fetch: fetcher = global
     let providerInvoiceId = id(invoiceId, "inv", true);
     if (!providerInvoiceId) {
       const providerPaymentId = id(paymentId, "pay");
-      const payment = await call(`payments/${encodeURIComponent(providerPaymentId)}`, { signal });
+      const payment = await call(`payments/${encodeURIComponent(providerPaymentId)}`, { signal, requestStage: "payment_fetch" });
       if (payment.entity !== "payment" || id(payment.id, "pay") !== providerPaymentId) invalid();
       // An absent invoice association is not positive evidence of another
       // target. Preserve retryability if the provider association is not ready.
       if (payment.invoice_id == null) throw new BillingProviderError("ownership_unresolved");
       providerInvoiceId = id(payment.invoice_id, "inv");
     }
-    const invoice = await call(`invoices/${encodeURIComponent(providerInvoiceId)}`, { signal });
+    const invoice = await call(`invoices/${encodeURIComponent(providerInvoiceId)}`, { signal, requestStage: "invoice_fetch" });
     if (invoice.entity !== "invoice" || id(invoice.id, "inv") !== providerInvoiceId) invalid();
     const billingId = invoiceBillingId(invoice);
     if (billingId) return { foreign: false, invoiceId: providerInvoiceId, billingId };
