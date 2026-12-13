@@ -2,9 +2,10 @@
 
 The existing React, Google sign-in, Supabase and SMTP setup is retained. A parent
 sends an enrolment request and separately agrees to the displayed payment terms.
-An admin accepts it with a monthly fee. The backend creates a Razorpay hosted
-invoice and emails the approval and payment link to the parent. A free trial
-never creates a bill.
+An admin accepts it with a monthly fee. With billing enabled and the saved quote
+and payment consent, the backend creates a Razorpay hosted invoice and emails
+the enrolment approval and payment link to the parent. A free trial never creates
+a bill or a parent welcome email; its saved request alerts approved admins.
 
 Parents pay each hosted invoice themselves. This is monthly invoicing, not an
 automatic debit mandate. A return from Razorpay does not prove payment. The
@@ -153,6 +154,12 @@ its saved receipt, and retain captures and refunds in the accounting history.
   order and payment. Authorization alone is not captured revenue. Refund totals
   include processed refunds only. Reordered events cannot reduce saved captures
   or refunds, or double-count them.
+- A nullable reverse payment invoice reference is accepted only when the owned
+  provider invoice names that exact payment and its current reported order
+  matches. A conflicting nonempty reference still fails. An explicit captured
+  payment with zero provider refunds and zero saved refunds needs no refund-list
+  request; unknown, positive or stale refund evidence retains the exact-payment
+  processed-refund check. A failed refund lookup is never treated as zero.
 - Reminders reconcile the parent bill first, then recheck the durable job.
   Retry/lease state survives worker errors. Repeated failed reconciliation uses
   an operational cooldown of 15 minutes, 1 hour, 6 hours, then 24 hours; failure

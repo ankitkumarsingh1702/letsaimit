@@ -1,0 +1,207 @@
+{
+  "date": "2026-12-14",
+  "status": "Application, backend, CI and real trial/mail gates passed; documentation-only release record",
+  "featureSource": "ffa2fb4d32f5e86f72762ba958d0518c67ea63f6",
+  "providerContractSource": "33c48d90d6eb68feabffeacceac4a50bb3f1b264",
+  "applicationTree": "8ff11b4c13a275ae8591e6af5f740c8b8df86618",
+  "pullRequests": [
+    27,
+    28,
+    29,
+    30
+  ],
+  "changes": {
+    "registration": "A matching durable receipt completes the form even if the post-save analytics observer throws. Validation, identity, consent and receipt checks remain required.",
+    "smtp": "Durable begin-send and current-recipient/lease checks; known nonacceptance retries within bounds. Possible acceptance, SMTP timeout or lost finish acknowledgement becomes unconfirmed and is not automatically resent. Staff status distinguishes unconfirmed.",
+    "billing": "Backoff prevents failed reconciliation from regenerating every five minutes; reminder eligibility matches its collectible cohort. Bounded diagnostics retain fixed upstream status/stage/reason tags. Missing payment invoice back-reference requires the validated current invoice/order/payment chain; literal current and local zero refunds can omit refund enumeration. Other refund cases retain exact-payment listing and fail closed.",
+    "mailbox": "Seven legitimate existing conversations recovered in one approved admin mailbox; later matching fresh UAT and production trial alerts arrived directly in Inbox."
+  },
+  "uat": {
+    "source": "2e643ffce324e439b1e324443aa8c5754d6733be",
+    "deployment": "dpl_Dp2wyfPtjKrpihvBTeRmKHz1SgT9",
+    "origin": "https://uat.letsaimit.com",
+    "ciRun": 49159094203,
+    "ciStatus": "success",
+    "chromeSource": "982cd0103bcef73734155f5fc40328080782374b",
+    "publicUiUnchangedThroughFinalApplication": true,
+    "chrome": "Real Google trial save, automatic close/reset, outside notice, reload persistence, matching alert Inbox and read-only admin review passed on the stated earlier public-UI source.",
+    "nativeTrial": {
+      "rows": 1,
+      "activities": 1,
+      "approvedAdminJobsSent": 4,
+      "maxAttempts": 1,
+      "consentVersion": "2026-11-09",
+      "billingRowsLinkedToTrial": 0
+    },
+    "billing": {
+      "normalReconciliationJobsDone": 3,
+      "freshChecks": 3,
+      "backoffCleared": 3,
+      "openReconciliationJobs": 0,
+      "existingCapturedPaymentsRecognized": 1,
+      "newMatchingCaptureLedgerRows": 1,
+      "newRefundLedgerRows": 0,
+      "canonicalReceiptJobsDone": 1,
+      "receiptMaxAttempts": 1,
+      "unrelatedProtection": true
+    },
+    "edgeVersions": {
+      "delete-account": 11,
+      "admin-notifications": 16,
+      "billing-worker": 19,
+      "coaching-worker": 17,
+      "razorpay-webhook": 12
+    },
+    "evidence": [
+      "uat-connected-chrome-e2e.json",
+      "uat-real-trial-receipt.json",
+      "uat-postfix-v2-completion-summary.json",
+      "uat/contract-fix-2e643/independent-verification-summary.json"
+    ]
+  },
+  "production": {
+    "source": "a65e30e06b6d0ee5de9b833f795fb2f399a0b1c1",
+    "deployment": "dpl_EG7sFzhbgTsuUCNcDQGTyGH8nkos",
+    "origin": "https://letsaimit.com",
+    "vercelTarget": "production",
+    "ciRun": 49161041053,
+    "ciJob": 151229758303,
+    "ciStatus": "success",
+    "identicalTreeToTestedUat": true,
+    "chromeSource": "a65e30e06b6d0ee5de9b833f795fb2f399a0b1c1",
+    "chrome": "Real Google trial save, automatic close/reset, outside notice, reload persistence, matching fresh production alert Inbox and read-only admin review passed.",
+    "nativeTrial": {
+      "rows": 1,
+      "activities": 1,
+      "approvedAdminJobsSent": 4,
+      "maxAttempts": 1,
+      "consentVersion": "2026-11-09",
+      "billingRowsLinkedToTrial": 0
+    },
+    "billing": {
+      "normalReconciliationJobsDone": 1,
+      "freshChecks": 1,
+      "backoffCleared": 1,
+      "openReconciliationJobs": 0,
+      "existingCapturedPaymentsRecognized": 1,
+      "newMatchingCaptureLedgerRows": 1,
+      "newRefundLedgerRows": 0,
+      "canonicalReceiptJobsDone": 1,
+      "receiptMaxAttempts": 1,
+      "unrelatedProtection": true,
+      "immediatePreWorkerHashRaceRetained": true,
+      "monotonicPostWorkerProtectionPassed": true
+    },
+    "edgeVersions": {
+      "delete-account": 8,
+      "admin-notifications": 8,
+      "billing-worker": 8,
+      "coaching-worker": 8,
+      "razorpay-webhook": 6
+    },
+    "evidence": [
+      "production-connected-chrome-e2e.json",
+      "production-real-trial-receipt.json",
+      "production-postfix-completion-summary.json",
+      "production/application-a65e30e-provenance.json",
+      "production/ci/main-a65e30e-summary.json"
+    ]
+  },
+  "counts": {
+    "node": 635,
+    "nodeFailed": 0,
+    "browserMountedScenarios": 130,
+    "additionalScopeIsolation": 1,
+    "assets": 68,
+    "indexing": 13,
+    "publicDiscoveryPages": 47
+  },
+  "ci": {
+    "pr29Push": 49158341685,
+    "pr29PullRequest": 49158503894,
+    "uatPush": 49159094203,
+    "promotionPullRequest": 49159923780,
+    "mainPush": 49161041053,
+    "browserBoundary": "Rendered real components with mocked provider/financial/destructive responses; distinct from the separately recorded connected-Chrome and native runtime proof."
+  },
+  "backend": {
+    "migrations": 25,
+    "functions": 5,
+    "sourceInventoryDigest": "cfafca4b8e3a0ae3281f20e01cc5bc074c603f865faa3fa5d5b9c68373864c41",
+    "inventoryAloneProvesLiveParity": false,
+    "forwardMigrations": [
+      {
+        "name": "20261213185930_billing_runtime_retry_and_delivery_guards.sql",
+        "sha256": "dbce9649a5c0ccdaec19ed6c871d1449b24374c5a83fa009156360f46f047331"
+      },
+      {
+        "name": "20261213190016_notification_coaching_delivery_uncertainty.sql",
+        "sha256": "4f4f1565836451cabf0ee4544bdcbb7bffb397543aae0d47f9a74301d729d5f9"
+      }
+    ],
+    "applyInvocationsPerTarget": 1,
+    "historyReplayed": false,
+    "independentReadback": {
+      "functionBodies": 15,
+      "newServiceOnlyBeginSendRpcs": 3,
+      "businessGuards": 6,
+      "settingsPreserved": true,
+      "columnsIndexesTriggerVerified": true
+    },
+    "allFiveEdgesActivePerTarget": true,
+    "downloadedUserSourceConfigFilesPerTarget": 18,
+    "allComparedFilesEqual": true,
+    "healthTruePerTarget": true,
+    "safeGuardPreflightChecksPerTarget": 7,
+    "guardBoundary": "UAT health/guards were observed at982cd; subsequent source review confirms those guards unchanged. Production checks used the final deployed backend. Rejections establish handler guards/reachability, not valid dispatch or webhook success.",
+    "approvedGoogleAndGmailConfigurationPreserved": true,
+    "credentialsCopied": false,
+    "dispatchAndPaymentFlagsChanged": false,
+    "retainedHistoricalUatCreatingInvoices": {
+      "count": 8,
+      "currentlyCollectible": 0,
+      "currentOpenJobs": 0,
+      "failureHistoryRetained": true
+    }
+  },
+  "http": {
+    "routesPerTarget": 6,
+    "pass": true,
+    "uatNoindex": true,
+    "uatSitemapUrls": 0,
+    "productionSitemapUrls": 47,
+    "ownBackendOnlyPerTarget": true,
+    "sharedCssSha256": "d5cd491da40bd9190d0d6e62f458ce3048809eb1edc8d47e34d08bb780edaf3b",
+    "runtimeAssetsCapturedPerTarget": 4,
+    "immutableSourceAssetHttpSamplesPerTarget": 3,
+    "evidence": "public-http/verification-summary.json"
+  },
+  "liveJourneys": {
+    "browser": "Connected installed Chrome at390x844 mobile metrics, not a physical handset; temporary metrics restored.",
+    "bothTargets": "One consented synthetic trial per target was saved after real LetsAimIt Google choice/callback. It closed without X/refresh, reset on reopen and persisted after reload. Register empty-review validation focused the first field; no new enrolment was submitted. Blog topic filtering passed; console warnings/errors0.",
+    "mail": "Four admin jobs per target recorded SMTP acceptance. Separately, one approved mailbox contained each matching fresh trial alert in Inbox without manual move or Spam banner; other recipients' inbox placement is unverified. The production message shared a Gmail thread with UAT, but its timestamp, marker and exact production request link were checked separately.",
+    "admin": "The matching saved trial loaded as Pending review/free trial with no fee. Opening its email GET link did not accept it; acceptance was cancelled and the request closed. No decision was saved.",
+    "authorizedTrialsRetained": true
+  },
+  "operationalRecovery": {
+    "uatRetryTimestampRows": 3,
+    "productionRetryTimestampRows": 1,
+    "rootAuthorizedExactPinnedScopes": true,
+    "workerManuallyInvoked": false,
+    "newChargeInitiated": false,
+    "refundInitiated": false,
+    "directFinancialBusinessDml": false,
+    "uatReviewedOneTimeReschedules": 2,
+    "productionReviewedOneTimeReschedules": 1
+  },
+  "limits": [
+    "No exactly-once SMTP or global inbox guarantee. Fault-injected uncertainty/retry paths are automated test evidence, not live transport failures.",
+    "No new charge, refund, cancellation, completed enrolment, account deletion or fresh coaching delivery was performed. Normal cron recognized existing captured payments and acknowledged canonical receipt emails; receipt inbox placement was not inspected.",
+    "The original refund-list HTTP403 account/permission cause remains unknown. Positive or uncertain refund evidence still requires the documented bounded exact-payment endpoint and fails closed on denial.",
+    "The production immediate frozen pre-worker financial hash mismatch remains recorded because normal cron completed before SELECT; reviewed monotonic accounting and unrelated-data protections passed.",
+    "Historical failures and eight retired noncollectible UAT creating invoices remain; no error-history deletion or fabricated payment completion.",
+    "No continuous multi-day reliability, physical handset, or all-recipient delivery claim. Actual source phases remain distinct."
+  ],
+  "evidenceDirectory": "/Users/ankit.kumar/Desktop/LetsAimIt-audit-2026-12-14/runtime-fixes",
+  "maintenance": "This record identifies the application actually tested. A later documentation-only descendant needs its own READY/alias/CI and unchanged four-runtime-asset checks; it does not establish another live journey."
+}
