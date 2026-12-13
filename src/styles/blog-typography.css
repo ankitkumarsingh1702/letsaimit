@@ -23,6 +23,11 @@ body[data-page^="blog-"] .blog-article-body {
   overflow-wrap: anywhere;
 }
 
+/* Let the browser avoid a single-word final line in reading prose. */
+body[data-page^="blog-"] .blog-article-body p {
+  text-wrap: pretty;
+}
+
 body[data-page^="blog-"] .blog-article-faq details p {
   font-size: var(--type-intro);
   line-height: var(--line-intro);

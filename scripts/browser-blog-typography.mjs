@@ -148,6 +148,16 @@ try{
         if(config.width===390&&!config.scale&&!config.spacing&&!config.fallback){
           const register=page.locator('.header-trial');check(await register.getAttribute('href')==='/register/','Blog Register CTA preserves actual route');await register.click();await page.waitForURL(origin+'/register/');await page.locator('.registration-form[data-form-mode="enroll"]').waitFor();await settle(page);const form=await audit(page,'register',1,false);checkAudit(form);pages.push(form);check(await page.locator('.registration-form input[name="childName"]').count()===1,'actual inline registration form appears');
         }
+        if(config.width===1440&&!config.scale&&!config.spacing&&!config.fallback){
+          const probeArticle=articles.find(a=>a.path==='/blogs/football-positions-for-kids-small-sided-games-bangalore/');
+          await visit(probeArticle.path);await page.locator('.blog-article-intro').waitFor();
+          content.singleWordLineRegression=await page.locator('.blog-article-intro').evaluate(e=>{const bounds=e.getBoundingClientRect(),s=getComputedStyle(e),lines=[],spills=[],walker=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);while(walker.nextNode()){const node=walker.currentNode;for(const match of node.textContent.matchAll(/\S+/g)){const range=document.createRange();range.setStart(node,match.index);range.setEnd(node,match.index+match[0].length);for(const r of range.getClientRects()){let line=lines.find(line=>Math.abs(line.top-r.top)<1);if(!line){line={top:r.top,words:[]};lines.push(line);}line.words.push(match[0]);if(r.left<bounds.left-1||r.right>bounds.right+1)spills.push(match[0]);}}}lines.sort((a,b)=>a.top-b.top);return{route:location.pathname,text:e.textContent,textWrap:s.textWrap,fontSize:s.fontSize,lineHeight:s.lineHeight,width:bounds.width,lines:lines.map(line=>line.words),finalLineWords:lines.at(-1)?.words.length,spills,documentWidth:document.documentElement.clientWidth,documentScrollWidth:document.documentElement.scrollWidth};});
+          const probe=content.singleWordLineRegression;
+          check(probe.text===probeArticle.intro,'single-word-line regression preserves original article text');
+          check(probe.lines.length>1&&probe.finalLineWords>=2,'desktop football-positions intro avoids its single-word final line');
+          check(probe.spills.length===0&&probe.width<=640+1&&probe.documentWidth===1440&&probe.documentScrollWidth<=1441,'paragraph rewrapping preserves reading measure and document fit');
+          if(artifacts){await page.locator('.blog-article-intro').evaluate(e=>scrollTo(0,e.getBoundingClientRect().top+scrollY-document.querySelector('.site-header').getBoundingClientRect().height-16));await page.screenshot({path:join(artifacts,`${name}-single-word-line.png`),animations:'disabled'});}
+        }
       }
       check(config.fallback?fontAborts.length>0:fontAborts.length===0,'fallback scenario blocks real font requests only');check(blocked.length===0,'no external service request attempted');check(mutations.length===0,'no business mutation requested');check(errors.length===0,'no runtime errors: '+errors.join('; '));
     }catch(error){failures.push(error.stack||error.message);}
