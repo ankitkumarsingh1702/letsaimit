@@ -1,4 +1,5 @@
 import { withWorkerDiagnostics } from "./worker-diagnostics.js";
+import { isDefiniteSmtpRejection } from "./smtp-delivery.js";
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { isSingleMailbox } from './notification-worker.js';
 import { buildCoachingAttendanceEmail, buildCoachingAttendanceLinkEmail, buildParentAttendanceEmail, coachingSheet, isCoachingUuid, MAX_COACHING_EMAIL_ROWS, validateCoachingActionUrl, validateCoachingDashboardOrigin } from './coaching-email.js';
@@ -126,6 +127,7 @@ export function createCoachingWorkerHandler({
           : await rpc('claim_coaching_email', {});
         if (!job) break;
         counts.processed++;
+        let outcome = 'not_sent', accepted = false, sendStarted = false;
         try{
           const prepared=await rpc('prepare_coaching_email',{p_id:job.id,p_lease_token:job.leaseToken});
           if(!prepared||prepared.state==='skip'){counts.skipped++;continue;}
@@ -136,25 +138,31 @@ export function createCoachingWorkerHandler({
             throw new Error('invalid_job');
           }
           const envelope = { recipientEmail: prepared.recipientEmail, messageId: `<coaching-${job.id}@letsaimit.com>` };
-          let delivered;
+          let message, send;
           if (mode === 'link') {
-            const message = buildCoachingAttendanceLinkEmail({ ...prepared, dashboardOrigin });
-            delivered = await sendLinkEmail({ ...message, ...envelope });
+            message = buildCoachingAttendanceLinkEmail({ ...prepared, dashboardOrigin });
+            send = sendLinkEmail;
           } else {
             if (prepared.recipientEmail.toLowerCase() === senderEmail.toLowerCase()) throw new Error('invalid_job');
             const token = deriveCoachingEmailToken(signingSecret, prepared.ticketId);
-            const message = buildCoachingAttendanceEmail({ ...prepared, token, actionUrl });
+            message = buildCoachingAttendanceEmail({ ...prepared, token, actionUrl });
             const stored = await rpc('set_coaching_email_token', {
               p_id: job.id, p_lease_token: job.leaseToken, p_token_hash: coachingTokenHash(token),
             });
             if (stored !== true) throw new Error('lease_expired');
-            delivered = await sendEmail({ ...message, ...envelope });
+            send = sendEmail;
           }
-          if(delivered?.accepted!==true)throw new Error('transport_failure');
+          if (await rpc('begin_coaching_email_send', { p_id: job.id, p_lease_token: job.leaseToken }) !== true) throw new Error('send_not_authorized');
+          sendStarted = true; outcome = 'unconfirmed';
+          const delivered = await send({ ...message, ...envelope });
+          if(delivered?.accepted!==true){if(delivered?.accepted===false)outcome='not_sent';throw new Error('transport_failure');}
+          accepted = true;
           if(await rpc('finish_coaching_email',{p_id:job.id,p_lease_token:job.leaseToken,p_outcome:'sent',p_error_code:''}))counts.sent++;else counts.unconfirmed++;
-        }catch{
-          counts.failedAttempts++;
-          try{if(!await rpc('finish_coaching_email',{p_id:job.id,p_lease_token:job.leaseToken,p_outcome:'retry',p_error_code:'transport_failure'}))counts.unconfirmed++;}catch{counts.unconfirmed++;}
+        }catch(error){
+          if(!sendStarted)outcome='not_sent';
+          if(!accepted)counts.failedAttempts++;
+          if(!accepted&&outcome==='unconfirmed'&&isDefiniteSmtpRejection(error))outcome='not_sent';
+          try{const saved=await rpc('finish_coaching_email',{p_id:job.id,p_lease_token:job.leaseToken,p_outcome:outcome,p_error_code:outcome==='unconfirmed'?'delivery_unconfirmed':'transport_failure'});if(!saved||outcome==='unconfirmed')counts.unconfirmed++;}catch{counts.unconfirmed++;}
         }
       }
       if (parentCounts) {

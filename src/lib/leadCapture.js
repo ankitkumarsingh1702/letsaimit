@@ -36,7 +36,9 @@ export async function submitRegistration({ formType, data, consent, submissionId
       typeof receipt.id !== "string" || !receipt.id || !Number.isFinite(Date.parse(receipt.savedAt))) {
       throw new Error("We couldn’t confirm the save. Please retry safely.");
     }
-    if (!receipt.duplicate) onSaved(formType);
+    if (!receipt.duplicate) {
+      try { onSaved(formType); } catch { /* Analytics cannot undo a confirmed database receipt. */ }
+    }
     return receipt;
   } catch (error) {
     if (controller.signal.aborted || error?.name === "AbortError") throw new Error("The save took too long to confirm. Your answers are kept. Retry safely.");

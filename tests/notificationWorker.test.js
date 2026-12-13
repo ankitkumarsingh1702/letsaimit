@@ -16,6 +16,7 @@ function fixture({jobs=[prepared()],prepare,send,finish,ready,overrides={}}={}) 
       if(name==='enqueue_admin_notification_digests')return 0;
       if(name==='claim_admin_notification'){const job=jobs[index++];return job?{id:job.id,leaseToken:`lease-${job.id}`,attempt:1}:null;}
       if(name==='prepare_admin_notification')return prepare?prepare(args):jobs.find(job=>job.id===args.p_id);
+      if(name==='begin_admin_notification_send')return true;
       if(name==='finish_admin_notification')return finish?finish(args):true;
       throw new Error('unexpected RPC');
     },sendEmail:async message=>{sent.push(message);return send?send(message):{accepted:true};},...overrides});
@@ -44,7 +45,7 @@ test('SMTP recipient validation allows only one plain mailbox, never an address 
 test('request bodies cannot choose recipients, message content, action targets or decision writes',async()=>{
   const {handler,calls,sent}=fixture();const result=await handler(call('POST',`Bearer ${secret}`,{to:'attacker@example.test',subject:'override',dashboardOrigin:'https://attacker.test',decision:'accepted'}));
   assert.equal(result.status,200);assert.equal(sent.length,1);assert.equal(sent[0].recipientEmail,'approved@gmail.com');assert.equal(sent[0].subject,'LetsAimIt: New enrolment request');assert.match(sent[0].text,/https:\/\/uat\.letsaimit\.com\/admin\/\?requestId=/);
-  assert.deepEqual(calls.map(item=>item.name),['enqueue_admin_notification_digests','claim_admin_notification','prepare_admin_notification','finish_admin_notification','claim_admin_notification']);
+  assert.deepEqual(calls.map(item=>item.name),['enqueue_admin_notification_digests','claim_admin_notification','prepare_admin_notification','begin_admin_notification_send','finish_admin_notification','claim_admin_notification']);
   assert.equal(calls.some(item=>item.name==='review_registration'),false);
   assert.equal(sent[0].messageId,'<job1@letsaimit.com>');
 });
@@ -57,19 +58,19 @@ test('new-request and digest jobs are sent separately to their approved recipien
   const {handler,sent}=fixture({jobs:[prepared('new','first@gmail.com'),prepared('digest','second@company.test','digest')]});const result=await handler(call());assert.equal((await result.json()).sent,2);assert.deepEqual(sent.map(message=>message.recipientEmail),['first@gmail.com','second@company.test']);assert.equal(sent[1].subject,'LetsAimIt: Four-hour activity summary');assert.match(sent[1].text,/Pending requests as of/);
 });
 
-test('SMTP errors preserve a retryable durable job and expose no provider message or recipient',async()=>{
+test('Uncertain SMTP errors preserve a non-retryable durable outcome and expose no provider message or recipient',async()=>{
   const {handler,calls}=fixture({send:()=>{throw new Error('synthetic-SMTP-secret approved@gmail.com');}});const result=await handler(call());const body=await result.text();assert.equal(result.status,200);assert.equal(body.includes('synthetic-SMTP-secret'),false);assert.equal(body.includes('approved@gmail.com'),false);
-  const outcomes=calls.filter(item=>item.name==='finish_admin_notification').map(item=>item.args);assert.deepEqual(outcomes,[{p_id:'job1',p_lease_token:'lease-job1',p_outcome:'retry',p_failure_code:'transport_failure'}]);assert.equal(JSON.parse(body).sent,0);
+  const outcomes=calls.filter(item=>item.name==='finish_admin_notification').map(item=>item.args);assert.deepEqual(outcomes,[{p_id:'job1',p_lease_token:'lease-job1',p_outcome:'unconfirmed',p_failure_code:'delivery_unconfirmed'}]);assert.equal(JSON.parse(body).sent,0);
 });
 
 test('invalid or multiple queued recipients cannot reach SMTP and use the same bounded retry path',async()=>{
   for(const recipient of ['a@gmail.com,b@gmail.com','a@gmail.com; b@gmail.com','a@gmail.com\r\nBcc:b@gmail.com']){
-    const {handler,sent,calls}=fixture({jobs:[prepared('invalid',recipient)]});const result=await handler(call());assert.equal(sent.length,0);assert.equal((await result.json()).failedAttempts,1);assert.equal(calls.find(item=>item.name==='finish_admin_notification').args.p_outcome,'retry');
+    const {handler,sent,calls}=fixture({jobs:[prepared('invalid',recipient)]});const result=await handler(call());assert.equal(sent.length,0);assert.equal((await result.json()).failedAttempts,1);assert.equal(calls.find(item=>item.name==='finish_admin_notification').args.p_outcome,'not_sent');
   }
 });
 
 test('an unaccepted SMTP recipient or unconfirmed finish can never report a saved sent acknowledgement',async()=>{
-  const rejected=fixture({send:()=>({accepted:false})});const rejectedResult=await rejected.handler(call());assert.equal((await rejectedResult.json()).sent,0);assert.equal(rejected.calls.find(item=>item.name==='finish_admin_notification').args.p_outcome,'retry');
+  const rejected=fixture({send:()=>({accepted:false})});const rejectedResult=await rejected.handler(call());assert.equal((await rejectedResult.json()).sent,0);assert.equal(rejected.calls.find(item=>item.name==='finish_admin_notification').args.p_outcome,'not_sent');
   const expired=fixture({finish:()=>false});const expiredResult=await expired.handler(call());const body=await expiredResult.json();assert.equal(body.sent,0);assert.equal(body.unconfirmed,1);assert.equal(expired.calls.filter(item=>item.name==='finish_admin_notification').length,1);
 });
 

@@ -10,7 +10,7 @@ function fixture({kind='create_invoice',invoice=bill,prepare,provider={},send,sa
   const calls=[],sent=[];let claimed=false;
   const client={createInvoice:async x=>{calls.push(['create',x]);return {id:'provider',amount_paise:100};},reconcileInvoice:async x=>{calls.push(['reconcile',x]);return {id:'provider'};},findByReceipt:async x=>{calls.push(['find',x]);return null;},cancelInvoice:async x=>{calls.push(['cancel',x]);return {provider_invoice_id:x.provider_invoice_id,provider_status:'cancelled',paid_paise:0};},...provider};
   const handler=createBillingWorker({secret,dashboardOrigin:'https://uat.letsaimit.com',provider:client,
-    rpc:async(name,args)=>{calls.push([name,args]);if(name==='enqueue_billing_work')return 0;if(name==='claim_billing_job'){if(claimed)return null;claimed=true;return {id:'job1',leaseToken:'lease1',attempt:1};}if(name==='prepare_billing_job')return prepare?prepare(args):{kind,invoice,team_testing:true};if(name==='save_billing_provider_snapshot')return save;if(name==='finish_billing_job')return true;throw new Error('unexpected RPC');},
+    rpc:async(name,args)=>{calls.push([name,args]);if(name==='enqueue_billing_work')return 0;if(name==='claim_billing_job'){if(claimed)return null;claimed=true;return {id:'job1',leaseToken:'lease1',attempt:1};}if(name==='prepare_billing_job')return prepare?prepare(args):{kind,invoice,team_testing:true};if(name==='save_billing_provider_snapshot')return save;if(name==='begin_billing_email_send')return true;if(name==='finish_billing_job')return true;throw new Error('unexpected RPC');},
     sendEmail:async message=>{sent.push(message);return send?send(message):{accepted:true};},...overrides});
   return {handler,calls,sent};
 }
@@ -78,6 +78,7 @@ test('large parent groups make durable reconciliation progress and eventually se
     if(name==='claim_billing_job'){if(!claimAvailable)return null;claimAvailable=false;return {id:'large-group',leaseToken:'lease'};}
     if(name==='prepare_billing_job'){const stale=invoices.filter(invoice=>!checked.has(invoice.id));return reminderWork({invoices,invoice_count:25,total_paise:2500,preflight_invoices:stale.slice(0,20),preflight_remaining:stale.length});}
     if(name==='save_billing_provider_snapshot'){checked.add(args.p_invoice_id);return true;}
+    if(name==='begin_billing_email_send')return true;
     if(name==='finish_billing_job'){finishes.push(args);return true;}
     throw new Error('unexpected RPC');
   }});
@@ -112,8 +113,12 @@ test('actual SQL prepared invoice timestamp dates build and deliver an email',as
   assert.equal(f.calls.find(x=>x[0]==='finish_billing_job')[1].p_outcome,'done');
 });
 
-test('failed SMTP leaves durable retry state; private error text is not returned',async()=>{
-  const f=fixture({kind:'send_invoice',send:()=>{throw new Error('smtp-password parent@example.test');}});const r=await f.handler(call());assert.equal((await r.text()).includes('smtp-password'),false);assert.equal(f.calls.find(x=>x[0]==='finish_billing_job')[1].p_failure_code,'send_failure');
+test('uncertain SMTP is quarantined while an explicit rejection can retry without leaking error text',async()=>{
+  for (const [error,outcome,code] of [[new Error('smtp-password parent@example.test'),'unconfirmed','delivery_unconfirmed'],[Object.assign(new Error('private'),{command:'RCPT TO',responseCode:550}),'not_sent','send_failure']]) {
+    const f=fixture({kind:'send_invoice',send:()=>{throw error;}});const r=await f.handler(call());const body=await r.json();
+    assert.equal(JSON.stringify(body).includes('smtp-password'),false);assert.equal(body.sent,0);assert.equal(body.unconfirmed,outcome==='unconfirmed'?1:0);
+    const finish=f.calls.find(x=>x[0]==='finish_billing_job')[1];assert.equal(finish.p_outcome,outcome);assert.equal(finish.p_failure_code,code);
+  }
 });
 
 test('definitive provider rejection and invalid inputs stop; rate limits retry without ambiguous duplicate creation',async()=>{
@@ -151,7 +156,7 @@ test('a stale reminder containing a retired invoice waits for fresh monthly tota
 });
 
 test('failure codes emitted by the worker stay inside the database contract',async()=>{
-  const allowed=new Set(['','provider_unavailable','configuration_error','send_failure','invoice_missing','provider_mismatch','creation_ambiguous']);
+  const allowed=new Set(['','provider_unavailable','configuration_error','send_failure','invoice_missing','provider_mismatch','creation_ambiguous','delivery_unconfirmed']);
   for(const scenario of [{provider:{createInvoice:async()=>{throw new Error('network');}}},{kind:'reconcile_invoice'},{kind:'send_invoice',send:()=>{throw new Error('smtp');}},{save:false},{kind:'unrecognized'}]) {
     const f=fixture(scenario);await f.handler(call());
     for(const [,args] of f.calls.filter(x=>x[0]==='finish_billing_job'))assert.equal(allowed.has(args.p_failure_code),true,args.p_failure_code);
@@ -208,5 +213,53 @@ test('a deletion observed just before a new invoice or customer message suppress
     const f=fixture({prepare:()=>++prepares===1?{kind,invoice:{...bill,effective_month:'2026-12-01'}}:null});
     const response=await f.handler(call());assert.equal((await response.json()).skipped,1,kind);
     assert.equal(f.calls.some(x=>x[0]==='create'),false,kind);assert.equal(f.sent.length,0,kind);
+  }
+});
+
+test('an accepted billing email with a lost or false finish acknowledgement never dispatches twice',async()=>{
+  for (const acknowledgement of ['lost-before-commit','lost-after-commit','false']) {
+    let state='pending',deliveries=0,lost=false;
+    const outcomes=[];
+    const handler=createBillingWorker({secret,dashboardOrigin:'https://uat.letsaimit.com',provider:{},sendEmail:async()=>{deliveries++;return {accepted:true};},rpc:async(name,args)=>{
+      if(name==='enqueue_billing_work')return 0;
+      if(name==='claim_billing_job'){if(state!=='pending')return null;state='processing';return {id:'mail-job',leaseToken:'lease'};}
+      if(name==='prepare_billing_job')return {kind:'send_fee_change',invoice:{...bill,effective_month:'2026-12-01'}};
+      if(name==='begin_billing_email_send'){state='sending';return true;}
+      if(name==='finish_billing_job'){
+        outcomes.push(args.p_outcome);
+        if(args.p_outcome==='done'&&!lost){lost=true;if(acknowledgement==='lost-after-commit')state='done';if(acknowledgement==='false')return false;throw new Error('private lost acknowledgement');}
+        if(state!=='sending')return false;
+        state=args.p_outcome;return true;
+      }
+      throw new Error('unexpected RPC');
+    }});
+    const first=await (await handler(call())).json();assert.equal(first.sent,0);assert.equal(first.unconfirmed,1);
+    await handler(call());assert.equal(deliveries,1,acknowledgement);assert.equal(outcomes.includes('retry'),false);assert.equal(outcomes.includes('not_sent'),false);
+    assert.equal(state,acknowledgement==='lost-after-commit'?'done':acknowledgement==='false'?'sending':'unconfirmed');
+  }
+});
+
+test('billing never sends before its durable send boundary; explicit nonacceptance can retry',async()=>{
+  let deliveries=0,state='pending',boundaryAckLost=false;const outcomes=[];
+  const handler=createBillingWorker({secret,dashboardOrigin:'https://uat.letsaimit.com',provider:{},sendEmail:async()=>{deliveries++;return {accepted:true};},maxJobs:1,rpc:async(name,args)=>{
+    if(name==='enqueue_billing_work')return 0;if(name==='claim_billing_job'){if(state!=='pending')return null;state='processing';return {id:'job',leaseToken:'lease'};}
+    if(name==='prepare_billing_job')return {kind:'send_fee_change',invoice:{...bill,effective_month:'2026-12-01'}};
+    if(name==='begin_billing_email_send'){state='sending';if(!boundaryAckLost){boundaryAckLost=true;throw new Error('private boundary ack lost after commit');}return true;}
+    if(name==='finish_billing_job'){outcomes.push(args.p_outcome);state=args.p_outcome==='not_sent'?'pending':args.p_outcome;return true;}
+  }});
+  await handler(call());assert.equal(deliveries,0);assert.deepEqual(outcomes,['not_sent']);assert.equal(state,'pending');
+  const retried=await(await handler(call())).json();assert.equal(deliveries,1);assert.equal(retried.sent,1);assert.deepEqual(outcomes,['not_sent','done']);
+  await handler(call());assert.equal(deliveries,1,'a confirmed retry cannot dispatch again');
+  const rejected=fixture({kind:'send_invoice',send:()=>({accepted:false})});await rejected.handler(call());
+  assert.equal(rejected.calls.find(([name])=>name==='finish_billing_job')[1].p_outcome,'not_sent');
+});
+
+test('billing provider diagnostics preserve allowlisted code and status without provider details or another call',async()=>{
+  for (const [code,status,expected] of [['provider_rejected',401,401],['provider_rejected',404,404],['provider_retry',429,429],['invalid_provider_snapshot',0,0],['provider_rejected','401',0]]) {
+    const logs=[];let providerCalls=0;
+    const f=fixture({kind:'reconcile_invoice',invoice:{...bill,provider_invoice_id:'inv_synthetic'},provider:{reconcileInvoice:async()=>{providerCalls++;throw Object.assign(new Error('private parent@example.test provider payload'),{code,status,invoiceId:'private-invoice'});}},overrides:{log:entry=>logs.push(entry)}});
+    await f.handler(call());assert.equal(providerCalls,1);
+    assert.deepEqual(logs[0].providerFailures,[{operation:'reconcile',code,status:expected,count:1}]);
+    assert.doesNotMatch(JSON.stringify(logs),/parent@example|private-invoice|provider payload/);
   }
 });

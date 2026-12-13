@@ -149,15 +149,17 @@ export async function coachingEmailStatus(options, { send = false } = {}) {
   const fallback = send ? 'Send was not confirmed. Check today’s email status before retrying.' : 'Email status is unavailable.';
   if (error) throw rpcError(error, fallback);
   await verifyActor(options);
+  const unconfirmed = data?.unconfirmed === undefined ? 0 : data.unconfirmed;
   if (!validTrackerDate(data?.sessionDate) || typeof data.emailEnabled !== 'boolean' ||
       !['queued', 'pending', 'sent', 'failed'].every(key => Number.isSafeInteger(data[key]) && data[key] >= 0) ||
+      !Number.isSafeInteger(unconfirmed) || unconfirmed < 0 ||
       data.queued > data.pending || (!send && data.queued !== 0) ||
-      (!data.emailEnabled && (data.pending || data.sent || data.failed))) throw problem(fallback);
+      (!data.emailEnabled && (data.pending || data.sent || data.failed || unconfirmed))) throw problem(fallback);
   const { sessionDate, emailEnabled, queued, pending, sent, failed } = data;
   const scheduledEnabled = data.scheduledEnabled === undefined ? emailEnabled : data.scheduledEnabled;
   const deliveryMode = data.deliveryMode === undefined ? (emailEnabled ? 'interactive' : null) : data.deliveryMode;
   if (typeof scheduledEnabled !== 'boolean' || (emailEnabled ? !['link', 'interactive'].includes(deliveryMode) : deliveryMode !== null)) throw problem(fallback);
-  return { sessionDate, emailEnabled, scheduledEnabled, deliveryMode, queued, pending, sent, failed };
+  return { sessionDate, emailEnabled, scheduledEnabled, deliveryMode, queued, pending, sent, failed, unconfirmed };
 }
 
 export const ATTENDANCE_LABELS = { present: 'Present', absent: 'Absent', no_session: 'No session', unmarked: 'Not marked' };

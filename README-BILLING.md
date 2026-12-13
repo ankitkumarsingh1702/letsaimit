@@ -154,9 +154,16 @@ its saved receipt, and retain captures and refunds in the accounting history.
   include processed refunds only. Reordered events cannot reduce saved captures
   or refunds, or double-count them.
 - Reminders reconcile the parent bill first, then recheck the durable job.
-  Retry/lease state survives worker errors. SMTP has an
-  unavoidable at-least-once ambiguity if delivery succeeds but acknowledgement
-  is lost; stable message IDs help mailbox deduplication.
+  Retry/lease state survives worker errors. Repeated failed reconciliation uses
+  an operational cooldown of 15 minutes, 1 hour, 6 hours, then 24 hours; failure
+  never advances the verified `checked_at` timestamp. A valid saved provider
+  snapshot or changed provider binding clears this cooldown. New verified
+  provider events can recover payments promptly through the existing checks.
+- Before SMTP, workers confirm a durable send boundary and current eligibility.
+  Known nonacceptance can retry with the existing bound. If SMTP acceptance or
+  its database acknowledgement is uncertain, the job becomes `unconfirmed`
+  and is not automatically resent. This avoids a blind second dispatch and
+  does not claim exactly-once inbox delivery. Stable message IDs remain.
 - Grouped reminders reconcile pending invoices in bounded chunks across retries
   before sending a complete outstanding total. A large parent group must make
   progress rather than permanently defer or send a partial total.

@@ -89,10 +89,13 @@ const fixturePlugin = {
   name: "registration-browser-fixture", enforce: "pre",
   resolveId(id) {
     if (id.endsWith("/lib/supabase.js") || id === "./supabase.js") return "\0registration-fixture-supabase";
+    if (id.endsWith("/lib/analytics.js") || id === "./analytics.js") return "\0registration-fixture-analytics";
     if (id === "/registration-fixture.mjs") return id;
   },
   load(id) {
     if (id === "\0registration-fixture-supabase") return "export const getSupabaseClient=()=>window.registrationFixtureClient;";
+    if (id === "\0registration-fixture-analytics") return `export const analyticsConfigured=false; export const startAnalytics=()=>{}; export const installClickAnalytics=()=>()=>{};
+      export function trackEvent(name) { if (name === 'lead_saved') { window.registrationFixture.analyticsSavedCalls = (window.registrationFixture.analyticsSavedCalls || 0) + 1; if (window.registrationFixtureConfig.analyticsThrow) throw new Error('synthetic analytics failure'); } }`;
     if (id === "/registration-fixture.mjs") return main;
   },
   configureServer(server) {
@@ -315,6 +318,14 @@ try {
     assert.equal(await page.locator('#fm-trial-consent').isChecked(),false);
     assert.equal(await page.evaluate(()=>registrationFixture.ids[0]===registrationFixture.ids[1]),true,'return failure retains the authorized submission identity');
     assert.equal(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('fixture.rows')).length),1,'retry has one confirmed local row');
+  });
+  await scenario("a confirmed Google-return trial closes and resets even when the analytics observer throws",{signedIn:false,analyticsThrow:true},async(page,origin)=>{
+    await beginTrial(page,origin); await savedAndClosed(page);
+    assert.equal(await page.evaluate(()=>registrationFixture.analyticsSavedCalls),1,'the real transport reached its failing observer once');
+    assert.equal(await page.locator('.fm-save-error').count(),0,'the observer cannot turn a saved receipt into a form error');
+    await page.goto(origin+'/programme/'); await page.getByRole('button',{name:'Try a free session',exact:true}).first().click();
+    assert.equal(await page.locator('#fm-trial-parentName').inputValue(),'');
+    assert.equal(await page.locator('#fm-trial-consent').isChecked(),false);
   });
   await scenario("explicit consent + Google callback saves once, closes, resets and confirms",{signedIn:false},async(page,origin)=>{
     await beginTrial(page,origin); await savedAndClosed(page);

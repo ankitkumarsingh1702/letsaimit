@@ -11,6 +11,11 @@ records both live deployments and their Chrome verification. Documentation-only
 descendants may carry that same tested application. Manual live-payment testing
 remains reserved for the user. Earlier tables remain dated evidence.
 
+The subsequent 13 December runtime audit found recurring billing failures on
+both targets. Registration/admin SMTP receipts are healthy, but deployment
+parity does not establish all automations are working. The audit entry below
+records the failure and the separate, not-yet-deployed registration fix.
+
 Latest verified UAT workflow source: `f22e83265d612da094234699a4834f7248b2ef67`
 (project-local parity workflow and release checks; no additional product UI change).
 
@@ -1354,3 +1359,31 @@ This live verification closes the earlier pending disposable-Google trial/purge 
 | Backend parity/limits | Supabase/configuration source delta from6127e83 is empty. Existing **23 migrations/5 functions**, inventory digest **`28cf9141b03129afdd07809d7c64a7cde592ffaf52cf9c45dfec19bb8e044936`**, unchanged. No migration replay, configuration/credential/role/dispatch/payment change or record copy. This source plan is not a fresh live database-apply claim. |
 | Live journey limits | Existing FranTest sessions were used; no new OAuth round trip, confirmed trial/enrolment save, payment, email, deletion or enquiry cleanup was performed. Synthetic reserved contact details were used only for read-only review, with all consents unchecked. Confirmed-save auto-close/reset and adverse retry/auth paths remain covered by the129 mocked-provider scenarios, not claimed as new live submissions. Mobile verification is desktop Chrome emulation, not a physical handset. |
 | Evidence/maintenance | [Sanitized release record](../deployment/release-evidence/2026-12-13-typography.json). Detailed connected-Chrome, static HTTP, native deployment and CI proof is under `/Users/ankit.kumar/Desktop/LetsAimIt-audit-2026-12-13/typography-release/`. Hosted screenshots were observed in CUA; local fixture PNGs remain separately attributed. A documentation-only descendant records these completed app journeys; its own READY/alias and unchanged artifact checks are separate from another live journey. |
+
+## 13 December 2026 — Registration, Email and Edge Runtime Audit
+
+Audited deployed source **`00d26a7605c00d86f2ec2886ab243d58728c43cb`** on
+both targets. This was a read-only runtime audit plus a local registration fix;
+no new release, confirmed submission, dispatch, payment or deletion was made.
+The existing typography release remains deployed.
+
+| Boundary | Evidence and result |
+| --- | --- |
+| Trial/register receipts and admin trigger | Last30-day active receipts: UAT1 trial/1 enrolment, production2 trials/1 enrolment. Each has one activity and exactly4 sent jobs for4 currently approved admins; missing/duplicate activity or unsettled registration jobs0. Maximum saved-to-sent11.34s UAT/12.31s production. Sent means recorded SMTP acceptance, not inbox delivery. Gmail connector requires reauthentication; existing logged-in Chrome supplied the separate receipt evidence below. |
+| Live Chrome | Existing FranTest sessions on each site: Trial opens; incomplete submit retains draft/dialog, displays required-field/consent errors and focuses email. Manual close/reopen preserves the unfinished draft. Register enables after health/auth hydration; incomplete Review registration focuses child's name. Temporary unsent text cleared; returned both tabs Home. No OAuth round trip or confirmed save is claimed by this audit. |
+| Deployed functions and guards | All5 Edge Functions ACTIVE both; downloaded17/17 user files match source. Required setting names present. Both health RPCs true;14 total source-confirmed rejection/preflight probes pass. Handler auth/signature guards are preserved; platform verify_jwt=false is intentional. These are reachability/guard checks, not valid dispatch or webhook proof. |
+| Registration fix F01 | A synchronous analytics observer can throw after a matching durable save receipt, causing the form's failure path despite a saved row. Only that post-receipt observer is now fenced in the proposed branch; database/auth/timeout/receipt errors still propagate and duplicates skip analytics. Source/local reproduction confirms the conditional defect; current live analytics failure is not established. **Not deployed.** |
+| F01 local checks | **587 Node tests**, **32 registration Chrome scenarios**, build/prerender, **68 assets**, **13 indexing tests** pass. The21 transport tests overlap the587 and are not added together. The new mounted real-component case uses mocked Google/Supabase/analytics boundaries and proves confirmed receipt closes/resets with an outside notice despite an observer throw. |
+| Billing F03 — P1 unresolved | Last24h SELECT-only aggregates: **864 failed reconciliation jobs/3 invoices UAT;288/1 invoice production**, plus4 failed reminders per target. New failed jobs recur every5min/invoice. Full-migration local SQL reproduces terminal failure followed by a new time-bucket job. These are active invoices, not established as disposable QA. Successful minute cron/HTTP200 hides business failure. |
+| Provider diagnosis limit | provider_mismatch combines provider rejection, invalid snapshots and ownership/duplicate conditions. Available upstream status is discarded. DB metadata has no historical merchant/key binding; equal current key-ID digests prove equality only, not ownership/mode/correctness. Underlying provider cause remains unknown. No secret replacement, provider request, financial guard bypass or falsely verified checked_at was used. |
+| SMTP acknowledgement F02 | Local mocked transport accepts SMTP, loses finish-RPC acknowledgement, then retries with the same Message-ID. This is at-least-once dispatch uncertainty, not proof of duplicate inbox delivery. Staff/billing retry policy unchanged; parent attendance retains its separate unconfirmed/no-auto-resend boundary. |
+| Admin deliverability F04 | In one existing approved admin's Gmail, the seven-day search including Spam/Trash found existing trial, enrolment and digest alerts labelled Spam. An opened two-message trial conversation independently contained one UAT and one production admin link, both with Spam banners. Gmail attributed classification to similarity with earlier spam. The opened production message's original-header summary showed SPF/DKIM/DMARC PASS. This proves received-but-Spam for both trial alerts in this mailbox, not a failure of authentication or a result for every recipient. No new mail, labels, filters or sender changes. |
+| Scheduler/coaching limits | Four expected minute crons active;1440 successful SQL runs each/target in24h. No pending deletion recovery. Manual Gmail/parent attendance gates enabled; AMP intentionally paused. UAT historical coaching mail exists; no fresh production coaching delivery or valid webhook invocation was verified. Private queue/activity RLS and direct-grant checks pass. |
+| Declared email behavior | Trial/register alerts approved admins; no parent welcome/trial receipt is declared. School/society intake and follow-up save to DB with no automatic email/WhatsApp. No test email or authenticated worker drain was performed. |
+
+Detailed sanitized evidence is in
+`/Users/ankit.kumar/Desktop/LetsAimIt-audit-2026-12-13/runtime-audit/`, including
+`AUDIT-REPORT.md`, native read-only aggregates, Edge source/log comparisons,
+local reproductions and test logs. The proposed fix does not resolve billing or
+establish exactly-once mail delivery. No credentials, records or dispatch gates
+were changed.

@@ -91,6 +91,27 @@ test("invoice creation transport failures, 5xx and malformed success are ambiguo
   }
 });
 
+test('snapshot validation emits fixed causal tags without changing rejection or adding provider reads',async()=>{
+  for(const [changes,expected,local]of [
+    [{entity:'payment'},'snapshot_shape',{}],[{id:'inv_OtherSynthetic'},'invoice_identity',{}],
+    [{receipt:'other'},'receipt',{}],[{currency:'USD'},'currency',{}],[{amount:200},'amount',{}],
+    [{status:'unknown'},'status',{}],[{notes:{billing_id:'20000000-0000-4000-8000-000000000001'}},'notes',{}],
+    [{order_id:'order_OtherSynthetic'},'order',{provider_order_id:'order_12345678901234'}],
+    [{amount_paid:1,amount_due:100},'balance',{}],[{short_url:'https://private.example.test'},'url',{}],
+    [{status:'paid',amount_paid:100,amount_due:0,payment_id:null},'payment_status',{}],
+  ]){
+    const f=clientFixture([invoice(changes)]);
+    await assert.rejects(f.client.reconcileInvoice({...bill,provider_invoice_id:'inv_12345678901234',...local}),error=>error.code==='invalid_provider_snapshot'&&error.validationReason===expected);
+    assert.equal(f.calls.length,1,expected);
+  }
+  for(const [changes,expected]of [[{invoice_id:'inv_OtherSynthetic'},'payment_binding'],[{currency:'USD'},'currency'],[{amount:200},'payment_amount']]){
+    const f=clientFixture([invoice({payment_id:'pay_12345678901234'}),payment(changes)]);
+    await assert.rejects(f.client.reconcileInvoice({...bill,provider_invoice_id:'inv_12345678901234'}),error=>error.code==='invalid_provider_snapshot'&&error.validationReason===expected);
+    assert.equal(f.calls.length,2,expected);
+  }
+  assert.equal(new BillingProviderError('invalid_provider_snapshot',{validationReason:'private-invoice-value'}).validationReason,'');
+});
+
 test("definitive provider rejection and rate limit stay separate from ambiguous creation", async () => {
   for (const [status, code] of [[400, "provider_rejected"], [401, "provider_rejected"], [429, "provider_retry"]]) {
     const { client } = clientFixture([json({ error: { description: "private secret customer email" } }, status)]);

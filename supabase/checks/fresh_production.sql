@@ -20,15 +20,15 @@ declare production_ref text:=current_setting('letsaimit.production_ref',true);
     'private.coaching_assignments','private.coaching_attendance','private.coaching_feedback','private.coaching_settings','private.coaching_email_tickets',
     'private.coaching_practice','private.parent_attendance_email_outbox','private.billing_admin_invoice_changes'];
   service_rpcs text[]:=array['public.enqueue_admin_notification_digests()','public.claim_admin_notification()',
-    'public.prepare_admin_notification(uuid,uuid)','public.finish_admin_notification(uuid,uuid,text,text)',
+    'public.prepare_admin_notification(uuid,uuid)','public.begin_admin_notification_send(uuid,uuid)','public.finish_admin_notification(uuid,uuid,text,text)',
     'public.enqueue_billing_work()','public.claim_billing_job()','public.prepare_billing_job(uuid,uuid)',
-    'public.finish_billing_job(uuid,uuid,text,text)','public.save_billing_provider_snapshot(uuid,jsonb)',
+    'public.begin_billing_email_send(uuid,uuid)','public.finish_billing_job(uuid,uuid,text,text)','public.save_billing_provider_snapshot(uuid,jsonb)',
     'public.ingest_billing_webhook(text,text,text,text,text)',
     'public.ingest_owned_billing_webhook(text,text,text,text,text,uuid)',
     'public.prepare_account_deletion(uuid,text,boolean)','public.claim_account_deletions(uuid,integer)',
     'public.finish_account_deletion(uuid,uuid,boolean,text)','public.get_account_deletion_status(uuid)',
     'public.enqueue_coaching_attendance()','public.claim_coaching_email()','public.claim_coaching_email_for_modes(text[])','public.prepare_coaching_email(uuid,uuid)',
-    'public.set_coaching_email_token(uuid,uuid,text)','public.finish_coaching_email(uuid,uuid,text,text)',
+    'public.set_coaching_email_token(uuid,uuid,text)','public.begin_coaching_email_send(uuid,uuid)','public.finish_coaching_email(uuid,uuid,text,text)',
     'public.read_coaching_email_attendance(uuid,text)','public.save_coaching_email_attendance(uuid,text,jsonb)',
     'public.claim_parent_attendance_email()','public.finish_parent_attendance_email(uuid,uuid,text)'];
   authenticated_rpcs text[]:=array['public.is_admin()','public.submit_registration(jsonb)','public.list_my_registrations()',
@@ -205,11 +205,11 @@ select ns.nspname as schema,p.proname,pg_get_function_identity_arguments(p.oid) 
   from pg_proc p join pg_namespace ns on ns.oid=p.pronamespace where ns.nspname='private'
     or (ns.nspname='public' and p.proname in ('is_admin','registration_health','get_billing_terms','submit_registration','list_my_registrations',
       'review_registration','set_monthly_coaching_fee','cancel_billing_account','list_my_billing','list_admin_billing',
-      'enqueue_admin_notification_digests','claim_admin_notification','prepare_admin_notification','finish_admin_notification',
-      'enqueue_billing_work','claim_billing_job','prepare_billing_job','finish_billing_job','save_billing_provider_snapshot','ingest_billing_webhook','ingest_owned_billing_webhook',
+      'enqueue_admin_notification_digests','claim_admin_notification','prepare_admin_notification','begin_admin_notification_send','finish_admin_notification',
+      'enqueue_billing_work','claim_billing_job','prepare_billing_job','begin_billing_email_send','finish_billing_job','save_billing_provider_snapshot','ingest_billing_webhook','ingest_owned_billing_webhook',
       'prepare_account_deletion','claim_account_deletions','finish_account_deletion','get_account_deletion_status',
       'list_my_tracker','list_staff_tracker','has_coaching_assignments','set_coaching_assignment','save_coaching_attendance','save_coaching_feedback',
-      'enqueue_coaching_attendance','claim_coaching_email','claim_coaching_email_for_modes','prepare_coaching_email','set_coaching_email_token','finish_coaching_email',
+      'enqueue_coaching_attendance','claim_coaching_email','claim_coaching_email_for_modes','prepare_coaching_email','set_coaching_email_token','begin_coaching_email_send','finish_coaching_email',
       'read_coaching_email_attendance','save_coaching_email_attendance','get_coaching_attendance_email_status','send_coaching_attendance_now',
       'list_coaching_students','list_coaching_student_profile','save_coaching_practice','list_coaching_practice',
       'claim_parent_attendance_email','finish_parent_attendance_email','create_student_payment_invoice','adjust_student_payment_invoice'))
