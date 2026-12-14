@@ -1,0 +1,68 @@
+{
+  "baselineVersion": 41,
+  "baselineCommit": "bf03834fcd49416e64d444388ebc2fb2462bf56d",
+  "scope": "#services: nine bold editorial paper illustrations and compact composition spacing",
+  "trees": {
+    "reference/current-published": {
+      "index.html": {
+        "bodyMarkupExact": true,
+        "headerExact": true,
+        "noDropdown": true,
+        "allLogoFilesExist": true,
+        "obsoleteFaviconsUnreferenced": true
+      },
+      "services/index.html": {
+        "outsideServicesMarkupExact": true,
+        "sharedServicesTitleExact": true,
+        "serviceGroups": 3,
+        "categoryHeadingsAboveCompositions": true,
+        "serviceParagraphs": 9,
+        "exactServiceTitles": 9,
+        "preservedCategoryAnchors": 6,
+        "openContent": true,
+        "workflowAnnotations": 9,
+        "connectorPaths": 9,
+        "headerExact": true,
+        "noDropdown": true,
+        "allLogoFilesExist": true,
+        "obsoleteFaviconsUnreferenced": true
+      }
+    },
+    "dist": {
+      "index.html": {
+        "bodyMarkupExact": true,
+        "headerExact": true,
+        "noDropdown": true,
+        "allLogoFilesExist": true,
+        "obsoleteFaviconsUnreferenced": true
+      },
+      "services/index.html": {
+        "outsideServicesMarkupExact": true,
+        "sharedServicesTitleExact": true,
+        "serviceGroups": 3,
+        "categoryHeadingsAboveCompositions": true,
+        "serviceParagraphs": 9,
+        "exactServiceTitles": 9,
+        "preservedCategoryAnchors": 6,
+        "openContent": true,
+        "workflowAnnotations": 9,
+        "connectorPaths": 9,
+        "headerExact": true,
+        "noDropdown": true,
+        "allLogoFilesExist": true,
+        "obsoleteFaviconsUnreferenced": true
+      }
+    }
+  },
+  "unchangedExistingAssetsAndStyles": 55,
+  "assetTreesCompared": [
+    "public",
+    "reference/current-published",
+    "dist"
+  ],
+  "changedStyles": [
+    "services-editorial.css"
+  ],
+  "originalSourceCapabilitiesRetained": 27,
+  "homeAndOutsideServicesMarkupPreserved": true
+}

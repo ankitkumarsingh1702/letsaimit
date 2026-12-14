@@ -1,0 +1,200 @@
+{
+  "designReaders": [
+    {
+      "agent": "/root/s40_design01",
+      "report": "reviews/design/01-composition.md"
+    },
+    {
+      "agent": "/root/s40_design02",
+      "report": "reviews/design/02-type-scale.md"
+    },
+    {
+      "agent": "/root/s40_design03",
+      "report": "reviews/design/03-palette.md"
+    },
+    {
+      "agent": "/root/s40_design04",
+      "report": "reviews/design/04-strategy-copy.md"
+    },
+    {
+      "agent": "/root/s40_design05",
+      "report": "reviews/design/05-systems-copy.md"
+    },
+    {
+      "agent": "/root/s40_design06",
+      "report": "reviews/design/06-transformation-copy.md"
+    },
+    {
+      "agent": "/root/s40_design07",
+      "report": "reviews/design/07-phone.md"
+    },
+    {
+      "agent": "/root/s40_design08",
+      "report": "reviews/design/08-desktop.md"
+    },
+    {
+      "agent": "/root/s40_design09",
+      "report": "reviews/design/09-line-breaks.md"
+    },
+    {
+      "agent": "/root/s40_design10",
+      "report": "reviews/design/10-first-visit.md"
+    },
+    {
+      "agent": "/root/s40_design11",
+      "report": "reviews/design/11-connectors.md"
+    },
+    {
+      "agent": "/root/s40_design12",
+      "report": "reviews/design/12-texture.md"
+    },
+    {
+      "agent": "/root/s40_design13",
+      "report": "reviews/design/13-semantics.md"
+    },
+    {
+      "agent": "/root/s40_design14",
+      "report": "reviews/design/14-anchors.md"
+    },
+    {
+      "agent": "/root/s40_design15",
+      "report": "reviews/design/15-inline-highlights.md"
+    },
+    {
+      "agent": "/root/s40_design16",
+      "report": "reviews/design/16-font-consistency.md"
+    },
+    {
+      "agent": "/root/s40_design17",
+      "report": "reviews/design/17-spacing.md"
+    },
+    {
+      "agent": "/root/s40_design18",
+      "report": "reviews/design/18-reference-fidelity.md"
+    },
+    {
+      "agent": "/root/s40_design19",
+      "report": "reviews/design/19-fallbacks.md"
+    },
+    {
+      "agent": "/root/s40_design20",
+      "report": "reviews/design/20-copy-density.md"
+    },
+    {
+      "agent": "/root/s40_design21",
+      "report": "reviews/design/21-parity-design.md"
+    },
+    {
+      "agent": "/root/s40_design22",
+      "report": "reviews/design/22-large-text.md"
+    },
+    {
+      "agent": "/root/s40_design23",
+      "report": "reviews/design/23-user-intent.md"
+    },
+    {
+      "agent": "/root/s40_design24",
+      "report": "reviews/design/24-design-synthesis.md"
+    }
+  ],
+  "implementationAndQA": [
+    {
+      "agent": "/root/s40_impl01",
+      "report": "reviews/implementation/01-native-renderer.md"
+    },
+    {
+      "agent": "/root/s40_impl02",
+      "report": "reviews/implementation/02-services-css.md"
+    },
+    {
+      "agent": "/root/s40_impl03",
+      "report": "reviews/implementation/03-gates.md"
+    },
+    {
+      "agent": "/root/s40_impl04",
+      "report": "reviews/implementation/04-content-coverage.md"
+    },
+    {
+      "agent": "/root/s40_impl05",
+      "report": "reviews/implementation/05-react-sync.md"
+    },
+    {
+      "agent": "/root/s40_impl06",
+      "report": "reviews/implementation/06-balanced-lines.md"
+    },
+    {
+      "agent": "/root/s40_impl07",
+      "report": "reviews/implementation/07-guideline-update.md"
+    },
+    {
+      "agent": "/root/s40_impl08",
+      "report": "reviews/implementation/08-reference-sync.md"
+    },
+    {
+      "agent": "/root/s40_impl09",
+      "report": "reviews/implementation/09-semantic-dom.md"
+    },
+    {
+      "agent": "/root/s40_impl10",
+      "report": "reviews/implementation/10-type-cascade.md"
+    },
+    {
+      "agent": "/root/s40_impl11",
+      "report": "reviews/implementation/11-strategy-fidelity.md"
+    },
+    {
+      "agent": "/root/s40_impl12",
+      "report": "reviews/implementation/12-systems-fidelity.md"
+    },
+    {
+      "agent": "/root/s40_impl13",
+      "report": "reviews/implementation/13-transformation-fidelity.md"
+    },
+    {
+      "agent": "/root/s40_impl14",
+      "report": "reviews/implementation/14-scope-preservation.md"
+    },
+    {
+      "agent": "/root/s40_impl15",
+      "report": "reviews/implementation/15-phone-geometry.md"
+    },
+    {
+      "agent": "/root/s40_impl16",
+      "report": "reviews/implementation/16-reference-fidelity.md"
+    },
+    {
+      "agent": "/root/s40_impl17",
+      "report": "reviews/implementation/17-theme-contrast.md"
+    },
+    {
+      "agent": "/root/s40_impl18",
+      "report": "reviews/implementation/18-enlarged-text.md"
+    },
+    {
+      "agent": "/root/s40_impl19",
+      "report": "reviews/implementation/19-spacing-axis.md"
+    },
+    {
+      "agent": "/root/s40_impl20",
+      "report": "reviews/implementation/20-first-visit-copy.md"
+    },
+    {
+      "agent": "/root/s40_impl21",
+      "report": "reviews/implementation/21-prerender-navigation.md"
+    },
+    {
+      "agent": "/root/s40_impl22",
+      "report": "reviews/implementation/22-output-parity.md"
+    },
+    {
+      "agent": "/root/s40_impl23",
+      "report": "reviews/implementation/23-export-readiness.md"
+    },
+    {
+      "agent": "/root/s40_impl24",
+      "report": "reviews/implementation/24-final-synthesis.md"
+    }
+  ],
+  "uniqueAgents": 48,
+  "execution": "Batched within three available child-agent slots; not 48 simultaneous workers."
+}

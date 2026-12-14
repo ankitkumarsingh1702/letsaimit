@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Portfolio viewport review</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#e8e2de;color:#231e20;font:14px system-ui,sans-serif}.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 20px;background:#faf6f0;border-bottom:1px solid #baa9b3}label{display:flex;gap:6px;align-items:center}select,button{font:inherit;padding:7px;border:1px solid #76626f;border-radius:4px;background:#fffaf4;color:#231e20}button{cursor:pointer}main{padding:18px;display:flex;justify-content:center;overflow:auto}iframe{flex:none;border:0;box-shadow:0 0 0 1px #b6a7af;height:900px;background:#faf6f0}output{padding:8px 20px;display:block;font:13px monospace}</style>
+<div class="toolbar">
+<label>Viewport <select id="viewport"><option value="1280">Desktop 1280</option><option value="768">Tablet 768</option><option value="561">Breakpoint 561</option><option value="560">Breakpoint 560</option><option value="390">Phone 390</option><option value="320">Phone 320</option></select></label>
+<label>Section <select id="section"><option value="/">Home hero</option><option value="/#experience">Work experience</option><option value="/#leaks">Revenue problems</option><option value="/#recommendations">Recommendations</option><option value="/#contact">Contact</option><option value="/services/">Services</option><option value="/services/#proof">Results</option><option value="/services/#personio">Personio</option><option value="/services/#engage">How I work</option></select></label>
+<label>Appearance <select id="appearance"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<label>Text <select id="scale"><option value="100">100%</option><option value="200">200%</option></select></label>
+<label>Scripts <select id="scripts"><option value="on">Enabled</option><option value="off">Disabled</option></select></label>
+<button id="refresh">Reload preview</button><button id="measure">Measure layout</button><button id="download">Save measurements</button>
+</div><output id="status">Loading preview</output><main><iframe id="preview" title="Portfolio viewport" width="1280" src="/"></iframe></main><details><summary>Layout measurements</summary><pre id="report"></pre></details>
+<script>
+const frame=document.querySelector('#preview'),status=document.querySelector('#status');
+const controls=Object.fromEntries(['viewport','section','appearance','scale','scripts'].map(id=>[id,document.getElementById(id)]));
+async function apply(){
+ const doc=frame.contentDocument;
+ if(!doc)return;
+ doc.documentElement.dataset.theme=controls.appearance.value;
+ doc.documentElement.style.fontSize=controls.scale.value==='200'?'200%':'';
+ await doc.fonts.ready;
+ const hash=controls.section.value.split('#')[1];
+ if(hash)doc.getElementById(hash)?.scrollIntoView({behavior:'instant',block:'start'});
+ status.textContent=controls.viewport.value+'px viewport · '+controls.appearance.value+' · '+controls.scale.value+'% text · scripts '+controls.scripts.value;
+}
+function load(){
+ frame.width=controls.viewport.value;
+ frame.setAttribute('sandbox',controls.scripts.value==='on'?'allow-scripts allow-same-origin':'allow-same-origin');
+ frame.src=controls.section.value;
+}
+frame.addEventListener('load',apply);
+controls.viewport.addEventListener('change',()=>{frame.width=controls.viewport.value;apply()});
+controls.section.addEventListener('change',load);
+controls.scripts.addEventListener('change',load);
+controls.appearance.addEventListener('change',apply);
+controls.scale.addEventListener('change',apply);
+document.querySelector('#refresh').addEventListener('click',load);
+
+const reports=[];
+function measure(){
+ const d=frame.contentDocument,w=frame.contentWindow;
+ const box=n=>n?{x:n.getBoundingClientRect().x,y:n.getBoundingClientRect().y,width:n.getBoundingClientRect().width,height:n.getBoundingClientRect().height,bottom:n.getBoundingClientRect().bottom}:null;
+ const lines=el=>{if(!el)return[];const walk=d.createTreeWalker(el,4),out=[];let n;while(n=walk.nextNode()){for(let i=0;i<n.textContent.length;i++){const r=d.createRange();r.setStart(n,i);r.setEnd(n,i+1);const b=r.getBoundingClientRect();if(!b.height)continue;const key=Math.round(b.top);let row=out.find(x=>Math.abs(x.y-key)<3);if(!row){row={y:key,chars:[]};out.push(row)}row.chars.push(n.textContent[i]);}}return out.map(x=>x.chars.join('').replace(/\s+/g,' ').trim()).filter(Boolean);};
+ const css=n=>{if(!n)return null;const s=w.getComputedStyle(n);return{fontSize:s.fontSize,fontWeight:s.fontWeight,lineHeight:s.lineHeight,fontFamily:s.fontFamily,textAlign:s.textAlign,textTransform:s.textTransform,color:s.color,background:s.backgroundColor,padding:s.padding,border:s.border,borderRadius:s.borderRadius}};
+ const copy=d.querySelector('.hero-blueprint-copy'),hero=d.querySelector('.hero'),description=d.querySelector('.hero-description');
+ const report={case:controls.section.value+'-'+controls.viewport.value+'-'+controls.appearance.value+'-'+controls.scale.value+'-'+controls.scripts.value,route:w.location.pathname,requestedViewportWidth:Number(controls.viewport.value),width:w.innerWidth,clientWidth:d.documentElement.clientWidth,scrollWidth:d.documentElement.scrollWidth,theme:d.documentElement.dataset.theme,rootFont:w.getComputedStyle(d.documentElement).fontSize,fontLoaded:d.fonts.check('16px "Plus Jakarta Sans"'),hero:box(hero),copy:box(copy),copyCenterOffset:copy?(box(copy).x+box(copy).width/2)-(box(hero).x+box(hero).width/2):null,heroLines:[...d.querySelectorAll('.hero-draft-line')].map(n=>({text:n.textContent,lines:lines(n),rect:box(n),style:css(n)})),intro:{lines:lines(description),rect:box(description),style:css(description)},label:{rect:box(d.querySelector('.hero-role-label')),style:css(d.querySelector('.hero-role-label'))},actions:[...d.querySelectorAll('.poster-action')].map(n=>({text:n.textContent,lines:lines(n),rect:box(n),style:css(n),scrollWidth:n.scrollWidth,clientWidth:n.clientWidth})),headings:[...d.querySelectorAll('.editorial-title-band')].map(n=>({text:n.textContent,size:w.getComputedStyle(n).fontSize,weight:w.getComputedStyle(n).fontWeight,lines:lines(n),rect:box(n)})),serviceBullets:d.querySelectorAll('#services .service-scope li').length,serviceDisclosures:d.querySelectorAll('#services details').length,selectionFrames:d.querySelectorAll('.editorial-title-highlight,.hero-title-highlight').length};
+ reports.push(report);document.querySelector('#report').textContent=JSON.stringify(report);
+}
+document.querySelector('#measure').addEventListener('click',measure);
+document.querySelector('#download').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({method:'Authored iframe with actual production HTML/CSS and rendered text Range measurements',reports},null,2)],{type:'application/json'}));a.download='hero-blueprint-browser-layout.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
+</script></html>

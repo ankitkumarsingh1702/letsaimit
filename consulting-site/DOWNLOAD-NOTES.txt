@@ -1,0 +1,8 @@
+Dhiraj Mishra / LetsAimIt consulting portfolio — React source v48
+
+Live: https://dhiraj-mishra-advisory.one92843.chatgpt.site
+Source commit: ed8411ad8edf7f502e943dada68331693f99800e
+
+Unzip, open README.md, run npm ci and npm run build. The complete React source, built dist, all local assets, native reference and actual verification evidence are included.
+
+Current change: footer grid alignment only. Historical documents retain their original versions. The current identity is in README.md, reference/preservation-manifest.json and docs/publication-receipt.json.

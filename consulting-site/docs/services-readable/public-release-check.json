@@ -1,0 +1,30 @@
+{
+  "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#services",
+  "status": "verified",
+  "desktopScreenshotVisuallyReviewed": true,
+  "clientWidth": 1348,
+  "scrollWidth": 1348,
+  "centerOffset": 0,
+  "sectionWidth": 880,
+  "overviewColumns": [
+    556,
+    300
+  ],
+  "overviewGap": 24,
+  "headingGap": 24,
+  "outerMargin": 72,
+  "topPadding": 40,
+  "typePx": {
+    "sectionTitle": 24,
+    "itemTitle": 16,
+    "body": 14
+  },
+  "font": "Plus Jakarta Sans",
+  "capabilityHeadings": 9,
+  "capabilityBullets": 27,
+  "disclosures": 0,
+  "allServiceTextVisible": true,
+  "readingTextOverflow": 0,
+  "anchorNavigationVerified": true,
+  "theme": "light"
+}

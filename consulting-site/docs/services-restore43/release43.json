@@ -1,0 +1,40 @@
+{
+  "source": {
+    "project_id": "appgprj_6b19481175a081919ddf0e10f46ce43d",
+    "checkout_path": "/workspace/scratch/ebccf2f20296/dhiraj-portfolio/.sites-checkout",
+    "commit_sha": "0b7020bd8fc72b1001d2a4f026489dd93978c07b",
+    "archive": "/workspace/scratch/ebccf2f20296/dhiraj-portfolio/services43-deploy.tar.gz"
+  },
+  "version": {
+    "id": "appgprj_6b19481175a081919ddf0e10f46ce43d~appgver_4228665b5b0481918a5cc2ab688a8d42",
+    "project_id": "appgprj_6b19481175a081919ddf0e10f46ce43d",
+    "version_number": 43,
+    "source": {
+      "commit_sha": "0b7020bd8fc72b1001d2a4f026489dd93978c07b"
+    },
+    "archive_storage": {
+      "archive_format": "tar",
+      "sediment_file_id": "file_000000001894821186308ab19ced7eca",
+      "content_hash": "sha256:ecbbcc4a0c893b3654be5c00b56d7163e0da4221fdd57e0c17a14102e6c104f3",
+      "size_bytes": 3471360,
+      "file_count": 62
+    },
+    "screenshot_url": null,
+    "deployment_id": null
+  },
+  "deployment": {
+    "id": "appgdep_6b1f034be55c8191be2c7ec8682d980b",
+    "project_id": "appgprj_6b19481175a081919ddf0e10f46ce43d",
+    "title": "Dhiraj Mishra — Lead-to-Cash Advisory",
+    "version_id": "appgprj_6b19481175a081919ddf0e10f46ce43d~appgver_4228665b5b0481918a5cc2ab688a8d42",
+    "type": "publish",
+    "status": "succeeded",
+    "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site",
+    "has_mcp": false,
+    "screenshot_asset_pointer": null,
+    "provider_deployment_id": "release---6b194d380d1c8191b5ab9f1973a64d62",
+    "failure_message": null,
+    "env_set_revision": 0,
+    "updated_at": "2026-12-13T20:43:07.239677+00:00"
+  }
+}

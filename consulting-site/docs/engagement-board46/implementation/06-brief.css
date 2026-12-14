@@ -1,0 +1,31 @@
+/* Brief base: responsive rail geometry and CTA treatment live in later fragments. */
+[data-page="services"] #main > #engage.engagement-section .engagement-brief {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: min(.75rem, 12px);
+  min-width: 0;
+  padding: min(1rem, 16px);
+}
+
+[data-page="services"] #main > #engage.engagement-section .engagement-intro {
+  margin: 0;
+  font-family: inherit;
+  font-size: var(--engage-copy);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: 0;
+  color: var(--editorial-muted);
+  text-align: left;
+  white-space: normal;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+[data-page="services"] #main > #engage.engagement-section .engagement-intro strong {
+  font-size: inherit;
+  font-weight: 600;
+  line-height: inherit;
+  color: inherit;
+}

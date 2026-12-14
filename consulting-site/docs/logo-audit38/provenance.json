@@ -1,0 +1,49 @@
+{
+  "checkedOn": "2026-12-13 Asia/Kolkata",
+  "baselineVersion": 37,
+  "baselineCommit": "eedbd0e8779efe553a7c19d206c592139b028858",
+  "intuit": {
+    "previous": "Official 192px favicon, blue circular i; inappropriate as the requested full company logo",
+    "current": "Unchanged current standalone corporate wordmark from official press kit",
+    "page": "https://www.intuit.com/company/press-room/logos/",
+    "asset": "https://digitalasset.intuit.com/render/content/dam/intuit/ic/en_us/logos/intuit-standalone-superblue-tally-logo-icom.svg",
+    "theme": "The current original blue wordmark has a small warm-paper backing (#FCF8F3) on the green career artwork and a soft blush recommendation tile in both appearances. The logo asset itself is unchanged. The older uppercase footer mark is not mixed into the current identity."
+  },
+  "newAssets": [
+    {
+      "path": "assets/brands/intuit.svg",
+      "bytes": 1606,
+      "sha256": "d897822300d0478a35cb31a9d8101d0124b779a43b5970ce2d3b7e006d8dcdd1",
+      "viewBox": "0 0 266 84",
+      "svgSafetyIssues": []
+    },
+    {
+      "path": "assets/brands/docusign.svg",
+      "bytes": 3728,
+      "sha256": "8f77cfc832517c619bc1b8d82a6a478ee18d97442b4c78b006b0286cec91e1a8",
+      "viewBox": "0 0 1200 241.4",
+      "svgSafetyIssues": []
+    },
+    {
+      "path": "assets/brands/docusign-white.svg",
+      "bytes": 3896,
+      "sha256": "6dd60faa0e35f2dfe342c452ed414a084d384d11793bd0f0eb03c2b1c6f1405c",
+      "viewBox": "0 0 1200 241.4",
+      "svgSafetyIssues": []
+    }
+  ],
+  "linkedin": {
+    "archive": "https://content.linkedin.com/content/dam/me/business/en-us/amp/xbu/linkedin-revised-brand-guidelines/logos/in-logo.zip",
+    "member": "in-logo/InBug-White.png",
+    "local": "assets/brands/linkedin-white.png",
+    "dimensions": [
+      840,
+      779
+    ],
+    "sha256": "ed22a5ab46c171e3449708ff34923de7298da00ac204c7f85444db05bf888791"
+  },
+  "reviewers": [
+    "/root/logo_identity_a38",
+    "/root/logo_identity_b38"
+  ]
+}

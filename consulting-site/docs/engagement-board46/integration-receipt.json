@@ -1,0 +1,99 @@
+{
+  "integratedFragments": [
+    {
+      "artifact": "01-shell.js",
+      "sha256": "200211afee5246112d2ecf15aecf70d7110b9e3aa474490b4ed901fcbbc57eb6",
+      "destination": "engagements.js"
+    },
+    {
+      "artifact": "02-brief.js",
+      "sha256": "af7bd99de7b9ba691a29f4bebd422e780fcfe0ed9837d97a08b3f5d10ed07a89",
+      "destination": "engagements.js"
+    },
+    {
+      "artifact": "03-toolbar.js",
+      "sha256": "2cca62d79010d1cd165927440677af325e77a1d7e5805837f187b752cff733f6",
+      "destination": "engagements.js"
+    },
+    {
+      "artifact": "04-option.js",
+      "sha256": "16c9ec9ba2773edc4e4e378018f529c4851459151734074a97a07961f6aa7778",
+      "destination": "engagements.js"
+    },
+    {
+      "artifact": "05-shell.css",
+      "sha256": "73114ae33fce6078fcc47017f5ac6fac2756eabab57de0034bf8c002bd3decbd",
+      "destination": "dist/pages.css"
+    },
+    {
+      "artifact": "06-brief.css",
+      "sha256": "9d5b37d67cf387eb9c1e4dc8a1292beb108120714438d15db7495bac453ebb37",
+      "destination": "dist/pages.css"
+    },
+    {
+      "artifact": "07-toolbar.css",
+      "sha256": "7a52b80a799c8315823dab5c9b28c9d3a2bde253c205e31f6c44fc5f9f29bcff",
+      "destination": "dist/pages.css"
+    },
+    {
+      "artifact": "08-lanes.css",
+      "sha256": "6acea689810878d1003a934023eeececf564035a6602819115739a9d5b24342f",
+      "destination": "dist/pages.css"
+    },
+    {
+      "artifact": "09-labels.css",
+      "sha256": "94c6bd2f5d22aeea941346902e316da812a2bee2b0691a88a4de3ff11123bd24",
+      "destination": "dist/pages.css"
+    },
+    {
+      "artifact": "10-ribbons.css",
+      "sha256": "a4c36eda341e24127d812964edcb987a8ab1ceca70bb4029db9665194945a3e5",
+      "destination": "dist/pages.css"
+    },
+    {
+      "artifact": "11-copy.css",
+      "sha256": "48450564ee70af8fe8c1d670a874b7a897c62503a3a952e960cb70c1cf9dc051",
+      "destination": "dist/pages.css"
+    },
+    {
+      "artifact": "12-tones.css",
+      "sha256": "3bfd7b8226b6160a405760986558282cdcbc2611dd8a802ecfc62f564b7fb340",
+      "destination": "dist/pages.css"
+    },
+    {
+      "artifact": "13-dark.css",
+      "sha256": "b9db6f3fe630ceee9e66f970634563681435faf901e5c2a8cdaceaef1507314a",
+      "destination": "dist/pages.css"
+    },
+    {
+      "artifact": "14-grid-texture.css",
+      "sha256": "a7dd370098ac65523e803732b9b15f3f62110f775c301314e2c8622958358641",
+      "destination": "dist/pages.css"
+    },
+    {
+      "artifact": "15-cta.css",
+      "sha256": "08e147e1ad80d770ccdab8002efb254962835dd66b67f759394e3200116048fa",
+      "destination": "dist/pages.css"
+    },
+    {
+      "artifact": "16-desktop.css",
+      "sha256": "ba31017f5a68dc6bbf147b1561989dbc6b855fc8f1d3a20878ffe43145defd38",
+      "destination": "dist/pages.css"
+    },
+    {
+      "artifact": "17-tablet.css",
+      "sha256": "3868156a17c9aef4061130e226c807bc30f43520b40217a954bab925f3a29696",
+      "destination": "dist/pages.css"
+    },
+    {
+      "artifact": "18-phone.css",
+      "sha256": "9f60d700d60a73e5f67f6c8eb8a1f408eeac4f1411b1cc732bfe5d01affc9047",
+      "destination": "dist/pages.css"
+    },
+    {
+      "artifact": "19-accessible.css",
+      "sha256": "f95e9ef2692d6d613a363c8a28a7dbeb660ecb61521e159487e85027867fc51b",
+      "destination": "dist/pages.css"
+    }
+  ]
+}

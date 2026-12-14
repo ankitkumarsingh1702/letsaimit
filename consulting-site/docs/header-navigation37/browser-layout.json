@@ -1,0 +1,472 @@
+{
+  "cases": [
+    {
+      "route": "/",
+      "requestedWidth": 1280,
+      "actualWidth": 1280,
+      "clientWidth": 1261,
+      "scrollWidth": 1261,
+      "overflow": 0,
+      "theme": "light",
+      "header": {
+        "x": 150.625,
+        "y": 40,
+        "width": 960,
+        "height": 97.24609375
+      },
+      "tabs": [
+        {
+          "text": "Home",
+          "href": "/",
+          "current": "page",
+          "rect": {
+            "x": 553.22265625,
+            "y": 65.99609375,
+            "width": 64.82421875,
+            "height": 43.984375
+          },
+          "display": "flex",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Services",
+          "href": "/services/",
+          "current": null,
+          "rect": {
+            "x": 626.03515625,
+            "y": 65.99609375,
+            "width": 81.9921875,
+            "height": 43.984375
+          },
+          "display": "flex",
+          "fontSize": "14px"
+        }
+      ],
+      "menuCount": 0,
+      "themeControl": {
+        "x": 996.640625,
+        "y": 65.99609375,
+        "width": 43.984375,
+        "height": 43.984375
+      },
+      "themeLabel": "Switch to dark appearance",
+      "contactReady": false
+    },
+    {
+      "route": "/",
+      "requestedWidth": 390,
+      "actualWidth": 390,
+      "clientWidth": 371,
+      "scrollWidth": 371,
+      "overflow": 0,
+      "theme": "light",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 371.25,
+        "height": 147.2265625
+      },
+      "tabs": [
+        {
+          "text": "Home",
+          "href": "/",
+          "current": "page",
+          "rect": {
+            "x": 108.22265625,
+            "y": 95.99609375,
+            "width": 64.82421875,
+            "height": 43.984375
+          },
+          "display": "flex",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Services",
+          "href": "/services/",
+          "current": null,
+          "rect": {
+            "x": 181.03515625,
+            "y": 95.99609375,
+            "width": 81.9921875,
+            "height": 43.984375
+          },
+          "display": "flex",
+          "fontSize": "14px"
+        }
+      ],
+      "menuCount": 0,
+      "themeControl": {
+        "x": 303.28125,
+        "y": 15.99609375,
+        "width": 43.984375,
+        "height": 43.984375
+      },
+      "themeLabel": "Switch to dark appearance",
+      "contactReady": true
+    },
+    {
+      "route": "/",
+      "requestedWidth": 320,
+      "actualWidth": 320,
+      "clientWidth": 301,
+      "scrollWidth": 301,
+      "overflow": 0,
+      "theme": "light",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 301.25,
+        "height": 147.2265625
+      },
+      "tabs": [
+        {
+          "text": "Home",
+          "href": "/",
+          "current": "page",
+          "rect": {
+            "x": 73.22265625,
+            "y": 95.99609375,
+            "width": 64.82421875,
+            "height": 43.984375
+          },
+          "display": "flex",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Services",
+          "href": "/services/",
+          "current": null,
+          "rect": {
+            "x": 146.03515625,
+            "y": 95.99609375,
+            "width": 81.9921875,
+            "height": 43.984375
+          },
+          "display": "flex",
+          "fontSize": "14px"
+        }
+      ],
+      "menuCount": 0,
+      "themeControl": {
+        "x": 237.265625,
+        "y": 15.99609375,
+        "width": 43.984375,
+        "height": 43.984375
+      },
+      "themeLabel": "Switch to dark appearance",
+      "contactReady": true
+    },
+    {
+      "route": "/services/",
+      "requestedWidth": 1280,
+      "actualWidth": 1280,
+      "clientWidth": 1261,
+      "scrollWidth": 1261,
+      "overflow": 0,
+      "theme": "light",
+      "header": {
+        "x": 150.625,
+        "y": 40,
+        "width": 960,
+        "height": 97.24609375
+      },
+      "tabs": [
+        {
+          "text": "Home",
+          "href": "/",
+          "current": null,
+          "rect": {
+            "x": 553.22265625,
+            "y": 65.99609375,
+            "width": 64.82421875,
+            "height": 43.984375
+          },
+          "display": "flex",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Services",
+          "href": "/services/",
+          "current": "page",
+          "rect": {
+            "x": 626.03515625,
+            "y": 65.99609375,
+            "width": 81.9921875,
+            "height": 43.984375
+          },
+          "display": "flex",
+          "fontSize": "14px"
+        }
+      ],
+      "menuCount": 0,
+      "themeControl": {
+        "x": 996.640625,
+        "y": 65.99609375,
+        "width": 43.984375,
+        "height": 43.984375
+      },
+      "themeLabel": "Switch to dark appearance",
+      "contactReady": false
+    },
+    {
+      "route": "/services/",
+      "requestedWidth": 390,
+      "actualWidth": 390,
+      "clientWidth": 371,
+      "scrollWidth": 371,
+      "overflow": 0,
+      "theme": "light",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 371.25,
+        "height": 147.2265625
+      },
+      "tabs": [
+        {
+          "text": "Home",
+          "href": "/",
+          "current": null,
+          "rect": {
+            "x": 108.22265625,
+            "y": 95.99609375,
+            "width": 64.82421875,
+            "height": 43.984375
+          },
+          "display": "flex",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Services",
+          "href": "/services/",
+          "current": "page",
+          "rect": {
+            "x": 181.03515625,
+            "y": 95.99609375,
+            "width": 81.9921875,
+            "height": 43.984375
+          },
+          "display": "flex",
+          "fontSize": "14px"
+        }
+      ],
+      "menuCount": 0,
+      "themeControl": {
+        "x": 303.28125,
+        "y": 15.99609375,
+        "width": 43.984375,
+        "height": 43.984375
+      },
+      "themeLabel": "Switch to dark appearance",
+      "contactReady": false
+    },
+    {
+      "route": "/services/",
+      "requestedWidth": 320,
+      "actualWidth": 320,
+      "clientWidth": 301,
+      "scrollWidth": 301,
+      "overflow": 0,
+      "theme": "light",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 301.25,
+        "height": 147.2265625
+      },
+      "tabs": [
+        {
+          "text": "Home",
+          "href": "/",
+          "current": null,
+          "rect": {
+            "x": 73.22265625,
+            "y": 95.99609375,
+            "width": 64.82421875,
+            "height": 43.984375
+          },
+          "display": "flex",
+          "fontSize": "14px"
+        },
+        {
+          "text": "Services",
+          "href": "/services/",
+          "current": "page",
+          "rect": {
+            "x": 146.03515625,
+            "y": 95.99609375,
+            "width": 81.9921875,
+            "height": 43.984375
+          },
+          "display": "flex",
+          "fontSize": "14px"
+        }
+      ],
+      "menuCount": 0,
+      "themeControl": {
+        "x": 237.265625,
+        "y": 15.99609375,
+        "width": 43.984375,
+        "height": 43.984375
+      },
+      "themeLabel": "Switch to dark appearance",
+      "contactReady": false
+    }
+  ],
+  "darkToggle": {
+    "route": "/services/",
+    "requestedWidth": 320,
+    "actualWidth": 320,
+    "clientWidth": 301,
+    "scrollWidth": 301,
+    "overflow": 0,
+    "theme": "dark",
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 301.25,
+      "height": 147.2265625
+    },
+    "tabs": [
+      {
+        "text": "Home",
+        "href": "/",
+        "current": null,
+        "rect": {
+          "x": 73.22265625,
+          "y": 95.99609375,
+          "width": 64.82421875,
+          "height": 43.984375
+        },
+        "display": "flex",
+        "fontSize": "14px"
+      },
+      {
+        "text": "Services",
+        "href": "/services/",
+        "current": "page",
+        "rect": {
+          "x": 146.03515625,
+          "y": 95.99609375,
+          "width": 81.9921875,
+          "height": 43.984375
+        },
+        "display": "flex",
+        "fontSize": "14px"
+      }
+    ],
+    "menuCount": 0,
+    "themeControl": {
+      "x": 237.265625,
+      "y": 15.99609375,
+      "width": 43.984375,
+      "height": 43.984375
+    },
+    "themeLabel": "Switch to light appearance",
+    "contactReady": false
+  },
+  "homeAfterNavigation": {
+    "route": "/",
+    "requestedWidth": 320,
+    "actualWidth": 320,
+    "clientWidth": 301,
+    "scrollWidth": 301,
+    "overflow": 0,
+    "theme": "dark",
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 301.25,
+      "height": 147.2265625
+    },
+    "tabs": [
+      {
+        "text": "Home",
+        "href": "/",
+        "current": "page",
+        "rect": {
+          "x": 73.22265625,
+          "y": 95.99609375,
+          "width": 64.82421875,
+          "height": 43.984375
+        },
+        "display": "flex",
+        "fontSize": "14px"
+      },
+      {
+        "text": "Services",
+        "href": "/services/",
+        "current": null,
+        "rect": {
+          "x": 146.03515625,
+          "y": 95.99609375,
+          "width": 81.9921875,
+          "height": 43.984375
+        },
+        "display": "flex",
+        "fontSize": "14px"
+      }
+    ],
+    "menuCount": 0,
+    "themeControl": {
+      "x": 237.265625,
+      "y": 15.99609375,
+      "width": 43.984375,
+      "height": 43.984375
+    },
+    "themeLabel": "Switch to light appearance",
+    "contactReady": true
+  },
+  "servicesAfterNavigation": {
+    "route": "/services/",
+    "requestedWidth": 320,
+    "actualWidth": 320,
+    "clientWidth": 301,
+    "scrollWidth": 301,
+    "overflow": 0,
+    "theme": "light",
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 301.25,
+      "height": 147.2265625
+    },
+    "tabs": [
+      {
+        "text": "Home",
+        "href": "/",
+        "current": null,
+        "rect": {
+          "x": 73.22265625,
+          "y": 95.99609375,
+          "width": 64.82421875,
+          "height": 43.984375
+        },
+        "display": "flex",
+        "fontSize": "14px"
+      },
+      {
+        "text": "Services",
+        "href": "/services/",
+        "current": "page",
+        "rect": {
+          "x": 146.03515625,
+          "y": 95.99609375,
+          "width": 81.9921875,
+          "height": 43.984375
+        },
+        "display": "flex",
+        "fontSize": "14px"
+      }
+    ],
+    "menuCount": 0,
+    "themeControl": {
+      "x": 237.265625,
+      "y": 15.99609375,
+      "width": 43.984375,
+      "height": 43.984375
+    },
+    "themeLabel": "Switch to dark appearance",
+    "contactReady": false
+  }
+}

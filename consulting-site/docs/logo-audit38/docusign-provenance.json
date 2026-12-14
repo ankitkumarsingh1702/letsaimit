@@ -1,0 +1,20 @@
+{
+  "light": {
+    "page": "https://brandfolder.com/docusign-1/public-brand-assets",
+    "metadata": "https://brandfolder.com/api/v4/assets/285p89bsk3rwjfgcqbmjnjq?include=attachments",
+    "assetName": "Docusign Horizontal Color Black",
+    "originalFilename": "Docusign Horizontal_Black.svg",
+    "url": "https://storage-us-gcs.bfldr.com/rzj88fqcpb9wnk2z4tfx5/v/1173796197/original/Docusign%20Horizontal_Black.svg?Expires=1797272914&KeyName=gcs-bfldr-prod&Signature=qNaBxzFw6efmf4jSoBagauH91MY=",
+    "sha256": "8f77cfc832517c619bc1b8d82a6a478ee18d97442b4c78b006b0286cec91e1a8"
+  },
+  "dark": {
+    "metadata": "https://brandfolder.com/api/v4/assets/w3cxfk8z5xj3xxv6g9mt5tz?include=attachments",
+    "assetName": "Docusign Horizontal Color White",
+    "originalFilename": "Docusign Horizontal_White.svg",
+    "sha256": "6dd60faa0e35f2dfe342c452ed414a084d384d11793bd0f0eb03c2b1c6f1405c",
+    "url": "https://storage-us-gcs.bfldr.com/sh39x989677vv75wfrxzvxnf/v/1173796201/original/Docusign%20Horizontal_White.svg?Expires=1797272830&KeyName=gcs-bfldr-prod&Signature=lq_DCWcN5aw3RKdSnR5B41nA750=",
+    "page": "https://brandfolder.com/docusign-1/public-brand-assets"
+  },
+  "retrieved": "2026-12-13",
+  "unchangedOriginalBytes": true
+}

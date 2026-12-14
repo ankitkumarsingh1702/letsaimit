@@ -1,0 +1,42 @@
+/* Image-like brand atmosphere; only this aria-hidden layer clips its lettering. */
+#top > .site-footer .footer-atmosphere {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: clamp(100px, 18cqw, 200px);
+  overflow: hidden;
+  border-radius: 6px 6px 0 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+#top > .site-footer .footer-watermark {
+  position: absolute;
+  left: 50%;
+  bottom: -.12em;
+  display: block;
+  width: max-content;
+  margin: 0;
+  transform: translateX(-50%);
+  color: var(--footer-watermark);
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: clamp(76px, 21cqw, 242px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.065em;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Unsupported text clipping retains the faint solid-text fallback above. */
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  #top > .site-footer .footer-watermark {
+    background-image: radial-gradient(circle, var(--footer-watermark) .65px, transparent .85px);
+    background-size: 3px 3px;
+    background-position: center;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+}

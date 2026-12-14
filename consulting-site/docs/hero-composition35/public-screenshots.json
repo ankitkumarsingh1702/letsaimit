@@ -1,0 +1,30 @@
+[
+  {
+    "file": "dhiraj-hero-v35-desktop-light.jpg",
+    "theme": "light",
+    "source": "Actual public Site v35 Home, browser screenshot after successful publication",
+    "imageWidth": 1348,
+    "imageHeight": 926,
+    "browserViewportWidth": 1363,
+    "browserViewportHeight": 936,
+    "clientWidth": 1348,
+    "bytes": 61223,
+    "sha256": "7dbfa9738e08a118fe15f5fb9a6e8f2b0a891bde5264f7ee44659f4ceafabf67",
+    "rootVisualObservation": "Centered photo, headline, exact intro and both actions form one composition. Architectural details and photographic base are visible; no text or guide collision observed in this desktop capture.",
+    "physicalDevice": false
+  },
+  {
+    "file": "dhiraj-hero-v35-desktop-dark.jpg",
+    "theme": "dark",
+    "source": "Actual public Site v35 Home, browser screenshot after successful publication",
+    "imageWidth": 1348,
+    "imageHeight": 926,
+    "browserViewportWidth": 1363,
+    "browserViewportHeight": 936,
+    "clientWidth": 1348,
+    "bytes": 57352,
+    "sha256": "88ff6bcd716ca708fb321632456c99bc90def37162a44c48ab330937fd2e28cc",
+    "rootVisualObservation": "Centered photo, headline, exact intro and both actions form one composition. Architectural details and photographic base are visible; no text or guide collision observed in this desktop capture.",
+    "physicalDevice": false
+  }
+]

@@ -1,0 +1,5 @@
+# Implementation review 21 — prerender and navigation
+
+**Pass, with scope distinction.** Native `dist/services/index.html` contains nine complete `p.service-paragraph` elements across three categories before JavaScript. No service `details`, `summary`, `hidden`, `inert`, or content `aria-hidden` exists; only decorative separators are hidden. `services.js` emits paragraphs directly, and service CSS uses visible block/inline display. The six `service-{strategy,systems,transformation}-{title,detail}` targets each occur once. Header `.page-nav` contains exactly Home (`/`) and Services (`/services/`), with Services current; wordmark and contact control remain outside it.
+
+The existing React tests check exact approved copy, all six IDs, disclosure absence, direct navigation, and stable hydration. Root’s `final-tests.log` records 15 passes, zero failures. Those tests exercise React distribution files; my native findings come from source inspection. No manual JavaScript-disabled browser check or test rerun was performed.

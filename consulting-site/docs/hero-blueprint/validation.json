@@ -1,0 +1,469 @@
+{
+  "date": "2026-12-13",
+  "timezone": "Asia/Kolkata",
+  "baselineVersion": 32,
+  "baselineCommit": "a206c8dd6e0fcc932d0f0a6ab5cebfd8747e6caf",
+  "requestedScope": "Only headline and complete introduction within #main > section.hero.reading; preserve CTA and all other sections",
+  "state": "validated candidate; exact publication identity recorded in the matching React export after deployment",
+  "nativeBuild": "passed",
+  "nativeCheck": "passed",
+  "reactBuild": "passed",
+  "nativeReactPreservation": {
+    "sourceCommit": null,
+    "bodyMarkupEquivalent": true,
+    "pagesCompared": [
+      "/",
+      "/services/"
+    ],
+    "comparison": "Same element order, attributes, classes, IDs and text. Only formatting whitespace and framework comments are ignored.",
+    "exactAssetsAndStylesheets": 49,
+    "cssByteForByte": true,
+    "assetsByteForByte": true,
+    "additionalLayoutWrappers": 0,
+    "prerenderedWithoutJavaScript": true,
+    "videoElements": 0
+  },
+  "scopedPreservation": {
+    "baselineVersion": 32,
+    "baselineCommit": "a206c8dd6e0fcc932d0f0a6ab5cebfd8747e6caf",
+    "scope": "Only hero headline and explanation; CTA and all other sections retained",
+    "trees": {
+      "reference/current-published": {
+        "outsideHeadlineAndIntroUnchanged": true,
+        "approvedWordsPreserved": true,
+        "heroActionsExact": true,
+        "portraitExact": true,
+        "advisorLabelExact": true,
+        "allEightMainTitlesExact": true,
+        "services": 9,
+        "serviceBullets": 27,
+        "serviceDisclosures": 0,
+        "anchorsValid": true
+      },
+      "dist": {
+        "outsideHeadlineAndIntroUnchanged": true,
+        "approvedWordsPreserved": true,
+        "heroActionsExact": true,
+        "portraitExact": true,
+        "advisorLabelExact": true,
+        "allEightMainTitlesExact": true,
+        "services": 9,
+        "serviceBullets": 27,
+        "serviceDisclosures": 0,
+        "anchorsValid": true
+      }
+    },
+    "nativeServicesHtmlByteExact": true,
+    "originalUnchangedAssetsAndStyles": 48,
+    "changedStyles": [
+      "hero-editorial.css"
+    ],
+    "ctaStyleRulesExact": true,
+    "typeSchema": {
+      "focal": "clamp(3rem,12vw,5rem)",
+      "kickers": "clamp(1.25rem,3.5vw,1.5rem)",
+      "intro": "1rem / 1.55",
+      "font": "local Plus Jakarta Sans",
+      "outsideHero": "unchanged"
+    }
+  },
+  "behaviorTests": {
+    "passed": 15,
+    "failed": 0,
+    "note": "Existing suite executed fresh in this task before final CSS-only cap/guide/forced-color refinements; those refinements do not change runtime behavior."
+  },
+  "browserCases": [
+    {
+      "case": "/-320-dark-200-on",
+      "requestedViewportWidth": 320,
+      "actualViewportWidth": 320,
+      "theme": "dark",
+      "rootFont": "32px",
+      "fontLoaded": true,
+      "horizontalOverflowPx": 0,
+      "copyCenterOffsetPx": 0,
+      "copyWidthPx": 237.265625,
+      "heroTiers": [
+        {
+          "lines": [
+            "From",
+            "first lead"
+          ],
+          "fontSize": "40px",
+          "fontWeight": "700"
+        },
+        {
+          "lines": [
+            "to paid"
+          ],
+          "fontSize": "40px",
+          "fontWeight": "700"
+        },
+        {
+          "lines": [
+            "invo",
+            "ice."
+          ],
+          "fontSize": "96px",
+          "fontWeight": "800"
+        }
+      ],
+      "introLines": [
+        "I\u2019m Dhiraj. I help",
+        "software",
+        "companies",
+        "connect",
+        "pricing, sales",
+        "quotes and",
+        "billing."
+      ],
+      "introFontSize": "32px",
+      "introFontWeight": "400"
+    },
+    {
+      "case": "/-320-light-100-on",
+      "requestedViewportWidth": 320,
+      "actualViewportWidth": 320,
+      "theme": "light",
+      "rootFont": "16px",
+      "fontLoaded": true,
+      "horizontalOverflowPx": 0,
+      "copyCenterOffsetPx": 0,
+      "copyWidthPx": 202.265625,
+      "heroTiers": [
+        {
+          "lines": [
+            "From first lead"
+          ],
+          "fontSize": "20px",
+          "fontWeight": "700"
+        },
+        {
+          "lines": [
+            "to paid"
+          ],
+          "fontSize": "20px",
+          "fontWeight": "700"
+        },
+        {
+          "lines": [
+            "invoice."
+          ],
+          "fontSize": "48px",
+          "fontWeight": "800"
+        }
+      ],
+      "introLines": [
+        "I\u2019m Dhiraj. I help",
+        "software companies",
+        "connect pricing, sales",
+        "quotes and billing."
+      ],
+      "introFontSize": "16px",
+      "introFontWeight": "400"
+    },
+    {
+      "case": "/-390-light-100-on",
+      "requestedViewportWidth": 390,
+      "actualViewportWidth": 390,
+      "theme": "light",
+      "rootFont": "16px",
+      "fontLoaded": true,
+      "horizontalOverflowPx": 0,
+      "copyCenterOffsetPx": 0,
+      "copyWidthPx": 202.265625,
+      "heroTiers": [
+        {
+          "lines": [
+            "From first lead"
+          ],
+          "fontSize": "20px",
+          "fontWeight": "700"
+        },
+        {
+          "lines": [
+            "to paid"
+          ],
+          "fontSize": "20px",
+          "fontWeight": "700"
+        },
+        {
+          "lines": [
+            "invoice."
+          ],
+          "fontSize": "48px",
+          "fontWeight": "800"
+        }
+      ],
+      "introLines": [
+        "I\u2019m Dhiraj. I help",
+        "software companies",
+        "connect pricing, sales",
+        "quotes and billing."
+      ],
+      "introFontSize": "16px",
+      "introFontWeight": "400"
+    },
+    {
+      "case": "/-560-light-100-on",
+      "requestedViewportWidth": 560,
+      "actualViewportWidth": 560,
+      "theme": "light",
+      "rootFont": "16px",
+      "fontLoaded": true,
+      "horizontalOverflowPx": 0,
+      "copyCenterOffsetPx": 0,
+      "copyWidthPx": 283.203125,
+      "heroTiers": [
+        {
+          "lines": [
+            "From first lead"
+          ],
+          "fontSize": "20px",
+          "fontWeight": "700"
+        },
+        {
+          "lines": [
+            "to paid"
+          ],
+          "fontSize": "20px",
+          "fontWeight": "700"
+        },
+        {
+          "lines": [
+            "invoice."
+          ],
+          "fontSize": "67.2px",
+          "fontWeight": "800"
+        }
+      ],
+      "introLines": [
+        "I\u2019m Dhiraj. I help software",
+        "companies connect pricing,",
+        "sales quotes and billing."
+      ],
+      "introFontSize": "16px",
+      "introFontWeight": "400"
+    },
+    {
+      "case": "/-561-light-100-on",
+      "requestedViewportWidth": 561,
+      "actualViewportWidth": 561,
+      "theme": "light",
+      "rootFont": "16px",
+      "fontLoaded": true,
+      "horizontalOverflowPx": 0,
+      "copyCenterOffsetPx": -0.009765625,
+      "copyWidthPx": 283.8671875,
+      "heroTiers": [
+        {
+          "lines": [
+            "From first lead"
+          ],
+          "fontSize": "20px",
+          "fontWeight": "700"
+        },
+        {
+          "lines": [
+            "to paid"
+          ],
+          "fontSize": "20px",
+          "fontWeight": "700"
+        },
+        {
+          "lines": [
+            "invoice."
+          ],
+          "fontSize": "67.35px",
+          "fontWeight": "800"
+        }
+      ],
+      "introLines": [
+        "I\u2019m Dhiraj. I help software",
+        "companies connect pricing,",
+        "sales quotes and billing."
+      ],
+      "introFontSize": "16px",
+      "introFontWeight": "400"
+    },
+    {
+      "case": "/-768-light-100-on",
+      "requestedViewportWidth": 768,
+      "actualViewportWidth": 767,
+      "theme": "light",
+      "rootFont": "16px",
+      "fontLoaded": true,
+      "horizontalOverflowPx": 0,
+      "copyCenterOffsetPx": -0.009765625,
+      "copyWidthPx": 337.20703125,
+      "heroTiers": [
+        {
+          "lines": [
+            "From first lead"
+          ],
+          "fontSize": "24px",
+          "fontWeight": "700"
+        },
+        {
+          "lines": [
+            "to paid"
+          ],
+          "fontSize": "24px",
+          "fontWeight": "700"
+        },
+        {
+          "lines": [
+            "invoice."
+          ],
+          "fontSize": "80px",
+          "fontWeight": "800"
+        }
+      ],
+      "introLines": [
+        "I\u2019m Dhiraj. I help software companies",
+        "connect pricing, sales quotes and billing."
+      ],
+      "introFontSize": "16px",
+      "introFontWeight": "400"
+    },
+    {
+      "case": "/-1280-light-100-on",
+      "requestedViewportWidth": 1280,
+      "actualViewportWidth": 1280,
+      "theme": "light",
+      "rootFont": "16px",
+      "fontLoaded": true,
+      "horizontalOverflowPx": 0,
+      "copyCenterOffsetPx": -0.009765625,
+      "copyWidthPx": 337.20703125,
+      "heroTiers": [
+        {
+          "lines": [
+            "From first lead"
+          ],
+          "fontSize": "24px",
+          "fontWeight": "700"
+        },
+        {
+          "lines": [
+            "to paid"
+          ],
+          "fontSize": "24px",
+          "fontWeight": "700"
+        },
+        {
+          "lines": [
+            "invoice."
+          ],
+          "fontSize": "80px",
+          "fontWeight": "800"
+        }
+      ],
+      "introLines": [
+        "I\u2019m Dhiraj. I help software companies",
+        "connect pricing, sales quotes and billing."
+      ],
+      "introFontSize": "16px",
+      "introFontWeight": "400"
+    },
+    {
+      "case": "/-1280-dark-100-on",
+      "requestedViewportWidth": 1280,
+      "actualViewportWidth": 1280,
+      "theme": "dark",
+      "rootFont": "16px",
+      "fontLoaded": true,
+      "horizontalOverflowPx": 0,
+      "copyCenterOffsetPx": -0.009765625,
+      "copyWidthPx": 337.20703125,
+      "heroTiers": [
+        {
+          "lines": [
+            "From first lead"
+          ],
+          "fontSize": "24px",
+          "fontWeight": "700"
+        },
+        {
+          "lines": [
+            "to paid"
+          ],
+          "fontSize": "24px",
+          "fontWeight": "700"
+        },
+        {
+          "lines": [
+            "invoice."
+          ],
+          "fontSize": "80px",
+          "fontWeight": "800"
+        }
+      ],
+      "introLines": [
+        "I\u2019m Dhiraj. I help software companies",
+        "connect pricing, sales quotes and billing."
+      ],
+      "introFontSize": "16px",
+      "introFontWeight": "400"
+    },
+    {
+      "case": "/-390-dark-100-off",
+      "requestedViewportWidth": 390,
+      "actualViewportWidth": 390,
+      "theme": "dark",
+      "rootFont": "16px",
+      "fontLoaded": true,
+      "horizontalOverflowPx": 0,
+      "copyCenterOffsetPx": 0,
+      "copyWidthPx": 202.265625,
+      "heroTiers": [
+        {
+          "lines": [
+            "From first lead"
+          ],
+          "fontSize": "20px",
+          "fontWeight": "700"
+        },
+        {
+          "lines": [
+            "to paid"
+          ],
+          "fontSize": "20px",
+          "fontWeight": "700"
+        },
+        {
+          "lines": [
+            "invoice."
+          ],
+          "fontSize": "48px",
+          "fontWeight": "800"
+        }
+      ],
+      "introLines": [
+        "I\u2019m Dhiraj. I help",
+        "software companies",
+        "connect pricing, sales",
+        "quotes and billing."
+      ],
+      "introFontSize": "16px",
+      "introFontWeight": "400"
+    }
+  ],
+  "passingBrowserLayoutCases": 9,
+  "limitations": {
+    "screenshotAccepted": false,
+    "screenshotFailure": "The new revision\u2019s local phone screenshot capture returned Page.captureScreenshot timed out. No accepted revised screenshot or pixel-perfect visual sign-off.",
+    "physicalDeviceTested": false,
+    "safariTested": false,
+    "forcedColorsRendered": false,
+    "printRendered": false,
+    "reducedMotionRendered": false,
+    "enlargementMethod": "Root font raised from 16px to 32px via authored same-origin iframe harness; not browser zoom.",
+    "evidenceMethod": "Authored iframe with actual production HTML/CSS and rendered text Range measurements"
+  },
+  "reviews": {
+    "reviewers": 48,
+    "orchestrators": 4,
+    "roster": "review-roster.json"
+  }
+}

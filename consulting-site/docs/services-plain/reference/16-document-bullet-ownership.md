@@ -1,0 +1,3 @@
+**Observed:** “Objective” and its paragraph share a left edge and close vertical spacing. No bullets are shown. Boxed document chrome and the floating prompt surround this simple textual relationship.
+
+**Translation:** Across Strategy, Systems, and Transformation, keep all nine titles and 27 bullets open. Use a 6–8px title-to-list gap, hanging bullet indents, and 24–28px between services; keep each title with its three bullets. Set category/item titles 16px, body 14px, main title 24px desktop/22px phone. Preserve warm paper/grain, Hushh palette, and Plus Jakarta Sans. Remove boxes, diagrams, right-side UI, panels, oversized art, and empty columns.

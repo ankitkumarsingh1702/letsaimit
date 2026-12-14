@@ -1,0 +1,52 @@
+{
+  "bodySize": "14px",
+  "brandSize": "24px",
+  "clientWidth": 1363,
+  "fonts": "loaded",
+  "footerHTML": "<footer class=\"site-footer reading\" id=\"footer\"><div class=\"footer-stage\">\n<div class=\"footer-atmosphere\" aria-hidden=\"true\"><span class=\"footer-watermark\">LetsAimIt</span></div>\n<div class=\"footer-sheet\">\n<div class=\"footer-brand-row\"><a class=\"footer-brand\" href=\"https://letsaimit.com/\"><img src=\"/assets/letsaimit-favicon.svg\" width=\"22\" height=\"22\" alt=\"\"><span class=\"footer-brand-name\">LetsAimIt</span></a></div>\n<div class=\"footer-columns\"><nav class=\"footer-nav footer-column\" aria-label=\"Footer navigation\"><a href=\"/\">Home</a><a href=\"/services/\" aria-label=\"Services — See what I cover\">Services</a></nav>\n<div class=\"footer-company footer-column\"><p class=\"footer-company-name\">LetsAimIt Private Limited</p><p class=\"footer-location\">Bengaluru, India</p></div>\n<div class=\"social-row footer-column\">\n<a class=\"footer-action-link footer-action-link--primary\" href=\"mailto:dhirajkmishra184@gmail.com\" aria-label=\"Email Dhiraj Mishra\"><svg class=\"icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"></rect><path d=\"m4 7 8 6 8-6\"></path></svg><span class=\"footer-action-label\">Email</span></a>\n<a class=\"footer-action-link footer-action-link--secondary\" href=\"https://www.linkedin.com/in/dhiraj-mishra-20274717\" aria-label=\"Dhiraj Mishra on LinkedIn\"><img class=\"brand-variant-light\" src=\"/assets/brands/linkedin.svg\" alt=\"\" width=\"18\" height=\"18\"><img class=\"brand-variant-dark\" src=\"/assets/brands/linkedin-white.png\" alt=\"\" width=\"18\" height=\"18\"><span class=\"footer-action-label\">LinkedIn</span></a>\n</div>\n<div class=\"footer-utility footer-column\"><button type=\"button\" class=\"privacy-button\">Privacy</button><a class=\"footer-back-to-top\" href=\"#top\" aria-label=\"Back to top\"><svg class=\"icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z\"></path></svg><span>Back to top</span></a></div></div>\n<div class=\"legal-row\"><p class=\"footer-copyright\">© 2026 Dhiraj Mishra</p></div>\n</div>\n</div></footer>",
+  "innerHeight": 936,
+  "innerWidth": 1363,
+  "links": [
+    {
+      "href": "https://letsaimit.com/",
+      "text": "LetsAimIt"
+    },
+    {
+      "href": "/",
+      "text": "Home"
+    },
+    {
+      "href": "/services/",
+      "text": "Services"
+    },
+    {
+      "href": "mailto:dhirajkmishra184@gmail.com",
+      "text": "Email"
+    },
+    {
+      "href": "https://www.linkedin.com/in/dhiraj-mishra-20274717",
+      "text": "LinkedIn"
+    },
+    {
+      "href": "#top",
+      "text": "Back to top"
+    }
+  ],
+  "navSize": "16px",
+  "overflow": 0,
+  "rect": {
+    "bottom": 872.125,
+    "height": 444.6875,
+    "left": 105.5,
+    "right": 1257.5,
+    "top": 427.4375,
+    "width": 1152,
+    "x": 105.5,
+    "y": 427.4375
+  },
+  "scrollY": 2535,
+  "sheet": "rgb(255, 250, 244)",
+  "stage": "rgb(34, 28, 36)",
+  "theme": "light",
+  "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/services/#footer"
+}

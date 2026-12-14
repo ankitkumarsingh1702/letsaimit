@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-12",
+  "section": "#services",
+  "method": "Live Chromium rendered DOM, accessibility tree, computed styles and geometry. Authored viewport iframe uses actual production HTML/CSS/behavior; full-page desktop spacing checked separately.",
+  "cases": [
+    {
+      "label": "1280 light",
+      "clientWidth": 1280,
+      "sectionWidth": 880,
+      "layout": "grid",
+      "type": [
+        "24px",
+        "16px",
+        "14px"
+      ]
+    },
+    {
+      "label": "390 light",
+      "clientWidth": 371,
+      "sectionWidth": 323.28125,
+      "layout": "single-column",
+      "type": [
+        "22px",
+        "16px",
+        "14px"
+      ]
+    },
+    {
+      "label": "320 dark",
+      "clientWidth": 301,
+      "sectionWidth": 261.25,
+      "layout": "single-column",
+      "type": [
+        "22px",
+        "16px",
+        "14px"
+      ]
+    },
+    {
+      "label": "768 dark 200% text",
+      "clientWidth": 748,
+      "sectionWidth": 636.73828125,
+      "layout": "single-column",
+      "type": [
+        "48px",
+        "32px",
+        "28px"
+      ]
+    },
+    {
+      "label": "320 dark 200% text",
+      "clientWidth": 301,
+      "sectionWidth": 261.25,
+      "layout": "single-column",
+      "type": [
+        "44px",
+        "32px",
+        "28px"
+      ]
+    },
+    {
+      "label": "1024 light scripts disabled",
+      "clientWidth": 1023,
+      "sectionWidth": 879.74609375,
+      "layout": "grid",
+      "type": [
+        "24px",
+        "16px",
+        "14px"
+      ]
+    }
+  ],
+  "allCases": {
+    "capabilityHeadings": 9,
+    "capabilityBullets": 27,
+    "disclosures": 0,
+    "hiddenReadingContent": 0,
+    "documentHorizontalOverflow": false,
+    "maxCenterOffsetPx": 0.37
+  },
+  "textOverflowChecks": {
+    "cases": [
+      "320 dark",
+      "768 dark 200% text",
+      "320 dark 200% text",
+      "1024 light scripts disabled"
+    ],
+    "readingTextOverflow": 0
+  },
+  "mobileReadingOrder": "Intro, three capabilities, then decorative artwork; all service text is consecutive.",
+  "noScript": "Sandboxed iframe with scripts disabled exposes all nine capabilities and 27 bullets without interaction.",
+  "fullPageDesktop": {
+    "sectionWidth": 880,
+    "outerMargin": 72,
+    "topPadding": 40,
+    "distanceFromPreviousSectionToHeading": 111.9921875,
+    "headingToContentGap": 24,
+    "textToDiagramGap": 24,
+    "bodyFont": "14px"
+  },
+  "limitations": [
+    "Local preview screenshot timed out; no local pixel-difference or physical-device test was performed.",
+    "Text-enlargement checks used 200% root text through an authored control; they are not OS or browser zoom emulation.",
+    "Diagram connector pseudo-elements and heading frame handles extend slightly beyond their individual element boxes; no page overflow or clipped reading text was observed.",
+    "Isolated viewport fixture masks outer spacing; only the separately recorded full-page desktop measurement establishes that transition."
+  ]
+}

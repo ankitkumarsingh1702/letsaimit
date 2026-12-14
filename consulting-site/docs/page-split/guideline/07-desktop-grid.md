@@ -1,0 +1,5 @@
+# 07 — Desktop grid
+
+**Clean — no source-level desktop-grid defect found.** `dist/services/index.html:13` loads `pages.css` last. Its scoped rules (`dist/pages.css:28–39`) override `.reading` width caps (`dist/style.css:5,14`), establishing nominal 880px Services and 760px Results/Personio/How I work rails, capped at `calc(100% - 80px)`. Services has flexible text/300px artwork with 24px gap and equal lower capability columns with 28px gap (`dist/services-editorial.css:44–55`). Paired metrics retain equal columns/28px gap (`dist/results-editorial.css:35–40`); How I work uses proportional .8fr/1.6fr columns (`dist/pages.css:44–48`). Shared headings remain centered (`dist/section-headings.css:3–12`). Renderers preserve visible content/order (`services.js:62–84`, `results.js:22–38`, `engagements.js:3–6`), matching `docs/design-guidelines/services.md:13–19,60–62` and `results.md:25–27`.
+
+**Limitation:** bounded source review; rendered dimensions and visual alignment were not independently measured. Root browser verification is separate.

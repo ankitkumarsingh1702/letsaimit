@@ -1,0 +1,98 @@
+{
+  "cases": 18,
+  "normalCases": 12,
+  "enlargedRootCases": 6,
+  "requestedWidths": [
+    320,
+    390,
+    560,
+    561,
+    768,
+    1440
+  ],
+  "actualWidths": [
+    320,
+    390,
+    560,
+    561,
+    767,
+    1440
+  ],
+  "zeroHorizontalOverflow": true,
+  "noMeasuredOverlaps": true,
+  "artworkPartsWithinFrames": true,
+  "allMeasuredTextWithinRail": true,
+  "categoryAboveComposition": true,
+  "centerOffsetPx": 0,
+  "normalSingleWordFinalLines": 0,
+  "minArtworkWidth": 118.45703125,
+  "maxArtworkWidth": 200,
+  "breakpointNotes": [
+    {
+      "requestedWidth": 560,
+      "actualWidth": 560,
+      "clientWidth": 541,
+      "rootFont": 16,
+      "theme": "light",
+      "artworkWidth": 200
+    },
+    {
+      "requestedWidth": 560,
+      "actualWidth": 560,
+      "clientWidth": 541,
+      "rootFont": 16,
+      "theme": "dark",
+      "artworkWidth": 200
+    },
+    {
+      "requestedWidth": 561,
+      "actualWidth": 561,
+      "clientWidth": 542,
+      "rootFont": 16,
+      "theme": "light",
+      "artworkWidth": 200
+    },
+    {
+      "requestedWidth": 561,
+      "actualWidth": 561,
+      "clientWidth": 542,
+      "rootFont": 16,
+      "theme": "dark",
+      "artworkWidth": 200
+    }
+  ],
+  "enlargementMethod": "root font-size16\u219232px; not browser zoom",
+  "enlargedSingleWordFinalLines": [
+    {
+      "width": 320,
+      "theme": "light",
+      "count": 3
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "count": 3
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "count": 5
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "count": 5
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "count": 0
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "count": 0
+    }
+  ],
+  "scrollbarNote": "Cloud Chrome iframe reserves about19px for a vertical scrollbar at narrow widths. Phone stage remains16px inside its content area. These are CSS viewport measurements, not physical-device tests."
+}

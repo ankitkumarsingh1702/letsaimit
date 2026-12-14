@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "baselineVersion": 48,
+  "checks": {
+    "nativeBuild": true,
+    "nativeRuntimeSyntax": true,
+    "reactBuild": true,
+    "nativeReactBodyParity": [
+      "/",
+      "/services/"
+    ],
+    "exactSharedAssetsAndStylesheets": 58,
+    "unitAndIntegrationTests": {
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0
+    },
+    "browserSmoke": {
+      "environment": "Cloud Chrome, localhost managed preview",
+      "emptySubmissionFocus": "contact-name",
+      "inputFontPx": 16,
+      "inputMinHeightPx": 48.47,
+      "validSubmitStatus": "Message not sent. Please use email below.",
+      "draftRetained": true,
+      "navigationToEmail": false,
+      "copyEmailObserved": "dhirajkmishra184@gmail.com",
+      "copyToastObserved": "Email address copied.",
+      "desktopContactAndFooterSheetWidthPx": 820,
+      "contactFooterLeftEdgeDifferencePx": 0,
+      "documentHorizontalOverflowPx": 0
+    }
+  },
+  "limitations": [
+    "Responsive matrix pending.",
+    "Local preview screenshot capture timed out; no screenshot visual approval yet.",
+    "No Google Sheet/backend connected; no actual delivery claimed."
+  ]
+}

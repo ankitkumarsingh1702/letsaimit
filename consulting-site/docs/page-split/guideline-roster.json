@@ -1,0 +1,228 @@
+{
+  "scope": "Home and Services page split",
+  "requested_reviews": 22,
+  "completed_reviews": 22,
+  "distinct_child_agents": 22,
+  "max_concurrent_children": 2,
+  "report_word_limit": 140,
+  "review_method": "Bounded source review; local reference images only where relevant. No child browser, network, image generation, runtime edits or deployments.",
+  "updated_guidelines": [
+    "docs/design-guidelines/services.md",
+    "docs/design-guidelines/results.md"
+  ],
+  "resolved_findings": [
+    {
+      "id": "guideline-drift",
+      "review": 1,
+      "severity": "low",
+      "resolution": "Orchestrator aligned Services and Results guidelines with the dedicated page, heading semantics, visible content, separate Personio section, current rails and spacing."
+    },
+    {
+      "id": "footer-metadata-size",
+      "review": 12,
+      "severity": "low",
+      "resolution": "Root added .875rem font-size to shared legal-row and Privacy button rules, mirrored the implementation, and retained footer wrapping."
+    }
+  ],
+  "unresolved_findings": [],
+  "reviews": [
+    {
+      "number": 1,
+      "role": "page structure",
+      "agent_id": "/root/pages_guideline_orchestrator/guideline_01_structure",
+      "report_path": "docs/page-split/guideline/01-page-structure.md",
+      "status": "complete",
+      "outcome": "finding resolved",
+      "word_count": 125
+    },
+    {
+      "number": 2,
+      "role": "shared title",
+      "agent_id": "/root/pages_guideline_orchestrator/guideline_02_shared_title",
+      "report_path": "docs/page-split/guideline/02-shared-title.md",
+      "status": "complete",
+      "outcome": "clean",
+      "word_count": 116
+    },
+    {
+      "number": 3,
+      "role": "colors",
+      "agent_id": "/root/pages_guideline_orchestrator/guideline_03_colors",
+      "report_path": "docs/page-split/guideline/03-color-system.md",
+      "status": "complete",
+      "outcome": "clean",
+      "word_count": 111
+    },
+    {
+      "number": 4,
+      "role": "source art fidelity",
+      "agent_id": "/root/pages_guideline_orchestrator/guideline_04_source_art",
+      "report_path": "docs/page-split/guideline/04-source-art-fidelity.md",
+      "status": "complete",
+      "outcome": "clean",
+      "word_count": 123
+    },
+    {
+      "number": 5,
+      "role": "semantics",
+      "agent_id": "/root/pages_guideline_orchestrator/guideline_05_semantics",
+      "report_path": "docs/page-split/guideline/05-semantics.md",
+      "status": "complete",
+      "outcome": "clean",
+      "word_count": 107
+    },
+    {
+      "number": 6,
+      "role": "routing",
+      "agent_id": "/root/pages_guideline_orchestrator/guideline_06_routing",
+      "report_path": "docs/page-split/guideline/06-routing.md",
+      "status": "complete",
+      "outcome": "clean",
+      "word_count": 111
+    },
+    {
+      "number": 7,
+      "role": "desktop grid",
+      "agent_id": "/root/pages_guideline_orchestrator/guideline_07_desktop_grid",
+      "report_path": "docs/page-split/guideline/07-desktop-grid.md",
+      "status": "complete",
+      "outcome": "clean",
+      "word_count": 106
+    },
+    {
+      "number": 8,
+      "role": "mobile flow",
+      "agent_id": "/root/pages_guideline_orchestrator/guideline_08_mobile_flow",
+      "report_path": "docs/page-split/guideline/08-mobile-flow.md",
+      "status": "complete",
+      "outcome": "clean",
+      "word_count": 115
+    },
+    {
+      "number": 9,
+      "role": "font sizing — services",
+      "agent_id": "/root/pages_guideline_orchestrator/guideline_09_service_type_sizes",
+      "report_path": "docs/page-split/guideline/09-services-font-sizing.md",
+      "status": "complete",
+      "outcome": "clean",
+      "word_count": 108
+    },
+    {
+      "number": 10,
+      "role": "font sizing — results and engagements",
+      "agent_id": "/root/pages_guideline_orchestrator/guideline_10_proof_type_sizes",
+      "report_path": "docs/page-split/guideline/10-proof-engagement-font-sizing.md",
+      "status": "complete",
+      "outcome": "clean",
+      "word_count": 120
+    },
+    {
+      "number": 11,
+      "role": "font inconsistency — native and React parity",
+      "agent_id": "/root/pages_guideline_orchestrator/guideline_11_type_parity",
+      "report_path": "docs/page-split/guideline/11-native-react-font-consistency.md",
+      "status": "complete",
+      "outcome": "clean",
+      "word_count": 107
+    },
+    {
+      "number": 12,
+      "role": "font inconsistency — shared chrome and headings",
+      "agent_id": "/root/pages_guideline_orchestrator/guideline_12_shared_type_consistency",
+      "report_path": "docs/page-split/guideline/12-shared-font-consistency.md",
+      "status": "complete",
+      "outcome": "finding resolved",
+      "word_count": 107
+    },
+    {
+      "number": 13,
+      "role": "texture — continuous canvas",
+      "agent_id": "/root/pages_guideline_orchestrator/guideline_13_canvas_texture",
+      "report_path": "docs/page-split/guideline/13-canvas-texture.md",
+      "status": "complete",
+      "outcome": "clean",
+      "word_count": 107
+    },
+    {
+      "number": 14,
+      "role": "texture — service diagrams",
+      "agent_id": "/root/pages_guideline_orchestrator/guideline_14_diagram_texture",
+      "report_path": "docs/page-split/guideline/14-diagram-texture.md",
+      "status": "complete",
+      "outcome": "clean",
+      "word_count": 103
+    },
+    {
+      "number": 15,
+      "role": "alignment — desktop headings",
+      "agent_id": "/root/pages_guideline_orchestrator/guideline_15_desktop_heading_alignment",
+      "report_path": "docs/page-split/guideline/15-desktop-heading-alignment.md",
+      "status": "complete",
+      "outcome": "clean",
+      "word_count": 109
+    },
+    {
+      "number": 16,
+      "role": "alignment — phone headings",
+      "agent_id": "/root/pages_guideline_orchestrator/guideline_16_phone_heading_alignment",
+      "report_path": "docs/page-split/guideline/16-phone-heading-alignment.md",
+      "status": "complete",
+      "outcome": "clean",
+      "word_count": 108
+    },
+    {
+      "number": 17,
+      "role": "alignment — navigation",
+      "agent_id": "/root/pages_guideline_orchestrator/guideline_17_navigation_alignment",
+      "report_path": "docs/page-split/guideline/17-navigation-alignment.md",
+      "status": "complete",
+      "outcome": "clean",
+      "word_count": 105
+    },
+    {
+      "number": 18,
+      "role": "alignment — text and art proportions",
+      "agent_id": "/root/pages_guideline_orchestrator/guideline_18_text_art_proportion",
+      "report_path": "docs/page-split/guideline/18-text-art-proportion.md",
+      "status": "complete",
+      "outcome": "clean",
+      "word_count": 109
+    },
+    {
+      "number": 19,
+      "role": "creativity and fidelity — services",
+      "agent_id": "/root/pages_guideline_orchestrator/guideline_19_service_fidelity",
+      "report_path": "docs/page-split/guideline/19-services-creativity-fidelity.md",
+      "status": "complete",
+      "outcome": "clean",
+      "word_count": 123
+    },
+    {
+      "number": 20,
+      "role": "creativity and fidelity — results",
+      "agent_id": "/root/pages_guideline_orchestrator/guideline_20_results_fidelity",
+      "report_path": "docs/page-split/guideline/20-results-creativity-fidelity.md",
+      "status": "complete",
+      "outcome": "clean",
+      "word_count": 124
+    },
+    {
+      "number": 21,
+      "role": "creativity and fidelity — Personio and engagements",
+      "agent_id": "/root/pages_guideline_orchestrator/guideline_21_personio_engagement_fidelity",
+      "report_path": "docs/page-split/guideline/21-personio-engagement-creativity-fidelity.md",
+      "status": "complete",
+      "outcome": "clean",
+      "word_count": 116
+    },
+    {
+      "number": 22,
+      "role": "creativity and fidelity — overall preservation",
+      "agent_id": "/root/pages_guideline_orchestrator/guideline_22_preservation_fidelity",
+      "report_path": "docs/page-split/guideline/22-overall-preservation-fidelity.md",
+      "status": "complete",
+      "outcome": "clean",
+      "word_count": 126
+    }
+  ]
+}

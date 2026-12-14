@@ -1,0 +1,1100 @@
+{
+  "release": {
+    "projectId": "appgprj_6b19481175a081919ddf0e10f46ce43d",
+    "publishedUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site",
+    "revisionBaselineVersion": 32,
+    "revisionBaselineCommit": "a206c8dd6e0fcc932d0f0a6ab5cebfd8747e6caf",
+    "releaseState": "published",
+    "sourceCommit": "a0ed6efc90d12ce77adafdf4c18819aede9e887d",
+    "savedSiteVersion": 33,
+    "siteVersion": 33,
+    "savedVersionId": "appgprj_6b19481175a081919ddf0e10f46ce43d~appgver_0b0e1821753881918f38365ff2ed7a41",
+    "deploymentId": "appgdep_6b1e93ff4cc48191929b4aa8bf3d1a96",
+    "publishedAt": "2026-12-13T12:48:13.427695+00:00",
+    "audience": "public",
+    "archive": {
+      "archive_format": "tar",
+      "sediment_file_id": "file_0000000026c88211b265330f203d9125",
+      "content_hash": "sha256:9986684736f1db0b64fedd001340321a59e5dfd557171e61c9e4b5a570ae2387",
+      "size_bytes": 3235840,
+      "file_count": 55
+    }
+  },
+  "checks": {
+    "date": "2026-12-13",
+    "timezone": "Asia/Kolkata",
+    "baselineVersion": 32,
+    "baselineCommit": "a206c8dd6e0fcc932d0f0a6ab5cebfd8747e6caf",
+    "requestedScope": "Only headline and complete introduction within #main > section.hero.reading; preserve CTA and all other sections",
+    "state": "validated candidate; exact publication identity recorded in the matching React export after deployment",
+    "nativeBuild": "passed",
+    "nativeCheck": "passed",
+    "reactBuild": "passed",
+    "nativeReactPreservation": {
+      "sourceCommit": null,
+      "bodyMarkupEquivalent": true,
+      "pagesCompared": [
+        "/",
+        "/services/"
+      ],
+      "comparison": "Same element order, attributes, classes, IDs and text. Only formatting whitespace and framework comments are ignored.",
+      "exactAssetsAndStylesheets": 49,
+      "cssByteForByte": true,
+      "assetsByteForByte": true,
+      "additionalLayoutWrappers": 0,
+      "prerenderedWithoutJavaScript": true,
+      "videoElements": 0
+    },
+    "scopedPreservation": {
+      "baselineVersion": 32,
+      "baselineCommit": "a206c8dd6e0fcc932d0f0a6ab5cebfd8747e6caf",
+      "scope": "Only hero headline and explanation; CTA and all other sections retained",
+      "trees": {
+        "reference/current-published": {
+          "outsideHeadlineAndIntroUnchanged": true,
+          "approvedWordsPreserved": true,
+          "heroActionsExact": true,
+          "portraitExact": true,
+          "advisorLabelExact": true,
+          "allEightMainTitlesExact": true,
+          "services": 9,
+          "serviceBullets": 27,
+          "serviceDisclosures": 0,
+          "anchorsValid": true
+        },
+        "dist": {
+          "outsideHeadlineAndIntroUnchanged": true,
+          "approvedWordsPreserved": true,
+          "heroActionsExact": true,
+          "portraitExact": true,
+          "advisorLabelExact": true,
+          "allEightMainTitlesExact": true,
+          "services": 9,
+          "serviceBullets": 27,
+          "serviceDisclosures": 0,
+          "anchorsValid": true
+        }
+      },
+      "nativeServicesHtmlByteExact": true,
+      "originalUnchangedAssetsAndStyles": 48,
+      "changedStyles": [
+        "hero-editorial.css"
+      ],
+      "ctaStyleRulesExact": true,
+      "typeSchema": {
+        "focal": "clamp(3rem,12vw,5rem)",
+        "kickers": "clamp(1.25rem,3.5vw,1.5rem)",
+        "intro": "1rem / 1.55",
+        "font": "local Plus Jakarta Sans",
+        "outsideHero": "unchanged"
+      }
+    },
+    "behaviorTests": {
+      "passed": 15,
+      "failed": 0,
+      "note": "Existing suite executed fresh in this task before final CSS-only cap/guide/forced-color refinements; those refinements do not change runtime behavior."
+    },
+    "browserCases": [
+      {
+        "case": "/-320-dark-200-on",
+        "requestedViewportWidth": 320,
+        "actualViewportWidth": 320,
+        "theme": "dark",
+        "rootFont": "32px",
+        "fontLoaded": true,
+        "horizontalOverflowPx": 0,
+        "copyCenterOffsetPx": 0,
+        "copyWidthPx": 237.265625,
+        "heroTiers": [
+          {
+            "lines": [
+              "From",
+              "first lead"
+            ],
+            "fontSize": "40px",
+            "fontWeight": "700"
+          },
+          {
+            "lines": [
+              "to paid"
+            ],
+            "fontSize": "40px",
+            "fontWeight": "700"
+          },
+          {
+            "lines": [
+              "invo",
+              "ice."
+            ],
+            "fontSize": "96px",
+            "fontWeight": "800"
+          }
+        ],
+        "introLines": [
+          "I\u2019m Dhiraj. I help",
+          "software",
+          "companies",
+          "connect",
+          "pricing, sales",
+          "quotes and",
+          "billing."
+        ],
+        "introFontSize": "32px",
+        "introFontWeight": "400"
+      },
+      {
+        "case": "/-320-light-100-on",
+        "requestedViewportWidth": 320,
+        "actualViewportWidth": 320,
+        "theme": "light",
+        "rootFont": "16px",
+        "fontLoaded": true,
+        "horizontalOverflowPx": 0,
+        "copyCenterOffsetPx": 0,
+        "copyWidthPx": 202.265625,
+        "heroTiers": [
+          {
+            "lines": [
+              "From first lead"
+            ],
+            "fontSize": "20px",
+            "fontWeight": "700"
+          },
+          {
+            "lines": [
+              "to paid"
+            ],
+            "fontSize": "20px",
+            "fontWeight": "700"
+          },
+          {
+            "lines": [
+              "invoice."
+            ],
+            "fontSize": "48px",
+            "fontWeight": "800"
+          }
+        ],
+        "introLines": [
+          "I\u2019m Dhiraj. I help",
+          "software companies",
+          "connect pricing, sales",
+          "quotes and billing."
+        ],
+        "introFontSize": "16px",
+        "introFontWeight": "400"
+      },
+      {
+        "case": "/-390-light-100-on",
+        "requestedViewportWidth": 390,
+        "actualViewportWidth": 390,
+        "theme": "light",
+        "rootFont": "16px",
+        "fontLoaded": true,
+        "horizontalOverflowPx": 0,
+        "copyCenterOffsetPx": 0,
+        "copyWidthPx": 202.265625,
+        "heroTiers": [
+          {
+            "lines": [
+              "From first lead"
+            ],
+            "fontSize": "20px",
+            "fontWeight": "700"
+          },
+          {
+            "lines": [
+              "to paid"
+            ],
+            "fontSize": "20px",
+            "fontWeight": "700"
+          },
+          {
+            "lines": [
+              "invoice."
+            ],
+            "fontSize": "48px",
+            "fontWeight": "800"
+          }
+        ],
+        "introLines": [
+          "I\u2019m Dhiraj. I help",
+          "software companies",
+          "connect pricing, sales",
+          "quotes and billing."
+        ],
+        "introFontSize": "16px",
+        "introFontWeight": "400"
+      },
+      {
+        "case": "/-560-light-100-on",
+        "requestedViewportWidth": 560,
+        "actualViewportWidth": 560,
+        "theme": "light",
+        "rootFont": "16px",
+        "fontLoaded": true,
+        "horizontalOverflowPx": 0,
+        "copyCenterOffsetPx": 0,
+        "copyWidthPx": 283.203125,
+        "heroTiers": [
+          {
+            "lines": [
+              "From first lead"
+            ],
+            "fontSize": "20px",
+            "fontWeight": "700"
+          },
+          {
+            "lines": [
+              "to paid"
+            ],
+            "fontSize": "20px",
+            "fontWeight": "700"
+          },
+          {
+            "lines": [
+              "invoice."
+            ],
+            "fontSize": "67.2px",
+            "fontWeight": "800"
+          }
+        ],
+        "introLines": [
+          "I\u2019m Dhiraj. I help software",
+          "companies connect pricing,",
+          "sales quotes and billing."
+        ],
+        "introFontSize": "16px",
+        "introFontWeight": "400"
+      },
+      {
+        "case": "/-561-light-100-on",
+        "requestedViewportWidth": 561,
+        "actualViewportWidth": 561,
+        "theme": "light",
+        "rootFont": "16px",
+        "fontLoaded": true,
+        "horizontalOverflowPx": 0,
+        "copyCenterOffsetPx": -0.009765625,
+        "copyWidthPx": 283.8671875,
+        "heroTiers": [
+          {
+            "lines": [
+              "From first lead"
+            ],
+            "fontSize": "20px",
+            "fontWeight": "700"
+          },
+          {
+            "lines": [
+              "to paid"
+            ],
+            "fontSize": "20px",
+            "fontWeight": "700"
+          },
+          {
+            "lines": [
+              "invoice."
+            ],
+            "fontSize": "67.35px",
+            "fontWeight": "800"
+          }
+        ],
+        "introLines": [
+          "I\u2019m Dhiraj. I help software",
+          "companies connect pricing,",
+          "sales quotes and billing."
+        ],
+        "introFontSize": "16px",
+        "introFontWeight": "400"
+      },
+      {
+        "case": "/-768-light-100-on",
+        "requestedViewportWidth": 768,
+        "actualViewportWidth": 767,
+        "theme": "light",
+        "rootFont": "16px",
+        "fontLoaded": true,
+        "horizontalOverflowPx": 0,
+        "copyCenterOffsetPx": -0.009765625,
+        "copyWidthPx": 337.20703125,
+        "heroTiers": [
+          {
+            "lines": [
+              "From first lead"
+            ],
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "lines": [
+              "to paid"
+            ],
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "lines": [
+              "invoice."
+            ],
+            "fontSize": "80px",
+            "fontWeight": "800"
+          }
+        ],
+        "introLines": [
+          "I\u2019m Dhiraj. I help software companies",
+          "connect pricing, sales quotes and billing."
+        ],
+        "introFontSize": "16px",
+        "introFontWeight": "400"
+      },
+      {
+        "case": "/-1280-light-100-on",
+        "requestedViewportWidth": 1280,
+        "actualViewportWidth": 1280,
+        "theme": "light",
+        "rootFont": "16px",
+        "fontLoaded": true,
+        "horizontalOverflowPx": 0,
+        "copyCenterOffsetPx": -0.009765625,
+        "copyWidthPx": 337.20703125,
+        "heroTiers": [
+          {
+            "lines": [
+              "From first lead"
+            ],
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "lines": [
+              "to paid"
+            ],
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "lines": [
+              "invoice."
+            ],
+            "fontSize": "80px",
+            "fontWeight": "800"
+          }
+        ],
+        "introLines": [
+          "I\u2019m Dhiraj. I help software companies",
+          "connect pricing, sales quotes and billing."
+        ],
+        "introFontSize": "16px",
+        "introFontWeight": "400"
+      },
+      {
+        "case": "/-1280-dark-100-on",
+        "requestedViewportWidth": 1280,
+        "actualViewportWidth": 1280,
+        "theme": "dark",
+        "rootFont": "16px",
+        "fontLoaded": true,
+        "horizontalOverflowPx": 0,
+        "copyCenterOffsetPx": -0.009765625,
+        "copyWidthPx": 337.20703125,
+        "heroTiers": [
+          {
+            "lines": [
+              "From first lead"
+            ],
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "lines": [
+              "to paid"
+            ],
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "lines": [
+              "invoice."
+            ],
+            "fontSize": "80px",
+            "fontWeight": "800"
+          }
+        ],
+        "introLines": [
+          "I\u2019m Dhiraj. I help software companies",
+          "connect pricing, sales quotes and billing."
+        ],
+        "introFontSize": "16px",
+        "introFontWeight": "400"
+      },
+      {
+        "case": "/-390-dark-100-off",
+        "requestedViewportWidth": 390,
+        "actualViewportWidth": 390,
+        "theme": "dark",
+        "rootFont": "16px",
+        "fontLoaded": true,
+        "horizontalOverflowPx": 0,
+        "copyCenterOffsetPx": 0,
+        "copyWidthPx": 202.265625,
+        "heroTiers": [
+          {
+            "lines": [
+              "From first lead"
+            ],
+            "fontSize": "20px",
+            "fontWeight": "700"
+          },
+          {
+            "lines": [
+              "to paid"
+            ],
+            "fontSize": "20px",
+            "fontWeight": "700"
+          },
+          {
+            "lines": [
+              "invoice."
+            ],
+            "fontSize": "48px",
+            "fontWeight": "800"
+          }
+        ],
+        "introLines": [
+          "I\u2019m Dhiraj. I help",
+          "software companies",
+          "connect pricing, sales",
+          "quotes and billing."
+        ],
+        "introFontSize": "16px",
+        "introFontWeight": "400"
+      }
+    ],
+    "passingBrowserLayoutCases": 9,
+    "limitations": {
+      "screenshotAccepted": false,
+      "screenshotFailure": "The new revision\u2019s local phone screenshot capture returned Page.captureScreenshot timed out. No accepted revised screenshot or pixel-perfect visual sign-off.",
+      "physicalDeviceTested": false,
+      "safariTested": false,
+      "forcedColorsRendered": false,
+      "printRendered": false,
+      "reducedMotionRendered": false,
+      "enlargementMethod": "Root font raised from 16px to 32px via authored same-origin iframe harness; not browser zoom.",
+      "evidenceMethod": "Authored iframe with actual production HTML/CSS and rendered text Range measurements"
+    },
+    "reviews": {
+      "reviewers": 48,
+      "orchestrators": 4,
+      "roster": "review-roster.json"
+    },
+    "phase": "Before publication; later visual and live checks are recorded under publication"
+  },
+  "publication": {
+    "terminalStatus": "succeeded",
+    "verifiedSourceCommit": "a0ed6efc90d12ce77adafdf4c18819aede9e887d",
+    "publicAudiencePreserved": true,
+    "repositoryCleanAfterPublication": true,
+    "liveBrowser": {
+      "home": {
+        "actions": [
+          {
+            "color": "rgb(255, 250, 248)",
+            "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "href": "#contact",
+            "rect": {
+              "height": 48,
+              "width": 170,
+              "x": 498,
+              "y": 597.0625
+            },
+            "text": "Let\u2019s talk",
+            "textAlign": "center"
+          },
+          {
+            "color": "rgb(35, 30, 32)",
+            "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "href": "/services/",
+            "rect": {
+              "height": 48,
+              "width": 170,
+              "x": 680,
+              "y": 597.0625
+            },
+            "text": "Services",
+            "textAlign": "center"
+          }
+        ],
+        "clientWidth": 1348,
+        "copyCenterOffset": -0.0078125,
+        "copyRect": {
+          "height": 275.765625,
+          "width": 337.203125,
+          "x": 505.390625,
+          "y": 301.296875
+        },
+        "fontLoaded": true,
+        "headings": [
+          {
+            "color": "rgb(35, 30, 32)",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "fontSize": "24px",
+            "fontWeight": "600",
+            "text": "Work experience",
+            "textAlign": "center"
+          },
+          {
+            "color": "rgb(35, 30, 32)",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "fontSize": "24px",
+            "fontWeight": "600",
+            "text": "Where revenue gets stuck",
+            "textAlign": "center"
+          },
+          {
+            "color": "rgb(35, 30, 32)",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "fontSize": "24px",
+            "fontWeight": "600",
+            "text": "What colleagues say",
+            "textAlign": "center"
+          },
+          {
+            "color": "rgb(35, 30, 32)",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "fontSize": "24px",
+            "fontWeight": "600",
+            "text": "Get in touch",
+            "textAlign": "center"
+          }
+        ],
+        "heroClass": "hero-blueprint-title",
+        "heroLines": [
+          {
+            "color": "rgb(35, 30, 32)",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "fontSize": "24px",
+            "fontWeight": "700",
+            "rect": {
+              "height": 31.1875,
+              "width": 337.203125,
+              "x": 505.390625,
+              "y": 317.296875
+            },
+            "text": "From first lead",
+            "textAlign": "left"
+          },
+          {
+            "color": "rgb(35, 30, 32)",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "fontSize": "24px",
+            "fontWeight": "700",
+            "rect": {
+              "height": 31.1875,
+              "width": 337.203125,
+              "x": 505.390625,
+              "y": 354.484375
+            },
+            "text": "to paid",
+            "textAlign": "left"
+          },
+          {
+            "color": "rgba(0, 0, 0, 0)",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "fontSize": "80px",
+            "fontWeight": "800",
+            "rect": {
+              "height": 87.796875,
+              "width": 337.203125,
+              "x": 505.390625,
+              "y": 391.671875
+            },
+            "text": "invoice.",
+            "textAlign": "left"
+          }
+        ],
+        "intro": {
+          "color": "rgb(87, 79, 83)",
+          "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "rect": {
+            "height": 59.59375,
+            "width": 337.203125,
+            "x": 505.390625,
+            "y": 517.46875
+          },
+          "text": "I\u2019m Dhiraj. I help software companies connect pricing, sales quotes and billing.",
+          "textAlign": "left"
+        },
+        "scrollWidth": 1348,
+        "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/",
+        "width": 1363
+      },
+      "services": {
+        "clientWidth": 1348,
+        "headings": [
+          {
+            "fontSize": "24px",
+            "fontWeight": "600",
+            "text": "Services I offer",
+            "textAlign": "center"
+          },
+          {
+            "fontSize": "24px",
+            "fontWeight": "600",
+            "text": "Results",
+            "textAlign": "center"
+          },
+          {
+            "fontSize": "24px",
+            "fontWeight": "600",
+            "text": "Recent work with Personio",
+            "textAlign": "center"
+          },
+          {
+            "fontSize": "24px",
+            "fontWeight": "600",
+            "text": "How I work",
+            "textAlign": "center"
+          }
+        ],
+        "scrollWidth": 1348,
+        "serviceBullets": 27,
+        "serviceDisclosures": 0,
+        "serviceNames": 9,
+        "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/services/",
+        "width": 1363
+      },
+      "clicks": {
+        "services": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/services/",
+        "contact": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#contact",
+        "homeReturn": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/"
+      },
+      "desktopScreenshot": "/workspace/shared/dhiraj-hero-v33-desktop.jpg"
+    },
+    "phoneVisualFollowup": {
+      "measurement": {
+        "case": "/-390-light-100-on",
+        "route": "/",
+        "requestedViewportWidth": 390,
+        "width": 390,
+        "clientWidth": 371,
+        "scrollWidth": 371,
+        "theme": "light",
+        "rootFont": "16px",
+        "fontLoaded": true,
+        "hero": {
+          "x": 23.984375,
+          "y": 147.2265625,
+          "width": 323.28125,
+          "height": 479.6875,
+          "bottom": 626.9140625
+        },
+        "copy": {
+          "x": 84.4921875,
+          "y": 289.9609375,
+          "width": 202.265625,
+          "height": 270.9765625,
+          "bottom": 560.9375
+        },
+        "copyCenterOffset": 0,
+        "heroLines": [
+          {
+            "text": "From first lead",
+            "lines": [
+              "From first lead"
+            ],
+            "rect": {
+              "x": 84.4921875,
+              "y": 301.953125,
+              "width": 202.265625,
+              "height": 25.99609375,
+              "bottom": 327.94921875
+            },
+            "style": {
+              "fontSize": "20px",
+              "fontWeight": "700",
+              "lineHeight": "26px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "left",
+              "textTransform": "uppercase",
+              "color": "rgb(35, 30, 32)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "0px",
+              "border": "0px none rgb(35, 30, 32)",
+              "borderRadius": "0px"
+            }
+          },
+          {
+            "text": "to paid",
+            "lines": [
+              "to paid"
+            ],
+            "rect": {
+              "x": 84.4921875,
+              "y": 332.94921875,
+              "width": 202.265625,
+              "height": 25.99609375,
+              "bottom": 358.9453125
+            },
+            "style": {
+              "fontSize": "20px",
+              "fontWeight": "700",
+              "lineHeight": "26px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "left",
+              "textTransform": "uppercase",
+              "color": "rgb(35, 30, 32)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "0px",
+              "border": "0px none rgb(35, 30, 32)",
+              "borderRadius": "0px"
+            }
+          },
+          {
+            "text": "invoice.",
+            "lines": [
+              "invoice."
+            ],
+            "rect": {
+              "x": 84.4921875,
+              "y": 363.9453125,
+              "width": 202.265625,
+              "height": 53.8671875,
+              "bottom": 417.8125
+            },
+            "style": {
+              "fontSize": "48px",
+              "fontWeight": "800",
+              "lineHeight": "50.88px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "left",
+              "textTransform": "uppercase",
+              "color": "rgba(0, 0, 0, 0)",
+              "background": "rgb(102, 37, 79)",
+              "padding": "3px 0px 0px",
+              "border": "0px none rgba(0, 0, 0, 0)",
+              "borderRadius": "0px"
+            }
+          }
+        ],
+        "intro": {
+          "lines": [
+            "I\u2019m Dhiraj. I help",
+            "software companies",
+            "connect pricing, sales",
+            "quotes and billing."
+          ],
+          "rect": {
+            "x": 84.4921875,
+            "y": 451.796875,
+            "width": 202.265625,
+            "height": 109.140625,
+            "bottom": 560.9375
+          },
+          "style": {
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "24.8px",
+            "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+            "textAlign": "left",
+            "textTransform": "none",
+            "color": "rgb(87, 79, 83)",
+            "background": "rgba(0, 0, 0, 0)",
+            "padding": "10px 0px 0px",
+            "border": "0px none rgb(87, 79, 83)",
+            "borderRadius": "0px"
+          }
+        },
+        "label": {
+          "rect": {
+            "x": 168.86203002929688,
+            "y": 246.9640350341797,
+            "width": 163.15487670898438,
+            "height": 41.208648681640625,
+            "bottom": 288.1726837158203
+          },
+          "style": {
+            "fontSize": "14px",
+            "fontWeight": "500",
+            "lineHeight": "20.3px",
+            "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+            "textAlign": "center",
+            "textTransform": "none",
+            "color": "rgb(35, 30, 32)",
+            "background": "rgb(252, 248, 243)",
+            "padding": "5px 10px",
+            "border": "1.25px solid rgb(35, 30, 32)",
+            "borderRadius": "0px"
+          }
+        },
+        "actions": [
+          {
+            "text": "Let\u2019s talk",
+            "lines": [
+              "Let\u2019s talk"
+            ],
+            "rect": {
+              "x": 23.984375,
+              "y": 578.92578125,
+              "width": 155.64453125,
+              "height": 47.98828125,
+              "bottom": 626.9140625
+            },
+            "style": {
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "lineHeight": "21px",
+              "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+              "textAlign": "center",
+              "textTransform": "none",
+              "color": "rgb(255, 250, 248)",
+              "background": "rgb(102, 37, 79)",
+              "padding": "10px 18px",
+              "border": "1.25px solid rgb(102, 37, 79)",
+              "borderRadius": "6px"
+            },
+            "scrollWidth": 153,
+            "clientWidth": 153
+          },
+          {
+            "text": "Services",
+            "lines": [
+              "Services"
+            ],
+            "rect": {
+              "x": 191.62109375,
+              "y": 578.92578125,
+              "width": 155.64453125,
+              "height": 47.98828125,
+              "bottom": 626.9140625
+            },
+            "style": {
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "lineHeight": "21px",
+              "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+              "textAlign": "center",
+              "textTransform": "none",
+              "color": "rgb(35, 30, 32)",
+              "background": "rgb(252, 248, 243)",
+              "padding": "10px 18px",
+              "border": "1.25px solid rgba(35, 30, 32, 0.42)",
+              "borderRadius": "6px"
+            },
+            "scrollWidth": 153,
+            "clientWidth": 153
+          }
+        ],
+        "headings": [
+          {
+            "text": "Work experience",
+            "size": "22px",
+            "weight": "600",
+            "lines": [
+              "Work experience"
+            ],
+            "rect": {
+              "x": 95.48828125,
+              "y": 1362.87109375,
+              "width": 180.25390625,
+              "height": 34.9609375,
+              "bottom": 1397.83203125
+            }
+          },
+          {
+            "text": "Where revenue gets stuck",
+            "size": "22px",
+            "weight": "600",
+            "lines": [
+              "Where revenue gets stuck"
+            ],
+            "rect": {
+              "x": 50.25390625,
+              "y": 6500.21484375,
+              "width": 270.7421875,
+              "height": 34.9609375,
+              "bottom": 6535.17578125
+            }
+          },
+          {
+            "text": "What colleagues say",
+            "size": "22px",
+            "weight": "600",
+            "lines": [
+              "What colleagues say"
+            ],
+            "rect": {
+              "x": 77.67578125,
+              "y": 7982.59765625,
+              "width": 215.8984375,
+              "height": 34.9609375,
+              "bottom": 8017.55859375
+            }
+          },
+          {
+            "text": "Get in touch",
+            "size": "22px",
+            "weight": "600",
+            "lines": [
+              "Get in touch"
+            ],
+            "rect": {
+              "x": 120.546875,
+              "y": 8881.5625,
+              "width": 130.15625,
+              "height": 34.9609375,
+              "bottom": 8916.5234375
+            }
+          }
+        ],
+        "serviceBullets": 0,
+        "serviceDisclosures": 0,
+        "selectionFrames": 0
+      },
+      "screenshotClip": {
+        "height": 720,
+        "width": 390,
+        "x": 656,
+        "y": 109
+      },
+      "screenshotAccepted": false,
+      "screenshotFailure": "Page.captureScreenshot timed out on the390px viewport capture",
+      "method": "Production HTML/CSS rendered in the existing390px authored viewport fixture; not a physical device"
+    },
+    "desktopScreenshot": {
+      "accepted": true,
+      "file": "hero-blueprint/live-desktop.jpg",
+      "pixels": [
+        1348,
+        926
+      ],
+      "source": "Published public Home",
+      "visualReview": "Headline/intro alignment, visible paper and lettering texture, full text, original portrait/label and unchanged CTA inspected."
+    },
+    "phoneScreenshot": {
+      "accepted": false,
+      "reason": "Page.captureScreenshot timed out on the390px fixture; recorded rendered measurements passed."
+    },
+    "limits": "No physical-device or Safari test. No pixel-perfect reference comparison is claimed.",
+    "nativeReactPreservation": {
+      "sourceCommit": "a0ed6efc90d12ce77adafdf4c18819aede9e887d",
+      "bodyMarkupEquivalent": true,
+      "pagesCompared": [
+        "/",
+        "/services/"
+      ],
+      "comparison": "Same element order, attributes, classes, IDs and text. Only formatting whitespace and framework comments are ignored.",
+      "exactAssetsAndStylesheets": 49,
+      "cssByteForByte": true,
+      "assetsByteForByte": true,
+      "additionalLayoutWrappers": 0,
+      "prerenderedWithoutJavaScript": true,
+      "videoElements": 0
+    }
+  },
+  "reviews": {
+    "date": "2026-12-13",
+    "reviewers": 48,
+    "orchestrators": 4,
+    "totalAgentsExcludingRoot": 52,
+    "maxActiveChildReviewersPerTrack": 2,
+    "tracks": [
+      {
+        "track": "reference",
+        "orchestrator": "/root/blueprint_reference_orchestrator",
+        "reviewerCount": 24,
+        "reviewers": [
+          "/root/blueprint_reference_orchestrator/review_01_composition",
+          "/root/blueprint_reference_orchestrator/review_02_hierarchy",
+          "/root/blueprint_reference_orchestrator/review_03_lettering_scale",
+          "/root/blueprint_reference_orchestrator/review_04_drafting_geometry",
+          "/root/blueprint_reference_orchestrator/review_05_dimension_marks",
+          "/root/blueprint_reference_orchestrator/review_06_texture",
+          "/root/blueprint_reference_orchestrator/review_07_foreground_ink",
+          "/root/blueprint_reference_orchestrator/review_08_palette_translation",
+          "/root/blueprint_reference_orchestrator/review_09_dark_mode",
+          "/root/blueprint_reference_orchestrator/review_10_phone_320",
+          "/root/blueprint_reference_orchestrator/review_11_phone_390",
+          "/root/blueprint_reference_orchestrator/review_12_tablet",
+          "/root/blueprint_reference_orchestrator/review_13_desktop",
+          "/root/blueprint_reference_orchestrator/review_14_optical_centering",
+          "/root/blueprint_reference_orchestrator/review_15_reading_order",
+          "/root/blueprint_reference_orchestrator/review_16_live_text_accessibility",
+          "/root/blueprint_reference_orchestrator/review_17_copy_fidelity",
+          "/root/blueprint_reference_orchestrator/review_18_intro_integration",
+          "/root/blueprint_reference_orchestrator/review_19_whitespace",
+          "/root/blueprint_reference_orchestrator/review_20_consulting_relevance",
+          "/root/blueprint_reference_orchestrator/review_21_outline_restraint",
+          "/root/blueprint_reference_orchestrator/review_22_no_cta_scope",
+          "/root/blueprint_reference_orchestrator/review_23_reference_fidelity",
+          "/root/blueprint_reference_orchestrator/review_24_final_synthesis"
+        ],
+        "status": "completed",
+        "report": "reviews/reference-audit.md",
+        "evidence": "Source/reference review. Root browser execution is recorded separately."
+      },
+      {
+        "track": "type_alignment",
+        "orchestrator": "/root/blueprint_type_orchestrator",
+        "reviewerCount": 8,
+        "reviewers": [
+          "/root/blueprint_type_orchestrator/blueprint_font_desktop",
+          "/root/blueprint_type_orchestrator/blueprint_font_phone_enlarge",
+          "/root/blueprint_type_orchestrator/blueprint_cascade_audit",
+          "/root/blueprint_type_orchestrator/blueprint_native_react_parity",
+          "/root/blueprint_type_orchestrator/blueprint_headline_gravity",
+          "/root/blueprint_type_orchestrator/blueprint_intro_alignment",
+          "/root/blueprint_type_orchestrator/blueprint_phone_wrapping",
+          "/root/blueprint_type_orchestrator/blueprint_breakpoint_560_561"
+        ],
+        "status": "completed",
+        "report": "reviews/type-alignment-audit.md",
+        "evidence": "Source/reference review. Root browser execution is recorded separately."
+      },
+      {
+        "track": "clarity_spacing",
+        "orchestrator": "/root/blueprint_clarity_orchestrator",
+        "reviewerCount": 10,
+        "reviewers": [
+          "/root/blueprint_clarity_orchestrator/first_visit_clarity",
+          "/root/blueprint_clarity_orchestrator/word_economy",
+          "/root/blueprint_clarity_orchestrator/offer_understanding",
+          "/root/blueprint_clarity_orchestrator/labels_reading_order",
+          "/root/blueprint_clarity_orchestrator/headline_intro_proximity",
+          "/root/blueprint_clarity_orchestrator/phone_whitespace",
+          "/root/blueprint_clarity_orchestrator/balanced_intro_lines",
+          "/root/blueprint_clarity_orchestrator/protected_neighboring_sections",
+          "/root/blueprint_clarity_orchestrator/essential_visibility",
+          "/root/blueprint_clarity_orchestrator/disclosure_scope"
+        ],
+        "status": "completed",
+        "report": "reviews/clarity-spacing-audit.md",
+        "evidence": "Source/reference review. Root browser execution is recorded separately."
+      },
+      {
+        "track": "texture_creative",
+        "orchestrator": "/root/blueprint_texture_orchestrator",
+        "reviewerCount": 6,
+        "reviewers": [
+          "/root/blueprint_texture_orchestrator/light_texture_legibility",
+          "/root/blueprint_texture_orchestrator/dark_texture_fallback",
+          "/root/blueprint_texture_orchestrator/reference_composition",
+          "/root/blueprint_texture_orchestrator/restrained_human_taste",
+          "/root/blueprint_texture_orchestrator/responsive_creative_blend",
+          "/root/blueprint_texture_orchestrator/identity_scope_restraint"
+        ],
+        "status": "completed",
+        "report": "reviews/texture-creative-audit.md",
+        "evidence": "Source/reference review. Root browser execution is recorded separately."
+      }
+    ],
+    "additionalImageGenerationAgents": 0,
+    "note": "All 52 agents are new for the architectural hero revision. Historical v32/v31 reviews and root are excluded. All 24 dedicated reference reviewers inspected the actual image; specialized reviews are classified in their reports."
+  }
+}

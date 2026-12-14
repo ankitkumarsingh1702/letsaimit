@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Footer viewport review</title>
+  <style>
+    @font-face { font-family: "Plus Jakarta Sans"; src: url("/assets/plus-jakarta-sans-variable.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #faf6f0; color: #231e20; font: .875rem/1.55 "Plus Jakarta Sans", system-ui, sans-serif; }
+    header, .report-region { padding: 1rem; }
+    h1, h2 { margin: 0 0 .5rem; font-size: 1rem; font-weight: 600; }
+    p { margin: 0 0 .75rem; max-width: 74rem; }
+    .controls { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }
+    label { display: flex; flex-direction: column; gap: .25rem; }
+    button, select { min-height: 44px; max-width: 100%; padding: .5rem .75rem; border: 1px solid #938b8a; border-radius: .375rem; background: #fffaf4; color: inherit; font: inherit; }
+    button { cursor: pointer; }
+    button:disabled, select:disabled { cursor: wait; opacity: .65; }
+    button:focus-visible, select:focus-visible { outline: 3px solid #66254f; outline-offset: 3px; }
+    #status { display: block; margin-top: .75rem; font-weight: 600; }
+    .preview-region { overflow: auto; border-block: 1px solid #938b8a; padding: .75rem; }
+    .preview-stage { display: flex; justify-content: center; width: max-content; min-width: 100%; }
+    iframe { display: block; flex: none; width: 1440px; max-width: none; height: 1200px; border: 0; background: #faf6f0; }
+    #report { margin: 0; padding: 1rem; max-height: 28rem; overflow: auto; border: 1px solid #938b8a; background: #fffaf4; font: .875rem/1.5 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+    @media (forced-colors: active) {
+      body, button, select, #report { background: Canvas; color: CanvasText; }
+      button, select, #report, .preview-region { border-color: CanvasText; }
+      button:focus-visible, select:focus-visible { outline-color: Highlight; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Footer viewport review</h1>
+    <p>The suite records 24 actual DOM measurements: 20 Services cases and four Home cases. The iframe uses the selected appearance and 16px or 32px root size without changing the saved appearance preference. Focus fields describe the currently observed state; this harness does not perform keyboard traversal or pixel sampling.</p>
+    <div class="controls">
+      <label for="route">Page
+        <select id="route" disabled><option value="/services/">Services</option><option value="/">Home</option></select>
+      </label>
+      <label for="width">Viewport width
+        <select id="width" disabled><option>1440</option><option>1200</option><option>1020</option><option>800</option><option>560</option><option>390</option><option>320</option></select>
+      </label>
+      <label for="theme">Appearance
+        <select id="theme" disabled><option value="light">Light</option><option value="dark">Dark</option></select>
+      </label>
+      <label for="scale">Root font size
+        <select id="scale" disabled><option value="16">16 px (100%)</option><option value="32">32 px (200%)</option></select>
+      </label>
+      <button id="show" type="button" disabled>Show footer</button>
+      <button id="measure" type="button" disabled>Measure footer</button>
+      <button id="suite" type="button" disabled>Run viewport checks</button>
+    </div>
+    <span id="status" role="status" aria-live="polite" aria-atomic="true">Loading the footer preview and measurement module…</span>
+  </header>
+  <main>
+    <section class="preview-region" aria-label="Footer viewport preview">
+      <div class="preview-stage"><iframe id="preview" title="Footer viewport preview" width="1440" height="1200" src="/services/"></iframe></div>
+    </section>
+    <section class="report-region" aria-labelledby="report-title">
+      <h2 id="report-title">Complete measurement report</h2>
+      <pre id="report">{"schemaVersion":1,"mode":"single","running":false,"cases":[]}</pre>
+    </section>
+  </main>
+  <script>
+    (() => {
+      let started = false;
+      const fail = message => {
+        document.querySelector('#status').textContent = 'Unavailable: measurement module did not start.';
+        document.querySelector('#report').textContent = JSON.stringify({schemaVersion: 1, mode: 'single', running: false, cases: [], error: {stage: 'module-load', message}}, null, 2);
+      };
+      const timer = setTimeout(() => {
+        if (!started) fail('Serve this HTML and 23-layout-measure.js together on the same origin as both portfolio routes. The module has not started within 20 seconds; no measurements were performed.');
+      }, 20000);
+      window.footerHarnessBoot = {
+        start() { started = true; clearTimeout(timer); },
+        fail(message) { clearTimeout(timer); fail(message); }
+      };
+    })();
+  </script>
+  <script type="module" onerror="window.footerHarnessBoot.fail('The measurement module could not load. Serve ./23-layout-measure.js as JavaScript beside this harness. No measurements were performed.')">
+    import { measureFooterLayout } from './23-layout-measure.js';
+
+    window.footerHarnessBoot.start();
+    const iframe = document.querySelector('#preview');
+    const route = document.querySelector('#route');
+    const width = document.querySelector('#width');
+    const theme = document.querySelector('#theme');
+    const scale = document.querySelector('#scale');
+    const report = document.querySelector('#report');
+    const status = document.querySelector('#status');
+    const controls = [...document.querySelectorAll('.controls select, .controls button')];
+    const widths = [320, 390, 560, 800, 1020, 1200, 1440];
+    const themes = ['light', 'dark'];
+    const matrix = [
+      ...[16, 32].flatMap(requestedRootFont =>
+        (requestedRootFont === 16 ? widths : [320, 390, 1440]).flatMap(requestedWidth =>
+          themes.map(requestedTheme => ({requestedRoute: '/services/', requestedWidth, requestedRootFont, requestedTheme})))),
+      ...[320, 1440].flatMap(requestedWidth => themes.map(requestedTheme =>
+        ({requestedRoute: '/', requestedWidth, requestedRootFont: 16, requestedTheme})))
+    ];
+    let envelope = {schemaVersion: 1, mode: 'single', running: false, cases: []};
+    let busy = false;
+
+    const selected = () => ({requestedRoute: route.value, requestedWidth: Number(width.value), requestedRootFont: Number(scale.value), requestedTheme: theme.value});
+    const errorRecord = (error, stage) => ({stage, name: error?.name || 'Error', message: error?.message || String(error)});
+    const writeReport = () => { report.textContent = JSON.stringify(envelope, null, 2); };
+    const lock = value => { busy = value; controls.forEach(control => { control.disabled = value; }); };
+    const select = request => {
+      route.value = request.requestedRoute;
+      width.value = String(request.requestedWidth);
+      scale.value = String(request.requestedRootFont);
+      theme.value = request.requestedTheme;
+    };
+
+    // Timers are failure deadlines only; readiness is based on actual events.
+    async function deadline(promise, milliseconds, message) {
+      let timer;
+      try {
+        return await Promise.race([promise, new Promise((_, reject) => {
+          timer = setTimeout(() => reject(new Error(message)), milliseconds);
+        })]);
+      } finally { clearTimeout(timer); }
+    }
+
+    function routeDocument(requestedRoute) {
+      const target = new URL(requestedRoute, location.origin);
+      let navigate = false;
+      try {
+        const current = iframe.contentDocument;
+        if (current && current.URL !== 'about:blank') {
+          if (current.location.origin === target.origin && current.location.pathname === requestedRoute && current.readyState === 'complete') return Promise.resolve(current);
+          navigate = current.location.origin !== target.origin || current.location.pathname !== requestedRoute;
+        } else navigate = new URL(iframe.src, location.href).pathname !== requestedRoute;
+      } catch { navigate = true; }
+      return new Promise((resolve, reject) => {
+        let timer;
+        const cleanup = () => { clearTimeout(timer); iframe.removeEventListener('load', inspect); iframe.removeEventListener('error', failed); };
+        const failed = () => { cleanup(); reject(new Error('The portfolio iframe failed to load.')); };
+        const inspect = () => {
+          try {
+            const doc = iframe.contentDocument;
+            if (!doc) throw new Error('The iframe is inaccessible. Serve the harness and portfolio routes on the same origin.');
+            if (doc.URL === 'about:blank' || doc.readyState !== 'complete') return;
+            if (doc.location.origin !== target.origin || doc.location.pathname !== requestedRoute) {
+              if (navigate) return;
+              throw new Error('The iframe loaded an unexpected route: ' + doc.location.href);
+            }
+            cleanup(); resolve(doc);
+          } catch (error) { cleanup(); reject(error); }
+        };
+        iframe.addEventListener('load', inspect);
+        iframe.addEventListener('error', failed);
+        timer = setTimeout(() => { cleanup(); reject(new Error('The requested portfolio route did not finish loading within 20 seconds.')); }, 20000);
+        if (navigate) iframe.src = target.href;
+        inspect();
+      });
+    }
+
+    async function frames(doc) {
+      const view = doc.defaultView;
+      if (!view) throw new Error('The iframe has no active window.');
+      await deadline(new Promise(resolve => view.requestAnimationFrame(() => view.requestAnimationFrame(resolve))), 10000, 'Iframe animation frames did not settle within 10 seconds.');
+    }
+
+    async function settle(doc) {
+      await frames(doc);
+      if (!doc.fonts) throw new Error('FontFaceSet is unavailable; font readiness cannot be verified.');
+      await deadline(doc.fonts.ready, 15000, 'Iframe fonts did not settle within 15 seconds.');
+      await frames(doc);
+    }
+
+    async function configure(request = selected()) {
+      if (!['/', '/services/'].includes(request.requestedRoute) || !widths.includes(request.requestedWidth) || ![16, 32].includes(request.requestedRootFont) || !themes.includes(request.requestedTheme)) throw new Error('Select a supported route, viewport, root font size and appearance.');
+      iframe.width = String(request.requestedWidth);
+      iframe.style.width = `${request.requestedWidth}px`;
+      const doc = await routeDocument(request.requestedRoute);
+      const previousTheme = doc.documentElement.getAttribute('data-theme');
+      doc.documentElement.style.fontSize = `${request.requestedRootFont}px`;
+      // This temporary iframe override never writes the user's saved preference.
+      doc.documentElement.dataset.theme = request.requestedTheme;
+      await settle(doc);
+      const observedWidth = doc.defaultView.innerWidth;
+      const observedRoot = parseFloat(doc.defaultView.getComputedStyle(doc.documentElement).fontSize);
+      if (observedWidth !== request.requestedWidth) throw new Error(`Requested width ${request.requestedWidth}px was observed as ${observedWidth}px at DPR ${doc.defaultView.devicePixelRatio}; no width tolerance or substitution is applied.`);
+      if (observedRoot !== request.requestedRootFont || doc.documentElement.dataset.theme !== request.requestedTheme || doc.location.pathname !== request.requestedRoute) throw new Error('The observed root size, appearance or route differs from the requested configuration.');
+      if (!doc.querySelector('#top > footer#footer.site-footer .footer-sheet')) throw new Error('The loaded route does not contain the integrated footer revision.');
+      if (iframe.contentDocument !== doc) throw new Error('The iframe navigated while its configuration was settling.');
+      return {appearance: {method: 'explicit-iframe-data-theme', previousTheme, appearancePreferenceTouched: false}, fontStatus: doc.fonts.status, source: doc.location.href, viewportMeasurement: {requestedCSSWidth: request.requestedWidth, actualInnerWidth: observedWidth, devicePixelRatio: doc.defaultView.devicePixelRatio}};
+    }
+
+    async function showFooter() {
+      const doc = iframe.contentDocument;
+      const footer = doc?.querySelector('#top > footer#footer.site-footer');
+      if (!footer) throw new Error('The current iframe has no integrated #footer.');
+      footer.scrollIntoView({block: 'start', inline: 'nearest', behavior: 'instant'});
+      await frames(doc);
+    }
+
+    function observedFailureContext() {
+      try {
+        const doc = iframe.contentDocument, view = doc?.defaultView;
+        return doc && view ? {route: doc.location.pathname, innerWidth: view.innerWidth, clientWidth: doc.documentElement.clientWidth, rootFont: view.getComputedStyle(doc.documentElement).fontSize, theme: doc.documentElement.getAttribute('data-theme'), devicePixelRatio: view.devicePixelRatio} : null;
+      } catch { return null; }
+    }
+
+    async function capture(request = selected()) {
+      const startedAt = new Date().toISOString();
+      let stage = 'configuration';
+      try {
+        const configuration = await configure(request);
+        await showFooter();
+        stage = 'measurement';
+        const measured = await measureFooterLayout(iframe.contentDocument, request);
+        if (!measured || typeof measured !== 'object' || Array.isArray(measured)) throw new Error('measureFooterLayout must return a JSON-serializable measurement object.');
+        for (const key of ['requestedRoute', 'requestedWidth', 'requestedRootFont', 'requestedTheme']) if (measured[key] !== request[key]) throw new Error('Measurement request metadata differs at ' + key + '.');
+        const result = {...measured, harness: {startedAt, finishedAt: new Date().toISOString(), measurementCompleted: true, configuration, keyboardTraversalPerformed: false}};
+        JSON.stringify(result);
+        return result;
+      } catch (error) {
+        return {...request, harness: {startedAt, finishedAt: new Date().toISOString(), measurementCompleted: false, observed: observedFailureContext(), keyboardTraversalPerformed: false}, error: errorRecord(error, stage)};
+      }
+    }
+
+    async function exclusive(action) {
+      if (busy) return;
+      lock(true);
+      try { await action(); }
+      catch (error) {
+        envelope.running = false;
+        envelope.error = errorRecord(error, 'harness');
+        writeReport();
+        status.textContent = `Error: ${error.message || String(error)}`;
+      } finally { lock(false); }
+    }
+
+    for (const control of [route, width, theme, scale]) control.addEventListener('change', () => exclusive(async () => {
+      status.textContent = 'Applying preview configuration…';
+      await configure();
+      status.textContent = 'Ready. Preview configuration applied; existing report retained.';
+    }));
+
+    document.querySelector('#show').addEventListener('click', () => exclusive(async () => {
+      status.textContent = 'Preparing the footer preview…';
+      await configure();
+      await showFooter();
+      status.textContent = 'Ready. The footer is shown; existing report retained.';
+    }));
+
+    document.querySelector('#measure').addEventListener('click', () => exclusive(async () => {
+      envelope = {schemaVersion: 1, mode: 'single', running: true, startedAt: new Date().toISOString(), progress: {completed: 0, total: 1, current: selected()}, cases: []};
+      status.textContent = 'Measuring the footer…';
+      writeReport();
+      envelope.cases.push(await capture());
+      envelope.running = false;
+      envelope.progress = {completed: 1, total: 1, current: null};
+      envelope.finishedAt = new Date().toISOString();
+      writeReport();
+      status.textContent = envelope.cases[0].harness.measurementCompleted ? 'Complete. One measurement recorded; review the JSON checks.' : 'Complete with a measurement error. See the JSON report.';
+    }));
+
+    document.querySelector('#suite').addEventListener('click', () => exclusive(async () => {
+      const initial = selected();
+      envelope = {schemaVersion: 1, mode: 'required-24', running: true, startedAt: new Date().toISOString(), progress: {completed: 0, total: matrix.length, current: null}, cases: []};
+      writeReport();
+      for (const request of matrix) {
+        select(request);
+        envelope.progress.current = request;
+        status.textContent = `Running ${envelope.cases.length + 1}/${matrix.length}: ${request.requestedRoute}, ${request.requestedWidth}px, root ${request.requestedRootFont}px, ${request.requestedTheme}.`;
+        writeReport();
+        envelope.cases.push(await capture(request));
+        envelope.progress.completed = envelope.cases.length;
+        writeReport();
+      }
+      status.textContent = 'All 24 case records collected. Restoring the initial preview controls…';
+      select(initial);
+      try { await configure(initial); await showFooter(); }
+      catch (error) { envelope.restorationError = errorRecord(error, 'restore-preview'); }
+      envelope.running = false;
+      envelope.progress.current = null;
+      envelope.finishedAt = new Date().toISOString();
+      envelope.harnessErrorCount = envelope.cases.filter(item => !item.harness.measurementCompleted).length;
+      writeReport();
+      status.textContent = `Complete. ${envelope.cases.length}/${matrix.length} case records; ${envelope.harnessErrorCount} harness measurement errors. Review the JSON checks.${envelope.restorationError ? ' Preview restoration also reported an error.' : ''}`;
+    }));
+
+    exclusive(async () => {
+      await configure();
+      status.textContent = 'Ready. Portfolio fonts and frames have settled; choose a measurement or run all 24 cases.';
+    });
+  </script>
+</body>
+</html>

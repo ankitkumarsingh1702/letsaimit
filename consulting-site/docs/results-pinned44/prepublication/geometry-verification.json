@@ -1,0 +1,48 @@
+{
+  "baselineVersion": 43,
+  "baselineCommit": "0b7020bd8fc72b1001d2a4f026489dd93978c07b",
+  "candidateVersion": 44,
+  "published": false,
+  "browser": "Cloud Chrome, same-origin iframe CSS viewports",
+  "layoutCases": 22,
+  "normalRootCases": 16,
+  "doubledRootCases": 6,
+  "normalRequestedWidths": [
+    320,
+    390,
+    560,
+    800,
+    1024,
+    1199,
+    1200,
+    1440
+  ],
+  "doubledRootWidths": [
+    320,
+    390,
+    1440
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "horizontalOverflowCases": 0,
+  "overlapCases": 0,
+  "clippedTextCases": 0,
+  "allCompanyLogosLoaded": true,
+  "allSixCardsAndFivePersonioNotesPresent": true,
+  "normalRootType": {
+    "sectionTitleDesktop": 24,
+    "sectionTitlePhone": 22,
+    "metric": 24,
+    "company": 16,
+    "body": 14
+  },
+  "targetedFinalRechecks": [
+    320,
+    560
+  ],
+  "rootFontNote": "Root font doubled from16px to32px; not browser zoom or a physical-device test.",
+  "widthNote": "Requested1024 and1199 measured1023 and1198 CSS pixels respectively; all raw measurements retained.",
+  "screenshotStatus": "Local preview screenshot capture timed out. Actual public screenshot verification is pending publication."
+}

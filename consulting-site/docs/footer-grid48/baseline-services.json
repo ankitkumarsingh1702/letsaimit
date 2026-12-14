@@ -1,0 +1,75 @@
+{
+  "clientWidth": 1348,
+  "columns": {
+    "grid": "193.094px 260.688px 193.109px 193.109px",
+    "height": 94,
+    "left": 218,
+    "margin": "0px",
+    "padding": "0px",
+    "right": 1130,
+    "top": 683.4375,
+    "width": 912
+  },
+  "engage": {
+    "grid": "none",
+    "height": 513.625,
+    "left": 98,
+    "margin": "48px 0px 0px",
+    "padding": "32px 0px 0px",
+    "right": 1250,
+    "top": -134.1875,
+    "width": 1152
+  },
+  "footer": {
+    "grid": "none",
+    "height": 444.6875,
+    "left": 98,
+    "margin": "48px 0px 0px",
+    "padding": "0px",
+    "right": 1250,
+    "top": 427.4375,
+    "width": 1152
+  },
+  "proof": {
+    "grid": "none",
+    "height": 1345.6875,
+    "left": 98,
+    "margin": "48px 0px 0px",
+    "padding": "32px 0px 0px",
+    "right": 1250,
+    "top": -1527.875,
+    "width": 1152
+  },
+  "services": {
+    "grid": "none",
+    "height": 778.125,
+    "left": 294,
+    "margin": "44px 100px 0px",
+    "padding": "0px",
+    "right": 1054,
+    "top": -2354,
+    "width": 760
+  },
+  "sheet": {
+    "grid": "none",
+    "height": 244.6875,
+    "left": 194,
+    "margin": "-24px 96px 0px",
+    "padding": "24px 24px 20px",
+    "right": 1154,
+    "top": 603.4375,
+    "width": 960
+  },
+  "top": {
+    "grid": "none",
+    "height": 3367.125,
+    "left": 194,
+    "margin": "40px 0px 64px",
+    "padding": "0px",
+    "right": 1154,
+    "top": -2495,
+    "width": 960
+  },
+  "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/services/#footer",
+  "viewport": 1363
+}

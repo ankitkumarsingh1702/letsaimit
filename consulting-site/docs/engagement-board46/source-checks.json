@@ -1,0 +1,41 @@
+{
+  "baselineVersion": 45,
+  "baselineCommit": "c8c3541cbfd7c34d0a02191a9d5cf0a1799c0b75",
+  "status": "passed",
+  "nativeBuild": "passed",
+  "nativeRuntimeSyntax": "passed",
+  "reactBuild": "passed",
+  "scopedRevision": {
+    "status": "passed",
+    "homeBodyUnchanged": true,
+    "everyServicesElementOutsideEngageUnchanged": true,
+    "canonicalDataUnchanged": true,
+    "unaffectedAssetsAndStyles": 55,
+    "exactNativeRendererAndCSS": true
+  },
+  "preservation": {
+    "bodyMarkupEquivalent": true,
+    "routes": [
+      "/",
+      "/services/"
+    ],
+    "exactAssetsAndStylesheets": 56,
+    "cssByteForByte": true,
+    "assetsByteForByte": true
+  },
+  "behaviorTests": {
+    "command": "npm test",
+    "passed": 15,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "evidence": "final-behavior-tests.txt"
+  },
+  "limitations": [
+    "These source, build and behavior results do not by themselves establish responsive geometry or publication success."
+  ],
+  "checkedAt": "2026-12-13T22:51:17.367378+00:00",
+  "finalProductionCSSSha256": "fe7a80d5d782c42032086552f89f5a6e656f7470e79b4386a33bcf332113c270",
+  "finalScopeEvidence": "final-scope-output.json",
+  "finalReactSync": "Completed after medium-container paragraph balance refinement; all temporary production QA files removed."
+}

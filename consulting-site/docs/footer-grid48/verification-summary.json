@@ -1,0 +1,140 @@
+{
+  "baselineVersion": 47,
+  "baselineCommit": "c99654acd559ed6241764b2a84a9b661759f37bf",
+  "scope": "Footer grid alignment only",
+  "productionChanges": [
+    "dist/pages.css"
+  ],
+  "responsiveCases": 16,
+  "issues": 0,
+  "harnessMeasurementErrors": 0,
+  "caseConfigurations": [
+    {
+      "route": "/",
+      "width": 320,
+      "rootPx": 16,
+      "theme": "light"
+    },
+    {
+      "route": "/",
+      "width": 320,
+      "rootPx": 16,
+      "theme": "dark"
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "rootPx": 16,
+      "theme": "light"
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "rootPx": 16,
+      "theme": "dark"
+    },
+    {
+      "route": "/",
+      "width": 800,
+      "rootPx": 16,
+      "theme": "light"
+    },
+    {
+      "route": "/",
+      "width": 800,
+      "rootPx": 16,
+      "theme": "dark"
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "rootPx": 16,
+      "theme": "light"
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "rootPx": 16,
+      "theme": "dark"
+    },
+    {
+      "route": "/services/",
+      "width": 320,
+      "rootPx": 16,
+      "theme": "light"
+    },
+    {
+      "route": "/services/",
+      "width": 320,
+      "rootPx": 16,
+      "theme": "dark"
+    },
+    {
+      "route": "/services/",
+      "width": 1440,
+      "rootPx": 16,
+      "theme": "light"
+    },
+    {
+      "route": "/services/",
+      "width": 1440,
+      "rootPx": 16,
+      "theme": "dark"
+    },
+    {
+      "route": "/",
+      "width": 320,
+      "rootPx": 32,
+      "theme": "light"
+    },
+    {
+      "route": "/",
+      "width": 320,
+      "rootPx": 32,
+      "theme": "dark"
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "rootPx": 32,
+      "theme": "light"
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "rootPx": 32,
+      "theme": "dark"
+    }
+  ],
+  "maximumOuterEdgeDeltaPx": 0,
+  "maximumHomeSheetContactEdgeDeltaPx": 0.01953125,
+  "maximumInternalEdgeDeltaPx": 0,
+  "maximumTrackWidthSpreadPx": 0.01953125,
+  "CSSSha256": "b981b10d0d2df264638cc02099e772824bf9550827c61b1315e9f6347d03a465",
+  "actualReviewers": 2,
+  "screenshotStatus": "Local preview capture failed; the published Home desktop screenshot succeeded and was visually inspected by the primary agent.",
+  "limitations": [
+    "Controlled Cloud Chrome iframe sizes, not physical phones or Safari.",
+    "32px root cases measure text enlargement, not OS/browser zoom.",
+    "Measurements are computed DOM geometry, not pixel screenshot evaluation.",
+    "Subpixel measurements differ by up to 0.02 CSS px at observed devicePixelRatio 0.8."
+  ],
+  "siteVersion": 48,
+  "sourceCommit": "ed8411ad8edf7f502e943dada68331693f99800e",
+  "publicationStatus": "succeeded",
+  "audience": "public",
+  "publicVerification": "public-verification.json",
+  "publicDesktopScreenshot": "screenshots/public-home-grid.jpg",
+  "checks": {
+    "nativeBuild": "passed",
+    "nativeRuntimeSyntax": "passed",
+    "reactBuild": "passed",
+    "nativeReactParity": "passed",
+    "exactAssetsAndStylesheets": 56,
+    "completeBodyMarkupEquivalent": true,
+    "v47ProductionScope": "dist/pages.css only",
+    "finalScopeWithActualNativeCheckout": "passed",
+    "temporaryQAFilesRemoved": true
+  },
+  "historicalTests": "v47 behavior and browser tests are retained as history and were not rerun or claimed as v48 tests."
+}

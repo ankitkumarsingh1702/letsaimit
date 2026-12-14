@@ -1,0 +1,3 @@
+Evidence: Native `dist/app.js` and React `src/behavior/portfolio.js` duplicate trimmed field collection and mailto navigation; no transport adapter exists.
+
+Required: Share `contact-submit.js`, exporting `async submitContact(payload)`, with exactly trimmed `{name,company,email,message}`; optional company becomes `''`. Default resolves `{status:'not-configured'}` without endpoint, requests, storage, or navigation. Inject through `initializeContactForm({form,submit=submitContact})`; keep DOM validation/status/reset there. Only `{status:'sent'}` means confirmed backend acceptance and permits clearing. Exceptions, unknown results, and not-configured preserve values and show “Message not sent. Please use email below.” Future Google Sheet wiring belongs inside the adapter.

@@ -1,0 +1,45 @@
+{
+  "scope": "One CSS selector: small warm-paper backing behind Intuit career wordmark",
+  "recordedMeasurements": 5,
+  "cases": [
+    {
+      "route": "/",
+      "requestedWidth": 1280,
+      "actualWidth": 1280,
+      "theme": "dark",
+      "overflow": 0
+    },
+    {
+      "route": "/",
+      "requestedWidth": 320,
+      "actualWidth": 320,
+      "theme": "dark",
+      "overflow": 0
+    },
+    {
+      "route": "/",
+      "requestedWidth": 320,
+      "actualWidth": 320,
+      "theme": "dark",
+      "overflow": 0
+    },
+    {
+      "route": "/",
+      "requestedWidth": 390,
+      "actualWidth": 390,
+      "theme": "light",
+      "overflow": 0
+    },
+    {
+      "route": "/",
+      "requestedWidth": 390,
+      "actualWidth": 390,
+      "theme": "dark",
+      "overflow": 0
+    }
+  ],
+  "allLogoImagesLoadedAndInsideContainer": true,
+  "actualPhoneLightImageViewed": true,
+  "darkBackingComputedColor": "rgb(252, 248, 243)",
+  "screenshotLimitation": "The follow-up dark phone screenshot timed out. Dark appearance and the actual computed background were inspected through the live DOM."
+}

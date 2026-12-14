@@ -1,0 +1,33 @@
+{
+  "state": "verified candidate before publication",
+  "baselineVersion": 36,
+  "baselineCommit": "df1293f63e3e06c83de0729c45dbfdb69c8f9b3e",
+  "nativeBuild": "passed",
+  "nativeSyntaxCheck": "passed",
+  "reactBuild": "passed",
+  "nativeReactParity": "two routes and52 exact assets/styles passed",
+  "behaviorTests": {
+    "passed": 15,
+    "failed": 0
+  },
+  "viewportCases": 6,
+  "widths": [
+    320,
+    390,
+    1280
+  ],
+  "routes": [
+    "/",
+    "/services/"
+  ],
+  "zeroHorizontalOverflow": true,
+  "directTabsVisible": true,
+  "menuAbsent": true,
+  "appearanceToggleAndRoutePersistenceVerifiedAt320": true,
+  "originalAppearanceRestored": true,
+  "newReviewerCount": 1,
+  "newReviewer": "/root/header_scope37",
+  "temporaryProductionHarnessRemoved": true,
+  "publicVerification": "pending deployment",
+  "physicalDeviceOrSafariClaimed": false
+}

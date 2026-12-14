@@ -1,0 +1,62 @@
+{
+  "baselineVersion": 39,
+  "baselineCommit": "802ed6545a71259ea00695dd75e47ee3253640c6",
+  "scope": "#services paragraph presentation on /services/ only",
+  "trees": {
+    "reference/current-published": {
+      "index.html": {
+        "bodyMarkupExact": true,
+        "headerExact": true,
+        "noDropdown": true,
+        "allLogoFilesExist": true,
+        "obsoleteFaviconsUnreferenced": true
+      },
+      "services/index.html": {
+        "outsideServicesMarkupExact": true,
+        "sharedServicesTitleExact": true,
+        "serviceGroups": 3,
+        "serviceParagraphs": 9,
+        "exactServiceTitles": 9,
+        "preservedCategoryAnchors": 6,
+        "noListsOrDisclosures": true,
+        "headerExact": true,
+        "noDropdown": true,
+        "allLogoFilesExist": true,
+        "obsoleteFaviconsUnreferenced": true
+      }
+    },
+    "dist": {
+      "index.html": {
+        "bodyMarkupExact": true,
+        "headerExact": true,
+        "noDropdown": true,
+        "allLogoFilesExist": true,
+        "obsoleteFaviconsUnreferenced": true
+      },
+      "services/index.html": {
+        "outsideServicesMarkupExact": true,
+        "sharedServicesTitleExact": true,
+        "serviceGroups": 3,
+        "serviceParagraphs": 9,
+        "exactServiceTitles": 9,
+        "preservedCategoryAnchors": 6,
+        "noListsOrDisclosures": true,
+        "headerExact": true,
+        "noDropdown": true,
+        "allLogoFilesExist": true,
+        "obsoleteFaviconsUnreferenced": true
+      }
+    }
+  },
+  "unchangedExistingAssetsAndStyles": 55,
+  "assetTreesCompared": [
+    "public",
+    "reference/current-published",
+    "dist"
+  ],
+  "changedStyles": [
+    "services-editorial.css"
+  ],
+  "originalSourceCapabilitiesRetained": 27,
+  "homeAndOutsideServicesMarkupPreserved": true
+}

@@ -1,0 +1,11 @@
+/* Native appearance and route attributes share the document root.
+ * Dark shell only: ribbon tones and all text retain their semantic tokens. */
+@media screen and (forced-colors: none) {
+  :root[data-theme="dark"][data-page="services"] #main > #engage.engagement-section .engagement-board {
+    background-color: color-mix(in srgb, var(--editorial-card) 80%, var(--editorial-paper));
+    border-color: color-mix(in srgb, var(--editorial-border) 90%, transparent);
+    box-shadow:
+      0 .75rem 2rem -.75rem color-mix(in srgb, var(--editorial-shadow) 75%, transparent),
+      inset 0 1px 0 color-mix(in srgb, var(--editorial-highlight) 55%, transparent);
+  }
+}

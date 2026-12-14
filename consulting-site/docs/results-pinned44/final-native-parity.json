@@ -1,0 +1,9 @@
+{
+  "verifiedAt": "2026-12-14T02:40:09.141363+05:30",
+  "sourceCommit": "c8c3541cbfd7c34d0a02191a9d5cf0a1799c0b75",
+  "routes": 2,
+  "nativeReferenceHTMLByteIdentical": true,
+  "nativeHomeByteIdenticalTo43": true,
+  "nativePublicReactDistReferenceSharedFilesIdentical": 56,
+  "resultsCSSSHA256": "013157ab78082c5a6fecee31b0f03bf6d5f6b23e2028a546be658b4b413f5ce7"
+}

@@ -1,0 +1,15 @@
+{
+  "nativeBuild": "passed",
+  "reactBuild": "passed",
+  "testsPassed": 15,
+  "testsFailed": 0,
+  "bodyParity": "both routes",
+  "sharedAssetHashes": 48,
+  "originalAssetsAndUnaffectedStylesExact": 46,
+  "homeMarkupUnchanged": true,
+  "otherServicesPageSectionsUnchanged": true,
+  "allApprovedCapabilitiesPreserved": 9,
+  "allApprovedBulletsPreserved": 27,
+  "serviceArtwork": 0,
+  "serviceDisclosures": 0
+}

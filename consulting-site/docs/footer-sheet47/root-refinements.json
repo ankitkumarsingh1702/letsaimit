@@ -1,0 +1,20 @@
+{
+  "decisions": [
+    {
+      "scope": "Social action order and treatment",
+      "reason": "The genuine blue LinkedIn icon loses contrast on a plum primary button; its white variant disappears on a dark-mode inverted primary button. Email uses a currentColor SVG and fits the filled primary treatment. Email is first/primary, LinkedIn second/secondary on the current sheet colors; original destinations, ARIA and assets preserved."
+    }
+  ],
+  "status": "pre-integration decisions; artifact hashes recorded after production integration",
+  "captureDiagnosis": {
+    "observed": "Preview screenshots timed out for both complete site and a plain HTML page with no footer or texture; the existing public tab screenshot succeeded.",
+    "textureIsolation": "Pure CSS speckle did not resolve capture. Original SVG grain restored; no code-cause claim.",
+    "browserIssueId": "260d293c-f5ad-4a69-8586-e89c307b9bdf"
+  },
+  "keyboardFocus": {
+    "observedBefore": "Real keyboard Tab focused Back to top, but current browser pixel rounding computed the declared3px outline as2.5px.",
+    "adjustment": "4px outline with2px offset keeps the total nominal6px clearance and gives a stronger visible keyboard boundary.",
+    "scope": "Only :focus-visible; unfocused reading layout and type remain unchanged.",
+    "status": "Verified with actual keyboard Tab: focused and focus-visible; computed outline3.75px, offset1.25px in current browser."
+  }
+}

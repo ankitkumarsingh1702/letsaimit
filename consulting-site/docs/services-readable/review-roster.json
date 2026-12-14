@@ -1,0 +1,31 @@
+{
+  "initialReviews": [
+    "services_layout_review",
+    "services_behavior_review"
+  ],
+  "additionalReviewsRequestedByUser": [
+    {
+      "agent": "services_whitespace_audit",
+      "focus": "Outer/inner whitespace",
+      "finding": "Generic section margins added 208px before the desktop title and 144px on phone. Applied scoped 72+40 and48+32; inner gaps already compact."
+    },
+    {
+      "agent": "services_proportion_audit",
+      "focus": "Balanced desktop grid",
+      "finding": "556px text +24px gap+300px diagram, lower426/426px columns with28px gutter. Keep the wider useful text column."
+    },
+    {
+      "agent": "services_readability_audit",
+      "focus": "Immediate reading and content hierarchy",
+      "finding": "All9capabilities/27bullets are essential offer information; do not collapse. Preserve approved technical wording and plain-language group introductions."
+    },
+    {
+      "agent": "services_responsive_audit",
+      "focus": "Viewport and font reflow",
+      "finding": "44rem breakpoint, consistent24/22\u201316\u201314 type, full text before aria-hidden art; source review found no additional responsive defect."
+    }
+  ],
+  "totalReviewers": 6,
+  "reviewBoundary": "Independent source reviews. Root browser/build evidence recorded separately.",
+  "collapseDecision": "No Services content is collapsed; the conditional extra collapse review was unnecessary."
+}

@@ -6,7 +6,7 @@ const iconPaths = {
   "crm": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"/><circle cx=\"8\" cy=\"9\" r=\"2\"/><path d=\"M5 16a3 3 0 0 1 6 0M14 8h4M14 12h4M14 16h3\"/>"
 };
 const brands = {
-  DocuSign: '/assets/brands/docusign.png',
+  DocuSign: '/assets/brands/docusign.svg',
   Salesforce: '/assets/brands/salesforce-original.svg',
   Slack: '/assets/brands/slack-original.svg',
   Pebl: '/assets/brands/pebl.png',
@@ -56,9 +56,9 @@ const workflows = {
   ]
 };
 const projects = [
-  { kind: 'partners', href: '#result-docusign', brands: ['DocuSign'], title: ['Partner orders', 'in less time'], metric: '3 days → <1 hr', context: 'Average partner order cycle' },
-  { kind: 'migration', href: '#result-salesforce', brands: ['Salesforce', 'Slack'], title: ['Billing on', 'one platform'], metric: '$1.7B migrated', context: 'Slack invoice contracts' },
-  { kind: 'quoting', href: '#result-pebl', brands: ['Pebl'], title: ['Sales quotes', 'in less time'], metric: '50% faster', context: 'Time to quote' },
+  { kind: 'partners', href: '/services/#result-docusign', brands: ['DocuSign'], title: ['Partner orders', 'in less time'], metric: '3 days → <1 hr', context: 'Average partner order cycle' },
+  { kind: 'migration', href: '/services/#result-salesforce', brands: ['Salesforce', 'Slack'], title: ['Billing on', 'one platform'], metric: '$1.7B migrated', context: 'Slack invoice contracts' },
+  { kind: 'quoting', href: '/services/#result-pebl', brands: ['Pebl'], title: ['Sales quotes', 'in less time'], metric: '50% faster', context: 'Time to quote' },
 ];
 
 function WorkflowScene({ kind }) {
@@ -85,7 +85,10 @@ export default function WorkStrip() {
           <a className={`strip-frame work-panel work-panel--${project.kind}`} href={project.href} key={project.kind}>
             <div className="work-panel-copy">
               <div className="work-brands">
-                {project.brands.map(name => <span className="brand-chip " key={name}><img src={brands[name]} alt="" width="20" height="20" loading="lazy" /><span>{name}</span></span>)}
+                {project.brands.map(name => {
+                  const wordmark = name === 'DocuSign' || name === 'Salesforce';
+                  return <span className={`brand-chip ${wordmark ? `brand-chip--wordmark brand-chip--${name.toLowerCase()} ` : ''}`} key={name}><img className={name === 'DocuSign' ? 'brand-variant-light' : undefined} src={brands[name]} alt="" width={name === 'DocuSign' ? 104 : name === 'Salesforce' ? 40 : 20} height={name === 'DocuSign' ? 22 : name === 'Salesforce' ? 28 : 20} loading="lazy" />{name === 'DocuSign' && <img className="brand-variant-dark" src="/assets/brands/docusign-white.svg" alt="" width="104" height="22" loading="lazy" />}<span>{name}</span></span>;
+                })}
               </div>
               <h2 className="work-panel-title"><span>{project.title[0]}</span><span>{project.title[1]}</span></h2>
               <strong className="work-panel-metric">{project.metric}</strong>

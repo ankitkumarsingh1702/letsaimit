@@ -1,0 +1,48 @@
+{
+  "ownership": "Root integrated and refined the actual contributor artifacts; original participant records remain as delivered.",
+  "productionRefinements": [
+    {
+      "artifact": "07-toolbar.css",
+      "reason": "Place decorative swatches at the left and the canonical overview at the right, matching the reference strip.",
+      "integratedArtifactSha256": "7a52b80a799c8315823dab5c9b28c9d3a2bde253c205e31f6c44fc5f9f29bcff"
+    },
+    {
+      "artifact": "10-ribbons.css",
+      "reason": "Use the full approved soft fills before the pale tail; avoid double dilution of the brand color.",
+      "integratedArtifactSha256": "a4c36eda341e24127d812964edcb987a8ab1ceca70bb4029db9665194945a3e5"
+    },
+    {
+      "artifact": "16-desktop.css",
+      "reason": "Visible nonsequential offsets and a14rem title track only at66rem+, after the actual desktop title split was observed.",
+      "integratedArtifactSha256": "ba31017f5a68dc6bbf147b1561989dbc6b855fc8f1d3a20878ffe43145defd38"
+    },
+    {
+      "artifact": "17-tablet.css",
+      "reason": "Balance complete paragraph lines only between44rem and62rem to remove an observed single-word go-live ending.",
+      "integratedArtifactSha256": "3868156a17c9aef4061130e226c807bc30f43520b40217a954bab925f3a29696"
+    }
+  ],
+  "verificationRefinements": [
+    {
+      "artifact": "20-verify-scope.mjs",
+      "reason": "Portable bundled-reference default; explicit native-root enables current native verification.",
+      "integratedArtifactSha256": "38ef31322d6b9f25f2defb77f50db80d30c218fd0a67ef2ff952bcbb04d10c54"
+    },
+    {
+      "artifact": "22-viewport-harness.html",
+      "reason": "Keep QA output scrollable, use a 1200px-high frame for complete phone captures, and record exact requested/actual width. Final matrix uses exactly representable 1020px instead of an unrepresentable 1024px frame at the observed browser DPR 0.8. No width assertion was relaxed.",
+      "integratedArtifactSha256": "1eacf7130bd22d65440e265e93f6feb4a11b141c5620398a2f942ca51311b7db"
+    },
+    {
+      "artifact": "23-layout-measure.js",
+      "reason": "Record both window and client-content centering, asserting against the visible client area; preserve unsupported current-layer gradient warnings after compositing.",
+      "integratedArtifactSha256": "3d4a9d5b751038239176d9bad08e415275efddf8ba6266210e6df34b3179919b"
+    },
+    {
+      "artifact": "24-contrast-check.mjs",
+      "reason": "Set the finalized matrix to the exact 1020px viewport actually measured; all contrast and actual-width assertions retained.",
+      "integratedArtifactSha256": "d8d772f64392a1b56f153bbc5db9714daa28a684689b9f73abdf1e56e55a26f7"
+    }
+  ],
+  "limits": "The24 contributors created concrete artifacts. Root owns production edits, actual browser/CLI verification and publication; no claim of52 simultaneous agents."
+}

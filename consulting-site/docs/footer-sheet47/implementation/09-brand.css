@@ -1,0 +1,43 @@
+#top > .site-footer .footer-brand-row {
+  min-width: 0;
+  margin: 0 0 min(.75rem, 12px);
+}
+
+#top > .site-footer .footer-brand {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0;
+  color: var(--footer-ink);
+  font-size: var(--footer-type-brand);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: normal;
+  text-align: left;
+  text-decoration: none;
+  white-space: normal;
+}
+
+#top > .site-footer .footer-brand > img {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+#top > .site-footer .footer-brand-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+#top > .site-footer .footer-brand:hover {
+  color: var(--footer-accent);
+}

@@ -1,0 +1,207 @@
+{
+  "uniqueAgents": 28,
+  "referenceDesign": 24,
+  "spacing": 4,
+  "method": "Executed in available concurrency batches. Existing agents received renderer, CSS, documentation and browser-audit followups; those are not additional agents.",
+  "agents": [
+    {
+      "agent": "/root/s41_design01",
+      "reports": [
+        "reviews/design/01-reference-composition.md"
+      ],
+      "status": "completed",
+      "implementationFollowup": "renderer-implementation.md"
+    },
+    {
+      "agent": "/root/s41_design02",
+      "reports": [
+        "reviews/design/02-strategy-reference.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "agent": "/root/s41_design03",
+      "reports": [
+        "reviews/design/03-type-hierarchy.md"
+      ],
+      "status": "completed",
+      "implementationFollowup": "css-implementation.md"
+    },
+    {
+      "agent": "/root/s41_design04",
+      "reports": [
+        "reviews/design/04-systems-reference.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "agent": "/root/s41_design05",
+      "reports": [
+        "reviews/design/05-transformation-reference.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "agent": "/root/s41_design06",
+      "reports": [
+        "reviews/design/06-color-linking.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "agent": "/root/s41_design07",
+      "reports": [
+        "reviews/design/07-phone-composition.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "agent": "/root/s41_design08",
+      "reports": [
+        "reviews/design/08-desktop-composition.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "agent": "/root/s41_design09",
+      "reports": [
+        "reviews/design/09-connectors.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "agent": "/root/s41_design10",
+      "reports": [
+        "reviews/design/10-category-separation.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "agent": "/root/s41_design11",
+      "reports": [
+        "reviews/design/11-diagram-truthfulness.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "agent": "/root/s41_design12",
+      "reports": [
+        "reviews/design/12-prose-rhythm.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "agent": "/root/s41_design13",
+      "reports": [
+        "reviews/design/13-semantics.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "agent": "/root/s41_design14",
+      "reports": [
+        "reviews/design/14-text-reflow.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "agent": "/root/s41_design15",
+      "reports": [
+        "reviews/design/15-note-labels.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "agent": "/root/s41_design16",
+      "reports": [
+        "reviews/design/16-dark-composition.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "agent": "/root/s41_design17",
+      "reports": [
+        "reviews/design/17-schematic-craft.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "agent": "/root/s41_design18",
+      "reports": [
+        "reviews/design/18-vertical-rhythm.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "agent": "/root/s41_design19",
+      "reports": [
+        "reviews/design/19-cascade-scope.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "agent": "/root/s41_design20",
+      "reports": [
+        "reviews/design/20-progressive-layout.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "agent": "/root/s41_design21",
+      "reports": [
+        "reviews/design/21-optical-axis.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "agent": "/root/s41_design22",
+      "reports": [
+        "reviews/design/22-fidelity-gate.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "agent": "/root/s41_design23",
+      "reports": [
+        "reviews/design/23-first-visit.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "agent": "/root/s41_design24",
+      "reports": [
+        "reviews/design/24-synthesis.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "agent": "/root/s41_spacing01",
+      "reports": [
+        "reviews/spacing/01-desktop-width.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "agent": "/root/s41_spacing02",
+      "reports": [
+        "reviews/spacing/02-phone-width.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "agent": "/root/s41_spacing03",
+      "reports": [
+        "reviews/spacing/03-vertical-separation.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "agent": "/root/s41_spacing04",
+      "reports": [
+        "reviews/spacing/04-axis-connectors.md",
+        "reviews/spacing/04-browser-results.md"
+      ],
+      "status": "completed"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "baselineVersion": 40,
+  "baselineCommit": "4c7b1c6b444111b10ac944ac3ba728035080c2fc",
+  "scope": "#services: three wider editorial compositions with category headings, annotations and connector lines",
+  "trees": {
+    "reference/current-published": {
+      "index.html": {
+        "bodyMarkupExact": true,
+        "headerExact": true,
+        "noDropdown": true,
+        "allLogoFilesExist": true,
+        "obsoleteFaviconsUnreferenced": true
+      },
+      "services/index.html": {
+        "outsideServicesMarkupExact": true,
+        "sharedServicesTitleExact": true,
+        "serviceGroups": 3,
+        "categoryHeadingsAboveCompositions": true,
+        "serviceParagraphs": 9,
+        "exactServiceTitles": 9,
+        "preservedCategoryAnchors": 6,
+        "openContent": true,
+        "workflowAnnotations": 9,
+        "connectorPaths": 9,
+        "headerExact": true,
+        "noDropdown": true,
+        "allLogoFilesExist": true,
+        "obsoleteFaviconsUnreferenced": true
+      }
+    },
+    "dist": {
+      "index.html": {
+        "bodyMarkupExact": true,
+        "headerExact": true,
+        "noDropdown": true,
+        "allLogoFilesExist": true,
+        "obsoleteFaviconsUnreferenced": true
+      },
+      "services/index.html": {
+        "outsideServicesMarkupExact": true,
+        "sharedServicesTitleExact": true,
+        "serviceGroups": 3,
+        "categoryHeadingsAboveCompositions": true,
+        "serviceParagraphs": 9,
+        "exactServiceTitles": 9,
+        "preservedCategoryAnchors": 6,
+        "openContent": true,
+        "workflowAnnotations": 9,
+        "connectorPaths": 9,
+        "headerExact": true,
+        "noDropdown": true,
+        "allLogoFilesExist": true,
+        "obsoleteFaviconsUnreferenced": true
+      }
+    }
+  },
+  "unchangedExistingAssetsAndStyles": 55,
+  "assetTreesCompared": [
+    "public",
+    "reference/current-published",
+    "dist"
+  ],
+  "changedStyles": [
+    "services-editorial.css"
+  ],
+  "originalSourceCapabilitiesRetained": 27,
+  "homeAndOutsideServicesMarkupPreserved": true
+}

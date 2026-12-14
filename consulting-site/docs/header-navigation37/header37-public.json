@@ -1,0 +1,58 @@
+{
+  "initial": {
+    "appearanceLabel": "Switch to dark appearance",
+    "extraMenu": 0,
+    "header": {
+      "bottom": 137,
+      "height": 97,
+      "left": 194,
+      "right": 1154,
+      "top": 40,
+      "width": 960,
+      "x": 194,
+      "y": 40
+    },
+    "overflow": 0,
+    "ribbon": {
+      "bottom": 156,
+      "height": 116,
+      "left": 916,
+      "right": 1012,
+      "top": 40,
+      "width": 96,
+      "x": 916,
+      "y": 40
+    },
+    "tabs": [
+      {
+        "current": "page",
+        "href": "/",
+        "text": "Home"
+      },
+      {
+        "current": null,
+        "href": "/services/",
+        "text": "Services"
+      }
+    ],
+    "theme": "light",
+    "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/"
+  },
+  "darkToggle": {
+    "extraMenu": 0,
+    "theme": "dark"
+  },
+  "services": {
+    "current": "Services",
+    "extraMenu": 0,
+    "theme": "dark",
+    "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/services/"
+  },
+  "home": {
+    "current": "Home",
+    "extraMenu": 0,
+    "theme": "light",
+    "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/"
+  },
+  "clippedScreenshot": "capture timeout"
+}

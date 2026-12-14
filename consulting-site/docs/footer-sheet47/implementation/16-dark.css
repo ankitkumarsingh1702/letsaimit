@@ -1,0 +1,12 @@
+/* The existing appearance setting controls only these footer-local overrides. */
+:root[data-theme="dark"] #top > .site-footer {
+  --footer-sheet: #2e272d;
+  --footer-ink: #fff8f5;
+  --footer-muted: #d6c9d1;
+  --footer-accent: #f2b6c5;
+  --footer-border: rgb(234 201 215 / .18);
+  --footer-rule: rgb(234 201 215 / .18);
+  --footer-action-bg: #fff8f5;
+  --footer-action-ink: #231e20;
+  --footer-action-hover: #f2b6c5;
+}

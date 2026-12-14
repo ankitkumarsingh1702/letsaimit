@@ -1,0 +1,45 @@
+{
+  "status": "verified",
+  "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/services/",
+  "date": "2026-12-12",
+  "method": "Live public browser DOM, computed layout and successful upper-Services screenshot.",
+  "screenshotReviewed": true,
+  "visualReviewAreas": [
+    "Services heading",
+    "Strategy category",
+    "Beginning of Systems"
+  ],
+  "visualFinding": "Plain text service rows are visible on the shared warm-paper surface without illustrated UI cards.",
+  "measurements": {
+    "documentWidth": 1348,
+    "scrollWidth": 1348,
+    "sectionWidth": 760,
+    "mainTitlePx": 24,
+    "itemTitlePx": [
+      16
+    ],
+    "supportingTextPx": [
+      14
+    ],
+    "fontFamily": "Plus Jakarta Sans",
+    "categories": 3,
+    "serviceTitles": 9,
+    "bullets": 27,
+    "hiddenBullets": 0,
+    "artwork": 0,
+    "disclosures": 0,
+    "transparentUnshadowedServiceSurfaces": 12,
+    "headingCenterOffsetPx": 0,
+    "horizontalPageOverflow": false
+  },
+  "scrollVerification": {
+    "transformationHitTest": "A visible Transformation bullet was the top hit at the checked viewport point.",
+    "ancestorsVisible": true,
+    "textOpaque": true,
+    "backToTopWorked": true,
+    "returnedUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/services/#top",
+    "returnedScrollTop": 8
+  },
+  "captureLimits": "The upper Services screenshot succeeded. A subsequent scrolled capture showed no rendered text despite visible DOM geometry and a service-list hit test; full-page capture timed out. No screenshot inspection of the lower Services content, pixel-difference test, physical-device or Safari review is claimed.",
+  "deploymentStatus": "succeeded"
+}

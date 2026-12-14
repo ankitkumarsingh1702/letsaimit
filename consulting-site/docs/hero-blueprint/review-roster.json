@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-13",
+  "reviewers": 48,
+  "orchestrators": 4,
+  "totalAgentsExcludingRoot": 52,
+  "maxActiveChildReviewersPerTrack": 2,
+  "tracks": [
+    {
+      "track": "reference",
+      "orchestrator": "/root/blueprint_reference_orchestrator",
+      "reviewerCount": 24,
+      "reviewers": [
+        "/root/blueprint_reference_orchestrator/review_01_composition",
+        "/root/blueprint_reference_orchestrator/review_02_hierarchy",
+        "/root/blueprint_reference_orchestrator/review_03_lettering_scale",
+        "/root/blueprint_reference_orchestrator/review_04_drafting_geometry",
+        "/root/blueprint_reference_orchestrator/review_05_dimension_marks",
+        "/root/blueprint_reference_orchestrator/review_06_texture",
+        "/root/blueprint_reference_orchestrator/review_07_foreground_ink",
+        "/root/blueprint_reference_orchestrator/review_08_palette_translation",
+        "/root/blueprint_reference_orchestrator/review_09_dark_mode",
+        "/root/blueprint_reference_orchestrator/review_10_phone_320",
+        "/root/blueprint_reference_orchestrator/review_11_phone_390",
+        "/root/blueprint_reference_orchestrator/review_12_tablet",
+        "/root/blueprint_reference_orchestrator/review_13_desktop",
+        "/root/blueprint_reference_orchestrator/review_14_optical_centering",
+        "/root/blueprint_reference_orchestrator/review_15_reading_order",
+        "/root/blueprint_reference_orchestrator/review_16_live_text_accessibility",
+        "/root/blueprint_reference_orchestrator/review_17_copy_fidelity",
+        "/root/blueprint_reference_orchestrator/review_18_intro_integration",
+        "/root/blueprint_reference_orchestrator/review_19_whitespace",
+        "/root/blueprint_reference_orchestrator/review_20_consulting_relevance",
+        "/root/blueprint_reference_orchestrator/review_21_outline_restraint",
+        "/root/blueprint_reference_orchestrator/review_22_no_cta_scope",
+        "/root/blueprint_reference_orchestrator/review_23_reference_fidelity",
+        "/root/blueprint_reference_orchestrator/review_24_final_synthesis"
+      ],
+      "status": "completed",
+      "report": "reviews/reference-audit.md",
+      "evidence": "Source/reference review. Root browser execution is recorded separately."
+    },
+    {
+      "track": "type_alignment",
+      "orchestrator": "/root/blueprint_type_orchestrator",
+      "reviewerCount": 8,
+      "reviewers": [
+        "/root/blueprint_type_orchestrator/blueprint_font_desktop",
+        "/root/blueprint_type_orchestrator/blueprint_font_phone_enlarge",
+        "/root/blueprint_type_orchestrator/blueprint_cascade_audit",
+        "/root/blueprint_type_orchestrator/blueprint_native_react_parity",
+        "/root/blueprint_type_orchestrator/blueprint_headline_gravity",
+        "/root/blueprint_type_orchestrator/blueprint_intro_alignment",
+        "/root/blueprint_type_orchestrator/blueprint_phone_wrapping",
+        "/root/blueprint_type_orchestrator/blueprint_breakpoint_560_561"
+      ],
+      "status": "completed",
+      "report": "reviews/type-alignment-audit.md",
+      "evidence": "Source/reference review. Root browser execution is recorded separately."
+    },
+    {
+      "track": "clarity_spacing",
+      "orchestrator": "/root/blueprint_clarity_orchestrator",
+      "reviewerCount": 10,
+      "reviewers": [
+        "/root/blueprint_clarity_orchestrator/first_visit_clarity",
+        "/root/blueprint_clarity_orchestrator/word_economy",
+        "/root/blueprint_clarity_orchestrator/offer_understanding",
+        "/root/blueprint_clarity_orchestrator/labels_reading_order",
+        "/root/blueprint_clarity_orchestrator/headline_intro_proximity",
+        "/root/blueprint_clarity_orchestrator/phone_whitespace",
+        "/root/blueprint_clarity_orchestrator/balanced_intro_lines",
+        "/root/blueprint_clarity_orchestrator/protected_neighboring_sections",
+        "/root/blueprint_clarity_orchestrator/essential_visibility",
+        "/root/blueprint_clarity_orchestrator/disclosure_scope"
+      ],
+      "status": "completed",
+      "report": "reviews/clarity-spacing-audit.md",
+      "evidence": "Source/reference review. Root browser execution is recorded separately."
+    },
+    {
+      "track": "texture_creative",
+      "orchestrator": "/root/blueprint_texture_orchestrator",
+      "reviewerCount": 6,
+      "reviewers": [
+        "/root/blueprint_texture_orchestrator/light_texture_legibility",
+        "/root/blueprint_texture_orchestrator/dark_texture_fallback",
+        "/root/blueprint_texture_orchestrator/reference_composition",
+        "/root/blueprint_texture_orchestrator/restrained_human_taste",
+        "/root/blueprint_texture_orchestrator/responsive_creative_blend",
+        "/root/blueprint_texture_orchestrator/identity_scope_restraint"
+      ],
+      "status": "completed",
+      "report": "reviews/texture-creative-audit.md",
+      "evidence": "Source/reference review. Root browser execution is recorded separately."
+    }
+  ],
+  "additionalImageGenerationAgents": 0,
+  "note": "All 52 agents are new for the architectural hero revision. Historical v32/v31 reviews and root are excluded. All 24 dedicated reference reviewers inspected the actual image; specialized reviews are classified in their reports."
+}

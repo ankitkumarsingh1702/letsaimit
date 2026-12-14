@@ -1,0 +1,362 @@
+{
+  "status": "complete",
+  "actualDistinctReviewers": 46,
+  "completedReviewers": 46,
+  "coordinatorIncludedInReviewerCount": false,
+  "coordinators": [
+    {
+      "agentId": "/root/services_plain_reference_lead",
+      "status": "completed",
+      "scope": "24 supplied-image reference reviewers"
+    },
+    {
+      "agentId": "/root/services_plain_design_lead",
+      "status": "completed",
+      "scope": "14 font, texture, alignment and fidelity reviewers"
+    },
+    {
+      "agentId": "/root/services_plain_clarity_lead",
+      "status": "completed",
+      "scope": "8 first-visitor and compact-layout reviewers"
+    },
+    {
+      "agentId": "/root/services_plain_release_lead",
+      "status": "completed",
+      "scope": "Independent source and release integration gate"
+    }
+  ],
+  "cohortCounts": {
+    "reference": 24,
+    "design": 14,
+    "clarityAndSpacing": 8
+  },
+  "imageGenerationReviewers": 0,
+  "collapseReviewers": 0,
+  "conditionalReviewExplanation": "No new imagery was created and no service content is collapsed. The corresponding conditional extra cohorts were not needed.",
+  "evidenceLimits": "Reference reviewers inspected supplied images. Design and clarity reviewers inspected source only. They made no personal browser or test-execution claims. Root browser/build checks are recorded separately.",
+  "reviewers": [
+    {
+      "agentId": "/root/services_plain_reference_lead/ref01_document_reading_order",
+      "cohort": "reference",
+      "note": "reference/01-document-reading-order.md",
+      "status": "completed",
+      "wordCount": 87
+    },
+    {
+      "agentId": "/root/services_plain_reference_lead/ref02_layers_hierarchy",
+      "cohort": "reference",
+      "note": "reference/02-layers-hierarchy.md",
+      "status": "completed",
+      "wordCount": 87
+    },
+    {
+      "agentId": "/root/services_plain_reference_lead/ref03_connections_topology",
+      "cohort": "reference",
+      "note": "reference/03-connections-topology.md",
+      "status": "completed",
+      "wordCount": 88
+    },
+    {
+      "agentId": "/root/services_plain_reference_lead/ref04_ambient_texture",
+      "cohort": "reference",
+      "note": "reference/04-ambient-texture.md",
+      "status": "completed",
+      "wordCount": 82
+    },
+    {
+      "agentId": "/root/services_plain_reference_lead/ref05_mia_editorial_rhythm",
+      "cohort": "reference",
+      "note": "reference/05-mia-editorial-rhythm.md",
+      "status": "completed",
+      "wordCount": 90
+    },
+    {
+      "agentId": "/root/services_plain_reference_lead/ref06_document_alignment",
+      "cohort": "reference",
+      "note": "reference/06-document-alignment.md",
+      "status": "completed",
+      "wordCount": 90
+    },
+    {
+      "agentId": "/root/services_plain_reference_lead/ref07_layers_grouping",
+      "cohort": "reference",
+      "note": "reference/07-layers-grouping.md",
+      "status": "completed",
+      "wordCount": 94
+    },
+    {
+      "agentId": "/root/services_plain_reference_lead/ref08_connections_reading_width",
+      "cohort": "reference",
+      "note": "reference/08-connections-reading-width.md",
+      "status": "completed",
+      "wordCount": 86
+    },
+    {
+      "agentId": "/root/services_plain_reference_lead/ref09_ambient_contrast",
+      "cohort": "reference",
+      "note": "reference/09-ambient-contrast.md",
+      "status": "completed",
+      "wordCount": 91
+    },
+    {
+      "agentId": "/root/services_plain_reference_lead/ref10_mia_phone_order",
+      "cohort": "reference",
+      "note": "reference/10-mia-phone-order.md",
+      "status": "completed",
+      "wordCount": 92
+    },
+    {
+      "agentId": "/root/services_plain_reference_lead/ref11_document_density",
+      "cohort": "reference",
+      "note": "reference/11-document-density.md",
+      "status": "completed",
+      "wordCount": 88
+    },
+    {
+      "agentId": "/root/services_plain_reference_lead/ref12_layers_vertical_rhythm",
+      "cohort": "reference",
+      "note": "reference/12-layers-vertical-rhythm.md",
+      "status": "completed",
+      "wordCount": 88
+    },
+    {
+      "agentId": "/root/services_plain_reference_lead/ref13_connections_category_independence",
+      "cohort": "reference",
+      "note": "reference/13-connections-category-independence.md",
+      "status": "completed",
+      "wordCount": 92
+    },
+    {
+      "agentId": "/root/services_plain_reference_lead/ref14_ambient_color_restraint",
+      "cohort": "reference",
+      "note": "reference/14-ambient-color-restraint.md",
+      "status": "completed",
+      "wordCount": 94
+    },
+    {
+      "agentId": "/root/services_plain_reference_lead/ref15_mia_heading_alignment",
+      "cohort": "reference",
+      "note": "reference/15-mia-heading-alignment.md",
+      "status": "completed",
+      "wordCount": 89
+    },
+    {
+      "agentId": "/root/services_plain_reference_lead/ref16_document_bullet_ownership",
+      "cohort": "reference",
+      "note": "reference/16-document-bullet-ownership.md",
+      "status": "completed",
+      "wordCount": 93
+    },
+    {
+      "agentId": "/root/services_plain_reference_lead/ref17_layers_empty_space",
+      "cohort": "reference",
+      "note": "reference/17-layers-empty-space.md",
+      "status": "completed",
+      "wordCount": 92
+    },
+    {
+      "agentId": "/root/services_plain_reference_lead/ref18_connections_semantics",
+      "cohort": "reference",
+      "note": "reference/18-connections-semantics.md",
+      "status": "completed",
+      "wordCount": 92
+    },
+    {
+      "agentId": "/root/services_plain_reference_lead/ref19_ambient_quiet_surface",
+      "cohort": "reference",
+      "note": "reference/19-ambient-quiet-surface.md",
+      "status": "completed",
+      "wordCount": 94
+    },
+    {
+      "agentId": "/root/services_plain_reference_lead/ref20_mia_category_transitions",
+      "cohort": "reference",
+      "note": "reference/20-mia-category-transitions.md",
+      "status": "completed",
+      "wordCount": 76
+    },
+    {
+      "agentId": "/root/services_plain_reference_lead/ref21_document_type_hierarchy",
+      "cohort": "reference",
+      "note": "reference/21-document-type-hierarchy.md",
+      "status": "completed",
+      "wordCount": 87
+    },
+    {
+      "agentId": "/root/services_plain_reference_lead/ref22_layers_source_fidelity",
+      "cohort": "reference",
+      "note": "reference/22-layers-source-fidelity.md",
+      "status": "completed",
+      "wordCount": 91
+    },
+    {
+      "agentId": "/root/services_plain_reference_lead/ref23_connections_completeness",
+      "cohort": "reference",
+      "note": "reference/23-connections-completeness.md",
+      "status": "completed",
+      "wordCount": 95
+    },
+    {
+      "agentId": "/root/services_plain_reference_lead/ref24_ambient_section_cohesion",
+      "cohort": "reference",
+      "note": "reference/24-ambient-section-cohesion.md",
+      "status": "completed",
+      "wordCount": 90
+    },
+    {
+      "agentId": "/root/services_plain_design_lead/font_size_tokens",
+      "cohort": "design",
+      "note": "design/01-font-sizing-tokens.md",
+      "status": "completed",
+      "wordCount": 83
+    },
+    {
+      "agentId": "/root/services_plain_design_lead/font_size_reflow",
+      "cohort": "design",
+      "note": "design/02-font-sizing-reflow.md",
+      "status": "completed",
+      "wordCount": 88
+    },
+    {
+      "agentId": "/root/services_plain_design_lead/font_consistency_inheritance",
+      "cohort": "design",
+      "note": "design/03-font-consistency-inheritance.md",
+      "status": "completed",
+      "wordCount": 85
+    },
+    {
+      "agentId": "/root/services_plain_design_lead/font_consistency_parity",
+      "cohort": "design",
+      "note": "design/04-font-consistency-parity.md",
+      "status": "completed",
+      "wordCount": 79
+    },
+    {
+      "agentId": "/root/services_plain_design_lead/texture_light_canvas",
+      "cohort": "design",
+      "note": "design/05-texture-light-canvas.md",
+      "status": "completed",
+      "wordCount": 83
+    },
+    {
+      "agentId": "/root/services_plain_design_lead/texture_dark_forced",
+      "cohort": "design",
+      "note": "design/06-texture-dark-forced-colors.md",
+      "status": "completed",
+      "wordCount": 95
+    },
+    {
+      "agentId": "/root/services_plain_design_lead/alignment_desktop_rail",
+      "cohort": "design",
+      "note": "design/07-alignment-desktop-rail.md",
+      "status": "completed",
+      "wordCount": 85
+    },
+    {
+      "agentId": "/root/services_plain_design_lead/alignment_phone_reflow",
+      "cohort": "design",
+      "note": "design/08-alignment-phone-reflow.md",
+      "status": "completed",
+      "wordCount": 88
+    },
+    {
+      "agentId": "/root/services_plain_design_lead/alignment_rhythm_whitespace",
+      "cohort": "design",
+      "note": "design/09-alignment-rhythm-whitespace.md",
+      "status": "completed",
+      "wordCount": 86
+    },
+    {
+      "agentId": "/root/services_plain_design_lead/alignment_reading_order",
+      "cohort": "design",
+      "note": "design/10-alignment-reading-order.md",
+      "status": "completed",
+      "wordCount": 77
+    },
+    {
+      "agentId": "/root/services_plain_design_lead/restraint_removed_artwork",
+      "cohort": "design",
+      "note": "design/11-restraint-removed-artwork.md",
+      "status": "completed",
+      "wordCount": 83
+    },
+    {
+      "agentId": "/root/services_plain_design_lead/fidelity_hierarchy_translation",
+      "cohort": "design",
+      "note": "design/12-fidelity-hierarchy-translation.md",
+      "status": "completed",
+      "wordCount": 87
+    },
+    {
+      "agentId": "/root/services_plain_design_lead/restraint_palette_scope",
+      "cohort": "design",
+      "note": "design/13-restraint-palette-scope.md",
+      "status": "completed",
+      "wordCount": 83
+    },
+    {
+      "agentId": "/root/services_plain_design_lead/fidelity_preserved_copy",
+      "cohort": "design",
+      "note": "design/14-fidelity-preserved-copy.md",
+      "status": "completed",
+      "wordCount": 87
+    },
+    {
+      "agentId": "/root/services_plain_clarity_lead/clarity_strategy",
+      "cohort": "clarity",
+      "note": "clarity/01-strategy.md",
+      "status": "completed",
+      "wordCount": 87
+    },
+    {
+      "agentId": "/root/services_plain_clarity_lead/clarity_systems",
+      "cohort": "clarity",
+      "note": "clarity/02-systems.md",
+      "status": "completed",
+      "wordCount": 86
+    },
+    {
+      "agentId": "/root/services_plain_clarity_lead/clarity_transformation",
+      "cohort": "clarity",
+      "note": "clarity/03-transformation.md",
+      "status": "completed",
+      "wordCount": 80
+    },
+    {
+      "agentId": "/root/services_plain_clarity_lead/clarity_offering",
+      "cohort": "clarity",
+      "note": "clarity/04-overall-offering.md",
+      "status": "completed",
+      "wordCount": 81
+    },
+    {
+      "agentId": "/root/services_plain_clarity_lead/layout_desktop",
+      "cohort": "clarity",
+      "note": "clarity/05-desktop-text-ownership.md",
+      "status": "completed",
+      "wordCount": 78
+    },
+    {
+      "agentId": "/root/services_plain_clarity_lead/layout_phone",
+      "cohort": "clarity",
+      "note": "clarity/06-phone-reading-order.md",
+      "status": "completed",
+      "wordCount": 80
+    },
+    {
+      "agentId": "/root/services_plain_clarity_lead/layout_rhythm",
+      "cohort": "clarity",
+      "note": "clarity/07-vertical-rhythm.md",
+      "status": "completed",
+      "wordCount": 83
+    },
+    {
+      "agentId": "/root/services_plain_clarity_lead/layout_open_completeness",
+      "cohort": "clarity",
+      "note": "clarity/08-open-content-completeness.md",
+      "status": "completed",
+      "wordCount": 74
+    }
+  ],
+  "independentReleaseGate": "passed; public acceptance follows deployment"
+}

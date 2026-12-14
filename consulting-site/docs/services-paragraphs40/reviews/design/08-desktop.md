@@ -1,0 +1,7 @@
+# Desktop composition review
+
+**Checks.** Read the current brief and historical Services specification, then opened the supplied reference with `view_image`. The reference concentrates attention on one centered text mass: short pastel spans punctuate its lines, while the surrounding cream surface remains continuous. Its substantial upper whitespace serves the illustrated quotation; copying that spacing into nine small paragraphs would leave Services feeling detached.
+
+**Proposal.** Retain the shared **760px outer rail** and center every category and paragraph on that same axis. Constrain the inner reading block to **32rem (512px)** with `width: 100%` and automatic inline margins. This leaves a deliberate 124px inset inside the desktop rail without inventing an empty illustration column. Use centered **0.75rem/1.75** text, opaque primary ink, and natural wrapping. Keep “Services I offer” at its existing size, with **24px** below it. Set **14px between service paragraphs** and **30px between category groups**; remove inherited separator padding that would double those gaps. Category labels belong inline at **0.75rem**, weight 600, immediately before the first paragraph’s text. Apply restrained pastel highlights to a few meaningful phrases.
+
+**Risk.** These are composition recommendations, not browser measurements. Final copy length may require widening the reading block slightly; check real wrapping before reducing the requested 12px type or adding forced line breaks.

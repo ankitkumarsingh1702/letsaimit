@@ -1,0 +1,36 @@
+/* Shared label tracks begin when the container can preserve the reading measure. */
+@container engage (min-width: 44rem) {
+  [data-page="services"] #main > #engage.engagement-section .engagement-option {
+    grid-template-columns: minmax(0, var(--engage-label-width)) minmax(0, 1fr);
+    column-gap: var(--engage-gap);
+    align-items: center;
+  }
+
+  /* Override the narrow-layout label alignment from 09-labels.css explicitly. */
+  [data-page="services"] #main > #engage.engagement-section .engagement-option > h3 {
+    align-self: center;
+  }
+}
+
+/* Keep the brief above the workspace until the desktop rail has room. */
+@container engage (min-width: 44rem) and (width < 62rem) {
+  [data-page="services"] #main > #engage.engagement-section .engagement-ribbon > p {
+    text-wrap: balance;
+  }
+
+  [data-page="services"] #main > #engage.engagement-section .engagement-brief {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: min(.75rem, 12px) var(--engage-gap);
+  }
+
+  [data-page="services"] #main > #engage.engagement-section .engagement-intro {
+    flex: 1 1 24rem;
+  }
+
+  [data-page="services"] #main > #engage.engagement-section .engagement-contact {
+    flex: 0 1 auto;
+  }
+}

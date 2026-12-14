@@ -1,0 +1,39 @@
+/* Engagement board foundation; later fragments own tracks, tones and type. */
+[data-page="services"] #main > #engage.engagement-section {
+  --engage-title: 1rem;
+  --engage-copy: .875rem;
+  --engage-label-width: 12rem;
+  --engage-gap: 1.25rem;
+  container-name: engage;
+  container-type: inline-size;
+  position: relative;
+  left: 50%;
+  width: min(1152px, calc(100vw - 40px));
+  max-width: none;
+  min-width: 0;
+  margin-inline: 0;
+  transform: translateX(-50%);
+}
+
+[data-page="services"] #main > #engage.engagement-section .engagement-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  width: 100%;
+  border: 1px solid var(--editorial-border);
+  border-radius: .375rem;
+  background: var(--editorial-card);
+  box-shadow: 0 .75rem 2rem -.75rem var(--editorial-shadow),
+    inset 0 1px 0 var(--editorial-highlight);
+}
+
+[data-page="services"] #main > #engage.engagement-section .engagement-board,
+[data-page="services"] #main > #engage.engagement-section .engagement-board * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+[data-page="services"] #main > #engage.engagement-section .engagement-workspace {
+  min-width: 0;
+}

@@ -1,0 +1,908 @@
+{
+  "requestedWidth": 320,
+  "actualWidth": 320,
+  "clientWidth": 301,
+  "rootFont": 16,
+  "theme": "light",
+  "overflow": 0,
+  "section": {
+    "x": 15.99609375,
+    "y": 1446.9140625,
+    "width": 269.2578125,
+    "height": 3352.3828125,
+    "left": 15.99609375,
+    "right": 285.25390625,
+    "top": 1446.9140625,
+    "bottom": 4799.296875
+  },
+  "columns": "269.258px",
+  "title": {
+    "text": "Results",
+    "size": "22px"
+  },
+  "mainSections": [
+    "services",
+    "proof",
+    "engage"
+  ],
+  "servicesParagraphs": 9,
+  "servicesSvgCount": 0,
+  "cardCount": 6,
+  "cardOverlap": [],
+  "personioNoteCount": 5,
+  "disclosures": 0,
+  "fontLoaded": true,
+  "cards": [
+    {
+      "id": "result-company result-company--salesforce",
+      "x": 15.99609375,
+      "y": 1551.8359375,
+      "width": 269.2578125,
+      "height": 512.55859375,
+      "left": 15.99609375,
+      "right": 285.25390625,
+      "top": 1551.8359375,
+      "bottom": 2064.39453125,
+      "marginTop": "0px",
+      "frame": "rgb(239, 230, 242)",
+      "sheetBackground": "rgb(255, 250, 244)",
+      "insideSection": true,
+      "overlaps": [],
+      "body": "Salesforce$1.7BSlack invoice contracts migrated$1.7B of Slack invoice contracts migrated onto Salesforce Billing: 99.99% of eligible contracts, 99.99% financial accuracy, 100% of data-quality issues resolved.$4.2B AOVEnterprise deals automated$4.2B AOV of highly customised enterprise deals automated across provisioning, commissions and revenue recognition, reducing SOX risk.",
+      "metrics": [
+        "$1.7B",
+        "$4.2B AOV"
+      ],
+      "logos": [
+        {
+          "src": "/assets/brands/salesforce-original.svg",
+          "loaded": true,
+          "width": 47.98828125,
+          "height": 33.57421875,
+          "fit": "contain",
+          "filter": "none"
+        }
+      ],
+      "text": [
+        {
+          "tag": "H3",
+          "className": "",
+          "text": "Salesforce",
+          "size": "16px",
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "lineHeight": "24px",
+          "weight": "600",
+          "color": "rgb(35, 30, 32)",
+          "insideSheet": true,
+          "scrollClipped": false,
+          "lines": 1,
+          "lastLine": [
+            "Salesforce"
+          ]
+        },
+        {
+          "tag": "DT",
+          "className": "",
+          "text": "$1.7B",
+          "size": "24px",
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "lineHeight": "30px",
+          "weight": "700",
+          "color": "rgb(102, 37, 79)",
+          "insideSheet": true,
+          "scrollClipped": false,
+          "lines": 1,
+          "lastLine": [
+            "$1.7B"
+          ]
+        },
+        {
+          "tag": "DD",
+          "className": "",
+          "text": "Slack invoice contracts migrated",
+          "size": "14px",
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "lineHeight": "21.7px",
+          "weight": "400",
+          "color": "rgb(35, 30, 32)",
+          "insideSheet": true,
+          "scrollClipped": false,
+          "lines": 1,
+          "lastLine": [
+            "Slack",
+            "invoice",
+            "contracts",
+            "migrated"
+          ]
+        },
+        {
+          "tag": "P",
+          "className": "",
+          "text": "$1.7B of Slack invoice contracts migrated onto Salesforce Billing: 99.99% of eligible contracts, 99.99% financial accuracy, 100% of data-quality issues resolved.",
+          "size": "14px",
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "lineHeight": "21.7px",
+          "weight": "400",
+          "color": "rgb(87, 79, 83)",
+          "insideSheet": true,
+          "scrollClipped": false,
+          "lines": 5,
+          "lastLine": [
+            "of",
+            "data-quality",
+            "issues",
+            "resolved."
+          ]
+        },
+        {
+          "tag": "DT",
+          "className": "",
+          "text": "$4.2B AOV",
+          "size": "24px",
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "lineHeight": "30px",
+          "weight": "700",
+          "color": "rgb(102, 37, 79)",
+          "insideSheet": true,
+          "scrollClipped": false,
+          "lines": 1,
+          "lastLine": [
+            "$4.2B",
+            "AOV"
+          ]
+        },
+        {
+          "tag": "DD",
+          "className": "",
+          "text": "Enterprise deals automated",
+          "size": "14px",
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "lineHeight": "21.7px",
+          "weight": "400",
+          "color": "rgb(35, 30, 32)",
+          "insideSheet": true,
+          "scrollClipped": false,
+          "lines": 1,
+          "lastLine": [
+            "Enterprise",
+            "deals",
+            "automated"
+          ]
+        },
+        {
+          "tag": "P",
+          "className": "",
+          "text": "$4.2B AOV of highly customised enterprise deals automated across provisioning, commissions and revenue recognition, reducing SOX risk.",
+          "size": "14px",
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "lineHeight": "21.7px",
+          "weight": "400",
+          "color": "rgb(87, 79, 83)",
+          "insideSheet": true,
+          "scrollClipped": false,
+          "lines": 5,
+          "lastLine": [
+            "recognition,",
+            "reducing",
+            "SOX",
+            "risk."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "result-company result-company--docusign",
+      "x": 15.99609375,
+      "y": 2100.390625,
+      "width": 269.2578125,
+      "height": 275.4296875,
+      "left": 15.99609375,
+      "right": 285.25390625,
+      "top": 2100.390625,
+      "bottom": 2375.8203125,
+      "marginTop": "0px",
+      "frame": "rgb(244, 220, 226)",
+      "sheetBackground": "rgb(255, 250, 244)",
+      "insideSection": true,
+      "overlaps": [],
+      "body": "DocuSign3 days → <1 hrAverage partner order time3 days → <1 hr average partner order cycle, after introducing partner price books, business rules and a discount matrix.",
+      "metrics": [
+        "3 days → <1 hr"
+      ],
+      "logos": [
+        {
+          "src": "/assets/brands/docusign.svg",
+          "loaded": true,
+          "width": 57.5,
+          "height": 25.5078125,
+          "fit": "contain",
+          "filter": "none"
+        }
+      ],
+      "text": [
+        {
+          "tag": "H3",
+          "className": "",
+          "text": "DocuSign",
+          "size": "16px",
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "lineHeight": "24px",
+          "weight": "600",
+          "color": "rgb(35, 30, 32)",
+          "insideSheet": true,
+          "scrollClipped": false,
+          "lines": 1,
+          "lastLine": [
+            "DocuSign"
+          ]
+        },
+        {
+          "tag": "DT",
+          "className": "",
+          "text": "3 days → <1 hr",
+          "size": "24px",
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "lineHeight": "30px",
+          "weight": "700",
+          "color": "rgb(102, 37, 79)",
+          "insideSheet": true,
+          "scrollClipped": false,
+          "lines": 1,
+          "lastLine": [
+            "3",
+            "days",
+            "→",
+            "<1",
+            "hr"
+          ]
+        },
+        {
+          "tag": "DD",
+          "className": "",
+          "text": "Average partner order time",
+          "size": "14px",
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "lineHeight": "21.7px",
+          "weight": "400",
+          "color": "rgb(35, 30, 32)",
+          "insideSheet": true,
+          "scrollClipped": false,
+          "lines": 1,
+          "lastLine": [
+            "Average",
+            "partner",
+            "order",
+            "time"
+          ]
+        },
+        {
+          "tag": "P",
+          "className": "",
+          "text": "3 days → <1 hr average partner order cycle, after introducing partner price books, business rules and a discount matrix.",
+          "size": "14px",
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "lineHeight": "21.7px",
+          "weight": "400",
+          "color": "rgb(87, 79, 83)",
+          "insideSheet": true,
+          "scrollClipped": false,
+          "lines": 4,
+          "lastLine": [
+            "rules",
+            "and",
+            "a",
+            "discount",
+            "matrix."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "result-company result-company--pebl",
+      "x": 15.99609375,
+      "y": 2411.81640625,
+      "width": 269.2578125,
+      "height": 490.859375,
+      "left": 15.99609375,
+      "right": 285.25390625,
+      "top": 2411.81640625,
+      "bottom": 2902.67578125,
+      "marginTop": "0px",
+      "frame": "rgb(252, 231, 195)",
+      "sheetBackground": "rgb(255, 250, 244)",
+      "insideSection": true,
+      "overlaps": [],
+      "body": "Pebl50% fasterTime to quote50% faster time-to-quote with AE-driven instant quoting; 70% AE adoption in 30 days and CSAT of 4/5 or higher.+40%Signed master service agreements+40% signed MSAs from SMB self-serve quoting with e-signature, and 25% less drop-off from quote to signature.",
+      "metrics": [
+        "50% faster",
+        "+40%"
+      ],
+      "logos": [
+        {
+          "src": "/assets/brands/pebl.png",
+          "loaded": true,
+          "width": 50,
+          "height": 50,
+          "fit": "contain",
+          "filter": "none"
+        }
+      ],
+      "text": [
+        {
+          "tag": "H3",
+          "className": "",
+          "text": "Pebl",
+          "size": "16px",
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "lineHeight": "24px",
+          "weight": "600",
+          "color": "rgb(35, 30, 32)",
+          "insideSheet": true,
+          "scrollClipped": false,
+          "lines": 1,
+          "lastLine": [
+            "Pebl"
+          ]
+        },
+        {
+          "tag": "DT",
+          "className": "",
+          "text": "50% faster",
+          "size": "24px",
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "lineHeight": "30px",
+          "weight": "700",
+          "color": "rgb(134, 80, 29)",
+          "insideSheet": true,
+          "scrollClipped": false,
+          "lines": 1,
+          "lastLine": [
+            "50%",
+            "faster"
+          ]
+        },
+        {
+          "tag": "DD",
+          "className": "",
+          "text": "Time to quote",
+          "size": "14px",
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "lineHeight": "21.7px",
+          "weight": "400",
+          "color": "rgb(35, 30, 32)",
+          "insideSheet": true,
+          "scrollClipped": false,
+          "lines": 1,
+          "lastLine": [
+            "Time",
+            "to",
+            "quote"
+          ]
+        },
+        {
+          "tag": "P",
+          "className": "",
+          "text": "50% faster time-to-quote with AE-driven instant quoting; 70% AE adoption in 30 days and CSAT of 4/5 or higher.",
+          "size": "14px",
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "lineHeight": "21.7px",
+          "weight": "400",
+          "color": "rgb(87, 79, 83)",
+          "insideSheet": true,
+          "scrollClipped": false,
+          "lines": 4,
+          "lastLine": [
+            "of",
+            "4/5",
+            "or",
+            "higher."
+          ]
+        },
+        {
+          "tag": "DT",
+          "className": "",
+          "text": "+40%",
+          "size": "24px",
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "lineHeight": "30px",
+          "weight": "700",
+          "color": "rgb(134, 80, 29)",
+          "insideSheet": true,
+          "scrollClipped": false,
+          "lines": 1,
+          "lastLine": [
+            "+40%"
+          ]
+        },
+        {
+          "tag": "DD",
+          "className": "",
+          "text": "Signed master service agreements",
+          "size": "14px",
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "lineHeight": "21.7px",
+          "weight": "400",
+          "color": "rgb(35, 30, 32)",
+          "insideSheet": true,
+          "scrollClipped": false,
+          "lines": 2,
+          "lastLine": [
+            "service",
+            "agreements"
+          ]
+        },
+        {
+          "tag": "P",
+          "className": "",
+          "text": "+40% signed MSAs from SMB self-serve quoting with e-signature, and 25% less drop-off from quote to signature.",
+          "size": "14px",
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "lineHeight": "21.7px",
+          "weight": "400",
+          "color": "rgb(87, 79, 83)",
+          "insideSheet": true,
+          "scrollClipped": false,
+          "lines": 4,
+          "lastLine": [
+            "from",
+            "quote",
+            "to",
+            "signature."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "result-company result-company--intuit",
+      "x": 15.99609375,
+      "y": 2938.671875,
+      "width": 269.2578125,
+      "height": 275.4296875,
+      "left": 15.99609375,
+      "right": 285.25390625,
+      "top": 2938.671875,
+      "bottom": 3214.1015625,
+      "marginTop": "0px",
+      "frame": "color(srgb 0.967137 0.844392 0.790275)",
+      "sheetBackground": "rgb(255, 250, 244)",
+      "insideSection": true,
+      "overlaps": [],
+      "body": "Intuit240 hrs / qtrFinance time saved240 hrs / qtr of finance time saved by redesigning cash reconciliation across 4M+ gateway and billing transactions.",
+      "metrics": [
+        "240 hrs / qtr"
+      ],
+      "logos": [
+        {
+          "src": "/assets/brands/intuit.svg",
+          "loaded": true,
+          "width": 57.5,
+          "height": 25.5078125,
+          "fit": "contain",
+          "filter": "none"
+        }
+      ],
+      "text": [
+        {
+          "tag": "H3",
+          "className": "",
+          "text": "Intuit",
+          "size": "16px",
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "lineHeight": "24px",
+          "weight": "600",
+          "color": "rgb(35, 30, 32)",
+          "insideSheet": true,
+          "scrollClipped": false,
+          "lines": 1,
+          "lastLine": [
+            "Intuit"
+          ]
+        },
+        {
+          "tag": "DT",
+          "className": "",
+          "text": "240 hrs / qtr",
+          "size": "24px",
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "lineHeight": "30px",
+          "weight": "700",
+          "color": "rgb(102, 37, 79)",
+          "insideSheet": true,
+          "scrollClipped": false,
+          "lines": 1,
+          "lastLine": [
+            "240",
+            "hrs",
+            "/",
+            "qtr"
+          ]
+        },
+        {
+          "tag": "DD",
+          "className": "",
+          "text": "Finance time saved",
+          "size": "14px",
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "lineHeight": "21.7px",
+          "weight": "400",
+          "color": "rgb(35, 30, 32)",
+          "insideSheet": true,
+          "scrollClipped": false,
+          "lines": 1,
+          "lastLine": [
+            "Finance",
+            "time",
+            "saved"
+          ]
+        },
+        {
+          "tag": "P",
+          "className": "",
+          "text": "240 hrs / qtr of finance time saved by redesigning cash reconciliation across 4M+ gateway and billing transactions.",
+          "size": "14px",
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "lineHeight": "21.7px",
+          "weight": "400",
+          "color": "rgb(87, 79, 83)",
+          "insideSheet": true,
+          "scrollClipped": false,
+          "lines": 4,
+          "lastLine": [
+            "gateway",
+            "and",
+            "billing",
+            "transactions."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "personio",
+      "x": 15.99609375,
+      "y": 3250.09765625,
+      "width": 269.2578125,
+      "height": 759.53125,
+      "left": 15.99609375,
+      "right": 285.25390625,
+      "top": 3250.09765625,
+      "bottom": 4009.62890625,
+      "marginTop": "0px",
+      "frame": "rgb(244, 220, 226)",
+      "sheetBackground": "rgb(255, 250, 244)",
+      "insideSection": true,
+      "overlaps": [],
+      "body": "Personio RenewalsEUR 646KARR a year at stake, surfaced in the renewal-quote business caseConsulting engagement, 2026Consulting engagement for a European HR SaaS company running product-led and sales-led motions on one subscription pipeline.12,2002027 renewals in the uplift pricing programBuilt the case for refreshing renewal quotes before auto-closure: about 1 in 10 renewals change after T-120, with around 1,233 rework hours a year.Supported renewal uplift pricing toward 80%+ automation, against 62.5% manual today: tracker, user stories, test pack, and a Workato, HubSpot and Salesforce notification design.",
+      "metrics": [
+        "EUR 646K",
+        "12,200"
+      ],
+      "logos": [
+        {
+          "src": "/assets/brands/personio.svg",
+          "loaded": true,
+          "width": 57.5,
+          "height": 25.5078125,
+          "fit": "contain",
+          "filter": "none"
+        }
+      ],
+      "text": [
+        {
+          "tag": "H3",
+          "className": "",
+          "text": "Personio Renewals",
+          "size": "16px",
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "lineHeight": "24px",
+          "weight": "600",
+          "color": "rgb(35, 30, 32)",
+          "insideSheet": true,
+          "scrollClipped": false,
+          "lines": 2,
+          "lastLine": [
+            "Renewals"
+          ]
+        },
+        {
+          "tag": "DT",
+          "className": "",
+          "text": "EUR 646K",
+          "size": "24px",
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "lineHeight": "30px",
+          "weight": "700",
+          "color": "rgb(102, 37, 79)",
+          "insideSheet": true,
+          "scrollClipped": false,
+          "lines": 1,
+          "lastLine": [
+            "EUR",
+            "646K"
+          ]
+        },
+        {
+          "tag": "DD",
+          "className": "",
+          "text": "ARR a year at stake, surfaced in the renewal-quote business case",
+          "size": "14px",
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "lineHeight": "21.7px",
+          "weight": "400",
+          "color": "rgb(35, 30, 32)",
+          "insideSheet": true,
+          "scrollClipped": false,
+          "lines": 2,
+          "lastLine": [
+            "the",
+            "renewal-quote",
+            "business",
+            "case"
+          ]
+        },
+        {
+          "tag": "P",
+          "className": "result-engagement",
+          "text": "Consulting engagement, 2026",
+          "size": "14px",
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "lineHeight": "21.7px",
+          "weight": "600",
+          "color": "rgb(102, 37, 79)",
+          "insideSheet": true,
+          "scrollClipped": false,
+          "lines": 1,
+          "lastLine": [
+            "Consulting",
+            "engagement,",
+            "2026"
+          ]
+        },
+        {
+          "tag": "P",
+          "className": "result-intro",
+          "text": "Consulting engagement for a European HR SaaS company running product-led and sales-led motions on one subscription pipeline.",
+          "size": "14px",
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "lineHeight": "21.7px",
+          "weight": "400",
+          "color": "rgb(87, 79, 83)",
+          "insideSheet": true,
+          "scrollClipped": false,
+          "lines": 5,
+          "lastLine": [
+            "subscription",
+            "pipeline."
+          ]
+        },
+        {
+          "tag": "DT",
+          "className": "",
+          "text": "12,200",
+          "size": "24px",
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "lineHeight": "30px",
+          "weight": "700",
+          "color": "rgb(102, 37, 79)",
+          "insideSheet": true,
+          "scrollClipped": false,
+          "lines": 1,
+          "lastLine": [
+            "12,200"
+          ]
+        },
+        {
+          "tag": "DD",
+          "className": "",
+          "text": "2027 renewals in the uplift pricing program",
+          "size": "14px",
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "lineHeight": "21.7px",
+          "weight": "400",
+          "color": "rgb(35, 30, 32)",
+          "insideSheet": true,
+          "scrollClipped": false,
+          "lines": 2,
+          "lastLine": [
+            "pricing",
+            "program"
+          ]
+        },
+        {
+          "tag": "LI",
+          "className": "",
+          "text": "Built the case for refreshing renewal quotes before auto-closure: about 1 in 10 renewals change after T-120, with around 1,233 rework hours a year.",
+          "size": "14px",
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "lineHeight": "21.7px",
+          "weight": "400",
+          "color": "rgb(87, 79, 83)",
+          "insideSheet": true,
+          "scrollClipped": false,
+          "lines": 5,
+          "lastLine": [
+            "1,233",
+            "rework",
+            "hours",
+            "a",
+            "year."
+          ]
+        },
+        {
+          "tag": "LI",
+          "className": "",
+          "text": "Supported renewal uplift pricing toward 80%+ automation, against 62.5% manual today: tracker, user stories, test pack, and a Workato, HubSpot and Salesforce notification design.",
+          "size": "14px",
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "lineHeight": "21.7px",
+          "weight": "400",
+          "color": "rgb(87, 79, 83)",
+          "insideSheet": true,
+          "scrollClipped": false,
+          "lines": 6,
+          "lastLine": [
+            "Salesforce",
+            "notification",
+            "design."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "personio-systems",
+      "x": 15.99609375,
+      "y": 4045.625,
+      "width": 269.2578125,
+      "height": 729.6875,
+      "left": 15.99609375,
+      "right": 285.25390625,
+      "top": 4045.625,
+      "bottom": 4775.3125,
+      "marginTop": "0px",
+      "frame": "rgb(239, 230, 242)",
+      "sheetBackground": "rgb(255, 250, 244)",
+      "insideSection": true,
+      "overlaps": [],
+      "body": "Personio Systems and data1,950Fields inventoriedIn 2026, I helped connect self-serve and sales-led subscriptions across Salesforce CPQ, Chargebee and Workato.Designed the PLG refactor of the Chargebee → Workato → Salesforce CPQ pipeline, so a self-serve seat change produces the same Opportunity, Quote, Order, Contract and Subscription as a sales-led one.Quantified the data gap with live Salesforce checks: 15.4% of 63,540 PLG sessions never completed, and 32.4% of active subscriptions had no Chargebee ID.Led an SFDC clean-up: 1,950 fields inventoried, 19 validation rules phased in from report to warn to block, and a role-based CPQ Smart Approval redesign.",
+      "metrics": [
+        "1,950"
+      ],
+      "logos": [
+        {
+          "src": "/assets/brands/personio.svg",
+          "loaded": true,
+          "width": 57.5,
+          "height": 25.5078125,
+          "fit": "contain",
+          "filter": "none"
+        }
+      ],
+      "text": [
+        {
+          "tag": "H3",
+          "className": "",
+          "text": "Personio Systems and data",
+          "size": "16px",
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "lineHeight": "24px",
+          "weight": "600",
+          "color": "rgb(35, 30, 32)",
+          "insideSheet": true,
+          "scrollClipped": false,
+          "lines": 2,
+          "lastLine": [
+            "Systems",
+            "and",
+            "data"
+          ]
+        },
+        {
+          "tag": "DT",
+          "className": "",
+          "text": "1,950",
+          "size": "24px",
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "lineHeight": "30px",
+          "weight": "700",
+          "color": "rgb(102, 37, 79)",
+          "insideSheet": true,
+          "scrollClipped": false,
+          "lines": 1,
+          "lastLine": [
+            "1,950"
+          ]
+        },
+        {
+          "tag": "DD",
+          "className": "",
+          "text": "Fields inventoried",
+          "size": "14px",
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "lineHeight": "21.7px",
+          "weight": "400",
+          "color": "rgb(35, 30, 32)",
+          "insideSheet": true,
+          "scrollClipped": false,
+          "lines": 1,
+          "lastLine": [
+            "Fields",
+            "inventoried"
+          ]
+        },
+        {
+          "tag": "P",
+          "className": "",
+          "text": "In 2026, I helped connect self-serve and sales-led subscriptions across Salesforce CPQ, Chargebee and Workato.",
+          "size": "14px",
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "lineHeight": "21.7px",
+          "weight": "400",
+          "color": "rgb(87, 79, 83)",
+          "insideSheet": true,
+          "scrollClipped": false,
+          "lines": 4,
+          "lastLine": [
+            "CPQ,",
+            "Chargebee",
+            "and",
+            "Workato."
+          ]
+        },
+        {
+          "tag": "LI",
+          "className": "",
+          "text": "Designed the PLG refactor of the Chargebee → Workato → Salesforce CPQ pipeline, so a self-serve seat change produces the same Opportunity, Quote, Order, Contract and Subscription as a sales-led one.",
+          "size": "14px",
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "lineHeight": "21.7px",
+          "weight": "400",
+          "color": "rgb(87, 79, 83)",
+          "insideSheet": true,
+          "scrollClipped": false,
+          "lines": 7,
+          "lastLine": [
+            "as",
+            "a",
+            "sales-led",
+            "one."
+          ]
+        },
+        {
+          "tag": "LI",
+          "className": "",
+          "text": "Quantified the data gap with live Salesforce checks: 15.4% of 63,540 PLG sessions never completed, and 32.4% of active subscriptions had no Chargebee ID.",
+          "size": "14px",
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "lineHeight": "21.7px",
+          "weight": "400",
+          "color": "rgb(87, 79, 83)",
+          "insideSheet": true,
+          "scrollClipped": false,
+          "lines": 6,
+          "lastLine": [
+            "Chargebee",
+            "ID."
+          ]
+        },
+        {
+          "tag": "LI",
+          "className": "",
+          "text": "Led an SFDC clean-up: 1,950 fields inventoried, 19 validation rules phased in from report to warn to block, and a role-based CPQ Smart Approval redesign.",
+          "size": "14px",
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "lineHeight": "21.7px",
+          "weight": "400",
+          "color": "rgb(87, 79, 83)",
+          "insideSheet": true,
+          "scrollClipped": false,
+          "lines": 5,
+          "lastLine": [
+            "CPQ",
+            "Smart",
+            "Approval",
+            "redesign."
+          ]
+        }
+      ]
+    }
+  ]
+}

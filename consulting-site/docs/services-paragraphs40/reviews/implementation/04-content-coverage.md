@@ -1,0 +1,5 @@
+# Content coverage and claim strength
+
+PASS. Compared the actual native `content.js` and `services.js` with the archived baseline, independently of the candidate. The accompanying `content-coverage.json` maps all 27 original bullets to exact character spans in the nine current paragraphs. All original bullets and service titles remain exact; removing only paragraph fields reproduces the complete baseline data. All 18 product/platform names, nine acronym expansions, selling models, partner types, bidirectionality, global indirect tax, after-go-live rules, and SOX-ready qualification survive.
+
+First-person verbs restate service capabilities without adding metrics, certifications, or guaranteed outcomes. GTM retains “work on”; Billing retains “work with,” avoiding a new assertion of integration across all vendors. Financial-accuracy verification remains within reconciliation scope. The renderer escapes current paragraph data, inserts all nine bodies, and does not substitute hardcoded prose. No omissions found. Builds, browser presentation, and React/native output parity were not performed in this audit.

@@ -166,6 +166,10 @@
 #experience .career-gallery-logo .career-logo--salesforce { width: 48px; height: 36px; }
 #experience .career-gallery-logo .career-logo--wipro { width: 96px; height: 39px; }
 #experience .career-gallery-logo .career-logo--cisco { width: 82px; height: 44px; }
+#experience .career-gallery-logo .career-logo--intuit { width: 100px; height: auto; }
+#experience .career-gallery-logo:has(.career-logo--intuit) { height: auto; padding: 6px 10px; border-radius: 4px; background: #fcf8f3; }
+#experience .career-gallery-logo .career-logo--docusign { width: 112px; height: auto; }
+#experience .career-gallery-logo .career-logo--bristlecone { width: 176px; max-width: 60cqi; height: auto; }
 #experience .career-gallery-logo:has(.career-logo--rackspace),
 #experience .career-gallery-logo:has(.career-logo--letsaimit) { mix-blend-mode: multiply; }
 #experience .career-gallery-period {

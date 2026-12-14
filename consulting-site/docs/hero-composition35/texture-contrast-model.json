@@ -1,0 +1,116 @@
+{
+  "method": "Conservative analytical color model, not screenshot pixel sampling or visual acceptance. Inputs confirmed from final CSS; radial mask attenuation ignored for a lower-bound estimate. Child reviewers independently checked both theme calculations.",
+  "sourceCssSha256": "202425ebc0a045f0f9424f862091d32da8a20a8a29d84d41305bf57138bf908b",
+  "planMaximumOpacity": 0.244,
+  "gridStageOpacity": 0.2,
+  "light": {
+    "paperGrainMaximum": 0.0273,
+    "gridIntersectionAlpha": 0.030719999999999994,
+    "foreground": [
+      138.112,
+      87.99600000000001,
+      118.284
+    ],
+    "background": [
+      238.83810400000002,
+      233.070029376,
+      228.70335744000002
+    ],
+    "contrast": 4.665818431363423
+  },
+  "dark": {
+    "paperGrainMaximum": 0.022750000000000003,
+    "gridIntersectionAlpha": 0.03437999999999999,
+    "foreground": [
+      191.736,
+      145.156,
+      157.47199999999998
+    ],
+    "background": [
+      47.618200245,
+      41.765399519999995,
+      46.021328100000005
+    ],
+    "contrast": 5.220166714300174
+  },
+  "recordedFocusToSceneClearance": [
+    {
+      "case": "/-320-light-100-on",
+      "focusBottom": 423.69140625,
+      "sceneTop": 612.20703125,
+      "clearance": 188.515625
+    },
+    {
+      "case": "/-360-light-100-on",
+      "focusBottom": 423.69140625,
+      "sceneTop": 592.20703125,
+      "clearance": 168.515625
+    },
+    {
+      "case": "/-390-light-100-on",
+      "focusBottom": 423.69140625,
+      "sceneTop": 552.421875,
+      "clearance": 128.73046875
+    },
+    {
+      "case": "/-560-light-100-on",
+      "focusBottom": 423.69140625,
+      "sceneTop": 467.421875,
+      "clearance": 43.73046875
+    },
+    {
+      "case": "/-561-light-100-on",
+      "focusBottom": 457.6953125,
+      "sceneTop": 559.82421875,
+      "clearance": 102.12890625
+    },
+    {
+      "case": "/-768-light-100-on",
+      "focusBottom": 499.70703125,
+      "sceneTop": 513.18359375,
+      "clearance": 13.4765625
+    },
+    {
+      "case": "/-1280-light-100-on",
+      "focusBottom": 512.05078125,
+      "sceneTop": 527.96875,
+      "clearance": 15.91796875
+    },
+    {
+      "case": "/-1280-dark-100-on",
+      "focusBottom": 512.05078125,
+      "sceneTop": 527.96875,
+      "clearance": 15.91796875
+    },
+    {
+      "case": "/-320-dark-100-on",
+      "focusBottom": 423.69140625,
+      "sceneTop": 612.20703125,
+      "clearance": 188.515625
+    },
+    {
+      "case": "/-320-dark-200-on",
+      "focusBottom": 721.23046875,
+      "sceneTop": 1237.9296875,
+      "clearance": 516.69921875
+    },
+    {
+      "case": "/-390-dark-200-on",
+      "focusBottom": 755.64453125,
+      "sceneTop": 1202.12890625,
+      "clearance": 446.484375
+    },
+    {
+      "case": "/-390-dark-100-off",
+      "focusBottom": 491.07421875,
+      "sceneTop": 619.8046875,
+      "clearance": 128.73046875
+    }
+  ],
+  "allRecordedFocusAboveScene": true,
+  "limits": [
+    "No accepted local screenshot exists.",
+    "Optical visibility of tower, fingertips and inverted-hand shading must be inspected on actual published screenshot.",
+    "Model is limited to interior full-opacity glyph colors; it is not a formal WCAG certification or an antialiased-edge minimum."
+  ]
+}

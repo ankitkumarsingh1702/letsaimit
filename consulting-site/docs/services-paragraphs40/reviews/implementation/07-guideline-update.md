@@ -1,0 +1,5 @@
+# 07 — Services guideline update
+
+Updated canonical native `README.md` and `docs/design-guidelines/services.md` for the pending Services revision after version 39. The guideline supersedes the version 31 title/list grid with nine open paragraphs and three inline semantic category labels. It specifies the unchanged 24px/22px main title, 12px category/name/body roles, 21px leading, exact spacing, paragraph measure, highlight tokens, natural wrapping and transparent wrappers. All 27 original bullet strings remain canonical source evidence with their capabilities covered in prose.
+
+Reviewed `IMPLEMENTATION.md`, `CANDIDATE.md`, current native data/renderer/CSS and shared heading/color sources. Verified documentation whitespace, all five guideline links and exact preservation of README content outside its Services section. The document distinguishes historical evidence, required version 39 preservation gates and pending verification. No build, behavior suite, browser inspection, publication or physical-device check was performed by this documentation owner.

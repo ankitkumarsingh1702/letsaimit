@@ -1,0 +1,25 @@
+/* Rem-sensitive reflow preserves readable controls when the text is enlarged. */
+@container footer (width < 54rem) {
+  #top > .site-footer .footer-sheet {
+    --footer-notch: 6px;
+    width: 92%;
+    max-width: 960px;
+    padding: min(1.25rem, 20px) min(.75rem, 12px) min(1rem, 16px);
+  }
+
+  #top > .site-footer .footer-columns {
+    --footer-column-gap: min(.75rem, 12px);
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: min(1rem, 16px);
+  }
+
+  #top > .site-footer .footer-stage {
+    padding-block-end: min(1rem, 16px);
+  }
+}
+
+@container footer (min-width: 16rem) and (width < 54rem) {
+  #top > .site-footer .footer-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

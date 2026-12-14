@@ -1,0 +1,180 @@
+{
+  "status": "completed",
+  "requestedReviewers": 24,
+  "completedReviewers": 24,
+  "orchestrator": "/root/pages_reference_orchestrator",
+  "date": "2026-12-12",
+  "scope": "Actual image-reference and source reviews for the Home / Services page split. No runtime files modified by these reviewers.",
+  "method": "Each reviewer inspected relevant provided reference imagery and current source, and wrote one report of at most 250 words. Source snapshots changed during implementation; earlier findings are distinguished from the final snapshot.",
+  "verificationBoundary": "These are source/reference reviews, not browser, pixel-difference or physical-device tests. Root owns runtime validation.",
+  "reviewers": [
+    {
+      "number": 1,
+      "agent": "/root/pages_reference_orchestrator/r01_shared_composition",
+      "report": "01-shared-composition.md",
+      "status": "completed",
+      "conclusion": "Preserve the shared reading rail, paper material and hierarchy; a dedicated Services route does not need another large hero."
+    },
+    {
+      "number": 2,
+      "agent": "/root/pages_reference_orchestrator/r02_proportions",
+      "report": "02-proportions.md",
+      "status": "completed",
+      "conclusion": "Retain the useful 556px text / 24px gutter / 300px diagram composition and paired capabilities below."
+    },
+    {
+      "number": 3,
+      "agent": "/root/pages_reference_orchestrator/r03_left_text_width",
+      "report": "03-left-text-width.md",
+      "status": "completed",
+      "conclusion": "Keep stable reading widths and natural wrapping; do not reduce text space to enlarge artwork."
+    },
+    {
+      "number": 4,
+      "agent": "/root/pages_reference_orchestrator/r04_art_scale",
+      "report": "04-art-scale.md",
+      "status": "completed",
+      "conclusion": "Keep the existing 300px artwork maximum and compact layer offsets on the new route."
+    },
+    {
+      "number": 5,
+      "agent": "/root/pages_reference_orchestrator/r05_typography_reference",
+      "report": "05-typography-reference.md",
+      "status": "completed",
+      "conclusion": "Preserve the 24/22\u201316\u201314px schema. The earlier h2-only title styling risk was resolved in the later source."
+    },
+    {
+      "number": 6,
+      "agent": "/root/pages_reference_orchestrator/r06_font_role_translation",
+      "report": "06-font-role-translation.md",
+      "status": "completed",
+      "conclusion": "Changing heading semantics must retain the same visual roles; open details should expose existing 14px copy."
+    },
+    {
+      "number": 7,
+      "agent": "/root/pages_reference_orchestrator/r07_warm_material",
+      "report": "07-warm-material.md",
+      "status": "completed",
+      "conclusion": "Use one inherited warm paper canvas and existing raised-paper surfaces without separate white containers."
+    },
+    {
+      "number": 8,
+      "agent": "/root/pages_reference_orchestrator/r08_plum_contrast",
+      "report": "08-plum-contrast.md",
+      "status": "completed",
+      "conclusion": "Keep reading text opaque and use the existing plum/paper tokens; calculated source colors retain strong contrast."
+    },
+    {
+      "number": 9,
+      "agent": "/root/pages_reference_orchestrator/r09_honey_coral_balance",
+      "report": "09-honey-coral-balance.md",
+      "status": "completed",
+      "conclusion": "Retain meaningful honey Subscription, coral Partner pricing, plum Quotes and violet Systems accents."
+    },
+    {
+      "number": 10,
+      "agent": "/root/pages_reference_orchestrator/r10_faint_texture",
+      "report": "10-faint-texture.md",
+      "status": "completed",
+      "conclusion": "Keep one page grain treatment and localized diagram hatch; avoid stacked or unrelated textures."
+    },
+    {
+      "number": 11,
+      "agent": "/root/pages_reference_orchestrator/r11_shadow_restraint",
+      "report": "11-shadow-restraint.md",
+      "status": "completed",
+      "conclusion": "Retain thin edges, small exposed layers and compact contact shadows instead of large shadowed containers."
+    },
+    {
+      "number": 12,
+      "agent": "/root/pages_reference_orchestrator/r12_borders",
+      "report": "12-borders.md",
+      "status": "completed",
+      "conclusion": "Remove obsolete disclosure underlines and reserved control space when details become permanently visible."
+    },
+    {
+      "number": 13,
+      "agent": "/root/pages_reference_orchestrator/r13_phone_placement",
+      "report": "13-phone-placement.md",
+      "status": "completed",
+      "conclusion": "Keep all meaningful text before decorative artwork on phone, with clear Home/Services navigation."
+    },
+    {
+      "number": 14,
+      "agent": "/root/pages_reference_orchestrator/r14_tablet_transition",
+      "report": "14-tablet-transition.md",
+      "status": "completed",
+      "conclusion": "Retain the rem-based breakpoint; allow navigation to wrap or form a second row instead of shrinking text."
+    },
+    {
+      "number": 15,
+      "agent": "/root/pages_reference_orchestrator/r15_centering",
+      "report": "15-centering.md",
+      "status": "completed",
+      "conclusion": "Center the shared rail and headings while keeping prose left aligned; account for unequal header controls."
+    },
+    {
+      "number": 16,
+      "agent": "/root/pages_reference_orchestrator/r16_section_separation",
+      "report": "16-section-separation.md",
+      "status": "completed",
+      "conclusion": "Apply one compact route rhythm and omit inter-section spacing before the first section."
+    },
+    {
+      "number": 17,
+      "agent": "/root/pages_reference_orchestrator/r17_content_order",
+      "report": "17-content-order.md",
+      "status": "completed",
+      "conclusion": "Use the clear sequence Services, Results, Personio, How I work, followed by a contact destination."
+    },
+    {
+      "number": 18,
+      "agent": "/root/pages_reference_orchestrator/r18_whitespace",
+      "report": "18-whitespace.md",
+      "status": "completed",
+      "conclusion": "Remove disclosure-era 44px heading minimum and 10em right padding; keep open content naturally sized."
+    },
+    {
+      "number": 19,
+      "agent": "/root/pages_reference_orchestrator/r19_heading_framing",
+      "report": "19-heading-framing.md",
+      "status": "completed",
+      "conclusion": "The current shared :is(h1, h2) rules resolve the earlier semantic h1 typography risk."
+    },
+    {
+      "number": 20,
+      "agent": "/root/pages_reference_orchestrator/r20_link_affordances",
+      "report": "20-link-affordances.md",
+      "status": "completed",
+      "conclusion": "Real Home/Services anchors and aria-current are present; root should verify cross-page destinations and history behavior."
+    },
+    {
+      "number": 21,
+      "agent": "/root/pages_reference_orchestrator/r21_relevant_diagram_reuse",
+      "report": "21-relevant-diagram-reuse.md",
+      "status": "completed",
+      "conclusion": "Reuse the existing price-book, Quote\u2013Order\u2013Invoice and migration artwork with live labels and decorative semantics."
+    },
+    {
+      "number": 22,
+      "agent": "/root/pages_reference_orchestrator/r22_results_metric_art",
+      "report": "22-results-metric-art.md",
+      "status": "completed",
+      "conclusion": "Retain all outcome qualifications, especially Personio ARR at stake, 2027 renewal scope, automation target and rework hours."
+    },
+    {
+      "number": 23,
+      "agent": "/root/pages_reference_orchestrator/r23_engagement_editorial_fit",
+      "report": "23-engagement-editorial-fit.md",
+      "status": "completed",
+      "conclusion": "All four engagement descriptions preserve approved copy, 16px titles, 14px body, warm material and clear contact action."
+    },
+    {
+      "number": 24,
+      "agent": "/root/pages_reference_orchestrator/r24_reference_fidelity",
+      "report": "24-reference-fidelity.md",
+      "status": "completed",
+      "conclusion": "Latest source retains reference fidelity. Update Services/Results guidelines to reflect current routes, heading levels, open details, Personio separation and spacing."
+    }
+  ]
+}

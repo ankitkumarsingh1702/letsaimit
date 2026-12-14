@@ -1,51 +1,39 @@
-# Services — portfolio editorial system
+# Services: editorial artwork revision
 
-## Intent and scope
+## Scope and source
 
-This guideline governs `#services` and its heading. The latest user correction requires the offer to be explicit: **Services I offer**. The selection frame highlights **Services**. Do not replace that intent with a list of topics, or add a second heading/subtitle that repeats it.
+This revision continues public v41, commit `bf03834fcd49416e64d444388ebc2fb2462bf56d`. Only the three compositions inside `#services` change. The latest request is for purposeful minimal artwork and confident approved colors. It supersedes the prior thin workflow schematics. Keep all nine service names, approved paragraphs, 27 original source capabilities, six category anchors and reading typography.
 
-The section belongs to Dhiraj Mishra / LetsAimIt. Hushh supplies the approved color system, not the business identity or product copy. Current row revisions are recorded in `docs/services-rows/`; the three-column implementation and reviews in `docs/services/` describe Site version 24 and are historical.
+The shared module `service-illustrations.js` supplies nine original flat paper-object illustrations. `services.js` renders them as decorative inline SVG with a common240×100 viewBox. The actual capability description remains selectable, accessible HTML. There are no invented data points, logos, arrows, miniature interfaces, gradients, shadows or new animation.
 
-## One service group per row
+| Service | Illustration |
+| --- | --- |
+| GTM Strategy | Three-panel folded map with a clear route |
+| Product & Pricing Strategy | Three unequal price tags with a shared opening |
+| Partner Ecosystem | Interlocking paper links |
+| Salesforce CRM | Open cradle holding customer records |
+| CPQ & Revenue Cloud | Folded contract with a binding strip |
+| Billing Systems | Folded receipt across a ledger |
+| Data Migration | Records passing through an open square gate |
+| M&A Integration | Unequal structures forming one shared arch |
+| Middleware & Integration | Alternating over/under paper bands |
 
-Render Strategy, Systems and Transformation as three full-width rows, one after another at every screen size. The centered content rail is at most 880px wide. Each genuine h3 sits at the left of its row header, with **View details** at the right. A short first-person explanation and its compact diagram follow. Expanded service scope uses the whole row.
+## Color and material
 
-Desktop rows repeat a text/diagram arrangement. The 42em Services-container breakpoint stacks the explanation before its diagram. Shared gutters, fine separators and consistent gaps provide separation without enclosing cards or opaque section backgrounds. Below 18em, the disclosure returns to normal document flow to avoid narrow/enlarged-text title collisions. Do not shrink text to make controls fit.
+Use flat, opaque existing tokens: plum`#66254F`, honey`#F7C66A`, coral`#ED805C`, violet`#80629F` in light mode; plum becomes blush`#F2B6C5`, coral`#F7A584`, violet`#BAA0D3` in dark mode. Honey stays the same. The shared warm paper`#FAF6F0` and dark plum`#241F23` canvas and existing grain remain. Use paper-colored gaps where overlap needs separation. Keep text highlights in the existing soft honey/orchid/blush tones.
 
-## Typography
+## Typography and layout
 
-| Role | Desktop | Phone | Weight | Line height |
-| --- | --- | --- | --- | --- |
-| Shared section h2 | 24px | 22px | 500 | 1.35 |
-| Category h3 and capability h4 | 16px | 16px | 600 | 1.45 |
-| Descriptions and diagram labels | 14px | 14px | 400; 600 for meaningful emphasis | 1.5–1.55 |
-| View details / Hide details | 14px | 14px | 600 | 1.55 |
-| Expanded capability copy | 14px | 14px | 400 | 1.65 |
+The main title remains24px desktop/22px phone. Category headings remain16px, weight600, line-height1.5. All prose uses locally bundled Plus Jakarta Sans,14px desktop/tablet and12px at560px or below, weight400, line-height1.7. Service names match their paragraph size at weight600. Captions remain12px, weight600, line-height1.5. These are the approved scale retained for this artwork-only request.
 
-Use the bundled Plus Jakarta Sans and rem units. Body copy, controls and diagram labels do not gain another size. Shared section-heading styles remain the authority for h2. Use normal wrapping, readable line height and spacing; do not introduce forced line breaks, truncation or clipped content.
+The stage is`min(1200px, calc(100vw - 40px))`, centered on the existing page axis. Prose occupies96% without the previous840px cap. At560px or below, use16px outer gutters and full-width prose. Illustrations use`min(44%, 200px)` in both breakpoint ranges so they do not suddenly shrink above560px. Preserve content-driven heights and wrapping. Keep8px between art and captions,12px between paragraphs, and20px on both sides of category boundary rules.
 
-## Exact palette and material
+Quote/leader rows use28px desktop/24px phone; decorative quotes use32px/28px. Dashed leaders are retained abstract framing. Their proportional coordinates do not track individual highlighted words and must not be described as exact attached annotations. Category headings remain above their compositions. The three-category layout stays open, without cards or disclosures.
 
-Inherit the continuous paper canvas and page grain: `#FAF6F0` / `#241F23`. Text remains ink `#231E20` / `#FFF8F5`, muted text `#574F53` / `#D6C9D1`, and shared action/focus `#66254F` / `#F2B6C5`.
+## Accessibility, preservation and review
 
-Concentrate confident color on meaningful selections and exposed diagram layers:
+Artwork and repeated captions remain decorative and nonfocusable, hidden from assistive technology. No essential meaning is available only in the drawings. Existing forced-colors and print rules suppress decoration; those rules do not imply those environments were tested.
 
-- Strategy uses a plum backsheet, solid gold `#F7C66A` Subscription selection, and a coral `#ED805C` / `#F7A584` Partner pricing annotation.
-- Systems uses a plum `#66254F` / `#8F376B` Quotes selection, a violet `#80629F` / `#BAA0D3` backsheet, and clear Quote → Order → Invoice connectors.
-- Transformation uses a plum backsheet and destination emphasis with deep-coral `#C14B5B` / `#F7A584` transfer arrows.
+Source parity requires the same module and renderer in React, matching CSS, matching native production reference, equivalent prerendered route bodies and56 identical shared files. Home, all Services content outside the target, shared heading,55 unaffected assets/styles, menu behavior, corrected logos and qualified Personio claims remain protected against v41.
 
-Foreground sheets use warm raised paper `#FFFAF4` / `#2E272D`. Depth comes from 7px layer offsets, crisp edges and compact contact shadows. Faint diagonal hatch and a localized color field stay behind the diagrams. Do not import the references' green/blue colors, unrelated app marks, fake controls or unsupported metrics.
-
-Warm text on light plum measures 10.44:1; on dark poster plum 6.83:1. Dark ink on coral measures 6.14:1, dark-mode coral 8.35:1 and gold 10.36:1. Decorative color never lowers reading-text opacity.
-
-## Content and interaction
-
-Preserve all nine approved service titles and 27 capability bullets, their grouping and order. Visible summaries describe the work in plain English. Diagrams use real HTML text at the same 14px role; decorative depth and glyphs are excluded from the accessibility tree.
-
-Use native details/summary with the existing shared name for one-open grouping. Controls have contextual accessible names, a chevron, 44px minimum height and a 3px plum focus outline. Preserve Enter/Space behavior, visible focus, reduced-motion support and forced-color readability. No nested fake button is added.
-
-## Implementation and evidence
-
-Native: `services.js`, the Services entry in `section-headings.js`, and `dist/services-editorial.css`. React: the identical renderer in `src/gallery/services.js`, `src/components/Services.jsx`, and `public/services-editorial.css`.
-
-Four leads and 24 fresh image readers established the row direction before implementation. Current browser evidence is in `docs/services-rows/browser-checks.json`. It records desktop/phone/dark layout, enlarged-text reflow and keyboard checks separately from screenshot limitations. Do not claim pixel-level approval from computed geometry alone.
+The latest requested team is12 reviewers—four each for Strategy, Systems and Transformation—plus two coordinators,14 distinct agents. Follow-up implementation uses the same agents. Three earlier reference readers are supplemental work, not counted in this14-person team. Read current`../services-artwork42/verification.json` for actual test results and visual limitations; historical evidence does not validate this revision.

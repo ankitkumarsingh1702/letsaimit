@@ -1,0 +1,26 @@
+{
+  "baselineCommit": "4bc4e62934ee4f169821f70a4fb288aceff19ec1",
+  "baselineVersion": 28,
+  "changedSection": "services",
+  "unaffectedBodyIdentical": true,
+  "comparison": "Native and React parsed body equivalence against version 28, excluding only #services; formatting whitespace and comments ignored.",
+  "services": {
+    "sharedHeadingPreserved": true,
+    "categoryNamesAndDescriptionsPreserved": true,
+    "categories": 3,
+    "serviceHeadings": 9,
+    "capabilityBullets": 27,
+    "originalCopyAndOrderPreserved": true,
+    "approvedServiceDataExact": true,
+    "categoryAssociationsPreserved": true,
+    "retainedDiagrams": 3,
+    "diagramMarkupUnchanged": true,
+    "capabilitiesInOrdinaryVisibleDom": true,
+    "disclosureElements": 0,
+    "nativeReactMarkupIdentical": true
+  },
+  "nativeBehaviorUnchanged": true,
+  "fragmentLinksValid": 23,
+  "reactFragmentLinksValid": 23,
+  "duplicateIds": 0
+}

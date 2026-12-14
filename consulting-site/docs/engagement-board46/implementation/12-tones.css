@@ -1,0 +1,21 @@
+/* Shared decorative tones for engagement options and toolbar swatches.
+ * Native editorial tokens supply both explicit light and dark appearances. */
+[data-page="services"] #main > #engage.engagement-section [data-engagement-tone="plum"] {
+  --engage-tone: var(--editorial-accent);
+  --engage-tone-soft: var(--editorial-accent-soft);
+}
+
+[data-page="services"] #main > #engage.engagement-section [data-engagement-tone="coral"] {
+  --engage-tone: var(--editorial-poster-coral);
+  --engage-tone-soft: color-mix(in srgb, var(--editorial-poster-coral) 20%, var(--editorial-paper));
+}
+
+[data-page="services"] #main > #engage.engagement-section [data-engagement-tone="violet"] {
+  --engage-tone: var(--editorial-poster-violet);
+  --engage-tone-soft: var(--editorial-orchid-soft);
+}
+
+[data-page="services"] #main > #engage.engagement-section [data-engagement-tone="honey"] {
+  --engage-tone: var(--editorial-honey);
+  --engage-tone-soft: var(--editorial-honey-soft);
+}

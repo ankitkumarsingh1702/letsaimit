@@ -1,0 +1,102 @@
+{
+  "baselineVersion": 46,
+  "baselineCommit": "9a3440e5fee9277c167fb13e2d207512b96d6b63",
+  "unchangedHeaderPrefixSha256": "f84414c8404a33729c727fb3974f2cb84712b66fadc20adb40250d658b21db00",
+  "integratedFragments": [
+    {
+      "artifact": "01-shell.js",
+      "sha256": "c128e1f1b892ff4beaab60c6903fa58544f19ce4cd381bec6b7e347e38968753",
+      "destination": "page-chrome.js"
+    },
+    {
+      "artifact": "02-brand-nav.js",
+      "sha256": "791b7221db5f8cb34497d19c9f4feb9ecced0bff90a7acbaf9cf832a6da44aa8",
+      "destination": "page-chrome.js"
+    },
+    {
+      "artifact": "03-columns-actions.js",
+      "sha256": "89c84fe5158484089e3046c9f983e36dba2fedbafa85327e1c03e360ff947fcc",
+      "destination": "page-chrome.js"
+    },
+    {
+      "artifact": "04-legal.js",
+      "sha256": "a29cc30f38915ef83e9a74b550eaa38309b9ee5d6ed367216bc77ecd55ed1286",
+      "destination": "page-chrome.js"
+    },
+    {
+      "artifact": "05-stage.css",
+      "sha256": "f48fd3011db448623212476f7d3ca425698a99c38af458ac858cea76c92f4abf",
+      "destination": "dist/pages.css"
+    },
+    {
+      "artifact": "06-watermark.css",
+      "sha256": "78a97a0f0434ceddc10f0a80c0e0c3c16510eca78105797f8f2cd0e92a7cf7c1",
+      "destination": "dist/pages.css"
+    },
+    {
+      "artifact": "07-sheet.css",
+      "sha256": "66b68c42cd2d94ad63c1c3b4d434a384344ce5d73ec5d826f8989647061ece7b",
+      "destination": "dist/pages.css"
+    },
+    {
+      "artifact": "08-columns.css",
+      "sha256": "2447c83d5fd5a8cdecc763c8cdb32be1e4c6fc4b52bb5f7263508c2c291f5969",
+      "destination": "dist/pages.css"
+    },
+    {
+      "artifact": "09-brand.css",
+      "sha256": "362894f5768a6379f8a310d6095d9b41ada9b4fb7f1defbab4acdb067e8769c2",
+      "destination": "dist/pages.css"
+    },
+    {
+      "artifact": "10-navigation.css",
+      "sha256": "f4501824c7a5c03240ab7eaecd936b95ff27abd0c3f7cae9a19007462a0d251c",
+      "destination": "dist/pages.css"
+    },
+    {
+      "artifact": "11-social.css",
+      "sha256": "675c42bf2984d4c767a6701800f5c98747af8fa7d072bad5e1464e38930f462a",
+      "destination": "dist/pages.css"
+    },
+    {
+      "artifact": "12-legal.css",
+      "sha256": "ed6c3c1d8135563ae92a68d9c5aef55a5cab2a2ce70010992688b13fa3ef08a6",
+      "destination": "dist/pages.css"
+    },
+    {
+      "artifact": "13-texture.css",
+      "sha256": "becbfc7eae7e2d845b0f806186769cadf7e0a1e3596439101e38e9da27c07c3e",
+      "destination": "dist/pages.css"
+    },
+    {
+      "artifact": "14-rules.css",
+      "sha256": "9bed10ec6a02bf92d05e27caf5862107ada409c92de46c84e5b130d3d7e6a364",
+      "destination": "dist/pages.css"
+    },
+    {
+      "artifact": "15-light.css",
+      "sha256": "9c92727a35f45a29e2ebc16caadb74318116368aaa23cd6facd157414c7da30b",
+      "destination": "dist/pages.css"
+    },
+    {
+      "artifact": "16-dark.css",
+      "sha256": "19cfcdaf14cbf51e5afd591c99b17b01107cff42c10cc5d10cebd2abf7fb7429",
+      "destination": "dist/pages.css"
+    },
+    {
+      "artifact": "17-phone.css",
+      "sha256": "99d53b422e0f1a897812d38311d2cae4f398650e929aea469f6662e607e230ba",
+      "destination": "dist/pages.css"
+    },
+    {
+      "artifact": "18-tablet-desktop.css",
+      "sha256": "4c8b54bf8d4c338c1a0b8fda9108de8c7d9ab57c2f078d8a4acbd9cbf38d9bdc",
+      "destination": "dist/pages.css"
+    },
+    {
+      "artifact": "19-accessibility.css",
+      "sha256": "f3c5facca06d4c779ebd24391180fa06adbf720fc585d0beb8d8eb2b7bd4b512",
+      "destination": "dist/pages.css"
+    }
+  ]
+}

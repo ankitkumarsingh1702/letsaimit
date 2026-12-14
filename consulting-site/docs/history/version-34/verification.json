@@ -1,0 +1,838 @@
+{
+  "release": {
+    "projectId": "appgprj_6b19481175a081919ddf0e10f46ce43d",
+    "publishedUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site",
+    "revisionBaselineVersion": 33,
+    "revisionBaselineCommit": "a0ed6efc90d12ce77adafdf4c18819aede9e887d",
+    "releaseState": "published",
+    "sourceCommit": "5f1bc516a734ddcc256b7f0baf9d8e3948339d0d",
+    "siteVersion": 34,
+    "savedSiteVersion": 34,
+    "savedVersionId": "appgprj_6b19481175a081919ddf0e10f46ce43d~appgver_5ed673d9aee88191b7c96f9c83c6280e",
+    "deploymentId": "appgdep_6b1ea0ce216481919dbd2c024079ca4d",
+    "publishedAt": "2026-12-13T13:42:49.914665+00:00",
+    "audience": "public",
+    "archive": {
+      "archive_format": "tar",
+      "sediment_file_id": "file_00000000f8d081fa901644fae9e5f747",
+      "content_hash": "sha256:ca03e107e8146b387a40bde900087c6201f5747bf0461f3a3c457c0e96200cb5",
+      "size_bytes": 3235840,
+      "file_count": 55
+    }
+  },
+  "checks": {
+    "date": "2026-12-13",
+    "timezone": "Asia/Kolkata",
+    "baselineVersion": 33,
+    "baselineCommit": "a0ed6efc90d12ce77adafdf4c18819aede9e887d",
+    "requestedScope": "Only the existing hero headline and complete introduction; preserve original portrait, advisor label, CTA and all other sections",
+    "state": "Published successfully; actual live Home/Services and CTA destinations verified",
+    "reactBuild": "passed",
+    "nativeBuild": "passed in supported source publication workflow",
+    "nativeReactPreservation": {
+      "sourceCommit": null,
+      "bodyMarkupEquivalent": true,
+      "pagesCompared": [
+        "/",
+        "/services/"
+      ],
+      "comparison": "Same element order, attributes, classes, IDs and text. Only formatting whitespace and framework comments are ignored.",
+      "exactAssetsAndStylesheets": 49,
+      "cssByteForByte": true,
+      "assetsByteForByte": true,
+      "additionalLayoutWrappers": 0,
+      "prerenderedWithoutJavaScript": true,
+      "videoElements": 0
+    },
+    "scopedPreservation": {
+      "baselineVersion": 33,
+      "baselineCommit": "a0ed6efc90d12ce77adafdf4c18819aede9e887d",
+      "scope": "Only hero headline and explanation; CTA and all other sections retained",
+      "trees": {
+        "reference/current-published": {
+          "outsideHeadlineAndIntroUnchanged": true,
+          "approvedWordsPreserved": true,
+          "heroActionsExact": true,
+          "portraitExact": true,
+          "advisorLabelExact": true,
+          "allEightMainTitlesExact": true,
+          "services": 9,
+          "serviceBullets": 27,
+          "serviceDisclosures": 0,
+          "anchorsValid": true
+        },
+        "dist": {
+          "outsideHeadlineAndIntroUnchanged": true,
+          "approvedWordsPreserved": true,
+          "heroActionsExact": true,
+          "portraitExact": true,
+          "advisorLabelExact": true,
+          "allEightMainTitlesExact": true,
+          "services": 9,
+          "serviceBullets": 27,
+          "serviceDisclosures": 0,
+          "anchorsValid": true
+        }
+      },
+      "nativeServicesHtmlByteExact": true,
+      "originalUnchangedAssetsAndStyles": 48,
+      "changedStyles": [
+        "hero-editorial.css"
+      ],
+      "ctaStyleRulesExact": true,
+      "typeSchema": {
+        "focal": "4.4 \u00d7 support =105.6\u2013176px; 42cqw available-width ceiling",
+        "supportAndSignoff": "clamp(1.5rem,4vw,2.5rem); 18cqw available-width ceiling",
+        "intro": "1rem / 1.55",
+        "font": "local Plus Jakarta Sans",
+        "outsideHero": "unchanged"
+      }
+    },
+    "behaviorTests": {
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 14848.838142,
+      "note": "Existing behavior suite executed fresh after the four-tier markup change. Subsequent CSS guide-rail and mask-fallback adjustments do not affect runtime logic."
+    },
+    "browserCases": [
+      {
+        "case": "/-390-light-100-on",
+        "requestedViewportWidth": 390,
+        "actualViewportWidth": 390,
+        "theme": "light",
+        "rootFont": "16px",
+        "fontLoaded": true,
+        "horizontalOverflowPx": 0,
+        "copyCenterOffsetPx": -0.009765625,
+        "copyWidthPx": 233.02734375,
+        "heroTiers": [
+          {
+            "text": "From",
+            "lines": [
+              "From"
+            ],
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "first lead to",
+            "lines": [
+              "first lead to"
+            ],
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "paid",
+            "lines": [
+              "paid"
+            ],
+            "fontSize": "105.6px",
+            "fontWeight": "800"
+          },
+          {
+            "text": "invoice.",
+            "lines": [
+              "invoice."
+            ],
+            "fontSize": "24px",
+            "fontWeight": "700"
+          }
+        ],
+        "introLines": [
+          "I\u2019m Dhiraj. I help software",
+          "companies connect pricing,",
+          "sales quotes and billing."
+        ],
+        "introFontSize": "16px"
+      },
+      {
+        "case": "/-320-light-100-on",
+        "requestedViewportWidth": 320,
+        "actualViewportWidth": 320,
+        "theme": "light",
+        "rootFont": "16px",
+        "fontLoaded": true,
+        "horizontalOverflowPx": 0,
+        "copyCenterOffsetPx": -0.009765625,
+        "copyWidthPx": 233.02734375,
+        "heroTiers": [
+          {
+            "text": "From",
+            "lines": [
+              "From"
+            ],
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "first lead to",
+            "lines": [
+              "first lead to"
+            ],
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "paid",
+            "lines": [
+              "paid"
+            ],
+            "fontSize": "105.6px",
+            "fontWeight": "800"
+          },
+          {
+            "text": "invoice.",
+            "lines": [
+              "invoice."
+            ],
+            "fontSize": "24px",
+            "fontWeight": "700"
+          }
+        ],
+        "introLines": [
+          "I\u2019m Dhiraj. I help software",
+          "companies connect pricing,",
+          "sales quotes and billing."
+        ],
+        "introFontSize": "16px"
+      },
+      {
+        "case": "/-560-light-100-on",
+        "requestedViewportWidth": 560,
+        "actualViewportWidth": 560,
+        "theme": "light",
+        "rootFont": "16px",
+        "fontLoaded": true,
+        "horizontalOverflowPx": 0,
+        "copyCenterOffsetPx": -0.009765625,
+        "copyWidthPx": 233.02734375,
+        "heroTiers": [
+          {
+            "text": "From",
+            "lines": [
+              "From"
+            ],
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "first lead to",
+            "lines": [
+              "first lead to"
+            ],
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "paid",
+            "lines": [
+              "paid"
+            ],
+            "fontSize": "105.6px",
+            "fontWeight": "800"
+          },
+          {
+            "text": "invoice.",
+            "lines": [
+              "invoice."
+            ],
+            "fontSize": "24px",
+            "fontWeight": "700"
+          }
+        ],
+        "introLines": [
+          "I\u2019m Dhiraj. I help software",
+          "companies connect pricing,",
+          "sales quotes and billing."
+        ],
+        "introFontSize": "16px"
+      },
+      {
+        "case": "/-561-light-100-on",
+        "requestedViewportWidth": 561,
+        "actualViewportWidth": 561,
+        "theme": "light",
+        "rootFont": "16px",
+        "fontLoaded": true,
+        "horizontalOverflowPx": 0,
+        "copyCenterOffsetPx": 0,
+        "copyWidthPx": 233.02734375,
+        "heroTiers": [
+          {
+            "text": "From",
+            "lines": [
+              "From"
+            ],
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "first lead to",
+            "lines": [
+              "first lead to"
+            ],
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "paid",
+            "lines": [
+              "paid"
+            ],
+            "fontSize": "105.6px",
+            "fontWeight": "800"
+          },
+          {
+            "text": "invoice.",
+            "lines": [
+              "invoice."
+            ],
+            "fontSize": "24px",
+            "fontWeight": "700"
+          }
+        ],
+        "introLines": [
+          "I\u2019m Dhiraj. I help software",
+          "companies connect pricing,",
+          "sales quotes and billing."
+        ],
+        "introFontSize": "16px"
+      },
+      {
+        "case": "/-768-light-100-on",
+        "requestedViewportWidth": 768,
+        "actualViewportWidth": 767,
+        "theme": "light",
+        "rootFont": "16px",
+        "fontLoaded": true,
+        "horizontalOverflowPx": 0,
+        "copyCenterOffsetPx": -0.01953125,
+        "copyWidthPx": 298.0859375,
+        "heroTiers": [
+          {
+            "text": "From",
+            "lines": [
+              "From"
+            ],
+            "fontSize": "30.7px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "first lead to",
+            "lines": [
+              "first lead to"
+            ],
+            "fontSize": "30.7px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "paid",
+            "lines": [
+              "paid"
+            ],
+            "fontSize": "135.08px",
+            "fontWeight": "800"
+          },
+          {
+            "text": "invoice.",
+            "lines": [
+              "invoice."
+            ],
+            "fontSize": "30.7px",
+            "fontWeight": "700"
+          }
+        ],
+        "introLines": [
+          "I\u2019m Dhiraj. I help software",
+          "companies connect pricing,",
+          "sales quotes and billing."
+        ],
+        "introFontSize": "16px"
+      },
+      {
+        "case": "/-1280-light-100-on",
+        "requestedViewportWidth": 1280,
+        "actualViewportWidth": 1280,
+        "theme": "light",
+        "rootFont": "16px",
+        "fontLoaded": true,
+        "horizontalOverflowPx": 0,
+        "copyCenterOffsetPx": -0.01953125,
+        "copyWidthPx": 388.4375,
+        "heroTiers": [
+          {
+            "text": "From",
+            "lines": [
+              "From"
+            ],
+            "fontSize": "40px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "first lead to",
+            "lines": [
+              "first lead to"
+            ],
+            "fontSize": "40px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "paid",
+            "lines": [
+              "paid"
+            ],
+            "fontSize": "176px",
+            "fontWeight": "800"
+          },
+          {
+            "text": "invoice.",
+            "lines": [
+              "invoice."
+            ],
+            "fontSize": "40px",
+            "fontWeight": "700"
+          }
+        ],
+        "introLines": [
+          "I\u2019m Dhiraj. I help software companies",
+          "connect pricing, sales quotes and billing."
+        ],
+        "introFontSize": "16px"
+      },
+      {
+        "case": "/-1280-dark-100-on",
+        "requestedViewportWidth": 1280,
+        "actualViewportWidth": 1280,
+        "theme": "dark",
+        "rootFont": "16px",
+        "fontLoaded": true,
+        "horizontalOverflowPx": 0,
+        "copyCenterOffsetPx": -0.01953125,
+        "copyWidthPx": 388.4375,
+        "heroTiers": [
+          {
+            "text": "From",
+            "lines": [
+              "From"
+            ],
+            "fontSize": "40px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "first lead to",
+            "lines": [
+              "first lead to"
+            ],
+            "fontSize": "40px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "paid",
+            "lines": [
+              "paid"
+            ],
+            "fontSize": "176px",
+            "fontWeight": "800"
+          },
+          {
+            "text": "invoice.",
+            "lines": [
+              "invoice."
+            ],
+            "fontSize": "40px",
+            "fontWeight": "700"
+          }
+        ],
+        "introLines": [
+          "I\u2019m Dhiraj. I help software companies",
+          "connect pricing, sales quotes and billing."
+        ],
+        "introFontSize": "16px"
+      },
+      {
+        "case": "/-320-dark-200-on",
+        "requestedViewportWidth": 320,
+        "actualViewportWidth": 320,
+        "theme": "dark",
+        "rootFont": "32px",
+        "fontLoaded": true,
+        "horizontalOverflowPx": 0,
+        "copyCenterOffsetPx": 0,
+        "copyWidthPx": 237.265625,
+        "heroTiers": [
+          {
+            "text": "From",
+            "lines": [
+              "From"
+            ],
+            "fontSize": "45.5906px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "first lead to",
+            "lines": [
+              "first",
+              "lead to"
+            ],
+            "fontSize": "45.5906px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "paid",
+            "lines": [
+              "paid"
+            ],
+            "fontSize": "106.378px",
+            "fontWeight": "800"
+          },
+          {
+            "text": "invoice.",
+            "lines": [
+              "invoice."
+            ],
+            "fontSize": "45.5906px",
+            "fontWeight": "700"
+          }
+        ],
+        "introLines": [
+          "I\u2019m Dhiraj. I help",
+          "software",
+          "companies",
+          "connect",
+          "pricing, sales",
+          "quotes and",
+          "billing."
+        ],
+        "introFontSize": "32px"
+      },
+      {
+        "case": "/-390-dark-100-off",
+        "requestedViewportWidth": 390,
+        "actualViewportWidth": 390,
+        "theme": "dark",
+        "rootFont": "16px",
+        "fontLoaded": true,
+        "horizontalOverflowPx": 0,
+        "copyCenterOffsetPx": -0.009765625,
+        "copyWidthPx": 233.02734375,
+        "heroTiers": [
+          {
+            "text": "From",
+            "lines": [
+              "From"
+            ],
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "first lead to",
+            "lines": [
+              "first lead to"
+            ],
+            "fontSize": "24px",
+            "fontWeight": "700"
+          },
+          {
+            "text": "paid",
+            "lines": [
+              "paid"
+            ],
+            "fontSize": "105.6px",
+            "fontWeight": "800"
+          },
+          {
+            "text": "invoice.",
+            "lines": [
+              "invoice."
+            ],
+            "fontSize": "24px",
+            "fontWeight": "700"
+          }
+        ],
+        "introLines": [
+          "I\u2019m Dhiraj. I help software",
+          "companies connect pricing,",
+          "sales quotes and billing."
+        ],
+        "introFontSize": "16px"
+      }
+    ],
+    "renderingEvidence": "Actual Chromium same-origin viewport harness, real native HTML/CSS; geometry, computed font styles and text-line ranges. Not physical-device coverage.",
+    "sourceOnlyModes": [
+      "forced colors",
+      "print",
+      "reduced motion"
+    ],
+    "screenshots": {
+      "acceptedLocal": 0,
+      "attempts": "Local desktop, phone viewport fixture, and a fresh direct native tab capture timed out. No accepted local screenshot exists."
+    },
+    "fidelity": "Four-tier structure, measured optical hierarchy, architectural plan texture and asymmetric construction guides; approved words and natural PJS produce different line widths from the source poster.",
+    "enlargedTextQualification": "32px root text reflows without clipping and keeps PAID/INVOICE. whole. Display-size ceilings mean the focal text does not double; this is not a uniform200% enlargement or accessibility certification.",
+    "finalDecorationRefinement": "After layout measurements, main guide rails moved outside text, the non-mask fallback was added, and floor-plan paint was refined to meet the user\u2019s4.5:1 minimum. These affect decoration, not text boxes. Native/React asset and scope checks passed after final paint changes.",
+    "textureContrastModel": {
+      "method": "sRGB alpha compositing of both SVG groups against actual editorial canvas; theoretical worst overlap, not a screenshot sample",
+      "primaryStrokeWidth": 1,
+      "primaryOpacity": 0.18,
+      "secondaryStrokeWidth": 0.7,
+      "secondaryOpacity": 0.12,
+      "maximumOverlapOpacity": 0.2784,
+      "lightContrast": 4.751277885,
+      "darkContrast": 5.601794,
+      "projectMinimum": 4.5,
+      "heroCssSha256": "00e3c26c1b196104eb2464983a2f7d803031915ac042bc244ea3ce4b87a09b26"
+    },
+    "reviews": {
+      "reviewers": 48,
+      "orchestrators": 4,
+      "totalAgentsExcludingRoot": 52,
+      "status": "all completed",
+      "roster": "review-roster.json"
+    },
+    "nativeCheck": "passed in supported source publication workflow"
+  },
+  "reviews": {
+    "date": "2026-12-13",
+    "reviewers": 48,
+    "orchestrators": 4,
+    "totalAgentsExcludingRoot": 52,
+    "maxActiveReviewerChildrenPerTrack": 2,
+    "tracks": [
+      {
+        "track": "reference",
+        "orchestrator": "/root/type34_reference_orchestrator",
+        "reviewerCount": 24,
+        "reviewers": [
+          "/root/type34_reference_orchestrator/image01_four_tier_composition",
+          "/root/type34_reference_orchestrator/image02_capheight_width",
+          "/root/type34_reference_orchestrator/image03_weight_tracking",
+          "/root/type34_reference_orchestrator/image04_uppercase_optics",
+          "/root/type34_reference_orchestrator/image05_vertical_rhythm",
+          "/root/type34_reference_orchestrator/image06_line_width_ratios",
+          "/root/type34_reference_orchestrator/image07_shared_left_edge",
+          "/root/type34_reference_orchestrator/image08_visual_center",
+          "/root/type34_reference_orchestrator/image09_signoff_role",
+          "/root/type34_reference_orchestrator/image10_sentence_flow",
+          "/root/type34_reference_orchestrator/image11_phone320_composition",
+          "/root/type34_reference_orchestrator/image12_phone390_composition",
+          "/root/type34_reference_orchestrator/image13_tablet_transition",
+          "/root/type34_reference_orchestrator/image14_desktop_block",
+          "/root/type34_reference_orchestrator/image15_glyph_texture",
+          "/root/type34_reference_orchestrator/image16_drafting_registration",
+          "/root/type34_reference_orchestrator/image17_light_palette_type",
+          "/root/type34_reference_orchestrator/image18_dark_palette_type",
+          "/root/type34_reference_orchestrator/image19_intro_integration",
+          "/root/type34_reference_orchestrator/image20_whitespace_density",
+          "/root/type34_reference_orchestrator/image21_natural_letterforms",
+          "/root/type34_reference_orchestrator/image22_v33_mismatch",
+          "/root/type34_reference_orchestrator/image23_print_taste",
+          "/root/type34_reference_orchestrator/image24_final_synthesis"
+        ],
+        "status": "completed",
+        "report": "reviews/reference-audit.md",
+        "evidence": "Actual user reference image and relevant source inspections;root runtime checks attributed separately."
+      },
+      {
+        "track": "type_alignment",
+        "orchestrator": "/root/type34_type_orchestrator",
+        "reviewerCount": 8,
+        "reviewers": [
+          "/root/type34_type_orchestrator/type_scale_reference",
+          "/root/type34_type_orchestrator/type_scale_responsive",
+          "/root/type34_type_orchestrator/parity_markup_copy",
+          "/root/type34_type_orchestrator/parity_css_font",
+          "/root/type34_type_orchestrator/alignment_horizontal_gravity",
+          "/root/type34_type_orchestrator/alignment_vertical_rhythm",
+          "/root/type34_type_orchestrator/alignment_dimension_architecture",
+          "/root/type34_type_orchestrator/alignment_intro_balance"
+        ],
+        "status": "completed",
+        "report": "reviews/type-alignment-audit.md",
+        "evidence": "Actual user reference image and relevant source inspections;root runtime checks attributed separately."
+      },
+      {
+        "track": "clarity_spacing",
+        "orchestrator": "/root/type34_clarity_orchestrator",
+        "reviewerCount": 10,
+        "reviewers": [
+          "/root/type34_clarity_orchestrator/firstvisit_identity",
+          "/root/type34_clarity_orchestrator/firstvisit_audience_offer",
+          "/root/type34_clarity_orchestrator/firstvisit_word_economy",
+          "/root/type34_clarity_orchestrator/firstvisit_reading_order",
+          "/root/type34_clarity_orchestrator/spacing_headline_intro_proximity",
+          "/root/type34_clarity_orchestrator/spacing_phone_flow",
+          "/root/type34_clarity_orchestrator/spacing_compact_layout",
+          "/root/type34_clarity_orchestrator/spacing_protected_neighbors",
+          "/root/type34_clarity_orchestrator/scope_essential_hero_open",
+          "/root/type34_clarity_orchestrator/scope_services_unchanged"
+        ],
+        "status": "completed",
+        "report": "reviews/clarity-spacing-audit.md",
+        "evidence": "Actual user reference image and relevant source inspections;root runtime checks attributed separately."
+      },
+      {
+        "track": "texture_creative",
+        "orchestrator": "/root/type34_texture_orchestrator",
+        "reviewerCount": 6,
+        "reviewers": [
+          "/root/type34_texture_orchestrator/texture_light",
+          "/root/type34_texture_orchestrator/texture_dark",
+          "/root/type34_texture_orchestrator/creative_architecture",
+          "/root/type34_texture_orchestrator/reference_fidelity",
+          "/root/type34_texture_orchestrator/human_taste",
+          "/root/type34_texture_orchestrator/responsive_scope"
+        ],
+        "status": "completed",
+        "report": "reviews/texture-creative-audit.md",
+        "evidence": "Actual user reference image and relevant source inspections;root runtime checks attributed separately."
+      }
+    ],
+    "additionalImageGenerationAgents": 0,
+    "note": "All52agents are new for this four-tier typography revision. Priorv32/v33 reviewers androot are excluded. Same reattached image verified byte-identical. Reviews are source/image evidence;root browser execution is separate."
+  },
+  "postPublication": {
+    "home": {
+      "actions": [
+        {
+          "href": "#contact",
+          "text": "Let\u2019s talk"
+        },
+        {
+          "href": "/services/",
+          "text": "Services"
+        }
+      ],
+      "client": 1348,
+      "fontLoaded": true,
+      "h1": 1,
+      "headings": [
+        {
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "size": "24px",
+          "text": "Work experience",
+          "weight": "600"
+        },
+        {
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "size": "24px",
+          "text": "Where revenue gets stuck",
+          "weight": "600"
+        },
+        {
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "size": "24px",
+          "text": "What colleagues say",
+          "weight": "600"
+        },
+        {
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "size": "24px",
+          "text": "Get in touch",
+          "weight": "600"
+        }
+      ],
+      "intro": {
+        "font": "\"Plus Jakarta Sans\", sans-serif",
+        "size": "16px",
+        "text": "I\u2019m Dhiraj. I help software companies connect pricing, sales quotes and billing.",
+        "weight": "400"
+      },
+      "scroll": 1348,
+      "tiers": [
+        {
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "size": "40px",
+          "text": "From",
+          "weight": "700"
+        },
+        {
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "size": "40px",
+          "text": "first lead to",
+          "weight": "700"
+        },
+        {
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "size": "176px",
+          "text": "paid",
+          "weight": "800"
+        },
+        {
+          "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+          "size": "40px",
+          "text": "invoice.",
+          "weight": "700"
+        }
+      ],
+      "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/",
+      "viewport": 1363,
+      "newPlanPaint": true
+    },
+    "services": {
+      "client": 1348,
+      "h1": 1,
+      "headings": [
+        {
+          "size": "24px",
+          "text": "Services I offer",
+          "weight": "600"
+        },
+        {
+          "size": "24px",
+          "text": "Results",
+          "weight": "600"
+        },
+        {
+          "size": "24px",
+          "text": "Recent work with Personio",
+          "weight": "600"
+        },
+        {
+          "size": "24px",
+          "text": "How I work",
+          "weight": "600"
+        }
+      ],
+      "scroll": 1348,
+      "serviceBullets": 27,
+      "serviceDisclosures": 0,
+      "serviceNames": 9,
+      "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/services/",
+      "viewport": 1363
+    },
+    "contact": {
+      "heading": "Get in touch",
+      "scrollY": 4928,
+      "targetPresent": true,
+      "targetTop": 32.203125,
+      "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#contact"
+    },
+    "screenshot": {
+      "accepted": true,
+      "path": "dhiraj-hero-v34-desktop.jpg",
+      "source": "live public Home, default unclipped browser capture",
+      "visualReview": "Four-tier hierarchy, complete introduction, visible constructed linework, no letter or guide overlap observed in the accepted desktop image. Natural signoff remains shorter than reference.",
+      "width": 1348,
+      "height": 926,
+      "bytes": 58181,
+      "sha256": "9716303113a7acbf9a192a844bd4a64dbd36c87d656ef66d9b387c3ad8a7d3d5"
+    }
+  },
+  "postPublicationPreservation": {
+    "sourceCommit": "5f1bc516a734ddcc256b7f0baf9d8e3948339d0d",
+    "bodyMarkupEquivalent": true,
+    "pagesCompared": [
+      "/",
+      "/services/"
+    ],
+    "comparison": "Same element order, attributes, classes, IDs and text. Only formatting whitespace and framework comments are ignored.",
+    "exactAssetsAndStylesheets": 49,
+    "cssByteForByte": true,
+    "assetsByteForByte": true,
+    "additionalLayoutWrappers": 0,
+    "prerenderedWithoutJavaScript": true,
+    "videoElements": 0
+  }
+}

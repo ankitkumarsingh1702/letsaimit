@@ -1,0 +1,10 @@
+{
+  "baselineVersion": 47,
+  "baselineCommit": "c99654acd559ed6241764b2a84a9b661759f37bf",
+  "productionChanges": [
+    "dist/pages.css"
+  ],
+  "outsideFooterCSSPrefixIdentical": true,
+  "markupContentAndJSUnchanged": true,
+  "status": "passed"
+}

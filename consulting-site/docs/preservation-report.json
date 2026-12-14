@@ -1,8 +1,17 @@
 {
-  "sourceCommit": "4bc4e62934ee4f169821f70a4fb288aceff19ec1",
-  "bodyMarkupEquivalent": true,
-  "comparison": "Same element order, attributes, classes, IDs and text. Only formatting whitespace and framework comments are ignored.",
-  "exactAssetsAndStylesheets": 47,
+  "sourceCommit": "11ac1f9c82e1ad0a5da68d01fcab610bebb6b178",
+  "bodyMarkupEquivalent": false,
+  "bodyEquivalentExceptDeclaredAdaptations": true,
+  "pagesCompared": [
+    "/",
+    "/services/"
+  ],
+  "comparison": "Body matches the supplied source after the explicit contact-processing notice/description and privacy-explanation adaptations. Only formatting whitespace and framework comments are otherwise ignored.",
+  "declaredAdaptations": [
+    "Visible contact-processing notice and form aria-describedby",
+    "Privacy explanation describing saved enquiries and approved admin notifications"
+  ],
+  "exactAssetsAndStylesheets": 58,
   "cssByteForByte": true,
   "assetsByteForByte": true,
   "additionalLayoutWrappers": 0,

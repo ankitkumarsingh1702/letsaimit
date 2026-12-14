@@ -1,0 +1,430 @@
+{
+  "audit": "contact49 implementation19 shared asset parity",
+  "status": "passed",
+  "startedAt": "2026-12-14T04:32:59.363Z",
+  "completedAt": "2026-12-14T04:32:59.388Z",
+  "roots": {
+    "native": "/workspace/scratch/ebccf2f20296/dhiraj-portfolio/.sites-checkout",
+    "react": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react"
+  },
+  "comparison": "Exact Buffer.equals comparisons without text normalization; SHA-256 and byte-length checks against reference/preservation-manifest.json for the three shared contact assets.",
+  "limitation": "Local file snapshot only; does not assess contact behavior, broader preservation, browser rendering, or published deployment state.",
+  "summary": {
+    "groups": 5,
+    "groupsPassed": 5,
+    "copies": 19,
+    "exactByteComparisons": 14,
+    "exactByteComparisonsPassed": 14,
+    "unreadableFiles": 0,
+    "manifestAssets": 3,
+    "manifestAssetsPassed": 3,
+    "manifestCopyComparisons": 14,
+    "manifestCopyComparisonsPassed": 14
+  },
+  "groups": [
+    {
+      "asset": "contact.js",
+      "passed": true,
+      "copies": [
+        {
+          "copy": "native",
+          "path": "/workspace/scratch/ebccf2f20296/dhiraj-portfolio/.sites-checkout/contact.js",
+          "bytes": 2966,
+          "sha256": "e75c67a2d82451ec7d6bcd5ae919f76e86655dfe4ecf72e3ac115119cf31a9df"
+        },
+        {
+          "copy": "src/gallery",
+          "path": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/src/gallery/contact.js",
+          "bytes": 2966,
+          "sha256": "e75c67a2d82451ec7d6bcd5ae919f76e86655dfe4ecf72e3ac115119cf31a9df"
+        },
+        {
+          "copy": "reference",
+          "path": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/reference/contact.js",
+          "bytes": 2966,
+          "sha256": "e75c67a2d82451ec7d6bcd5ae919f76e86655dfe4ecf72e3ac115119cf31a9df"
+        }
+      ],
+      "comparisons": [
+        {
+          "baseline": "/workspace/scratch/ebccf2f20296/dhiraj-portfolio/.sites-checkout/contact.js",
+          "candidate": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/src/gallery/contact.js",
+          "match": true,
+          "firstDifferentByte": null
+        },
+        {
+          "baseline": "/workspace/scratch/ebccf2f20296/dhiraj-portfolio/.sites-checkout/contact.js",
+          "candidate": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/reference/contact.js",
+          "match": true,
+          "firstDifferentByte": null
+        }
+      ]
+    },
+    {
+      "asset": "contact-editorial.css",
+      "passed": true,
+      "copies": [
+        {
+          "copy": "native",
+          "path": "/workspace/scratch/ebccf2f20296/dhiraj-portfolio/.sites-checkout/dist/contact-editorial.css",
+          "bytes": 9130,
+          "sha256": "3cb85e0df590cd580e67a48a6133f1801186dc1cceb5c38b83f1c10503995020"
+        },
+        {
+          "copy": "public",
+          "path": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/public/contact-editorial.css",
+          "bytes": 9130,
+          "sha256": "3cb85e0df590cd580e67a48a6133f1801186dc1cceb5c38b83f1c10503995020"
+        },
+        {
+          "copy": "dist",
+          "path": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/dist/contact-editorial.css",
+          "bytes": 9130,
+          "sha256": "3cb85e0df590cd580e67a48a6133f1801186dc1cceb5c38b83f1c10503995020"
+        },
+        {
+          "copy": "reference/current-published",
+          "path": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/reference/current-published/contact-editorial.css",
+          "bytes": 9130,
+          "sha256": "3cb85e0df590cd580e67a48a6133f1801186dc1cceb5c38b83f1c10503995020"
+        }
+      ],
+      "comparisons": [
+        {
+          "baseline": "/workspace/scratch/ebccf2f20296/dhiraj-portfolio/.sites-checkout/dist/contact-editorial.css",
+          "candidate": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/public/contact-editorial.css",
+          "match": true,
+          "firstDifferentByte": null
+        },
+        {
+          "baseline": "/workspace/scratch/ebccf2f20296/dhiraj-portfolio/.sites-checkout/dist/contact-editorial.css",
+          "candidate": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/dist/contact-editorial.css",
+          "match": true,
+          "firstDifferentByte": null
+        },
+        {
+          "baseline": "/workspace/scratch/ebccf2f20296/dhiraj-portfolio/.sites-checkout/dist/contact-editorial.css",
+          "candidate": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/reference/current-published/contact-editorial.css",
+          "match": true,
+          "firstDifferentByte": null
+        }
+      ]
+    },
+    {
+      "asset": "contact-form.js",
+      "passed": true,
+      "copies": [
+        {
+          "copy": "native",
+          "path": "/workspace/scratch/ebccf2f20296/dhiraj-portfolio/.sites-checkout/dist/contact-form.js",
+          "bytes": 3423,
+          "sha256": "57a83dea632c802015fce6e891dfcd3d05b0574cd6340f1d89611525c351f789"
+        },
+        {
+          "copy": "src/behavior",
+          "path": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/src/behavior/contact-form.js",
+          "bytes": 3423,
+          "sha256": "57a83dea632c802015fce6e891dfcd3d05b0574cd6340f1d89611525c351f789"
+        },
+        {
+          "copy": "public",
+          "path": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/public/contact-form.js",
+          "bytes": 3423,
+          "sha256": "57a83dea632c802015fce6e891dfcd3d05b0574cd6340f1d89611525c351f789"
+        },
+        {
+          "copy": "dist",
+          "path": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/dist/contact-form.js",
+          "bytes": 3423,
+          "sha256": "57a83dea632c802015fce6e891dfcd3d05b0574cd6340f1d89611525c351f789"
+        },
+        {
+          "copy": "reference/current-published",
+          "path": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/reference/current-published/contact-form.js",
+          "bytes": 3423,
+          "sha256": "57a83dea632c802015fce6e891dfcd3d05b0574cd6340f1d89611525c351f789"
+        }
+      ],
+      "comparisons": [
+        {
+          "baseline": "/workspace/scratch/ebccf2f20296/dhiraj-portfolio/.sites-checkout/dist/contact-form.js",
+          "candidate": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/src/behavior/contact-form.js",
+          "match": true,
+          "firstDifferentByte": null
+        },
+        {
+          "baseline": "/workspace/scratch/ebccf2f20296/dhiraj-portfolio/.sites-checkout/dist/contact-form.js",
+          "candidate": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/public/contact-form.js",
+          "match": true,
+          "firstDifferentByte": null
+        },
+        {
+          "baseline": "/workspace/scratch/ebccf2f20296/dhiraj-portfolio/.sites-checkout/dist/contact-form.js",
+          "candidate": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/dist/contact-form.js",
+          "match": true,
+          "firstDifferentByte": null
+        },
+        {
+          "baseline": "/workspace/scratch/ebccf2f20296/dhiraj-portfolio/.sites-checkout/dist/contact-form.js",
+          "candidate": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/reference/current-published/contact-form.js",
+          "match": true,
+          "firstDifferentByte": null
+        }
+      ]
+    },
+    {
+      "asset": "contact-submit.js",
+      "passed": true,
+      "copies": [
+        {
+          "copy": "native",
+          "path": "/workspace/scratch/ebccf2f20296/dhiraj-portfolio/.sites-checkout/dist/contact-submit.js",
+          "bytes": 731,
+          "sha256": "91f248de59360b747f49c1e4afa2d0246d15254c9b807046fd81bcce88fe4bb2"
+        },
+        {
+          "copy": "src/behavior",
+          "path": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/src/behavior/contact-submit.js",
+          "bytes": 731,
+          "sha256": "91f248de59360b747f49c1e4afa2d0246d15254c9b807046fd81bcce88fe4bb2"
+        },
+        {
+          "copy": "public",
+          "path": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/public/contact-submit.js",
+          "bytes": 731,
+          "sha256": "91f248de59360b747f49c1e4afa2d0246d15254c9b807046fd81bcce88fe4bb2"
+        },
+        {
+          "copy": "dist",
+          "path": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/dist/contact-submit.js",
+          "bytes": 731,
+          "sha256": "91f248de59360b747f49c1e4afa2d0246d15254c9b807046fd81bcce88fe4bb2"
+        },
+        {
+          "copy": "reference/current-published",
+          "path": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/reference/current-published/contact-submit.js",
+          "bytes": 731,
+          "sha256": "91f248de59360b747f49c1e4afa2d0246d15254c9b807046fd81bcce88fe4bb2"
+        }
+      ],
+      "comparisons": [
+        {
+          "baseline": "/workspace/scratch/ebccf2f20296/dhiraj-portfolio/.sites-checkout/dist/contact-submit.js",
+          "candidate": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/src/behavior/contact-submit.js",
+          "match": true,
+          "firstDifferentByte": null
+        },
+        {
+          "baseline": "/workspace/scratch/ebccf2f20296/dhiraj-portfolio/.sites-checkout/dist/contact-submit.js",
+          "candidate": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/public/contact-submit.js",
+          "match": true,
+          "firstDifferentByte": null
+        },
+        {
+          "baseline": "/workspace/scratch/ebccf2f20296/dhiraj-portfolio/.sites-checkout/dist/contact-submit.js",
+          "candidate": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/dist/contact-submit.js",
+          "match": true,
+          "firstDifferentByte": null
+        },
+        {
+          "baseline": "/workspace/scratch/ebccf2f20296/dhiraj-portfolio/.sites-checkout/dist/contact-submit.js",
+          "candidate": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/reference/current-published/contact-submit.js",
+          "match": true,
+          "firstDifferentByte": null
+        }
+      ]
+    },
+    {
+      "asset": "app.js",
+      "passed": true,
+      "copies": [
+        {
+          "copy": "native",
+          "path": "/workspace/scratch/ebccf2f20296/dhiraj-portfolio/.sites-checkout/dist/app.js",
+          "bytes": 5068,
+          "sha256": "70ced2775a864615cf61ffb765b8fe38eebbd5aec84b7ce23cefe4756bd3687a"
+        },
+        {
+          "copy": "reference/current-published",
+          "path": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/reference/current-published/app.js",
+          "bytes": 5068,
+          "sha256": "70ced2775a864615cf61ffb765b8fe38eebbd5aec84b7ce23cefe4756bd3687a"
+        }
+      ],
+      "comparisons": [
+        {
+          "baseline": "/workspace/scratch/ebccf2f20296/dhiraj-portfolio/.sites-checkout/dist/app.js",
+          "candidate": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/reference/current-published/app.js",
+          "match": true,
+          "firstDifferentByte": null
+        }
+      ]
+    }
+  ],
+  "manifest": {
+    "path": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/reference/preservation-manifest.json",
+    "bytes": 10828,
+    "sha256": "61d0c7613c3227514e6ea919f970f5fc3332ac47ec1bd8adf13e62df83b2b32c",
+    "checks": [
+      {
+        "asset": "contact-editorial.css",
+        "passed": true,
+        "expected": {
+          "bytes": 9130,
+          "sha256": "3cb85e0df590cd580e67a48a6133f1801186dc1cceb5c38b83f1c10503995020"
+        },
+        "errors": [],
+        "comparisons": [
+          {
+            "copy": "native",
+            "path": "/workspace/scratch/ebccf2f20296/dhiraj-portfolio/.sites-checkout/dist/contact-editorial.css",
+            "bytesMatch": true,
+            "sha256Match": true,
+            "passed": true,
+            "actualBytes": 9130,
+            "actualSha256": "3cb85e0df590cd580e67a48a6133f1801186dc1cceb5c38b83f1c10503995020"
+          },
+          {
+            "copy": "public",
+            "path": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/public/contact-editorial.css",
+            "bytesMatch": true,
+            "sha256Match": true,
+            "passed": true,
+            "actualBytes": 9130,
+            "actualSha256": "3cb85e0df590cd580e67a48a6133f1801186dc1cceb5c38b83f1c10503995020"
+          },
+          {
+            "copy": "dist",
+            "path": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/dist/contact-editorial.css",
+            "bytesMatch": true,
+            "sha256Match": true,
+            "passed": true,
+            "actualBytes": 9130,
+            "actualSha256": "3cb85e0df590cd580e67a48a6133f1801186dc1cceb5c38b83f1c10503995020"
+          },
+          {
+            "copy": "reference/current-published",
+            "path": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/reference/current-published/contact-editorial.css",
+            "bytesMatch": true,
+            "sha256Match": true,
+            "passed": true,
+            "actualBytes": 9130,
+            "actualSha256": "3cb85e0df590cd580e67a48a6133f1801186dc1cceb5c38b83f1c10503995020"
+          }
+        ]
+      },
+      {
+        "asset": "contact-form.js",
+        "passed": true,
+        "expected": {
+          "bytes": 3423,
+          "sha256": "57a83dea632c802015fce6e891dfcd3d05b0574cd6340f1d89611525c351f789"
+        },
+        "errors": [],
+        "comparisons": [
+          {
+            "copy": "native",
+            "path": "/workspace/scratch/ebccf2f20296/dhiraj-portfolio/.sites-checkout/dist/contact-form.js",
+            "bytesMatch": true,
+            "sha256Match": true,
+            "passed": true,
+            "actualBytes": 3423,
+            "actualSha256": "57a83dea632c802015fce6e891dfcd3d05b0574cd6340f1d89611525c351f789"
+          },
+          {
+            "copy": "src/behavior",
+            "path": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/src/behavior/contact-form.js",
+            "bytesMatch": true,
+            "sha256Match": true,
+            "passed": true,
+            "actualBytes": 3423,
+            "actualSha256": "57a83dea632c802015fce6e891dfcd3d05b0574cd6340f1d89611525c351f789"
+          },
+          {
+            "copy": "public",
+            "path": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/public/contact-form.js",
+            "bytesMatch": true,
+            "sha256Match": true,
+            "passed": true,
+            "actualBytes": 3423,
+            "actualSha256": "57a83dea632c802015fce6e891dfcd3d05b0574cd6340f1d89611525c351f789"
+          },
+          {
+            "copy": "dist",
+            "path": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/dist/contact-form.js",
+            "bytesMatch": true,
+            "sha256Match": true,
+            "passed": true,
+            "actualBytes": 3423,
+            "actualSha256": "57a83dea632c802015fce6e891dfcd3d05b0574cd6340f1d89611525c351f789"
+          },
+          {
+            "copy": "reference/current-published",
+            "path": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/reference/current-published/contact-form.js",
+            "bytesMatch": true,
+            "sha256Match": true,
+            "passed": true,
+            "actualBytes": 3423,
+            "actualSha256": "57a83dea632c802015fce6e891dfcd3d05b0574cd6340f1d89611525c351f789"
+          }
+        ]
+      },
+      {
+        "asset": "contact-submit.js",
+        "passed": true,
+        "expected": {
+          "bytes": 731,
+          "sha256": "91f248de59360b747f49c1e4afa2d0246d15254c9b807046fd81bcce88fe4bb2"
+        },
+        "errors": [],
+        "comparisons": [
+          {
+            "copy": "native",
+            "path": "/workspace/scratch/ebccf2f20296/dhiraj-portfolio/.sites-checkout/dist/contact-submit.js",
+            "bytesMatch": true,
+            "sha256Match": true,
+            "passed": true,
+            "actualBytes": 731,
+            "actualSha256": "91f248de59360b747f49c1e4afa2d0246d15254c9b807046fd81bcce88fe4bb2"
+          },
+          {
+            "copy": "src/behavior",
+            "path": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/src/behavior/contact-submit.js",
+            "bytesMatch": true,
+            "sha256Match": true,
+            "passed": true,
+            "actualBytes": 731,
+            "actualSha256": "91f248de59360b747f49c1e4afa2d0246d15254c9b807046fd81bcce88fe4bb2"
+          },
+          {
+            "copy": "public",
+            "path": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/public/contact-submit.js",
+            "bytesMatch": true,
+            "sha256Match": true,
+            "passed": true,
+            "actualBytes": 731,
+            "actualSha256": "91f248de59360b747f49c1e4afa2d0246d15254c9b807046fd81bcce88fe4bb2"
+          },
+          {
+            "copy": "dist",
+            "path": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/dist/contact-submit.js",
+            "bytesMatch": true,
+            "sha256Match": true,
+            "passed": true,
+            "actualBytes": 731,
+            "actualSha256": "91f248de59360b747f49c1e4afa2d0246d15254c9b807046fd81bcce88fe4bb2"
+          },
+          {
+            "copy": "reference/current-published",
+            "path": "/workspace/scratch/ebccf2f20296/react-work/dhiraj-portfolio-react/reference/current-published/contact-submit.js",
+            "bytesMatch": true,
+            "sha256Match": true,
+            "passed": true,
+            "actualBytes": 731,
+            "actualSha256": "91f248de59360b747f49c1e4afa2d0246d15254c9b807046fd81bcce88fe4bb2"
+          }
+        ]
+      }
+    ]
+  }
+}

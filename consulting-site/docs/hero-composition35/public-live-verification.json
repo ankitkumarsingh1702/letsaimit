@@ -1,0 +1,209 @@
+{
+  "home": {
+    "actions": [
+      {
+        "href": "#contact",
+        "rect": {
+          "bottom": 753.859375,
+          "height": 48,
+          "width": 154,
+          "x": 514,
+          "y": 705.859375
+        },
+        "size": "16px",
+        "text": "Let’s talk"
+      },
+      {
+        "href": "/services/",
+        "rect": {
+          "bottom": 753.859375,
+          "height": 48,
+          "width": 154,
+          "x": 680,
+          "y": 705.859375
+        },
+        "size": "16px",
+        "text": "Services"
+      }
+    ],
+    "advisorBadge": 0,
+    "clientWidth": 1348,
+    "fontLoaded": true,
+    "gridOpacity": "0.2",
+    "headline": [
+      {
+        "align": "center",
+        "rect": {
+          "bottom": 295,
+          "height": 46,
+          "width": 388.4375,
+          "x": 479.78125,
+          "y": 249
+        },
+        "size": "40px",
+        "text": "From",
+        "weight": "700"
+      },
+      {
+        "align": "center",
+        "rect": {
+          "bottom": 351,
+          "height": 46,
+          "width": 388.4375,
+          "x": 479.78125,
+          "y": 305
+        },
+        "size": "40px",
+        "text": "first lead to",
+        "weight": "700"
+      },
+      {
+        "align": "center",
+        "rect": {
+          "bottom": 511.875,
+          "height": 154.875,
+          "width": 388.4375,
+          "x": 479.78125,
+          "y": 357
+        },
+        "size": "176px",
+        "text": "paid",
+        "weight": "800"
+      },
+      {
+        "align": "center",
+        "rect": {
+          "bottom": 604.265625,
+          "height": 86.390625,
+          "width": 388.4375,
+          "x": 479.78125,
+          "y": 517.875
+        },
+        "size": "80px",
+        "text": "invoice.",
+        "weight": "700"
+      }
+    ],
+    "height": 936,
+    "hero": {
+      "bottom": 869.859375,
+      "height": 732.859375,
+      "width": 760,
+      "x": 294,
+      "y": 137
+    },
+    "intro": {
+      "align": "center",
+      "size": "16px",
+      "text": "I’m Dhiraj. I help software companies connect pricing, sales quotes and billing."
+    },
+    "portrait": {
+      "bottom": 221,
+      "height": 64,
+      "width": 64,
+      "x": 642,
+      "y": 157
+    },
+    "scene": {
+      "blend": "multiply",
+      "loaded": true,
+      "naturalWidth": 540,
+      "rect": {
+        "bottom": 887.859375,
+        "height": 360,
+        "width": 720,
+        "x": 314,
+        "y": 527.859375
+      }
+    },
+    "scrollWidth": 1348,
+    "theme": "light",
+    "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/",
+    "width": 1363
+  },
+  "dark": {
+    "clientWidth": 1348,
+    "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+    "height": 936,
+    "sceneBlend": "screen",
+    "sceneFilter": "grayscale(1) invert(1)",
+    "scrollWidth": 1348,
+    "theme": "dark",
+    "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/",
+    "width": 1363
+  },
+  "services": {
+    "bullets": 27,
+    "clientWidth": 1348,
+    "detailsCount": 0,
+    "headings": [
+      {
+        "tag": "H2",
+        "text": "Strategy"
+      },
+      {
+        "tag": "H3",
+        "text": "GTM Strategy"
+      },
+      {
+        "tag": "H3",
+        "text": "Product & Pricing Strategy"
+      },
+      {
+        "tag": "H3",
+        "text": "Partner Ecosystem"
+      },
+      {
+        "tag": "H2",
+        "text": "Systems"
+      },
+      {
+        "tag": "H3",
+        "text": "Salesforce CRM"
+      },
+      {
+        "tag": "H3",
+        "text": "CPQ & Revenue Cloud"
+      },
+      {
+        "tag": "H3",
+        "text": "Billing Systems"
+      },
+      {
+        "tag": "H2",
+        "text": "Transformation"
+      },
+      {
+        "tag": "H3",
+        "text": "Data Migration"
+      },
+      {
+        "tag": "H3",
+        "text": "M&A Integration"
+      },
+      {
+        "tag": "H3",
+        "text": "Middleware & Integration"
+      }
+    ],
+    "hiddenDetailElements": 0,
+    "scrollWidth": 1348,
+    "serviceText": "Services I offerStrategyI help you choose how to sell, set prices and build partner programs.GTM StrategySegment-to-motion design: sales-led, self-serve, partnerQuote-to-signature funnel and conversionUnified growth metrics across RevOps, Finance and FP&AProduct & Pricing StrategyPackaging and price-book designOne-time, subscription and usage-based modelsPricing experimentation without engineering queuesPartner EcosystemTiered partner programs for SIs, ISVs and resellersPartner price books, rules and discount matricesMarketplace, commissions and payout automationSystemsI set up and connect sales, quoting and billing systems.Salesforce CRMOpportunity-to-order design and approvalsData foundations for forecasting and health scoringAI on CRM data, including Claude via Salesforce MCPCPQ & Revenue CloudSalesforce CPQ, Revenue Cloud, ApttusRamp deals, renewal uplift, amendmentsInstant quoting and approval workflowsBilling SystemsSalesforce Billing, Chargebee, Zuora, GoTransverseGlobal indirect tax and invoice complianceRevenue recognition and cash reconciliationTransformationI move revenue data and connect systems when platforms change or companies merge.Data MigrationContract, invoice and subscription migrationsLTV and financial-accuracy reconciliationData-quality rules that hold after go-liveM&A IntegrationMoving an acquired company's L2C onto the parent stackNew legal entities: O2C, P2P and GL setupTool consolidation and SOX-ready controlsMiddleware & IntegrationCRM ↔ CPQ ↔ Billing ↔ ERP (NetSuite, Oracle, SAP)Workato, Oracle SOA, SAP PI, API-led architectureSnowflake and Fivetran data pipelines",
+    "theme": "dark",
+    "title": "Services & Results — Dhiraj Mishra | LetsAimIt",
+    "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/services/"
+  },
+  "contact": {
+    "bottom": 627.796875,
+    "heading": "Get in touch",
+    "top": 32.296875,
+    "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#contact",
+    "viewportHeight": 936
+  },
+  "restored": {
+    "heroPresent": true,
+    "scrollY": 0,
+    "theme": "light",
+    "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/"
+  }
+}

@@ -1,0 +1,5 @@
+# Reference reader 18 — Font consistency
+
+Actually viewed the supplied PNG and read the entire guideline; inspected editorial.css, style.css and results/content source excerpts.
+
+The reference’s compact sans-serif card hierarchy translates cleanly to Plus Jakarta Sans; its script headline should not transfer. Keep Dhiraj’s section heading unchanged at 24px, company names 16px, prose 14px and key metrics 24px. Scope card inheritance to #proof; leave other sections untouched. Use body weight 400, company/metric weight 600, with labels 400–500 and existing section weight preserved. Retain the already self-hosted variable WOFF2, its 200–800 declaration and font-display:swap; reuse its preload rather than adding a second font request. Let descendants inherit font-family; use one consistent fallback stack. Apply lining/tabular figures only to metric values, normal figures to prose. Avoid font shorthands that reset inheritance and avoid synthesized bold. Preserve all visible copy across Salesforce, DocuSign, Pebl, Intuit and both Personio cards.

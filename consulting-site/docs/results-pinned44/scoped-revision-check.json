@@ -1,0 +1,46 @@
+{
+  "baselineVersion": 43,
+  "baselineCommit": "0b7020bd8fc72b1001d2a4f026489dd93978c07b",
+  "scope": "Merge Results and Personio into six pinned evidence cards",
+  "checkedTrees": [
+    {
+      "tree": "reference/current-published",
+      "routes": 2,
+      "cards": 6,
+      "metrics": 9,
+      "companyDescriptions": 6,
+      "personioNotes": 5
+    },
+    {
+      "tree": "dist",
+      "routes": 2,
+      "cards": 6,
+      "metrics": 9,
+      "companyDescriptions": 6,
+      "personioNotes": 5
+    }
+  ],
+  "homeBodyUnchanged": true,
+  "servicesAndEngageExact": true,
+  "headerAndFooterExact": true,
+  "resultsHeadingExact": true,
+  "everythingOutsideMergedResultsUnchanged": true,
+  "existingAnchorsAndLinksRetained": true,
+  "localAnchorLinksResolved": true,
+  "canonicalResultsAndPersonioDataUnchanged": true,
+  "originalCompanyDescriptions": 6,
+  "originalCompanyMetricLabels": 6,
+  "completePersonioMetricQualifiers": 2,
+  "personioNotesPreserved": 5,
+  "personioIntroAndEngagementLinePreserved": true,
+  "personioConnectionSentencePreserved": true,
+  "fieldsHeadlineSupportedByExistingNote": true,
+  "hiddenResultContent": 0,
+  "unaffectedAssetsAndStyles": 55,
+  "unchangedAssetTrees": [
+    "public",
+    "dist",
+    "reference/current-published"
+  ],
+  "exactNativeRendererAndCSS": true
+}

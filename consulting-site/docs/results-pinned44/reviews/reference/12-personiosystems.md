@@ -1,0 +1,5 @@
+Read confirmation: Viewed the uploaded reference PNG; read the full supplied guideline, Personio content in content.js, and all results.js.
+
+PERSONIO SYSTEMS: The proposed split preserves all five bullets: renewal gets the intro, both metrics with their complete labels, and bullets 2/3; systems gets bullets 0/1/4 and the full fixed “In 2026…” sentence. Also preserve the currently visible “Consulting engagement, 2026” inside a card. “1,950 fields inventoried” is directly supported; retain the complete clean-up bullet. Keep EUR 646K as ARR at stake, 12,200 as renewal scope, and 80%+ as an automation target. Attribution metadata can remain canonical without repetitive UI.
+
+Use warm inset, colored frame, tack, upper-right logo and upper-left number. Maintain three columns/two rows with the center lower, intrinsic phone heights, ivory/plum surfaces, approved accents, and Plus Jakarta Sans at fixed 24/16/14/24px section/company/body/metric sizes. This is a source/reference review, not rendered validation.

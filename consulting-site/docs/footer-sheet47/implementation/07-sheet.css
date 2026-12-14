@@ -1,0 +1,36 @@
+/* The notch clips only the two background layers; content stays in normal flow. */
+#top > .site-footer .footer-sheet {
+  --footer-notch: 8px;
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+  width: 84%;
+  max-width: 960px;
+  min-width: 0;
+  margin-block-start: -24px;
+  margin-inline: auto;
+  padding: min(1.5rem, 24px) min(1.5rem, 24px) min(1.25rem, 20px);
+  background: transparent;
+  color: var(--footer-ink);
+  overflow: visible;
+}
+
+#top > .site-footer .footer-sheet::before,
+#top > .site-footer .footer-sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  clip-path: polygon(0 0, 26% 0, 30% var(--footer-notch), 70% var(--footer-notch), 74% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+#top > .site-footer .footer-sheet::before {
+  z-index: -2;
+  background: var(--footer-border);
+}
+
+#top > .site-footer .footer-sheet::after {
+  z-index: -1;
+  inset: 1px;
+  background: var(--footer-sheet);
+}

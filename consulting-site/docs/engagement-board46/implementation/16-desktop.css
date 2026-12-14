@@ -1,0 +1,51 @@
+/* Desktop rail uses the workspace's intrinsic height; all text stays in flow. */
+@container engage (min-width: 62rem) {
+  [data-page="services"] #main > #engage.engagement-section .engagement-board {
+    grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+    gap: 0;
+  }
+
+  [data-page="services"] #main > #engage.engagement-section .engagement-brief {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: stretch;
+    align-self: stretch;
+    gap: var(--engage-gap);
+    min-width: 0;
+    border-block-end: 0;
+    border-inline-end: 1px solid var(--editorial-border);
+  }
+
+  [data-page="services"] #main > #engage.engagement-section .engagement-brief > .engagement-contact {
+    margin-block-start: auto;
+  }
+
+  [data-page="services"] #main > #engage.engagement-section .engagement-workspace {
+    min-width: 0;
+  }
+}
+
+/* Independent alternatives: clear, nonsequential offsets with broad text tracks.
+   Below 66rem, the ribbon foundation's zero margins remain in effect. */
+@container engage (min-width: 66rem) {
+  [data-page="services"] #main > #engage.engagement-section .engagement-option {
+    --engage-label-width: 14rem;
+  }
+
+  [data-page="services"] #main > #engage.engagement-section .engagement-option:nth-child(1) > .engagement-ribbon {
+    margin-inline: 0 4rem;
+  }
+
+  [data-page="services"] #main > #engage.engagement-section .engagement-option:nth-child(2) > .engagement-ribbon {
+    margin-inline: 3rem 0;
+  }
+
+  [data-page="services"] #main > #engage.engagement-section .engagement-option:nth-child(3) > .engagement-ribbon {
+    margin-inline: 1rem 3rem;
+  }
+
+  [data-page="services"] #main > #engage.engagement-section .engagement-option:nth-child(4) > .engagement-ribbon {
+    margin-inline: 4rem 1rem;
+  }
+}

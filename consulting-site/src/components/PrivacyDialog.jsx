@@ -1,4 +1,6 @@
-// Preserved from the published portfolio. Class names and DOM structure are intentional.
+import { contactPrivacyExplanation } from '../data/contact-policy.js';
+
+// The informational dialog keeps the supplied layout and describes actual handling.
 export default function PrivacyDialog() {
   return (
     <dialog id={"privacy-dialog"} aria-labelledby={"privacy-title"}>
@@ -15,7 +17,7 @@ export default function PrivacyDialog() {
         {"This portfolio adds no advertising trackers or analytics. Your appearance choice is saved in your browser."}
       </p>
       <p>
-        {"The contact form prepares an email draft in your email app. Your message is not submitted to this site. You choose when to send it."}
+        {contactPrivacyExplanation}
       </p>
       <p>
         {"LinkedIn and your email provider have their own privacy policies."}

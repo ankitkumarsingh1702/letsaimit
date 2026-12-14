@@ -1,0 +1,211 @@
+{
+  "checkedAt": "2026-12-13T23:56:43.393Z",
+  "siteVersion": 47,
+  "sourceCommit": "c99654acd559ed6241764b2a84a9b661759f37bf",
+  "status": "passed",
+  "cases": [
+    {
+      "evidence": "public-services.json",
+      "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/services/#footer",
+      "theme": "light",
+      "fonts": "loaded",
+      "viewport": {
+        "width": 1363,
+        "height": 936,
+        "clientWidth": 1363
+      },
+      "zeroHorizontalOverflow": true,
+      "footerHTMLMatchesPublishedSource": true,
+      "actualTypography": [
+        "24px",
+        "16px",
+        "14px"
+      ],
+      "correctTypography": true,
+      "stage": "rgb(34, 28, 36)",
+      "sheet": "rgb(255, 250, 244)",
+      "correctPalette": true,
+      "links": [
+        {
+          "href": "https://letsaimit.com/",
+          "text": "LetsAimIt"
+        },
+        {
+          "href": "/",
+          "text": "Home"
+        },
+        {
+          "href": "/services/",
+          "text": "Services"
+        },
+        {
+          "href": "mailto:dhirajkmishra184@gmail.com",
+          "text": "Email"
+        },
+        {
+          "href": "https://www.linkedin.com/in/dhiraj-mishra-20274717",
+          "text": "LinkedIn"
+        },
+        {
+          "href": "#top",
+          "text": "Back to top"
+        }
+      ]
+    },
+    {
+      "evidence": "public-services-dark.json",
+      "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/services/#footer",
+      "theme": "dark",
+      "fonts": "loaded",
+      "viewport": {
+        "width": 1363,
+        "height": 936,
+        "clientWidth": 1348
+      },
+      "zeroHorizontalOverflow": true,
+      "footerHTMLMatchesPublishedSource": true,
+      "actualTypography": [
+        "24px",
+        "16px",
+        "14px"
+      ],
+      "correctTypography": true,
+      "stage": "rgb(34, 28, 36)",
+      "sheet": "rgb(46, 39, 45)",
+      "correctPalette": true,
+      "links": [
+        {
+          "href": "https://letsaimit.com/",
+          "text": "LetsAimIt"
+        },
+        {
+          "href": "/",
+          "text": "Home"
+        },
+        {
+          "href": "/services/",
+          "text": "Services"
+        },
+        {
+          "href": "mailto:dhirajkmishra184@gmail.com",
+          "text": "Email"
+        },
+        {
+          "href": "https://www.linkedin.com/in/dhiraj-mishra-20274717",
+          "text": "LinkedIn"
+        },
+        {
+          "href": "#top",
+          "text": "Back to top"
+        }
+      ]
+    },
+    {
+      "evidence": "public-home-dark.json",
+      "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#footer",
+      "theme": "dark",
+      "fonts": "loaded",
+      "viewport": {
+        "width": 1363,
+        "height": 936,
+        "clientWidth": 1348
+      },
+      "zeroHorizontalOverflow": true,
+      "footerHTMLMatchesPublishedSource": true,
+      "actualTypography": [
+        "24px",
+        "16px",
+        "14px"
+      ],
+      "correctTypography": true,
+      "stage": "rgb(34, 28, 36)",
+      "sheet": "rgb(46, 39, 45)",
+      "correctPalette": true,
+      "links": [
+        {
+          "href": "https://letsaimit.com/",
+          "text": "LetsAimIt"
+        },
+        {
+          "href": "/",
+          "text": "Home"
+        },
+        {
+          "href": "/services/",
+          "text": "Services"
+        },
+        {
+          "href": "mailto:dhirajkmishra184@gmail.com",
+          "text": "Email"
+        },
+        {
+          "href": "https://www.linkedin.com/in/dhiraj-mishra-20274717",
+          "text": "LinkedIn"
+        },
+        {
+          "href": "#top",
+          "text": "Back to top"
+        }
+      ]
+    },
+    {
+      "evidence": "public-home-light.json",
+      "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#footer",
+      "theme": "light",
+      "fonts": "loaded",
+      "viewport": {
+        "width": 1363,
+        "height": 936,
+        "clientWidth": 1348
+      },
+      "zeroHorizontalOverflow": true,
+      "footerHTMLMatchesPublishedSource": true,
+      "actualTypography": [
+        "24px",
+        "16px",
+        "14px"
+      ],
+      "correctTypography": true,
+      "stage": "rgb(34, 28, 36)",
+      "sheet": "rgb(255, 250, 244)",
+      "correctPalette": true,
+      "links": [
+        {
+          "href": "https://letsaimit.com/",
+          "text": "LetsAimIt"
+        },
+        {
+          "href": "/",
+          "text": "Home"
+        },
+        {
+          "href": "/services/",
+          "text": "Services"
+        },
+        {
+          "href": "mailto:dhirajkmishra184@gmail.com",
+          "text": "Email"
+        },
+        {
+          "href": "https://www.linkedin.com/in/dhiraj-mishra-20274717",
+          "text": "LinkedIn"
+        },
+        {
+          "href": "#top",
+          "text": "Back to top"
+        }
+      ]
+    }
+  ],
+  "privacy": {
+    "opened": true,
+    "closedByEscape": true,
+    "focusRestored": true
+  },
+  "screenshots": [
+    "screenshots/public-desktop-light.jpg",
+    "screenshots/public-desktop-dark.jpg",
+    "screenshots/public-home-light.jpg"
+  ],
+  "coverage": "Actual public Home and Services desktop state in light and dark. Responsive coverage is recorded separately in browser-layout.json."
+}

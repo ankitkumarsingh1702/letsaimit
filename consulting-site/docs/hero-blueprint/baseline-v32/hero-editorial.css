@@ -1,0 +1,122 @@
+/* Live paper-poster typography.
+ * Display: 44px desktop / 32px phone; offer sentence 16px; labels/actions 14px.
+ * Scope is the hero. Existing title/body roles elsewhere are untouched. */
+#main > .hero {
+  --hero-display-size: 2.75rem;
+  --hero-reading-size: 1rem;
+  --hero-label-size: .875rem;
+  --hero-lavender: #baa0d3;
+  --hero-honey: var(--editorial-honey);
+  --hero-print-ink: #231e20;
+  width: 600px;
+  max-width: calc(100% - 80px);
+  padding-top: 40px;
+  text-align: center;
+}
+#main > .hero > .hero-portrait {
+  width: 64px; height: 64px; margin: 0 auto 16px;
+  object-fit: cover; object-position: 50% 12%;
+  filter: none; border-radius: 50%; box-shadow: none;
+}
+.hero-poster {
+  position: relative; isolation: isolate;
+  width: min(100%, 33rem); margin-inline: auto; padding-top: 4px;
+}
+.hero-poster::before {
+  content: ''; position: absolute; z-index: -1;
+  inset: -26px -36px -52px;
+  background-image: linear-gradient(90deg, var(--editorial-grid) 1px, transparent 1px), linear-gradient(var(--editorial-grid) 1px, transparent 1px);
+  background-size: 56px 56px; background-position: center;
+  mask-image: radial-gradient(ellipse at center, #000 22%, transparent 73%);
+  pointer-events: none;
+}
+#main .hero .hero-role-label {
+  position: relative; z-index: 2; display: table;
+  max-width: calc(100% - 32px);
+  margin: 0 28px -6px auto; padding: 6px 12px;
+  border: 1px solid var(--editorial-ink);
+  background: var(--editorial-paper-alt); color: var(--editorial-ink);
+  font-size: var(--hero-label-size); font-weight: 500;
+  line-height: 1.45; letter-spacing: 0; text-wrap: balance;
+  transform: rotate(-3deg); transform-origin: center;
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--editorial-ink) 10%, transparent);
+}
+#main .hero #hero-title {
+  position: relative; isolation: isolate; display: grid; gap: 8px;
+  margin: 0; padding: 0;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: var(--hero-display-size); font-weight: 800;
+  line-height: 1.18; letter-spacing: -.045em;
+  color: var(--hero-print-ink); text-align: center;
+}
+#main .hero #hero-title::before, #main .hero #hero-title::after { content: none; }
+#main .hero #hero-title .hero-title-line {
+  position: relative; display: block; min-width: 0; margin: 0;
+  padding: 13px 24px 16px;
+  border: 0; border-radius: 999px; background: var(--hero-lavender);
+  outline: 0; box-shadow: none;
+  text-wrap: balance; overflow-wrap: break-word;
+}
+#main .hero #hero-title .hero-title-line--honey { background: var(--hero-honey); }
+#main .hero #hero-title .hero-title-line::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit;
+  pointer-events: none; opacity: .055; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23231e20' filter='url(%23paper)' opacity='.7' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+}
+#main > .hero > .hero-description {
+  max-width: 29rem; margin: 20px auto 0;
+  color: var(--editorial-muted);
+  font-size: var(--hero-reading-size); font-weight: 400;
+  line-height: 1.55; letter-spacing: 0; text-align: center;
+  text-wrap: balance; overflow-wrap: break-word;
+}
+#main > .hero .hero-copy-ending { white-space: normal; }
+#main > .hero > .hero-actions { margin-top: 20px; }
+#main .hero-actions > .hero-action-links {
+  width: min(100%, 22rem); gap: 12px; align-items: stretch;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+}
+.hero .poster-action {
+  display: flex; align-items: center; justify-content: center;
+  min-width: 0; min-height: 48px; padding: 10px 18px;
+  border: 1px solid var(--editorial-secondary-border); border-radius: 6px;
+  background: var(--editorial-paper-alt); color: var(--editorial-ink);
+  font-family: inherit; font-size: var(--hero-label-size); font-weight: 600;
+  line-height: 1.5; letter-spacing: 0; text-align: center; text-wrap: balance;
+  transition: background-color .18s, border-color .18s, color .18s;
+}
+.hero .poster-action--primary {
+  background: var(--editorial-primary-bg); border-color: var(--editorial-primary-bg); color: var(--editorial-primary-ink);
+}
+.hero .poster-action:focus-visible { outline: 3px solid var(--editorial-accent); outline-offset: 4px; }
+@media (hover: hover) {
+  .hero .poster-action--primary:hover { background: var(--editorial-primary-hover); border-color: var(--editorial-primary-hover); }
+  .hero .poster-action--secondary:hover { border-color: var(--editorial-accent); color: var(--editorial-accent); }
+}
+@media (max-width: 560px) {
+  #main > .hero { --hero-display-size: 2rem; width: auto; max-width: none; margin-inline: 24px; padding-top: 24px; }
+  #main > .hero > .hero-portrait { margin-bottom: 12px; }
+  .hero-poster::before { inset: -20px -18px -34px; background-size: 28px 28px; }
+  #main .hero .hero-role-label { margin-right: 16px; padding: 5px 10px; }
+  #main .hero #hero-title { gap: 7px; letter-spacing: -.04em; }
+  #main .hero #hero-title .hero-title-line { padding: 12px 16px 14px; }
+  #main > .hero > .hero-description { margin-top: 18px; }
+  #main > .hero > .hero-actions { margin-top: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .hero .poster-action { transition: none; } }
+/* Keep the complete promise on each band at normal 320px phone widths.
+ * At enlarged text the same live text remains free to wrap and grow. */
+@media (max-width: 360px) {
+  #main .hero #hero-title .hero-title-line { padding-inline: 8px; }
+}
+@media (forced-colors: active) {
+  .hero-poster::before, #main .hero #hero-title .hero-title-line::after { display: none; }
+  #main .hero #hero-title .hero-title-line, #main .hero .hero-role-label { background: Canvas; color: CanvasText; box-shadow: none; }
+  .hero .poster-action { background: ButtonFace; border-color: ButtonText; color: ButtonText; }
+  .hero .poster-action:focus-visible { outline-color: Highlight; }
+}
+@media print {
+  .hero-poster::before, #main .hero #hero-title .hero-title-line::after { display: none; }
+  #main .hero #hero-title .hero-title-line { background: transparent; color: #000; }
+  #main .hero .hero-role-label { color: #000; background: transparent; box-shadow: none; transform: none; }
+}

@@ -1,0 +1,94 @@
+{
+  "projectId": "appgprj_6b19481175a081919ddf0e10f46ce43d",
+  "siteVersion": 45,
+  "sourceCommit": "c8c3541cbfd7c34d0a02191a9d5cf0a1799c0b75",
+  "baselineVersion": 43,
+  "baselineCommit": "0b7020bd8fc72b1001d2a4f026489dd93978c07b",
+  "publicationStatus": "succeeded",
+  "audience": "public",
+  "publicUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site",
+  "publishedAt": "2026-12-13T21:07:14.673729+00:00",
+  "exportedAt": "2026-12-14T02:40:09.141363+05:30",
+  "nativeBuild": "passed",
+  "nativeJavaScriptCheck": "passed",
+  "reactBuild": "passed",
+  "routeBodyParity": "passed",
+  "routesCompared": 2,
+  "sharedFilesByteIdentical": 56,
+  "unaffectedAssetsAndStyles": 55,
+  "scopedRevision": "passed",
+  "behaviorTests": {
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "phase": "v44 implementation; v45 changes only Results logo image heights"
+  },
+  "independentContentAssertions": {
+    "passed": 63,
+    "failed": 0
+  },
+  "browserLayout": {
+    "cases": 22,
+    "normalRootCases": 16,
+    "doubledRootCases": 6,
+    "requestedWidths": [
+      320,
+      390,
+      560,
+      800,
+      1024,
+      1199,
+      1200,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "overflowCases": 0,
+    "overlapCases": 0,
+    "textClippingCases": 0,
+    "phase": "v44 card implementation before the image-height-only v45 polish",
+    "targetedFinalPhraseChecks": [
+      320,
+      560
+    ],
+    "note": "Same-origin CSS viewports; root size16px/32px, not physical devices or browser zoom. Requested1024/1199 measured1023/1198."
+  },
+  "publicV45": {
+    "sixCards": true,
+    "fivePersonioNotes": true,
+    "allLogosLoaded": true,
+    "allLogosInsideWells": true,
+    "themesVisuallyReviewed": [
+      "light",
+      "dark"
+    ],
+    "screenshots": [
+      "screenshots/proof45-public-light.jpg",
+      "screenshots/proof45-public-dark.jpg"
+    ],
+    "metricCompanyBodyPixels": [
+      24,
+      16,
+      14
+    ],
+    "servicesParagraphs": 9,
+    "servicesSVGs": 0
+  },
+  "actualAgents": {
+    "referenceReaders": 24,
+    "creativityReaders": 4,
+    "backgroundReaders": 4,
+    "coordinators": 4,
+    "distinctTotal": 36
+  },
+  "rendererSHA256": "8bebe9c9d70d84c0c5834d46481c19209f2858de3973c86d15056934e16c5b1c",
+  "resultsCSSSHA256": "013157ab78082c5a6fecee31b0f03bf6d5f6b23e2028a546be658b4b413f5ce7",
+  "limitations": [
+    "Local screenshot capture timed out; actual public desktop light/dark screenshots succeeded.",
+    "No physical-device or Safari checks.",
+    "Doubled root text is not browser zoom.",
+    "Forced-colors and print rules were inspected in source, not rendered."
+  ]
+}

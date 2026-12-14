@@ -1,0 +1,130 @@
+/* System-color and print output retain the complete live content and its type roles. */
+@media (forced-colors: active), print {
+  [data-page="services"] #main > #engage.engagement-section {
+    --engage-output-paper: Canvas;
+    --engage-output-ink: CanvasText;
+    --engage-output-link: LinkText;
+    --engage-output-focus: Highlight;
+    forced-color-adjust: auto;
+    background: var(--engage-output-paper);
+    color: var(--engage-output-ink);
+  }
+
+  [data-page="services"] #main > #engage.engagement-section .engagement-board,
+  [data-page="services"] #main > #engage.engagement-section .engagement-brief,
+  [data-page="services"] #main > #engage.engagement-section .engagement-workspace,
+  [data-page="services"] #main > #engage.engagement-section .engagement-toolbar,
+  [data-page="services"] #main > #engage.engagement-section .engagement-options,
+  [data-page="services"] #main > #engage.engagement-section .engagement-option,
+  [data-page="services"] #main > #engage.engagement-section .engagement-ribbon {
+    background: var(--engage-output-paper);
+    color: var(--engage-output-ink);
+    border-color: var(--engage-output-ink);
+    box-shadow: none;
+    text-shadow: none;
+  }
+
+  [data-page="services"] #main > #engage.engagement-section .engagement-board :is(h3, p, strong) {
+    color: var(--engage-output-ink);
+    text-shadow: none;
+  }
+
+  /* Both pseudo-elements are decoration; no text or lane information is removed. */
+  [data-page="services"] #main > #engage.engagement-section .engagement-options::before,
+  [data-page="services"] #main > #engage.engagement-section .engagement-ribbon::after {
+    content: none;
+    display: none;
+    background: none;
+  }
+
+  [data-page="services"] #main > #engage.engagement-section .engagement-swatches[aria-hidden="true"] {
+    display: none;
+  }
+
+  [data-page="services"] #main > #engage.engagement-section .engagement-option:not(:last-child) {
+    border-bottom: 1px solid var(--engage-output-ink);
+  }
+
+  [data-page="services"] #main > #engage.engagement-section .engagement-cta,
+  [data-page="services"] #main > #engage.engagement-section .engagement-cta:visited,
+  [data-page="services"] #main > #engage.engagement-section .engagement-cta:hover,
+  [data-page="services"] #main > #engage.engagement-section .engagement-cta:active {
+    min-height: 44px;
+    background: var(--engage-output-paper);
+    color: var(--engage-output-link);
+    border-color: var(--engage-output-link);
+    box-shadow: none;
+    text-shadow: none;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+
+  [data-page="services"] #main > #engage.engagement-section .engagement-cta:focus-visible {
+    outline: 3px solid var(--engage-output-focus);
+    outline-offset: 4px;
+  }
+}
+
+/* Printed pages use their available width and intrinsic block fragmentation. */
+@media print {
+  [data-page="services"] #main > #engage.engagement-section {
+    --engage-output-paper: #fff;
+    --engage-output-ink: #000;
+    --engage-output-link: #000;
+    --engage-output-focus: #000;
+    container-type: normal;
+    left: auto;
+    width: auto;
+    max-width: 100%;
+    margin-inline: 0;
+    transform: none;
+    overflow: visible;
+  }
+
+  [data-page="services"] #main > #engage.engagement-section .engagement-board,
+  [data-page="services"] #main > #engage.engagement-section .engagement-workspace,
+  [data-page="services"] #main > #engage.engagement-section .engagement-options,
+  [data-page="services"] #main > #engage.engagement-section .engagement-option {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    overflow: visible;
+  }
+
+  [data-page="services"] #main > #engage.engagement-section .engagement-brief {
+    display: block;
+    padding: .75rem;
+    border-inline-end: 0;
+    border-block-end: 1px solid var(--engage-output-ink);
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  [data-page="services"] #main > #engage.engagement-section .engagement-brief > .engagement-contact {
+    margin-block-start: .5rem;
+  }
+
+  [data-page="services"] #main > #engage.engagement-section .engagement-toolbar {
+    display: block;
+    padding: .5rem .75rem;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  [data-page="services"] #main > #engage.engagement-section .engagement-option {
+    padding: .75rem;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Match the desktop offset selectors while preserving every complete paragraph. */
+  [data-page="services"] #main > #engage.engagement-section .engagement-option:nth-child(n) > .engagement-ribbon {
+    width: auto;
+    max-width: 100%;
+    margin: .375rem 0 0;
+    padding: .375rem .5rem;
+    border-inline-start: 2px solid var(--engage-output-ink);
+    transform: none;
+    overflow: visible;
+  }
+}

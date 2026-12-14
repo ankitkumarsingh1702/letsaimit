@@ -1,0 +1,265 @@
+{
+  "baselineVersion": 48,
+  "baselineCommit": "ed8411ad8edf7f502e943dada68331693f99800e",
+  "referenceStatus": "No new image attached this turn; 24 source/design reviews applied the existing approved editorial treatment.",
+  "designReviewers": [
+    {
+      "agent": "/root/contact49_read01",
+      "artifact": "reviews/01-composition.md"
+    },
+    {
+      "agent": "/root/contact49_read02",
+      "artifact": "reviews/02-phone.md"
+    },
+    {
+      "agent": "/root/contact49_read03",
+      "artifact": "reviews/03-tablet.md"
+    },
+    {
+      "agent": "/root/contact49_read04",
+      "artifact": "reviews/04-desktop.md"
+    },
+    {
+      "agent": "/root/contact49_read05",
+      "artifact": "reviews/05-type.md"
+    },
+    {
+      "agent": "/root/contact49_read06",
+      "artifact": "reviews/06-fields.md"
+    },
+    {
+      "agent": "/root/contact49_read07",
+      "artifact": "reviews/07-social-row.md"
+    },
+    {
+      "agent": "/root/contact49_read08",
+      "artifact": "reviews/08-alignment.md"
+    },
+    {
+      "agent": "/root/contact49_read09",
+      "artifact": "reviews/09-texture.md"
+    },
+    {
+      "agent": "/root/contact49_read10",
+      "artifact": "reviews/10-palette.md"
+    },
+    {
+      "agent": "/root/contact49_read11",
+      "artifact": "reviews/11-focus.md"
+    },
+    {
+      "agent": "/root/contact49_read12",
+      "artifact": "reviews/12-semantics.md"
+    },
+    {
+      "agent": "/root/contact49_read13",
+      "artifact": "reviews/13-first-visit.md"
+    },
+    {
+      "agent": "/root/contact49_read14",
+      "artifact": "reviews/14-copy.md"
+    },
+    {
+      "agent": "/root/contact49_read15",
+      "artifact": "reviews/15-validation.md"
+    },
+    {
+      "agent": "/root/contact49_read16",
+      "artifact": "reviews/16-submit-state.md"
+    },
+    {
+      "agent": "/root/contact49_read17",
+      "artifact": "reviews/17-adapter.md"
+    },
+    {
+      "agent": "/root/contact49_read18",
+      "artifact": "reviews/18-noscript.md"
+    },
+    {
+      "agent": "/root/contact49_read19",
+      "artifact": "reviews/19-copy-behavior.md"
+    },
+    {
+      "agent": "/root/contact49_read20",
+      "artifact": "reviews/20-links.md"
+    },
+    {
+      "agent": "/root/contact49_read21",
+      "artifact": "reviews/21-footer-preservation.md"
+    },
+    {
+      "agent": "/root/contact49_read22",
+      "artifact": "reviews/22-privacy.md"
+    },
+    {
+      "agent": "/root/contact49_read23",
+      "artifact": "reviews/23-parity.md"
+    },
+    {
+      "agent": "/root/contact49_read24",
+      "artifact": "reviews/24-verification.md"
+    }
+  ],
+  "coordinators": [
+    "/root/contact49_design_coordinator",
+    "/root/contact49_type_coordinator",
+    "/root/contact49_frontend_coordinator",
+    "/root/contact49_quality_coordinator"
+  ],
+  "implementationContributors": [
+    {
+      "agent": "/root/contact49_impl01",
+      "artifacts": [
+        "implementation/01-contact.js"
+      ]
+    },
+    {
+      "agent": "/root/contact49_impl02",
+      "artifacts": [
+        "implementation/02-foundation.css"
+      ]
+    },
+    {
+      "agent": "/root/contact49_impl03",
+      "artifacts": [
+        "implementation/03-fields.css"
+      ]
+    },
+    {
+      "agent": "/root/contact49_impl04",
+      "artifacts": [
+        "implementation/04-actions.css"
+      ]
+    },
+    {
+      "agent": "/root/contact49_impl05",
+      "artifacts": [
+        "implementation/05-social.css"
+      ]
+    },
+    {
+      "agent": "/root/contact49_impl06",
+      "artifacts": [
+        "implementation/06-responsive.css"
+      ]
+    },
+    {
+      "agent": "/root/contact49_impl07",
+      "artifacts": [
+        "implementation/07-adapter-contract.md",
+        "implementation/07-contact-submit.js"
+      ]
+    },
+    {
+      "agent": "/root/contact49_impl08",
+      "artifacts": [
+        "implementation/08-contact-form.js"
+      ]
+    },
+    {
+      "agent": "/root/contact49_impl09",
+      "artifacts": [
+        "implementation/09-native-runtime.md"
+      ]
+    },
+    {
+      "agent": "/root/contact49_impl10",
+      "artifacts": [
+        "implementation/10-react-runtime.md"
+      ]
+    },
+    {
+      "agent": "/root/contact49_impl11",
+      "artifacts": [
+        "implementation/11-privacy.md"
+      ]
+    },
+    {
+      "agent": "/root/contact49_impl12",
+      "artifacts": [
+        "implementation/12-accessibility.css",
+        "implementation/12-accessibility.md"
+      ]
+    },
+    {
+      "agent": "/root/contact49_impl13",
+      "artifacts": [
+        "implementation/13-tests.md"
+      ]
+    },
+    {
+      "agent": "/root/contact49_impl14",
+      "artifacts": [
+        "implementation/14-integration-test.md"
+      ]
+    },
+    {
+      "agent": "/root/contact49_impl15",
+      "artifacts": [
+        "implementation/15-scope-audit.json",
+        "implementation/15-scope.md",
+        "implementation/15-snapshot-scope-audit.json"
+      ]
+    },
+    {
+      "agent": "/root/contact49_impl16",
+      "artifacts": [
+        "implementation/16-contact-measure.js",
+        "implementation/record16.md"
+      ]
+    },
+    {
+      "agent": "/root/contact49_impl17",
+      "artifacts": [
+        "implementation/17-contact-check.html",
+        "implementation/17.md"
+      ]
+    },
+    {
+      "agent": "/root/contact49_impl18",
+      "artifacts": [
+        "implementation/18-google-sheet-handoff.md"
+      ]
+    },
+    {
+      "agent": "/root/contact49_impl19",
+      "artifacts": [
+        "implementation/19-parity.json",
+        "implementation/19-report.md",
+        "implementation/19-sync-check.mjs"
+      ]
+    },
+    {
+      "agent": "/root/contact49_impl20",
+      "artifacts": [
+        "implementation/20-semantics.mjs"
+      ]
+    },
+    {
+      "agent": "/root/contact49_impl21",
+      "artifacts": [
+        "implementation/21-clipboard.md"
+      ]
+    },
+    {
+      "agent": "/root/contact49_impl22",
+      "artifacts": [
+        "implementation/22-type-color-review.md"
+      ]
+    },
+    {
+      "agent": "/root/contact49_impl23",
+      "artifacts": [
+        "implementation/23-README.md"
+      ]
+    },
+    {
+      "agent": "/root/contact49_impl24",
+      "artifacts": [
+        "implementation/24-final-review.md"
+      ]
+    }
+  ],
+  "concurrency": "At most 3 subagents active alongside root; contributions completed in bounded waves.",
+  "totalDistinctContributors": 52
+}

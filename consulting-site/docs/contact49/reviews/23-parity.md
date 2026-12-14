@@ -1,0 +1,3 @@
+Evidence: React `Contact.jsx` retains the native wrapper; `src/gallery/contact.js` equals native `contact.js`. Both runtimes still inline mailto submission; shared modules are absent.
+
+Required: keep `contact-form.js` and `contact-submit.js` byte-identical across native/React. Invoke the initializer from both runtimes; compose its cleanup into React’s existing effect cleanup. Attach handlers before enabling. Cleanup must remove listeners, disable the fieldset, and invalidate pending results so stale success cannot clear values or change status after unmount/remount. Services needs a no-op cleanup without a form. Verify one adapter call after remount and inert delayed completion after cleanup.

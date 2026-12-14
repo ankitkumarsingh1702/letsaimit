@@ -1,0 +1,56 @@
+{
+  "baselineVersion": 29,
+  "baselineCommit": "b4081b910ec21ffcad17baf9504baa35f663fb7a",
+  "pages": {
+    "reference/current-published": {
+      "homeSections": 5,
+      "servicesSections": 4,
+      "companyResults": 6,
+      "personioMetrics": 2,
+      "personioNotes": 5,
+      "engagementOptions": 4,
+      "categories": 3,
+      "capabilities": 9,
+      "deliverables": 27,
+      "originalDiagrams": 3,
+      "crossPageAnchorsValid": true,
+      "duplicateIds": 0
+    },
+    "dist": {
+      "homeSections": 5,
+      "servicesSections": 4,
+      "companyResults": 6,
+      "personioMetrics": 2,
+      "personioNotes": 5,
+      "engagementOptions": 4,
+      "categories": 3,
+      "capabilities": 9,
+      "deliverables": 27,
+      "originalDiagrams": 3,
+      "crossPageAnchorsValid": true,
+      "duplicateIds": 0
+    }
+  },
+  "unchangedHomeSections": [
+    "hero",
+    "work-strip",
+    "experience",
+    "leaks",
+    "recommendations",
+    "contact"
+  ],
+  "serviceDetailsAlwaysReadable": true,
+  "resultsAlwaysReadable": true,
+  "permittedHomeDifferences": [
+    "Shared Home/Services navigation",
+    "Cross-page destinations",
+    "No-JavaScript legacy-link guidance"
+  ],
+  "originalAssetsAndUnaffectedStylesExact": 44,
+  "headingRoles": {
+    "pageTitle": "h1",
+    "sectionTitle": "h2",
+    "itemTitle": "h3",
+    "sizes": "24/22 section;16 item;14 copy"
+  }
+}

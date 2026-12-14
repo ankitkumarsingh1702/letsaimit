@@ -1,0 +1,80 @@
+/* Shared editorial.css already provides keyboard focus and Highlight outlines. */
+@media (prefers-reduced-motion: reduce) {
+  /* Shared style.css stops transitions; also remove its remaining hover offset. */
+  #contact .form-submit:hover {
+    transform: none;
+  }
+}
+
+/* Keep all four fields readable; only the surface decoration is removed. */
+@media (forced-colors: active), print {
+  #contact .contact-surface {
+    color: CanvasText;
+    background: Canvas;
+    border-color: CanvasText;
+    box-shadow: none;
+  }
+
+  #contact .contact-surface::before,
+  #contact .contact-surface::after {
+    display: none;
+  }
+
+  #contact label,
+  #contact #form-status {
+    color: CanvasText;
+  }
+
+  #contact input,
+  #contact textarea {
+    color: CanvasText;
+    background: Canvas;
+    border-color: CanvasText;
+  }
+
+  #contact .form-submit,
+  #contact .form-submit:enabled:hover,
+  #contact .copy-email,
+  #contact .copy-email:hover {
+    color: ButtonText;
+    background: ButtonFace;
+    border-color: ButtonText;
+    box-shadow: none;
+  }
+
+  #contact .contact-direct-link,
+  #contact .contact-direct-link:hover {
+    color: LinkText;
+    text-decoration: underline;
+  }
+}
+
+@media (forced-colors: active) {
+  #contact :is(input, textarea, .form-submit):disabled {
+    color: GrayText;
+    border-color: GrayText;
+  }
+}
+
+@media print {
+  #contact {
+    color-scheme: light;
+  }
+
+  /* Override the legacy .contact-section form { display: none } print rule. */
+  #contact #contact-form {
+    display: block;
+  }
+
+  #contact .contact-field,
+  #contact .contact-direct {
+    break-inside: avoid;
+  }
+}
+
+/* The real mail link remains usable; disabled form fields stay directly visible. */
+@media print, (scripting: none) {
+  #contact .copy-email {
+    display: none;
+  }
+}

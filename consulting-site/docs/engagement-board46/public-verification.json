@@ -1,0 +1,85 @@
+{
+  "checkedAt": "2026-12-13T22:54:02.586Z",
+  "cta": {
+    "height": 44,
+    "href": "/#contact",
+    "text": "Start a conversation"
+  },
+  "heading": "How I work",
+  "headingFont": "24px",
+  "pageHorizontalOverflow": 0,
+  "rows": [
+    {
+      "bodyFont": "14px",
+      "description": "A fixed-scope review of your flow from lead to cash. You get a ranked list of leaks and a 90-day roadmap.",
+      "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+      "title": "Lead-to-Cash Diagnostic",
+      "titleFont": "16px"
+    },
+    {
+      "bodyFont": "14px",
+      "description": "Hands-on CPQ, billing or integration delivery alongside your team or SI partner, from requirements through go-live.",
+      "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+      "title": "Implementation Sprint",
+      "titleFont": "16px"
+    },
+    {
+      "bodyFont": "14px",
+      "description": "Planning, data reconciliation and cut-over for system changes and acquisitions, with financial accuracy as the measure of success.",
+      "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+      "title": "Migration & M&A Support",
+      "titleFont": "16px"
+    },
+    {
+      "bodyFont": "14px",
+      "description": "Ongoing product and RevOps leadership for Quote-to-Cash: roadmap, vendors, and a sounding board for your CRO and CFO.",
+      "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+      "title": "Fractional L2C Leader",
+      "titleFont": "16px"
+    }
+  ],
+  "scrollY": 2369,
+  "sectionHTML": "<section class=\"section reading engagement-section\" id=\"engage\" aria-labelledby=\"engage-title\"><header class=\"section-heading\"><h2 id=\"engage-title\"><span class=\"editorial-title-band\" data-title-tone=\"lavender\">How I work</span></h2></header><div class=\"engagement-board\"><div class=\"engagement-brief\">\n    <p class=\"engagement-intro\"><strong>Scope, length and fees</strong> are set per project once we've talked through the problem.</p>\n    <div class=\"engagement-contact\"><a class=\"engagement-cta\" href=\"/#contact\">Start a conversation</a></div>\n  </div><div class=\"engagement-workspace\"><div class=\"engagement-toolbar\"><p class=\"engagement-overview\">Four ways to engage.</p><div class=\"engagement-swatches\" aria-hidden=\"true\"><span data-engagement-tone=\"plum\"></span><span data-engagement-tone=\"coral\"></span><span data-engagement-tone=\"violet\"></span><span data-engagement-tone=\"honey\"></span></div></div><div class=\"engagement-options\"><article class=\"engagement-option\" data-engagement-tone=\"plum\" aria-labelledby=\"engagement-option-1-title\"><h3 id=\"engagement-option-1-title\">Lead-to-Cash Diagnostic</h3><div class=\"engagement-ribbon\"><p>A fixed-scope review of your flow from lead to cash. You get a ranked list of leaks and a 90-day roadmap.</p></div></article><article class=\"engagement-option\" data-engagement-tone=\"coral\" aria-labelledby=\"engagement-option-2-title\"><h3 id=\"engagement-option-2-title\">Implementation Sprint</h3><div class=\"engagement-ribbon\"><p>Hands-on CPQ, billing or integration delivery alongside your team or SI partner, from requirements through go-live.</p></div></article><article class=\"engagement-option\" data-engagement-tone=\"violet\" aria-labelledby=\"engagement-option-3-title\"><h3 id=\"engagement-option-3-title\">Migration &amp; M&amp;A Support</h3><div class=\"engagement-ribbon\"><p>Planning, data reconciliation and cut-over for system changes and acquisitions, with financial accuracy as the measure of success.</p></div></article><article class=\"engagement-option\" data-engagement-tone=\"honey\" aria-labelledby=\"engagement-option-4-title\"><h3 id=\"engagement-option-4-title\">Fractional L2C Leader</h3><div class=\"engagement-ribbon\"><p>Ongoing product and RevOps leadership for Quote-to-Cash: roadmap, vendors, and a sounding board for your CRO and CFO.</p></div></article></div></div></div></section>",
+  "sectionRect": {
+    "bottom": 545.4375,
+    "height": 513.625,
+    "left": 98,
+    "right": 1250,
+    "top": 31.8125,
+    "width": 1152,
+    "x": 98,
+    "y": 31.8125
+  },
+  "theme": "light",
+  "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/services/#engage",
+  "viewport": {
+    "clientWidth": 1348,
+    "height": 936,
+    "width": 1363
+  },
+  "ctaNavigation": {
+    "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#contact",
+    "contactVisible": true,
+    "heading": "Get in touch"
+  },
+  "darkCheck": {
+    "bodyFont": "14px",
+    "overflow": 0,
+    "rect": {
+      "bottom": 2914.4375,
+      "height": 513.625,
+      "left": 98,
+      "right": 1250,
+      "top": 2400.8125,
+      "width": 1152,
+      "x": 98,
+      "y": 2400.8125
+    },
+    "scrollY": 0,
+    "textColor": "rgb(214, 201, 209)",
+    "theme": "dark",
+    "titleFont": "24px"
+  },
+  "nativeSectionMarkupEquivalentWhitespaceNormalized": true,
+  "sectionDOMSha256": "9562463ff2e6605729bed1cd961c6d50d5e7c41314c286d49b7f2b0b5a611bf3"
+}

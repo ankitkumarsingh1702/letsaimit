@@ -1,0 +1,3 @@
+**Observed.** The pale rounded composition stacks application marks above a chat mockup. A highlighted central circle and dotted vertical connector imply a linked product system; soft shadows and nested rounded surfaces reinforce its boxed, interface-led structure.
+
+**Translation.** Borrow alignment and grouping only: use ordinary Strategy, Systems and Transformation sections, consistent left edges, and all nine titles/27 bullets open. Remove connectors, cards, fake UI, oversized artwork and empty columns. Retain warm paper/grain, Hushh palette, Plus Jakarta Sans, main section title 24px desktop/22px phone, category/item titles 16px and body 14px.

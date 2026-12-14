@@ -1,0 +1,3 @@
+export const contactProcessingNotice = 'By sending, you agree LetsAimIt may use your details to respond and share your enquiry with its approved admins.';
+export const contactPrivacyExplanation = 'When you send this form, LetsAimIt stores your name, company, email and message in its enquiry backend and shares your enquiry with approved admins so they can respond. This does not subscribe you to marketing.';
+export const contactProcessingNoticeMarkup = `<p class="contact-privacy-note" id="contact-privacy-note">${contactProcessingNotice} <a href="https://letsaimit.com/privacy/">Privacy policy</a>.</p>`;

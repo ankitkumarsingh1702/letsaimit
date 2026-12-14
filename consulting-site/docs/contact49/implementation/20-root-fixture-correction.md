@@ -1,0 +1,1 @@
+The initial semantic verifier compared asset bytes to absent duplicate image files. Root preserved that initial result and corrected the fixture to compare exact byte counts and SHA-256 against the pinned v48 production inventory. Re-run: 28 passed, 0 failed. No source or asset changed to satisfy this check.

@@ -1,0 +1,108 @@
+{
+  "clientWidth": 1348,
+  "columnRects": [
+    {
+      "left": 218,
+      "width": 193.09375
+    },
+    {
+      "left": 435.09375,
+      "width": 260.6875
+    },
+    {
+      "left": 719.78125,
+      "width": 193.109375
+    },
+    {
+      "left": 936.890625,
+      "width": 193.109375
+    }
+  ],
+  "columns": {
+    "grid": "193.094px 260.688px 193.109px 193.109px",
+    "height": 94,
+    "left": 218,
+    "margin": "0px",
+    "padding": "0px",
+    "right": 1130,
+    "top": 682.828125,
+    "width": 912
+  },
+  "contact": {
+    "grid": "none",
+    "height": 595.5,
+    "left": 264,
+    "margin": "128px 70px 0px",
+    "padding": "80px 0px 0px",
+    "right": 1084,
+    "top": -216.671875,
+    "width": 820
+  },
+  "experience": {
+    "grid": "none",
+    "height": 1787.9375,
+    "left": 234,
+    "margin": "128px 40px 0px",
+    "padding": "80px 0px 0px",
+    "right": 1114,
+    "top": -3625.109375,
+    "width": 880
+  },
+  "footer": {
+    "grid": "none",
+    "height": 444.6875,
+    "left": 98,
+    "margin": "48px 0px 0px",
+    "padding": "0px",
+    "right": 1250,
+    "top": 426.828125,
+    "width": 1152
+  },
+  "hero": {
+    "grid": "none",
+    "height": 739.578125,
+    "left": 294,
+    "margin": "0px 100px",
+    "padding": "20px 0px 116px",
+    "right": 1054,
+    "top": -5114,
+    "width": 760
+  },
+  "rootFont": "16px",
+  "sheet": {
+    "grid": "none",
+    "height": 244.6875,
+    "left": 194,
+    "margin": "-24px 96px 0px",
+    "padding": "24px 24px 20px",
+    "right": 1154,
+    "top": 602.828125,
+    "width": 960
+  },
+  "stylesheets": [
+    "https://dhiraj-mishra-advisory.one92843.chatgpt.site/style.css",
+    "https://dhiraj-mishra-advisory.one92843.chatgpt.site/editorial.css",
+    "https://dhiraj-mishra-advisory.one92843.chatgpt.site/experience-editorial.css",
+    "https://dhiraj-mishra-advisory.one92843.chatgpt.site/experience-gallery.css",
+    "https://dhiraj-mishra-advisory.one92843.chatgpt.site/revenue-notes.css",
+    "https://dhiraj-mishra-advisory.one92843.chatgpt.site/section-headings.css",
+    "https://dhiraj-mishra-advisory.one92843.chatgpt.site/services-editorial.css",
+    "https://dhiraj-mishra-advisory.one92843.chatgpt.site/results-editorial.css",
+    "https://dhiraj-mishra-advisory.one92843.chatgpt.site/recommendations-editorial.css",
+    "https://dhiraj-mishra-advisory.one92843.chatgpt.site/contact-editorial.css",
+    "https://dhiraj-mishra-advisory.one92843.chatgpt.site/pages.css",
+    "https://dhiraj-mishra-advisory.one92843.chatgpt.site/hero-editorial.css"
+  ],
+  "top": {
+    "grid": "none",
+    "height": 6082.515625,
+    "left": 194,
+    "margin": "40px 194px 64px",
+    "padding": "0px",
+    "right": 1154,
+    "top": -5211,
+    "width": 960
+  },
+  "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#footer",
+  "viewport": 1363
+}

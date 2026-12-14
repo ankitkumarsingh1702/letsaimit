@@ -1,0 +1,7 @@
+{
+  "allNativeProductionFilesExact": true,
+  "fileCount": 55,
+  "native": "dist/",
+  "reactReference": "reference/current-published/",
+  "reviewHarnessExcluded": true
+}

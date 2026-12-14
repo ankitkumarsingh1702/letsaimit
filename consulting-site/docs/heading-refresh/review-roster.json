@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-13",
+  "reviewers": 48,
+  "orchestrators": 4,
+  "totalAgentsExcludingRoot": 52,
+  "maxActiveChildReviewersPerTrack": 2,
+  "tracks": [
+    {
+      "track": "reference",
+      "orchestrator": "/root/reference_orchestrator",
+      "reviewerCount": 24,
+      "reviewers": [
+        "/root/reference_orchestrator/image01_composition",
+        "/root/reference_orchestrator/image02_bands",
+        "/root/reference_orchestrator/image03_type_rhythm",
+        "/root/reference_orchestrator/image04_hierarchy",
+        "/root/reference_orchestrator/image05_labels",
+        "/root/reference_orchestrator/image06_space",
+        "/root/reference_orchestrator/image07_palette",
+        "/root/reference_orchestrator/image08_dark",
+        "/root/reference_orchestrator/image09_phone320",
+        "/root/reference_orchestrator/image10_phone390",
+        "/root/reference_orchestrator/image11_tablet",
+        "/root/reference_orchestrator/image12_desktop",
+        "/root/reference_orchestrator/image13_center",
+        "/root/reference_orchestrator/image14_semantics",
+        "/root/reference_orchestrator/image15_grain",
+        "/root/reference_orchestrator/image16_grid",
+        "/root/reference_orchestrator/image17_borders",
+        "/root/reference_orchestrator/image18_contrast",
+        "/root/reference_orchestrator/image19_restraint",
+        "/root/reference_orchestrator/image20_accessibility",
+        "/root/reference_orchestrator/image21_content",
+        "/root/reference_orchestrator/image22_differentiation",
+        "/root/reference_orchestrator/image23_identity",
+        "/root/reference_orchestrator/image24_synthesis"
+      ],
+      "status": "completed",
+      "evidence": "reference and/or source review; browser execution belongs to root",
+      "report": "reviews/reference-audit.md"
+    },
+    {
+      "track": "type_alignment",
+      "orchestrator": "/root/type_alignment_orchestrator",
+      "reviewerCount": 8,
+      "reviewers": [
+        "/root/type_alignment_orchestrator/desktop_size_review",
+        "/root/type_alignment_orchestrator/hero_gravity_review",
+        "/root/type_alignment_orchestrator/home_title_gravity_review",
+        "/root/type_alignment_orchestrator/mobile_wrap_gravity_review",
+        "/root/type_alignment_orchestrator/native_cascade_review",
+        "/root/type_alignment_orchestrator/phone_size_review",
+        "/root/type_alignment_orchestrator/react_role_parity_review",
+        "/root/type_alignment_orchestrator/services_title_gravity_review"
+      ],
+      "status": "completed",
+      "evidence": "reference and/or source review; browser execution belongs to root",
+      "report": "reviews/type-alignment-audit.md"
+    },
+    {
+      "track": "clarity_spacing",
+      "orchestrator": "/root/clarity_spacing_orchestrator",
+      "reviewerCount": 10,
+      "reviewers": [
+        "/root/clarity_spacing_orchestrator/audience_value",
+        "/root/clarity_spacing_orchestrator/essential_visibility",
+        "/root/clarity_spacing_orchestrator/first_visit_offer",
+        "/root/clarity_spacing_orchestrator/hero_vertical_rhythm",
+        "/root/clarity_spacing_orchestrator/labels_navigation",
+        "/root/clarity_spacing_orchestrator/optional_disclosures",
+        "/root/clarity_spacing_orchestrator/phone_whitespace",
+        "/root/clarity_spacing_orchestrator/services_completeness",
+        "/root/clarity_spacing_orchestrator/title_proximity",
+        "/root/clarity_spacing_orchestrator/word_economy"
+      ],
+      "status": "completed",
+      "evidence": "reference and/or source review; browser execution belongs to root",
+      "report": "reviews/clarity-spacing-audit.md"
+    },
+    {
+      "track": "texture_creative",
+      "orchestrator": "/root/texture_creative_orchestrator",
+      "reviewerCount": 6,
+      "reviewers": [
+        "/root/texture_creative_orchestrator/creative_consulting_cohesion",
+        "/root/texture_creative_orchestrator/creative_identity_actions",
+        "/root/texture_creative_orchestrator/creative_reference_composition",
+        "/root/texture_creative_orchestrator/creative_shared_titles",
+        "/root/texture_creative_orchestrator/texture_dark_readability",
+        "/root/texture_creative_orchestrator/texture_light_paper"
+      ],
+      "status": "completed",
+      "evidence": "reference and/or source review; browser execution belongs to root",
+      "report": "reviews/texture-creative-audit.md"
+    }
+  ],
+  "additionalImageGenerationAgents": 0,
+  "note": "No image-generation track was needed. Counts exclude prior continuation-loading agents and historical release reviews."
+}

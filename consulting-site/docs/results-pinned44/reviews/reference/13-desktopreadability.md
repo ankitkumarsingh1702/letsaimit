@@ -1,0 +1,5 @@
+# Reader 13: Desktop readability
+
+Actually viewed the reference image; read the guideline and relevant results.js/content.js source.
+
+Use a 1152px desktop board: three 368px columns, 24px gutters, two rows. Order Salesforce/DocuSign/Pebl, then Intuit/Personio renewal/Personio systems. Lower the center cards 40px; reserve that displacement in row spacing. Give each colored paper frame 8px thickness and its warm inset 20px horizontal padding, yielding 312px readable measure. Keep Plus Jakarta Sans: section 24px unchanged, company 16px/22px, body 14px/21px, metrics 24px/29px. Separate paragraphs by 12px and metric groups by 20px. Reserve 52px at upper-right for the logo; place metrics upper-left and a realistic tack centered above. Preserve every visible source sentence and label, including all Personio bullets; use intrinsic heights without clamping. Retain Dhiraj identity, ivory/deep-plum surfaces, plum/honey/coral/violet frames, and subdued grid/dashed curves behind cards. Phone heights remain intrinsic.

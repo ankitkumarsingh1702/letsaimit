@@ -1,0 +1,27 @@
+{
+  "baselineCommit": "f2573a7b152b91d1b6de5414a778155d87d07879",
+  "baselineVersion": 27,
+  "changedSection": "contact",
+  "unaffectedBodyIdentical": true,
+  "comparison": "Parsed body equivalence excluding only #contact; formatting whitespace and comments ignored.",
+  "contact": {
+    "sharedHeadingAndIntroPreserved": true,
+    "literalEmailPreserved": true,
+    "copyEmailDestinationPreserved": true,
+    "formMarkupByteForByte": true,
+    "formFields": 4,
+    "fieldLimits": [
+      100,
+      140,
+      200,
+      5000
+    ],
+    "draftAndCopyFallbackPreserved": true,
+    "noScriptEmailFallbackPreserved": true,
+    "decorativeArtNotInteractive": true
+  },
+  "nativeBehaviorUnchanged": true,
+  "engageStillAbsent": true,
+  "fragmentLinksValid": 23,
+  "duplicateIds": 0
+}

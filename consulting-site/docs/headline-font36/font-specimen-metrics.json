@@ -1,0 +1,92 @@
+{
+  "image": "/workspace/scratch/ebccf2f20296/review-headline36/font-specimen.png",
+  "dimensions": [
+    1740,
+    1160
+  ],
+  "raqmAvailable": true,
+  "variants": [
+    {
+      "variant": "Anton 400",
+      "axes": null,
+      "fontFile": "/workspace/scratch/ebccf2f20296/review-headline36/fonts/Anton-Regular.ttf",
+      "measurements": {
+        "GUIDES": {
+          "naturalAdvancePx": 308.71875,
+          "fontSizePx": 121,
+          "actualCapHeightPx": 104
+        },
+        "PAID": {
+          "naturalAdvancePx": 201.1875,
+          "fontSizePx": 121,
+          "actualCapHeightPx": 104
+        }
+      }
+    },
+    {
+      "variant": "Archivo 900 \u00b7 width 62",
+      "axes": {
+        "wght": 900,
+        "wdth": 62
+      },
+      "fontFile": "/workspace/scratch/ebccf2f20296/review-headline36/fonts/Archivo-900-wdth62-specimen.ttf",
+      "measurements": {
+        "GUIDES": {
+          "naturalAdvancePx": 415.109375,
+          "fontSizePx": 151,
+          "actualCapHeightPx": 104
+        },
+        "PAID": {
+          "naturalAdvancePx": 265.3125,
+          "fontSizePx": 151,
+          "actualCapHeightPx": 104
+        }
+      }
+    },
+    {
+      "variant": "Archivo 900 \u00b7 width 75",
+      "axes": {
+        "wght": 900,
+        "wdth": 75
+      },
+      "fontFile": "/workspace/scratch/ebccf2f20296/review-headline36/fonts/Archivo-900-wdth75-specimen.ttf",
+      "measurements": {
+        "GUIDES": {
+          "naturalAdvancePx": 493.015625,
+          "fontSizePx": 151,
+          "actualCapHeightPx": 104
+        },
+        "PAID": {
+          "naturalAdvancePx": 308.640625,
+          "fontSizePx": 151,
+          "actualCapHeightPx": 104
+        }
+      }
+    },
+    {
+      "variant": "Archivo 900 \u00b7 width 85",
+      "axes": {
+        "wght": 900,
+        "wdth": 85
+      },
+      "fontFile": "/workspace/scratch/ebccf2f20296/review-headline36/fonts/Archivo-900-wdth85-specimen.ttf",
+      "measurements": {
+        "GUIDES": {
+          "naturalAdvancePx": 552.953125,
+          "fontSizePx": 151,
+          "actualCapHeightPx": 104
+        },
+        "PAID": {
+          "naturalAdvancePx": 342.015625,
+          "fontSizePx": 151,
+          "actualCapHeightPx": 104
+        }
+      }
+    }
+  ],
+  "notes": [
+    "Each displayed H cap height is measured from Pillow bounds.",
+    "Natural advances are Pillow FreeType/RAQM lengths with no additional letter spacing.",
+    "Static instances are diagnostic derivatives of the supplied Archivo variable font; original OFL is retained."
+  ]
+}

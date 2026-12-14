@@ -1,0 +1,4857 @@
+{
+  "release": {
+    "projectId": "appgprj_6b19481175a081919ddf0e10f46ce43d",
+    "siteVersion": 35,
+    "sourceCommit": "e6ad91d6f5174e3b8840c37d4110069020423617",
+    "savedVersionId": "appgprj_6b19481175a081919ddf0e10f46ce43d~appgver_5456d1257d4481919f14f10762e62111",
+    "deploymentId": "appgdep_6b1eac4919588191bd1839ee52a2556d",
+    "status": "succeeded",
+    "publicUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site",
+    "audience": "public",
+    "publishedAt": "2026-12-13T14:31:51.015779+00:00",
+    "archive": {
+      "archive_format": "tar",
+      "sediment_file_id": "file_00000000f6cc8211b923f9dff7eeb292",
+      "content_hash": "sha256:88bee3261eac871fe37baeda010b3f0f0b5ebde586831e5311763beec3ec3414",
+      "size_bytes": 3348480,
+      "file_count": 56
+    },
+    "releaseState": "published",
+    "publishedUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site",
+    "savedSiteVersion": 35,
+    "revisionBaselineVersion": 34,
+    "revisionBaselineCommit": "5f1bc516a734ddcc256b7f0baf9d8e3948339d0d"
+  },
+  "date": "2026-12-13",
+  "timezone": "Asia/Kolkata",
+  "scope": "#main > section.hero.reading",
+  "status": "Published public Site v35; live light/dark visual inspection, both CTA destinations, final independent reviews and native/React preservation complete.",
+  "checks": {
+    "builds": {
+      "native": "npm run build and npm run check passed; repeated by supported publish workflow",
+      "react": "Fresh npm run build passed after finalCSS",
+      "parity": "npm run verify passed after freshReact build",
+      "scope": "node scripts/verify-scoped-revision.mjs passed againstv34"
+    },
+    "behaviorTests": {
+      "command": "npm test",
+      "passed": 15,
+      "failed": 0,
+      "durationMs": 11774.189091,
+      "note": "Existing behavior tests run after full-hero DOM change. Subsequent refinements change only CSS presentation."
+    },
+    "responsiveSummary": {
+      "cases": 12,
+      "actualWidths": [
+        320,
+        360,
+        390,
+        560,
+        561,
+        767,
+        1280
+      ],
+      "zeroHorizontalOverflow": true,
+      "fontLoadedInAllCases": true,
+      "imageLoadedInAllCases": true,
+      "maxCenterErrorCssPx": 0.01953125,
+      "normalHeadlineRows": 4,
+      "normalIntroLines": "3 at320/360;2 at390 andabove",
+      "largeText": "32pxroot at320/390: completePAID andINVOICE, middlephrase reflows,body32px,actionsstack",
+      "shortDesktop": "1280px layout CTA bottom753.984375px",
+      "method": "Desktop Chrome using authored iframe with actual native HTML/CSS/assets and DOM Range line measurements"
+    },
+    "nativeReactPreservation": {
+      "sourceCommit": "e6ad91d6f5174e3b8840c37d4110069020423617",
+      "bodyMarkupEquivalent": true,
+      "pagesCompared": [
+        "/",
+        "/services/"
+      ],
+      "comparison": "Same element order, attributes, classes, IDs and text. Only formatting whitespace and framework comments are ignored.",
+      "exactAssetsAndStylesheets": 50,
+      "cssByteForByte": true,
+      "assetsByteForByte": true,
+      "additionalLayoutWrappers": 0,
+      "prerenderedWithoutJavaScript": true,
+      "videoElements": 0
+    },
+    "scopedPreservation": {
+      "baselineVersion": 34,
+      "baselineCommit": "5f1bc516a734ddcc256b7f0baf9d8e3948339d0d",
+      "scope": "Full Home hero composition including the portrait, headline, introduction, CTA pair and user-provided photographic base; all content outside the hero retained",
+      "trees": {
+        "reference/current-published": {
+          "outsideFullHeroUnchanged": true,
+          "headlineAndIntroductionExact": true,
+          "ctaWordsOrderAndDestinationsExact": true,
+          "portraitExact": true,
+          "standaloneAdvisorLabelRemoved": true,
+          "decorativeUserImage": true,
+          "introAndActionsShareComposition": true,
+          "allEightOtherMainTitlesExact": true,
+          "services": 9,
+          "serviceBullets": 27,
+          "serviceDisclosures": 0,
+          "anchorsValid": true
+        },
+        "dist": {
+          "outsideFullHeroUnchanged": true,
+          "headlineAndIntroductionExact": true,
+          "ctaWordsOrderAndDestinationsExact": true,
+          "portraitExact": true,
+          "standaloneAdvisorLabelRemoved": true,
+          "decorativeUserImage": true,
+          "introAndActionsShareComposition": true,
+          "allEightOtherMainTitlesExact": true,
+          "services": 9,
+          "serviceBullets": 27,
+          "serviceDisclosures": 0,
+          "anchorsValid": true
+        }
+      },
+      "nativeServicesHtmlByteExact": true,
+      "originalUnchangedAssetsAndStyles": 48,
+      "changedStyles": [
+        "hero-editorial.css"
+      ],
+      "newAssets": [
+        "assets/hero/city-handshake.png"
+      ],
+      "suppliedImageByteExact": true,
+      "typeSchema": {
+        "setup": "24\u201340px;18cqw available-width ceiling",
+        "focal": "4.4 \u00d7 setup =105.6\u2013176px;42cqw available-width ceiling",
+        "closing": "2 \u00d7 setup =48\u201380px;19cqw available-width ceiling",
+        "introAndActions": "1rem; introduction1.55 line-height/actions1.5",
+        "font": "local Plus Jakarta Sans",
+        "outsideHero": "unchanged"
+      }
+    },
+    "nativeSnapshot": {
+      "allNativeProductionFilesExact": true,
+      "fileCount": 55,
+      "native": "dist/",
+      "reactReference": "reference/current-published/",
+      "reviewHarnessExcluded": true
+    },
+    "contrastModel": {
+      "method": "Conservative source-layer compositing, not screenshot-pixel certification",
+      "planPrimaryOpacity": 0.16,
+      "planSecondaryOpacity": 0.1,
+      "maximumPlanOverlap": 0.244,
+      "heroGridGroupOpacity": 0.2,
+      "lightConservativeRatio": 4.6658184314,
+      "darkConservativeRatio": 5.2201667143,
+      "lightIncludes": "Maximum blackgrain .042*.65 and both .08 plum grid strokes through .20 group opacity",
+      "darkIncludes": "Maximum screengrain .035*.65 and both .09 blush grid strokes through .20 group opacity",
+      "imageAndDraftGuidesOverlapFocalWord": false,
+      "sourceReview": "Independent light/dark calculations confirmed and adopted; see texture-contrast-model.json"
+    }
+  },
+  "browserLayout": {
+    "method": "Authored iframe with actual production HTML/CSS and bundled assets, DOM Range text-line measurements. Desktop Chrome viewport simulation, not physical devices.",
+    "localScreenshot": "Capture failed with protocol timeout; no screenshot acceptance claimed.",
+    "cases": [
+      {
+        "case": "/-320-light-100-on",
+        "route": "/",
+        "requestedViewportWidth": 320,
+        "width": 320,
+        "clientWidth": 301,
+        "scrollWidth": 301,
+        "theme": "light",
+        "rootFont": "16px",
+        "fontLoaded": true,
+        "hero": {
+          "x": 23.984375,
+          "y": 147.2265625,
+          "width": 253.28125,
+          "height": 597.6171875,
+          "bottom": 744.84375
+        },
+        "copy": {
+          "x": 23.984375,
+          "y": 251.19140625,
+          "width": 253.28125,
+          "height": 405.6640625,
+          "bottom": 656.85546875
+        },
+        "portrait": {
+          "rect": {
+            "x": 118.6328125,
+            "y": 171.2109375,
+            "width": 63.984375,
+            "height": 63.984375,
+            "bottom": 235.1953125
+          },
+          "centerOffset": 0,
+          "loaded": true
+        },
+        "headlineCenterOffset": -0.009765625,
+        "introCenterOffset": 0,
+        "actionGroupCenterOffset": 0,
+        "scene": {
+          "rect": {
+            "x": -0.009765625,
+            "y": 612.20703125,
+            "width": 301.26953125,
+            "height": 150.625,
+            "bottom": 762.83203125
+          },
+          "centerOffset": 0,
+          "imageLoaded": true,
+          "blendMode": "multiply",
+          "maskComposite": "intersect, intersect",
+          "mask": "linear-gradient(rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.12) 38%, rgba(0, 0, 0, 0.3) 52%, rgb(0, 0, 0) 73%, rgb(0, 0, 0) 94%, rgba(0, 0, 0, 0) 100%), linear-gradient(to right, rgba(0, 0, 0, 0), rgb(0, 0, 0) 14%, rgb(0, 0, 0) 86%, rgba(0, 0, 0, 0))",
+          "filter": "grayscale(1)",
+          "opacity": "0.58"
+        },
+        "copyCenterOffset": 0,
+        "heroLines": [
+          {
+            "text": "From",
+            "lines": [
+              "From"
+            ],
+            "rect": {
+              "x": 34.1015625,
+              "y": 263.18359375,
+              "width": 233.02734375,
+              "height": 27.59765625,
+              "bottom": 290.78125
+            },
+            "style": {
+              "fontSize": "24px",
+              "fontWeight": "700",
+              "lineHeight": "27.6px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgb(35, 30, 32)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "0px",
+              "border": "0px none rgb(35, 30, 32)",
+              "borderRadius": "0px"
+            }
+          },
+          {
+            "text": "first lead to",
+            "lines": [
+              "first lead to"
+            ],
+            "rect": {
+              "x": 34.1015625,
+              "y": 298.1640625,
+              "width": 233.02734375,
+              "height": 27.59765625,
+              "bottom": 325.76171875
+            },
+            "style": {
+              "fontSize": "24px",
+              "fontWeight": "700",
+              "lineHeight": "27.6px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgb(35, 30, 32)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "0px",
+              "border": "0px none rgb(35, 30, 32)",
+              "borderRadius": "0px"
+            }
+          },
+          {
+            "text": "paid",
+            "lines": [
+              "paid"
+            ],
+            "rect": {
+              "x": 34.1015625,
+              "y": 330.76171875,
+              "width": 233.02734375,
+              "height": 92.9296875,
+              "bottom": 423.69140625
+            },
+            "style": {
+              "fontSize": "105.6px",
+              "fontWeight": "800",
+              "lineHeight": "92.928px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgba(0, 0, 0, 0)",
+              "background": "rgb(102, 37, 79)",
+              "padding": "0px",
+              "border": "0px none rgba(0, 0, 0, 0)",
+              "borderRadius": "0px"
+            }
+          },
+          {
+            "text": "invoice.",
+            "lines": [
+              "invoice."
+            ],
+            "rect": {
+              "x": 34.1015625,
+              "y": 428.69140625,
+              "width": 233.02734375,
+              "height": 51.8359375,
+              "bottom": 480.52734375
+            },
+            "style": {
+              "fontSize": "48px",
+              "fontWeight": "700",
+              "lineHeight": "51.84px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgb(35, 30, 32)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "0px",
+              "border": "0px none rgb(35, 30, 32)",
+              "borderRadius": "0px"
+            }
+          }
+        ],
+        "intro": {
+          "lines": [
+            "I\u2019m Dhiraj. I help software",
+            "companies connect pricing,",
+            "sales quotes and billing."
+          ],
+          "rect": {
+            "x": 23.984375,
+            "y": 518.515625,
+            "width": 253.28125,
+            "height": 74.35546875,
+            "bottom": 592.87109375
+          },
+          "style": {
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "24.8px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "center",
+            "textTransform": "none",
+            "color": "rgb(35, 30, 32)",
+            "background": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "border": "0px none rgb(35, 30, 32)",
+            "borderRadius": "0px"
+          }
+        },
+        "label": {
+          "rect": null,
+          "style": null
+        },
+        "actions": [
+          {
+            "text": "Let\u2019s talk",
+            "href": "#contact",
+            "lines": [
+              "Let\u2019s talk"
+            ],
+            "rect": {
+              "x": 23.984375,
+              "y": 608.8671875,
+              "width": 120.64453125,
+              "height": 47.98828125,
+              "bottom": 656.85546875
+            },
+            "style": {
+              "fontSize": "16px",
+              "fontWeight": "600",
+              "lineHeight": "24px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "none",
+              "color": "rgb(255, 250, 248)",
+              "background": "rgb(102, 37, 79)",
+              "padding": "10px 16px",
+              "border": "1.25px solid rgb(102, 37, 79)",
+              "borderRadius": "2px"
+            },
+            "scrollWidth": 118,
+            "clientWidth": 118
+          },
+          {
+            "text": "Services",
+            "href": "/services/",
+            "lines": [
+              "Services"
+            ],
+            "rect": {
+              "x": 156.62109375,
+              "y": 608.8671875,
+              "width": 120.64453125,
+              "height": 47.98828125,
+              "bottom": 656.85546875
+            },
+            "style": {
+              "fontSize": "16px",
+              "fontWeight": "600",
+              "lineHeight": "24px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "none",
+              "color": "rgb(35, 30, 32)",
+              "background": "rgb(250, 246, 240)",
+              "padding": "10px 16px",
+              "border": "1.25px solid rgba(35, 30, 32, 0.42)",
+              "borderRadius": "2px"
+            },
+            "scrollWidth": 118,
+            "clientWidth": 118
+          }
+        ],
+        "headings": [
+          {
+            "text": "Work experience",
+            "size": "22px",
+            "weight": "600",
+            "lines": [
+              "Work experience"
+            ],
+            "rect": {
+              "x": 60.48828125,
+              "y": 1428.7890625,
+              "width": 180.25390625,
+              "height": 34.9609375,
+              "bottom": 1463.75
+            }
+          },
+          {
+            "text": "Where revenue gets stuck",
+            "size": "22px",
+            "weight": "600",
+            "lines": [
+              "Where revenue gets stuck"
+            ],
+            "rect": {
+              "x": 15.25390625,
+              "y": 6020.21484375,
+              "width": 270.7421875,
+              "height": 34.9609375,
+              "bottom": 6055.17578125
+            }
+          },
+          {
+            "text": "What colleagues say",
+            "size": "22px",
+            "weight": "600",
+            "lines": [
+              "What colleagues say"
+            ],
+            "rect": {
+              "x": 42.67578125,
+              "y": 7567.6953125,
+              "width": 215.8984375,
+              "height": 34.9609375,
+              "bottom": 7602.65625
+            }
+          },
+          {
+            "text": "Get in touch",
+            "size": "22px",
+            "weight": "600",
+            "lines": [
+              "Get in touch"
+            ],
+            "rect": {
+              "x": 85.546875,
+              "y": 8494.12109375,
+              "width": 130.15625,
+              "height": 34.9609375,
+              "bottom": 8529.08203125
+            }
+          }
+        ],
+        "serviceBullets": 0,
+        "serviceDisclosures": 0,
+        "selectionFrames": 0
+      },
+      {
+        "case": "/-360-light-100-on",
+        "route": "/",
+        "requestedViewportWidth": 360,
+        "width": 360,
+        "clientWidth": 341,
+        "scrollWidth": 341,
+        "theme": "light",
+        "rootFont": "16px",
+        "fontLoaded": true,
+        "hero": {
+          "x": 23.984375,
+          "y": 147.2265625,
+          "width": 293.28125,
+          "height": 597.6171875,
+          "bottom": 744.84375
+        },
+        "copy": {
+          "x": 23.984375,
+          "y": 251.19140625,
+          "width": 293.28125,
+          "height": 405.6640625,
+          "bottom": 656.85546875
+        },
+        "portrait": {
+          "rect": {
+            "x": 138.6328125,
+            "y": 171.2109375,
+            "width": 63.984375,
+            "height": 63.984375,
+            "bottom": 235.1953125
+          },
+          "centerOffset": 0,
+          "loaded": true
+        },
+        "headlineCenterOffset": -0.009765625,
+        "introCenterOffset": 0,
+        "actionGroupCenterOffset": 0,
+        "scene": {
+          "rect": {
+            "x": -0.009765625,
+            "y": 592.20703125,
+            "width": 341.26953125,
+            "height": 170.625,
+            "bottom": 762.83203125
+          },
+          "centerOffset": 0,
+          "imageLoaded": true,
+          "blendMode": "multiply",
+          "maskComposite": "intersect, intersect",
+          "mask": "linear-gradient(rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.12) 38%, rgba(0, 0, 0, 0.3) 52%, rgb(0, 0, 0) 73%, rgb(0, 0, 0) 94%, rgba(0, 0, 0, 0) 100%), linear-gradient(to right, rgba(0, 0, 0, 0), rgb(0, 0, 0) 14%, rgb(0, 0, 0) 86%, rgba(0, 0, 0, 0))",
+          "filter": "grayscale(1)",
+          "opacity": "0.58"
+        },
+        "copyCenterOffset": 0,
+        "heroLines": [
+          {
+            "text": "From",
+            "lines": [
+              "From"
+            ],
+            "rect": {
+              "x": 54.1015625,
+              "y": 263.18359375,
+              "width": 233.02734375,
+              "height": 27.59765625,
+              "bottom": 290.78125
+            },
+            "style": {
+              "fontSize": "24px",
+              "fontWeight": "700",
+              "lineHeight": "27.6px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgb(35, 30, 32)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "0px",
+              "border": "0px none rgb(35, 30, 32)",
+              "borderRadius": "0px"
+            }
+          },
+          {
+            "text": "first lead to",
+            "lines": [
+              "first lead to"
+            ],
+            "rect": {
+              "x": 54.1015625,
+              "y": 298.1640625,
+              "width": 233.02734375,
+              "height": 27.59765625,
+              "bottom": 325.76171875
+            },
+            "style": {
+              "fontSize": "24px",
+              "fontWeight": "700",
+              "lineHeight": "27.6px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgb(35, 30, 32)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "0px",
+              "border": "0px none rgb(35, 30, 32)",
+              "borderRadius": "0px"
+            }
+          },
+          {
+            "text": "paid",
+            "lines": [
+              "paid"
+            ],
+            "rect": {
+              "x": 54.1015625,
+              "y": 330.76171875,
+              "width": 233.02734375,
+              "height": 92.9296875,
+              "bottom": 423.69140625
+            },
+            "style": {
+              "fontSize": "105.6px",
+              "fontWeight": "800",
+              "lineHeight": "92.928px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgba(0, 0, 0, 0)",
+              "background": "rgb(102, 37, 79)",
+              "padding": "0px",
+              "border": "0px none rgba(0, 0, 0, 0)",
+              "borderRadius": "0px"
+            }
+          },
+          {
+            "text": "invoice.",
+            "lines": [
+              "invoice."
+            ],
+            "rect": {
+              "x": 54.1015625,
+              "y": 428.69140625,
+              "width": 233.02734375,
+              "height": 51.8359375,
+              "bottom": 480.52734375
+            },
+            "style": {
+              "fontSize": "48px",
+              "fontWeight": "700",
+              "lineHeight": "51.84px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgb(35, 30, 32)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "0px",
+              "border": "0px none rgb(35, 30, 32)",
+              "borderRadius": "0px"
+            }
+          }
+        ],
+        "intro": {
+          "lines": [
+            "I\u2019m Dhiraj. I help software",
+            "companies connect pricing,",
+            "sales quotes and billing."
+          ],
+          "rect": {
+            "x": 23.984375,
+            "y": 518.515625,
+            "width": 293.28125,
+            "height": 74.35546875,
+            "bottom": 592.87109375
+          },
+          "style": {
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "24.8px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "center",
+            "textTransform": "none",
+            "color": "rgb(35, 30, 32)",
+            "background": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "border": "0px none rgb(35, 30, 32)",
+            "borderRadius": "0px"
+          }
+        },
+        "label": {
+          "rect": null,
+          "style": null
+        },
+        "actions": [
+          {
+            "text": "Let\u2019s talk",
+            "href": "#contact",
+            "lines": [
+              "Let\u2019s talk"
+            ],
+            "rect": {
+              "x": 23.984375,
+              "y": 608.8671875,
+              "width": 140.64453125,
+              "height": 47.98828125,
+              "bottom": 656.85546875
+            },
+            "style": {
+              "fontSize": "16px",
+              "fontWeight": "600",
+              "lineHeight": "24px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "none",
+              "color": "rgb(255, 250, 248)",
+              "background": "rgb(102, 37, 79)",
+              "padding": "10px 16px",
+              "border": "1.25px solid rgb(102, 37, 79)",
+              "borderRadius": "2px"
+            },
+            "scrollWidth": 138,
+            "clientWidth": 138
+          },
+          {
+            "text": "Services",
+            "href": "/services/",
+            "lines": [
+              "Services"
+            ],
+            "rect": {
+              "x": 176.62109375,
+              "y": 608.8671875,
+              "width": 140.64453125,
+              "height": 47.98828125,
+              "bottom": 656.85546875
+            },
+            "style": {
+              "fontSize": "16px",
+              "fontWeight": "600",
+              "lineHeight": "24px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "none",
+              "color": "rgb(35, 30, 32)",
+              "background": "rgb(250, 246, 240)",
+              "padding": "10px 16px",
+              "border": "1.25px solid rgba(35, 30, 32, 0.42)",
+              "borderRadius": "2px"
+            },
+            "scrollWidth": 138,
+            "clientWidth": 138
+          }
+        ],
+        "headings": [
+          {
+            "text": "Work experience",
+            "size": "22px",
+            "weight": "600",
+            "lines": [
+              "Work experience"
+            ],
+            "rect": {
+              "x": 80.48828125,
+              "y": 1468.7890625,
+              "width": 180.25390625,
+              "height": 34.9609375,
+              "bottom": 1503.75
+            }
+          },
+          {
+            "text": "Where revenue gets stuck",
+            "size": "22px",
+            "weight": "600",
+            "lines": [
+              "Where revenue gets stuck"
+            ],
+            "rect": {
+              "x": 35.25390625,
+              "y": 6412.34375,
+              "width": 270.7421875,
+              "height": 34.9609375,
+              "bottom": 6447.3046875
+            }
+          },
+          {
+            "text": "What colleagues say",
+            "size": "22px",
+            "weight": "600",
+            "lines": [
+              "What colleagues say"
+            ],
+            "rect": {
+              "x": 62.67578125,
+              "y": 7916.42578125,
+              "width": 215.8984375,
+              "height": 34.9609375,
+              "bottom": 7951.38671875
+            }
+          },
+          {
+            "text": "Get in touch",
+            "size": "22px",
+            "weight": "600",
+            "lines": [
+              "Get in touch"
+            ],
+            "rect": {
+              "x": 105.546875,
+              "y": 8810.703125,
+              "width": 130.15625,
+              "height": 34.9609375,
+              "bottom": 8845.6640625
+            }
+          }
+        ],
+        "serviceBullets": 0,
+        "serviceDisclosures": 0,
+        "selectionFrames": 0
+      },
+      {
+        "case": "/-390-light-100-on",
+        "route": "/",
+        "requestedViewportWidth": 390,
+        "width": 390,
+        "clientWidth": 371,
+        "scrollWidth": 371,
+        "theme": "light",
+        "rootFont": "16px",
+        "fontLoaded": true,
+        "hero": {
+          "x": 23.984375,
+          "y": 147.2265625,
+          "width": 323.28125,
+          "height": 572.83203125,
+          "bottom": 720.05859375
+        },
+        "copy": {
+          "x": 23.984375,
+          "y": 251.19140625,
+          "width": 323.28125,
+          "height": 380.87890625,
+          "bottom": 632.0703125
+        },
+        "portrait": {
+          "rect": {
+            "x": 153.6328125,
+            "y": 171.2109375,
+            "width": 63.984375,
+            "height": 63.984375,
+            "bottom": 235.1953125
+          },
+          "centerOffset": 0,
+          "loaded": true
+        },
+        "headlineCenterOffset": -0.009765625,
+        "introCenterOffset": 0,
+        "actionGroupCenterOffset": 0,
+        "scene": {
+          "rect": {
+            "x": -0.009765625,
+            "y": 552.421875,
+            "width": 371.26953125,
+            "height": 185.625,
+            "bottom": 738.046875
+          },
+          "centerOffset": 0,
+          "imageLoaded": true,
+          "blendMode": "multiply",
+          "maskComposite": "intersect, intersect",
+          "mask": "linear-gradient(rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.12) 38%, rgba(0, 0, 0, 0.3) 52%, rgb(0, 0, 0) 73%, rgb(0, 0, 0) 94%, rgba(0, 0, 0, 0) 100%), linear-gradient(to right, rgba(0, 0, 0, 0), rgb(0, 0, 0) 14%, rgb(0, 0, 0) 86%, rgba(0, 0, 0, 0))",
+          "filter": "grayscale(1)",
+          "opacity": "0.58"
+        },
+        "copyCenterOffset": 0,
+        "heroLines": [
+          {
+            "text": "From",
+            "lines": [
+              "From"
+            ],
+            "rect": {
+              "x": 69.1015625,
+              "y": 263.18359375,
+              "width": 233.02734375,
+              "height": 27.59765625,
+              "bottom": 290.78125
+            },
+            "style": {
+              "fontSize": "24px",
+              "fontWeight": "700",
+              "lineHeight": "27.6px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgb(35, 30, 32)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "0px",
+              "border": "0px none rgb(35, 30, 32)",
+              "borderRadius": "0px"
+            }
+          },
+          {
+            "text": "first lead to",
+            "lines": [
+              "first lead to"
+            ],
+            "rect": {
+              "x": 69.1015625,
+              "y": 298.1640625,
+              "width": 233.02734375,
+              "height": 27.59765625,
+              "bottom": 325.76171875
+            },
+            "style": {
+              "fontSize": "24px",
+              "fontWeight": "700",
+              "lineHeight": "27.6px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgb(35, 30, 32)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "0px",
+              "border": "0px none rgb(35, 30, 32)",
+              "borderRadius": "0px"
+            }
+          },
+          {
+            "text": "paid",
+            "lines": [
+              "paid"
+            ],
+            "rect": {
+              "x": 69.1015625,
+              "y": 330.76171875,
+              "width": 233.02734375,
+              "height": 92.9296875,
+              "bottom": 423.69140625
+            },
+            "style": {
+              "fontSize": "105.6px",
+              "fontWeight": "800",
+              "lineHeight": "92.928px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgba(0, 0, 0, 0)",
+              "background": "rgb(102, 37, 79)",
+              "padding": "0px",
+              "border": "0px none rgba(0, 0, 0, 0)",
+              "borderRadius": "0px"
+            }
+          },
+          {
+            "text": "invoice.",
+            "lines": [
+              "invoice."
+            ],
+            "rect": {
+              "x": 69.1015625,
+              "y": 428.69140625,
+              "width": 233.02734375,
+              "height": 51.8359375,
+              "bottom": 480.52734375
+            },
+            "style": {
+              "fontSize": "48px",
+              "fontWeight": "700",
+              "lineHeight": "51.84px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgb(35, 30, 32)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "0px",
+              "border": "0px none rgb(35, 30, 32)",
+              "borderRadius": "0px"
+            }
+          }
+        ],
+        "intro": {
+          "lines": [
+            "I\u2019m Dhiraj. I help software companies",
+            "connect pricing, sales quotes and billing."
+          ],
+          "rect": {
+            "x": 23.984375,
+            "y": 518.515625,
+            "width": 323.28125,
+            "height": 49.5703125,
+            "bottom": 568.0859375
+          },
+          "style": {
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "24.8px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "center",
+            "textTransform": "none",
+            "color": "rgb(35, 30, 32)",
+            "background": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "border": "0px none rgb(35, 30, 32)",
+            "borderRadius": "0px"
+          }
+        },
+        "label": {
+          "rect": null,
+          "style": null
+        },
+        "actions": [
+          {
+            "text": "Let\u2019s talk",
+            "href": "#contact",
+            "lines": [
+              "Let\u2019s talk"
+            ],
+            "rect": {
+              "x": 25.625,
+              "y": 584.08203125,
+              "width": 154.00390625,
+              "height": 47.98828125,
+              "bottom": 632.0703125
+            },
+            "style": {
+              "fontSize": "16px",
+              "fontWeight": "600",
+              "lineHeight": "24px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "none",
+              "color": "rgb(255, 250, 248)",
+              "background": "rgb(102, 37, 79)",
+              "padding": "10px 16px",
+              "border": "1.25px solid rgb(102, 37, 79)",
+              "borderRadius": "2px"
+            },
+            "scrollWidth": 152,
+            "clientWidth": 152
+          },
+          {
+            "text": "Services",
+            "href": "/services/",
+            "lines": [
+              "Services"
+            ],
+            "rect": {
+              "x": 191.62109375,
+              "y": 584.08203125,
+              "width": 154.00390625,
+              "height": 47.98828125,
+              "bottom": 632.0703125
+            },
+            "style": {
+              "fontSize": "16px",
+              "fontWeight": "600",
+              "lineHeight": "24px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "none",
+              "color": "rgb(35, 30, 32)",
+              "background": "rgb(250, 246, 240)",
+              "padding": "10px 16px",
+              "border": "1.25px solid rgba(35, 30, 32, 0.42)",
+              "borderRadius": "2px"
+            },
+            "scrollWidth": 152,
+            "clientWidth": 152
+          }
+        ],
+        "headings": [
+          {
+            "text": "Work experience",
+            "size": "22px",
+            "weight": "600",
+            "lines": [
+              "Work experience"
+            ],
+            "rect": {
+              "x": 95.48828125,
+              "y": 1456.015625,
+              "width": 180.25390625,
+              "height": 34.9609375,
+              "bottom": 1490.9765625
+            }
+          },
+          {
+            "text": "Where revenue gets stuck",
+            "size": "22px",
+            "weight": "600",
+            "lines": [
+              "Where revenue gets stuck"
+            ],
+            "rect": {
+              "x": 50.25390625,
+              "y": 6593.359375,
+              "width": 270.7421875,
+              "height": 34.9609375,
+              "bottom": 6628.3203125
+            }
+          },
+          {
+            "text": "What colleagues say",
+            "size": "22px",
+            "weight": "600",
+            "lines": [
+              "What colleagues say"
+            ],
+            "rect": {
+              "x": 77.67578125,
+              "y": 8075.7421875,
+              "width": 215.8984375,
+              "height": 34.9609375,
+              "bottom": 8110.703125
+            }
+          },
+          {
+            "text": "Get in touch",
+            "size": "22px",
+            "weight": "600",
+            "lines": [
+              "Get in touch"
+            ],
+            "rect": {
+              "x": 120.546875,
+              "y": 8974.70703125,
+              "width": 130.15625,
+              "height": 34.9609375,
+              "bottom": 9009.66796875
+            }
+          }
+        ],
+        "serviceBullets": 0,
+        "serviceDisclosures": 0,
+        "selectionFrames": 0
+      },
+      {
+        "case": "/-560-light-100-on",
+        "route": "/",
+        "requestedViewportWidth": 560,
+        "width": 560,
+        "clientWidth": 541,
+        "scrollWidth": 541,
+        "theme": "light",
+        "rootFont": "16px",
+        "fontLoaded": true,
+        "hero": {
+          "x": 23.984375,
+          "y": 147.2265625,
+          "width": 493.28125,
+          "height": 572.83203125,
+          "bottom": 720.05859375
+        },
+        "copy": {
+          "x": 23.984375,
+          "y": 251.19140625,
+          "width": 493.28125,
+          "height": 380.87890625,
+          "bottom": 632.0703125
+        },
+        "portrait": {
+          "rect": {
+            "x": 238.6328125,
+            "y": 171.2109375,
+            "width": 63.984375,
+            "height": 63.984375,
+            "bottom": 235.1953125
+          },
+          "centerOffset": 0,
+          "loaded": true
+        },
+        "headlineCenterOffset": -0.009765625,
+        "introCenterOffset": -0.009765625,
+        "actionGroupCenterOffset": 0,
+        "scene": {
+          "rect": {
+            "x": -0.009765625,
+            "y": 467.421875,
+            "width": 541.26953125,
+            "height": 270.625,
+            "bottom": 738.046875
+          },
+          "centerOffset": 0,
+          "imageLoaded": true,
+          "blendMode": "multiply",
+          "maskComposite": "intersect, intersect",
+          "mask": "linear-gradient(rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.12) 38%, rgba(0, 0, 0, 0.3) 52%, rgb(0, 0, 0) 73%, rgb(0, 0, 0) 94%, rgba(0, 0, 0, 0) 100%), linear-gradient(to right, rgba(0, 0, 0, 0), rgb(0, 0, 0) 14%, rgb(0, 0, 0) 86%, rgba(0, 0, 0, 0))",
+          "filter": "grayscale(1)",
+          "opacity": "0.58"
+        },
+        "copyCenterOffset": 0,
+        "heroLines": [
+          {
+            "text": "From",
+            "lines": [
+              "From"
+            ],
+            "rect": {
+              "x": 154.1015625,
+              "y": 263.18359375,
+              "width": 233.02734375,
+              "height": 27.59765625,
+              "bottom": 290.78125
+            },
+            "style": {
+              "fontSize": "24px",
+              "fontWeight": "700",
+              "lineHeight": "27.6px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgb(35, 30, 32)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "0px",
+              "border": "0px none rgb(35, 30, 32)",
+              "borderRadius": "0px"
+            }
+          },
+          {
+            "text": "first lead to",
+            "lines": [
+              "first lead to"
+            ],
+            "rect": {
+              "x": 154.1015625,
+              "y": 298.1640625,
+              "width": 233.02734375,
+              "height": 27.59765625,
+              "bottom": 325.76171875
+            },
+            "style": {
+              "fontSize": "24px",
+              "fontWeight": "700",
+              "lineHeight": "27.6px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgb(35, 30, 32)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "0px",
+              "border": "0px none rgb(35, 30, 32)",
+              "borderRadius": "0px"
+            }
+          },
+          {
+            "text": "paid",
+            "lines": [
+              "paid"
+            ],
+            "rect": {
+              "x": 154.1015625,
+              "y": 330.76171875,
+              "width": 233.02734375,
+              "height": 92.9296875,
+              "bottom": 423.69140625
+            },
+            "style": {
+              "fontSize": "105.6px",
+              "fontWeight": "800",
+              "lineHeight": "92.928px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgba(0, 0, 0, 0)",
+              "background": "rgb(102, 37, 79)",
+              "padding": "0px",
+              "border": "0px none rgba(0, 0, 0, 0)",
+              "borderRadius": "0px"
+            }
+          },
+          {
+            "text": "invoice.",
+            "lines": [
+              "invoice."
+            ],
+            "rect": {
+              "x": 154.1015625,
+              "y": 428.69140625,
+              "width": 233.02734375,
+              "height": 51.8359375,
+              "bottom": 480.52734375
+            },
+            "style": {
+              "fontSize": "48px",
+              "fontWeight": "700",
+              "lineHeight": "51.84px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgb(35, 30, 32)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "0px",
+              "border": "0px none rgb(35, 30, 32)",
+              "borderRadius": "0px"
+            }
+          }
+        ],
+        "intro": {
+          "lines": [
+            "I\u2019m Dhiraj. I help software companies",
+            "connect pricing, sales quotes and billing."
+          ],
+          "rect": {
+            "x": 46.62109375,
+            "y": 518.515625,
+            "width": 447.98828125,
+            "height": 49.5703125,
+            "bottom": 568.0859375
+          },
+          "style": {
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "24.8px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "center",
+            "textTransform": "none",
+            "color": "rgb(35, 30, 32)",
+            "background": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "border": "0px none rgb(35, 30, 32)",
+            "borderRadius": "0px"
+          }
+        },
+        "label": {
+          "rect": null,
+          "style": null
+        },
+        "actions": [
+          {
+            "text": "Let\u2019s talk",
+            "href": "#contact",
+            "lines": [
+              "Let\u2019s talk"
+            ],
+            "rect": {
+              "x": 110.625,
+              "y": 584.08203125,
+              "width": 154.00390625,
+              "height": 47.98828125,
+              "bottom": 632.0703125
+            },
+            "style": {
+              "fontSize": "16px",
+              "fontWeight": "600",
+              "lineHeight": "24px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "none",
+              "color": "rgb(255, 250, 248)",
+              "background": "rgb(102, 37, 79)",
+              "padding": "10px 16px",
+              "border": "1.25px solid rgb(102, 37, 79)",
+              "borderRadius": "2px"
+            },
+            "scrollWidth": 152,
+            "clientWidth": 152
+          },
+          {
+            "text": "Services",
+            "href": "/services/",
+            "lines": [
+              "Services"
+            ],
+            "rect": {
+              "x": 276.62109375,
+              "y": 584.08203125,
+              "width": 154.00390625,
+              "height": 47.98828125,
+              "bottom": 632.0703125
+            },
+            "style": {
+              "fontSize": "16px",
+              "fontWeight": "600",
+              "lineHeight": "24px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "none",
+              "color": "rgb(35, 30, 32)",
+              "background": "rgb(250, 246, 240)",
+              "padding": "10px 16px",
+              "border": "1.25px solid rgba(35, 30, 32, 0.42)",
+              "borderRadius": "2px"
+            },
+            "scrollWidth": 152,
+            "clientWidth": 152
+          }
+        ],
+        "headings": [
+          {
+            "text": "Work experience",
+            "size": "22px",
+            "weight": "600",
+            "lines": [
+              "Work experience"
+            ],
+            "rect": {
+              "x": 180.48828125,
+              "y": 1456.015625,
+              "width": 180.25390625,
+              "height": 34.9609375,
+              "bottom": 1490.9765625
+            }
+          },
+          {
+            "text": "Where revenue gets stuck",
+            "size": "22px",
+            "weight": "600",
+            "lines": [
+              "Where revenue gets stuck"
+            ],
+            "rect": {
+              "x": 135.25390625,
+              "y": 8089.31640625,
+              "width": 270.7421875,
+              "height": 34.9609375,
+              "bottom": 8124.27734375
+            }
+          },
+          {
+            "text": "What colleagues say",
+            "size": "22px",
+            "weight": "600",
+            "lines": [
+              "What colleagues say"
+            ],
+            "rect": {
+              "x": 162.67578125,
+              "y": 9167.83203125,
+              "width": 215.8984375,
+              "height": 34.9609375,
+              "bottom": 9202.79296875
+            }
+          },
+          {
+            "text": "Get in touch",
+            "size": "22px",
+            "weight": "600",
+            "lines": [
+              "Get in touch"
+            ],
+            "rect": {
+              "x": 205.546875,
+              "y": 9977.65625,
+              "width": 130.15625,
+              "height": 34.9609375,
+              "bottom": 10012.6171875
+            }
+          }
+        ],
+        "serviceBullets": 0,
+        "serviceDisclosures": 0,
+        "selectionFrames": 0
+      },
+      {
+        "case": "/-561-light-100-on",
+        "route": "/",
+        "requestedViewportWidth": 561,
+        "width": 561,
+        "clientWidth": 542,
+        "scrollWidth": 542,
+        "theme": "light",
+        "rootFont": "16px",
+        "fontLoaded": true,
+        "hero": {
+          "x": 55.99609375,
+          "y": 183.22265625,
+          "width": 430.48828125,
+          "height": 597.8515625,
+          "bottom": 781.07421875
+        },
+        "copy": {
+          "x": 55.99609375,
+          "y": 283.203125,
+          "width": 430.48828125,
+          "height": 381.875,
+          "bottom": 665.078125
+        },
+        "portrait": {
+          "rect": {
+            "x": 239.23828125,
+            "y": 203.22265625,
+            "width": 63.984375,
+            "height": 63.984375,
+            "bottom": 267.20703125
+          },
+          "centerOffset": -0.009765625,
+          "loaded": true
+        },
+        "headlineCenterOffset": 0,
+        "introCenterOffset": 0,
+        "actionGroupCenterOffset": -0.009765625,
+        "scene": {
+          "rect": {
+            "x": 31.9921875,
+            "y": 559.82421875,
+            "width": 478.4765625,
+            "height": 239.23828125,
+            "bottom": 799.0625
+          },
+          "centerOffset": -0.009765625,
+          "imageLoaded": true,
+          "blendMode": "multiply",
+          "maskComposite": "intersect, intersect",
+          "mask": "linear-gradient(rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.12) 38%, rgba(0, 0, 0, 0.3) 52%, rgb(0, 0, 0) 73%, rgb(0, 0, 0) 94%, rgba(0, 0, 0, 0) 100%), linear-gradient(to right, rgba(0, 0, 0, 0), rgb(0, 0, 0) 14%, rgb(0, 0, 0) 86%, rgba(0, 0, 0, 0))",
+          "filter": "grayscale(1)",
+          "opacity": "0.58"
+        },
+        "copyCenterOffset": 0,
+        "heroLines": [
+          {
+            "text": "From",
+            "lines": [
+              "From"
+            ],
+            "rect": {
+              "x": 154.7265625,
+              "y": 295.1953125,
+              "width": 233.02734375,
+              "height": 27.59765625,
+              "bottom": 322.79296875
+            },
+            "style": {
+              "fontSize": "24px",
+              "fontWeight": "700",
+              "lineHeight": "27.6px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgb(35, 30, 32)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "0px",
+              "border": "0px none rgb(35, 30, 32)",
+              "borderRadius": "0px"
+            }
+          },
+          {
+            "text": "first lead to",
+            "lines": [
+              "first lead to"
+            ],
+            "rect": {
+              "x": 154.7265625,
+              "y": 331.171875,
+              "width": 233.02734375,
+              "height": 27.59765625,
+              "bottom": 358.76953125
+            },
+            "style": {
+              "fontSize": "24px",
+              "fontWeight": "700",
+              "lineHeight": "27.6px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgb(35, 30, 32)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "0px",
+              "border": "0px none rgb(35, 30, 32)",
+              "borderRadius": "0px"
+            }
+          },
+          {
+            "text": "paid",
+            "lines": [
+              "paid"
+            ],
+            "rect": {
+              "x": 154.7265625,
+              "y": 364.765625,
+              "width": 233.02734375,
+              "height": 92.9296875,
+              "bottom": 457.6953125
+            },
+            "style": {
+              "fontSize": "105.6px",
+              "fontWeight": "800",
+              "lineHeight": "92.928px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgba(0, 0, 0, 0)",
+              "background": "rgb(102, 37, 79)",
+              "padding": "0px",
+              "border": "0px none rgba(0, 0, 0, 0)",
+              "borderRadius": "0px"
+            }
+          },
+          {
+            "text": "invoice.",
+            "lines": [
+              "invoice."
+            ],
+            "rect": {
+              "x": 154.7265625,
+              "y": 463.69140625,
+              "width": 233.02734375,
+              "height": 51.8359375,
+              "bottom": 515.52734375
+            },
+            "style": {
+              "fontSize": "48px",
+              "fontWeight": "700",
+              "lineHeight": "51.84px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgb(35, 30, 32)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "0px",
+              "border": "0px none rgb(35, 30, 32)",
+              "borderRadius": "0px"
+            }
+          }
+        ],
+        "intro": {
+          "lines": [
+            "I\u2019m Dhiraj. I help software companies",
+            "connect pricing, sales quotes and billing."
+          ],
+          "rect": {
+            "x": 55.99609375,
+            "y": 551.5234375,
+            "width": 430.48828125,
+            "height": 49.5703125,
+            "bottom": 601.09375
+          },
+          "style": {
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "24.8px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "center",
+            "textTransform": "none",
+            "color": "rgb(35, 30, 32)",
+            "background": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "border": "0px none rgb(35, 30, 32)",
+            "borderRadius": "0px"
+          }
+        },
+        "label": {
+          "rect": null,
+          "style": null
+        },
+        "actions": [
+          {
+            "text": "Let\u2019s talk",
+            "href": "#contact",
+            "lines": [
+              "Let\u2019s talk"
+            ],
+            "rect": {
+              "x": 111.23046875,
+              "y": 617.08984375,
+              "width": 154.00390625,
+              "height": 47.98828125,
+              "bottom": 665.078125
+            },
+            "style": {
+              "fontSize": "16px",
+              "fontWeight": "600",
+              "lineHeight": "24px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "none",
+              "color": "rgb(255, 250, 248)",
+              "background": "rgb(102, 37, 79)",
+              "padding": "10px 16px",
+              "border": "1.25px solid rgb(102, 37, 79)",
+              "borderRadius": "2px"
+            },
+            "scrollWidth": 152,
+            "clientWidth": 152
+          },
+          {
+            "text": "Services",
+            "href": "/services/",
+            "lines": [
+              "Services"
+            ],
+            "rect": {
+              "x": 277.2265625,
+              "y": 617.08984375,
+              "width": 154.00390625,
+              "height": 47.98828125,
+              "bottom": 665.078125
+            },
+            "style": {
+              "fontSize": "16px",
+              "fontWeight": "600",
+              "lineHeight": "24px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "none",
+              "color": "rgb(35, 30, 32)",
+              "background": "rgb(250, 246, 240)",
+              "padding": "10px 16px",
+              "border": "1.25px solid rgba(35, 30, 32, 0.42)",
+              "borderRadius": "2px"
+            },
+            "scrollWidth": 152,
+            "clientWidth": 152
+          }
+        ],
+        "headings": [
+          {
+            "text": "Work experience",
+            "size": "24px",
+            "weight": "600",
+            "lines": [
+              "Work experience"
+            ],
+            "rect": {
+              "x": 172.94921875,
+              "y": 1609.0234375,
+              "width": 196.5625,
+              "height": 38.14453125,
+              "bottom": 1647.16796875
+            }
+          },
+          {
+            "text": "Where revenue gets stuck",
+            "size": "24px",
+            "weight": "600",
+            "lines": [
+              "Where revenue gets stuck"
+            ],
+            "rect": {
+              "x": 123.59375,
+              "y": 7897.87109375,
+              "width": 295.25390625,
+              "height": 38.14453125,
+              "bottom": 7936.015625
+            }
+          },
+          {
+            "text": "What colleagues say",
+            "size": "24px",
+            "weight": "600",
+            "lines": [
+              "What colleagues say"
+            ],
+            "rect": {
+              "x": 153.515625,
+              "y": 9043.57421875,
+              "width": 235.4296875,
+              "height": 38.14453125,
+              "bottom": 9081.71875
+            }
+          },
+          {
+            "text": "Get in touch",
+            "size": "24px",
+            "weight": "600",
+            "lines": [
+              "Get in touch"
+            ],
+            "rect": {
+              "x": 200.2734375,
+              "y": 9952.34375,
+              "width": 141.93359375,
+              "height": 38.14453125,
+              "bottom": 9990.48828125
+            }
+          }
+        ],
+        "serviceBullets": 0,
+        "serviceDisclosures": 0,
+        "selectionFrames": 0
+      },
+      {
+        "case": "/-768-light-100-on",
+        "route": "/",
+        "requestedViewportWidth": 768,
+        "width": 767,
+        "clientWidth": 748,
+        "scrollWidth": 748,
+        "theme": "light",
+        "rootFont": "16px",
+        "fontLoaded": true,
+        "hero": {
+          "x": 55.99609375,
+          "y": 183.22265625,
+          "width": 636.73828125,
+          "height": 654.3359375,
+          "bottom": 837.55859375
+        },
+        "copy": {
+          "x": 110.37109375,
+          "y": 283.203125,
+          "width": 527.98828125,
+          "height": 438.359375,
+          "bottom": 721.5625
+        },
+        "portrait": {
+          "rect": {
+            "x": 342.36328125,
+            "y": 203.22265625,
+            "width": 63.984375,
+            "height": 63.984375,
+            "bottom": 267.20703125
+          },
+          "centerOffset": -0.009765625,
+          "loaded": true
+        },
+        "headlineCenterOffset": -0.009765625,
+        "introCenterOffset": 0,
+        "actionGroupCenterOffset": -0.009765625,
+        "scene": {
+          "rect": {
+            "x": 31.9921875,
+            "y": 513.18359375,
+            "width": 684.7265625,
+            "height": 342.36328125,
+            "bottom": 855.546875
+          },
+          "centerOffset": -0.009765625,
+          "imageLoaded": true,
+          "blendMode": "multiply",
+          "maskComposite": "intersect, intersect",
+          "mask": "linear-gradient(rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.12) 38%, rgba(0, 0, 0, 0.3) 52%, rgb(0, 0, 0) 73%, rgb(0, 0, 0) 94%, rgba(0, 0, 0, 0) 100%), linear-gradient(to right, rgba(0, 0, 0, 0), rgb(0, 0, 0) 14%, rgb(0, 0, 0) 86%, rgba(0, 0, 0, 0))",
+          "filter": "grayscale(1)",
+          "opacity": "0.58"
+        },
+        "copyCenterOffset": 0,
+        "heroLines": [
+          {
+            "text": "From",
+            "lines": [
+              "From"
+            ],
+            "rect": {
+              "x": 225.3125,
+              "y": 295.1953125,
+              "width": 298.0859375,
+              "height": 35.29296875,
+              "bottom": 330.48828125
+            },
+            "style": {
+              "fontSize": "30.7px",
+              "fontWeight": "700",
+              "lineHeight": "35.305px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgb(35, 30, 32)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "0px",
+              "border": "0px none rgb(35, 30, 32)",
+              "borderRadius": "0px"
+            }
+          },
+          {
+            "text": "first lead to",
+            "lines": [
+              "first lead to"
+            ],
+            "rect": {
+              "x": 225.3125,
+              "y": 339.55078125,
+              "width": 298.0859375,
+              "height": 35.29296875,
+              "bottom": 374.84375
+            },
+            "style": {
+              "fontSize": "30.7px",
+              "fontWeight": "700",
+              "lineHeight": "35.305px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgb(35, 30, 32)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "0px",
+              "border": "0px none rgb(35, 30, 32)",
+              "borderRadius": "0px"
+            }
+          },
+          {
+            "text": "paid",
+            "lines": [
+              "paid"
+            ],
+            "rect": {
+              "x": 225.3125,
+              "y": 380.83984375,
+              "width": 298.0859375,
+              "height": 118.8671875,
+              "bottom": 499.70703125
+            },
+            "style": {
+              "fontSize": "135.08px",
+              "fontWeight": "800",
+              "lineHeight": "118.87px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgba(0, 0, 0, 0)",
+              "background": "rgb(102, 37, 79)",
+              "padding": "0px",
+              "border": "0px none rgba(0, 0, 0, 0)",
+              "borderRadius": "0px"
+            }
+          },
+          {
+            "text": "invoice.",
+            "lines": [
+              "invoice."
+            ],
+            "rect": {
+              "x": 225.3125,
+              "y": 505.703125,
+              "width": 298.0859375,
+              "height": 66.30859375,
+              "bottom": 572.01171875
+            },
+            "style": {
+              "fontSize": "61.4px",
+              "fontWeight": "700",
+              "lineHeight": "66.312px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgb(35, 30, 32)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "0px",
+              "border": "0px none rgb(35, 30, 32)",
+              "borderRadius": "0px"
+            }
+          }
+        ],
+        "intro": {
+          "lines": [
+            "I\u2019m Dhiraj. I help software companies",
+            "connect pricing, sales quotes and billing."
+          ],
+          "rect": {
+            "x": 150.37109375,
+            "y": 608.0078125,
+            "width": 447.98828125,
+            "height": 49.5703125,
+            "bottom": 657.578125
+          },
+          "style": {
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "24.8px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "center",
+            "textTransform": "none",
+            "color": "rgb(35, 30, 32)",
+            "background": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "border": "0px none rgb(35, 30, 32)",
+            "borderRadius": "0px"
+          }
+        },
+        "label": {
+          "rect": null,
+          "style": null
+        },
+        "actions": [
+          {
+            "text": "Let\u2019s talk",
+            "href": "#contact",
+            "lines": [
+              "Let\u2019s talk"
+            ],
+            "rect": {
+              "x": 214.35546875,
+              "y": 673.57421875,
+              "width": 154.00390625,
+              "height": 47.98828125,
+              "bottom": 721.5625
+            },
+            "style": {
+              "fontSize": "16px",
+              "fontWeight": "600",
+              "lineHeight": "24px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "none",
+              "color": "rgb(255, 250, 248)",
+              "background": "rgb(102, 37, 79)",
+              "padding": "10px 16px",
+              "border": "1.25px solid rgb(102, 37, 79)",
+              "borderRadius": "2px"
+            },
+            "scrollWidth": 152,
+            "clientWidth": 152
+          },
+          {
+            "text": "Services",
+            "href": "/services/",
+            "lines": [
+              "Services"
+            ],
+            "rect": {
+              "x": 380.3515625,
+              "y": 673.57421875,
+              "width": 154.00390625,
+              "height": 47.98828125,
+              "bottom": 721.5625
+            },
+            "style": {
+              "fontSize": "16px",
+              "fontWeight": "600",
+              "lineHeight": "24px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "none",
+              "color": "rgb(35, 30, 32)",
+              "background": "rgb(250, 246, 240)",
+              "padding": "10px 16px",
+              "border": "1.25px solid rgba(35, 30, 32, 0.42)",
+              "borderRadius": "2px"
+            },
+            "scrollWidth": 152,
+            "clientWidth": 152
+          }
+        ],
+        "headings": [
+          {
+            "text": "Work experience",
+            "size": "24px",
+            "weight": "600",
+            "lines": [
+              "Work experience"
+            ],
+            "rect": {
+              "x": 276.07421875,
+              "y": 1665.5078125,
+              "width": 196.5625,
+              "height": 38.14453125,
+              "bottom": 1703.65234375
+            }
+          },
+          {
+            "text": "Where revenue gets stuck",
+            "size": "24px",
+            "weight": "600",
+            "lines": [
+              "Where revenue gets stuck"
+            ],
+            "rect": {
+              "x": 226.71875,
+              "y": 4592.94921875,
+              "width": 295.25390625,
+              "height": 38.14453125,
+              "bottom": 4631.09375
+            }
+          },
+          {
+            "text": "What colleagues say",
+            "size": "24px",
+            "weight": "600",
+            "lines": [
+              "What colleagues say"
+            ],
+            "rect": {
+              "x": 256.640625,
+              "y": 5486.69921875,
+              "width": 235.4296875,
+              "height": 38.14453125,
+              "bottom": 5524.84375
+            }
+          },
+          {
+            "text": "Get in touch",
+            "size": "24px",
+            "weight": "600",
+            "lines": [
+              "Get in touch"
+            ],
+            "rect": {
+              "x": 303.3984375,
+              "y": 6330.09765625,
+              "width": 141.93359375,
+              "height": 38.14453125,
+              "bottom": 6368.2421875
+            }
+          }
+        ],
+        "serviceBullets": 0,
+        "serviceDisclosures": 0,
+        "selectionFrames": 0
+      },
+      {
+        "case": "/-1280-light-100-on",
+        "route": "/",
+        "requestedViewportWidth": 1280,
+        "width": 1280,
+        "clientWidth": 1261,
+        "scrollWidth": 1261,
+        "theme": "light",
+        "rootFont": "16px",
+        "fontLoaded": true,
+        "hero": {
+          "x": 250.625,
+          "y": 137.24609375,
+          "width": 760,
+          "height": 732.734375,
+          "bottom": 869.98046875
+        },
+        "copy": {
+          "x": 366.62109375,
+          "y": 237.2265625,
+          "width": 527.98828125,
+          "height": 516.7578125,
+          "bottom": 753.984375
+        },
+        "portrait": {
+          "rect": {
+            "x": 598.6328125,
+            "y": 157.24609375,
+            "width": 63.984375,
+            "height": 63.984375,
+            "bottom": 221.23046875
+          },
+          "centerOffset": 0,
+          "loaded": true
+        },
+        "headlineCenterOffset": -0.01953125,
+        "introCenterOffset": -0.009765625,
+        "actionGroupCenterOffset": -0.01953125,
+        "scene": {
+          "rect": {
+            "x": 270.625,
+            "y": 527.96875,
+            "width": 720,
+            "height": 360,
+            "bottom": 887.96875
+          },
+          "centerOffset": 0,
+          "imageLoaded": true,
+          "blendMode": "multiply",
+          "maskComposite": "intersect, intersect",
+          "mask": "linear-gradient(rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.12) 38%, rgba(0, 0, 0, 0.3) 52%, rgb(0, 0, 0) 73%, rgb(0, 0, 0) 94%, rgba(0, 0, 0, 0) 100%), linear-gradient(to right, rgba(0, 0, 0, 0), rgb(0, 0, 0) 14%, rgb(0, 0, 0) 86%, rgba(0, 0, 0, 0))",
+          "filter": "grayscale(1)",
+          "opacity": "0.58"
+        },
+        "copyCenterOffset": -0.009765625,
+        "heroLines": [
+          {
+            "text": "From",
+            "lines": [
+              "From"
+            ],
+            "rect": {
+              "x": 436.38671875,
+              "y": 249.21875,
+              "width": 388.4375,
+              "height": 45.99609375,
+              "bottom": 295.21484375
+            },
+            "style": {
+              "fontSize": "40px",
+              "fontWeight": "700",
+              "lineHeight": "46px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgb(35, 30, 32)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "0px",
+              "border": "0px none rgb(35, 30, 32)",
+              "borderRadius": "0px"
+            }
+          },
+          {
+            "text": "first lead to",
+            "lines": [
+              "first lead to"
+            ],
+            "rect": {
+              "x": 436.38671875,
+              "y": 305.1953125,
+              "width": 388.4375,
+              "height": 45.99609375,
+              "bottom": 351.19140625
+            },
+            "style": {
+              "fontSize": "40px",
+              "fontWeight": "700",
+              "lineHeight": "46px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgb(35, 30, 32)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "0px",
+              "border": "0px none rgb(35, 30, 32)",
+              "borderRadius": "0px"
+            }
+          },
+          {
+            "text": "paid",
+            "lines": [
+              "paid"
+            ],
+            "rect": {
+              "x": 436.38671875,
+              "y": 357.1875,
+              "width": 388.4375,
+              "height": 154.86328125,
+              "bottom": 512.05078125
+            },
+            "style": {
+              "fontSize": "176px",
+              "fontWeight": "800",
+              "lineHeight": "154.88px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgba(0, 0, 0, 0)",
+              "background": "rgb(102, 37, 79)",
+              "padding": "0px",
+              "border": "0px none rgba(0, 0, 0, 0)",
+              "borderRadius": "0px"
+            }
+          },
+          {
+            "text": "invoice.",
+            "lines": [
+              "invoice."
+            ],
+            "rect": {
+              "x": 436.38671875,
+              "y": 518.046875,
+              "width": 388.4375,
+              "height": 86.38671875,
+              "bottom": 604.43359375
+            },
+            "style": {
+              "fontSize": "80px",
+              "fontWeight": "700",
+              "lineHeight": "86.4px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgb(35, 30, 32)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "0px",
+              "border": "0px none rgb(35, 30, 32)",
+              "borderRadius": "0px"
+            }
+          }
+        ],
+        "intro": {
+          "lines": [
+            "I\u2019m Dhiraj. I help software companies",
+            "connect pricing, sales quotes and billing."
+          ],
+          "rect": {
+            "x": 406.62109375,
+            "y": 640.4296875,
+            "width": 447.98828125,
+            "height": 49.5703125,
+            "bottom": 690
+          },
+          "style": {
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "24.8px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "center",
+            "textTransform": "none",
+            "color": "rgb(35, 30, 32)",
+            "background": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "border": "0px none rgb(35, 30, 32)",
+            "borderRadius": "0px"
+          }
+        },
+        "label": {
+          "rect": null,
+          "style": null
+        },
+        "actions": [
+          {
+            "text": "Let\u2019s talk",
+            "href": "#contact",
+            "lines": [
+              "Let\u2019s talk"
+            ],
+            "rect": {
+              "x": 470.60546875,
+              "y": 705.99609375,
+              "width": 154.00390625,
+              "height": 47.98828125,
+              "bottom": 753.984375
+            },
+            "style": {
+              "fontSize": "16px",
+              "fontWeight": "600",
+              "lineHeight": "24px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "none",
+              "color": "rgb(255, 250, 248)",
+              "background": "rgb(102, 37, 79)",
+              "padding": "10px 16px",
+              "border": "1.25px solid rgb(102, 37, 79)",
+              "borderRadius": "2px"
+            },
+            "scrollWidth": 152,
+            "clientWidth": 152
+          },
+          {
+            "text": "Services",
+            "href": "/services/",
+            "lines": [
+              "Services"
+            ],
+            "rect": {
+              "x": 636.6015625,
+              "y": 705.99609375,
+              "width": 154.00390625,
+              "height": 47.98828125,
+              "bottom": 753.984375
+            },
+            "style": {
+              "fontSize": "16px",
+              "fontWeight": "600",
+              "lineHeight": "24px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "none",
+              "color": "rgb(35, 30, 32)",
+              "background": "rgb(250, 246, 240)",
+              "padding": "10px 16px",
+              "border": "1.25px solid rgba(35, 30, 32, 0.42)",
+              "borderRadius": "2px"
+            },
+            "scrollWidth": 152,
+            "clientWidth": 152
+          }
+        ],
+        "headings": [
+          {
+            "text": "Work experience",
+            "size": "24px",
+            "weight": "600",
+            "lines": [
+              "Work experience"
+            ],
+            "rect": {
+              "x": 532.34375,
+              "y": 1697.9296875,
+              "width": 196.5625,
+              "height": 38.14453125,
+              "bottom": 1736.07421875
+            }
+          },
+          {
+            "text": "Where revenue gets stuck",
+            "size": "24px",
+            "weight": "600",
+            "lines": [
+              "Where revenue gets stuck"
+            ],
+            "rect": {
+              "x": 482.98828125,
+              "y": 3613.69140625,
+              "width": 295.25390625,
+              "height": 38.14453125,
+              "bottom": 3651.8359375
+            }
+          },
+          {
+            "text": "What colleagues say",
+            "size": "24px",
+            "weight": "600",
+            "lines": [
+              "What colleagues say"
+            ],
+            "rect": {
+              "x": 512.91015625,
+              "y": 4287.48046875,
+              "width": 235.4296875,
+              "height": 38.14453125,
+              "bottom": 4325.625
+            }
+          },
+          {
+            "text": "Get in touch",
+            "size": "24px",
+            "weight": "600",
+            "lines": [
+              "Get in touch"
+            ],
+            "rect": {
+              "x": 559.6484375,
+              "y": 5107.08984375,
+              "width": 141.93359375,
+              "height": 38.14453125,
+              "bottom": 5145.234375
+            }
+          }
+        ],
+        "serviceBullets": 0,
+        "serviceDisclosures": 0,
+        "selectionFrames": 0
+      },
+      {
+        "case": "/-1280-dark-100-on",
+        "route": "/",
+        "requestedViewportWidth": 1280,
+        "width": 1280,
+        "clientWidth": 1261,
+        "scrollWidth": 1261,
+        "theme": "dark",
+        "rootFont": "16px",
+        "fontLoaded": true,
+        "hero": {
+          "x": 250.625,
+          "y": 137.24609375,
+          "width": 760,
+          "height": 732.734375,
+          "bottom": 869.98046875
+        },
+        "copy": {
+          "x": 366.62109375,
+          "y": 237.2265625,
+          "width": 527.98828125,
+          "height": 516.7578125,
+          "bottom": 753.984375
+        },
+        "portrait": {
+          "rect": {
+            "x": 598.6328125,
+            "y": 157.24609375,
+            "width": 63.984375,
+            "height": 63.984375,
+            "bottom": 221.23046875
+          },
+          "centerOffset": 0,
+          "loaded": true
+        },
+        "headlineCenterOffset": -0.01953125,
+        "introCenterOffset": -0.009765625,
+        "actionGroupCenterOffset": -0.01953125,
+        "scene": {
+          "rect": {
+            "x": 270.625,
+            "y": 527.96875,
+            "width": 720,
+            "height": 360,
+            "bottom": 887.96875
+          },
+          "centerOffset": 0,
+          "imageLoaded": true,
+          "blendMode": "screen",
+          "maskComposite": "intersect, intersect",
+          "mask": "linear-gradient(rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.12) 38%, rgba(0, 0, 0, 0.3) 52%, rgb(0, 0, 0) 73%, rgb(0, 0, 0) 94%, rgba(0, 0, 0, 0) 100%), linear-gradient(to right, rgba(0, 0, 0, 0), rgb(0, 0, 0) 14%, rgb(0, 0, 0) 86%, rgba(0, 0, 0, 0))",
+          "filter": "grayscale(1) invert(1)",
+          "opacity": "0.48"
+        },
+        "copyCenterOffset": -0.009765625,
+        "heroLines": [
+          {
+            "text": "From",
+            "lines": [
+              "From"
+            ],
+            "rect": {
+              "x": 436.38671875,
+              "y": 249.21875,
+              "width": 388.4375,
+              "height": 45.99609375,
+              "bottom": 295.21484375
+            },
+            "style": {
+              "fontSize": "40px",
+              "fontWeight": "700",
+              "lineHeight": "46px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgb(255, 248, 245)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "0px",
+              "border": "0px none rgb(255, 248, 245)",
+              "borderRadius": "0px"
+            }
+          },
+          {
+            "text": "first lead to",
+            "lines": [
+              "first lead to"
+            ],
+            "rect": {
+              "x": 436.38671875,
+              "y": 305.1953125,
+              "width": 388.4375,
+              "height": 45.99609375,
+              "bottom": 351.19140625
+            },
+            "style": {
+              "fontSize": "40px",
+              "fontWeight": "700",
+              "lineHeight": "46px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgb(255, 248, 245)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "0px",
+              "border": "0px none rgb(255, 248, 245)",
+              "borderRadius": "0px"
+            }
+          },
+          {
+            "text": "paid",
+            "lines": [
+              "paid"
+            ],
+            "rect": {
+              "x": 436.38671875,
+              "y": 357.1875,
+              "width": 388.4375,
+              "height": 154.86328125,
+              "bottom": 512.05078125
+            },
+            "style": {
+              "fontSize": "176px",
+              "fontWeight": "800",
+              "lineHeight": "154.88px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgba(0, 0, 0, 0)",
+              "background": "rgb(242, 182, 197)",
+              "padding": "0px",
+              "border": "0px none rgba(0, 0, 0, 0)",
+              "borderRadius": "0px"
+            }
+          },
+          {
+            "text": "invoice.",
+            "lines": [
+              "invoice."
+            ],
+            "rect": {
+              "x": 436.38671875,
+              "y": 518.046875,
+              "width": 388.4375,
+              "height": 86.38671875,
+              "bottom": 604.43359375
+            },
+            "style": {
+              "fontSize": "80px",
+              "fontWeight": "700",
+              "lineHeight": "86.4px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgb(255, 248, 245)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "0px",
+              "border": "0px none rgb(255, 248, 245)",
+              "borderRadius": "0px"
+            }
+          }
+        ],
+        "intro": {
+          "lines": [
+            "I\u2019m Dhiraj. I help software companies",
+            "connect pricing, sales quotes and billing."
+          ],
+          "rect": {
+            "x": 406.62109375,
+            "y": 640.4296875,
+            "width": 447.98828125,
+            "height": 49.5703125,
+            "bottom": 690
+          },
+          "style": {
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "24.8px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "center",
+            "textTransform": "none",
+            "color": "rgb(255, 248, 245)",
+            "background": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "border": "0px none rgb(255, 248, 245)",
+            "borderRadius": "0px"
+          }
+        },
+        "label": {
+          "rect": null,
+          "style": null
+        },
+        "actions": [
+          {
+            "text": "Let\u2019s talk",
+            "href": "#contact",
+            "lines": [
+              "Let\u2019s talk"
+            ],
+            "rect": {
+              "x": 470.60546875,
+              "y": 705.99609375,
+              "width": 154.00390625,
+              "height": 47.98828125,
+              "bottom": 753.984375
+            },
+            "style": {
+              "fontSize": "16px",
+              "fontWeight": "600",
+              "lineHeight": "24px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "none",
+              "color": "rgb(35, 30, 32)",
+              "background": "rgb(255, 248, 245)",
+              "padding": "10px 16px",
+              "border": "1.25px solid rgb(255, 248, 245)",
+              "borderRadius": "2px"
+            },
+            "scrollWidth": 152,
+            "clientWidth": 152
+          },
+          {
+            "text": "Services",
+            "href": "/services/",
+            "lines": [
+              "Services"
+            ],
+            "rect": {
+              "x": 636.6015625,
+              "y": 705.99609375,
+              "width": 154.00390625,
+              "height": 47.98828125,
+              "bottom": 753.984375
+            },
+            "style": {
+              "fontSize": "16px",
+              "fontWeight": "600",
+              "lineHeight": "24px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "none",
+              "color": "rgb(255, 248, 245)",
+              "background": "rgb(36, 31, 35)",
+              "padding": "10px 16px",
+              "border": "1.25px solid rgba(234, 201, 215, 0.35)",
+              "borderRadius": "2px"
+            },
+            "scrollWidth": 152,
+            "clientWidth": 152
+          }
+        ],
+        "headings": [
+          {
+            "text": "Work experience",
+            "size": "24px",
+            "weight": "600",
+            "lines": [
+              "Work experience"
+            ],
+            "rect": {
+              "x": 532.34375,
+              "y": 1697.9296875,
+              "width": 196.5625,
+              "height": 38.14453125,
+              "bottom": 1736.07421875
+            }
+          },
+          {
+            "text": "Where revenue gets stuck",
+            "size": "24px",
+            "weight": "600",
+            "lines": [
+              "Where revenue gets stuck"
+            ],
+            "rect": {
+              "x": 482.98828125,
+              "y": 3613.69140625,
+              "width": 295.25390625,
+              "height": 38.14453125,
+              "bottom": 3651.8359375
+            }
+          },
+          {
+            "text": "What colleagues say",
+            "size": "24px",
+            "weight": "600",
+            "lines": [
+              "What colleagues say"
+            ],
+            "rect": {
+              "x": 512.91015625,
+              "y": 4287.48046875,
+              "width": 235.4296875,
+              "height": 38.14453125,
+              "bottom": 4325.625
+            }
+          },
+          {
+            "text": "Get in touch",
+            "size": "24px",
+            "weight": "600",
+            "lines": [
+              "Get in touch"
+            ],
+            "rect": {
+              "x": 559.6484375,
+              "y": 5107.08984375,
+              "width": 141.93359375,
+              "height": 38.14453125,
+              "bottom": 5145.234375
+            }
+          }
+        ],
+        "serviceBullets": 0,
+        "serviceDisclosures": 0,
+        "selectionFrames": 0
+      },
+      {
+        "case": "/-320-dark-100-on",
+        "route": "/",
+        "requestedViewportWidth": 320,
+        "width": 320,
+        "clientWidth": 301,
+        "scrollWidth": 301,
+        "theme": "dark",
+        "rootFont": "16px",
+        "fontLoaded": true,
+        "hero": {
+          "x": 23.984375,
+          "y": 147.2265625,
+          "width": 253.28125,
+          "height": 597.6171875,
+          "bottom": 744.84375
+        },
+        "copy": {
+          "x": 23.984375,
+          "y": 251.19140625,
+          "width": 253.28125,
+          "height": 405.6640625,
+          "bottom": 656.85546875
+        },
+        "portrait": {
+          "rect": {
+            "x": 118.6328125,
+            "y": 171.2109375,
+            "width": 63.984375,
+            "height": 63.984375,
+            "bottom": 235.1953125
+          },
+          "centerOffset": 0,
+          "loaded": true
+        },
+        "headlineCenterOffset": -0.009765625,
+        "introCenterOffset": 0,
+        "actionGroupCenterOffset": 0,
+        "scene": {
+          "rect": {
+            "x": -0.009765625,
+            "y": 612.20703125,
+            "width": 301.26953125,
+            "height": 150.625,
+            "bottom": 762.83203125
+          },
+          "centerOffset": 0,
+          "imageLoaded": true,
+          "blendMode": "screen",
+          "maskComposite": "intersect, intersect",
+          "mask": "linear-gradient(rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.12) 38%, rgba(0, 0, 0, 0.3) 52%, rgb(0, 0, 0) 73%, rgb(0, 0, 0) 94%, rgba(0, 0, 0, 0) 100%), linear-gradient(to right, rgba(0, 0, 0, 0), rgb(0, 0, 0) 14%, rgb(0, 0, 0) 86%, rgba(0, 0, 0, 0))",
+          "filter": "grayscale(1) invert(1)",
+          "opacity": "0.48"
+        },
+        "copyCenterOffset": 0,
+        "heroLines": [
+          {
+            "text": "From",
+            "lines": [
+              "From"
+            ],
+            "rect": {
+              "x": 34.1015625,
+              "y": 263.18359375,
+              "width": 233.02734375,
+              "height": 27.59765625,
+              "bottom": 290.78125
+            },
+            "style": {
+              "fontSize": "24px",
+              "fontWeight": "700",
+              "lineHeight": "27.6px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgb(255, 248, 245)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "0px",
+              "border": "0px none rgb(255, 248, 245)",
+              "borderRadius": "0px"
+            }
+          },
+          {
+            "text": "first lead to",
+            "lines": [
+              "first lead to"
+            ],
+            "rect": {
+              "x": 34.1015625,
+              "y": 298.1640625,
+              "width": 233.02734375,
+              "height": 27.59765625,
+              "bottom": 325.76171875
+            },
+            "style": {
+              "fontSize": "24px",
+              "fontWeight": "700",
+              "lineHeight": "27.6px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgb(255, 248, 245)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "0px",
+              "border": "0px none rgb(255, 248, 245)",
+              "borderRadius": "0px"
+            }
+          },
+          {
+            "text": "paid",
+            "lines": [
+              "paid"
+            ],
+            "rect": {
+              "x": 34.1015625,
+              "y": 330.76171875,
+              "width": 233.02734375,
+              "height": 92.9296875,
+              "bottom": 423.69140625
+            },
+            "style": {
+              "fontSize": "105.6px",
+              "fontWeight": "800",
+              "lineHeight": "92.928px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgba(0, 0, 0, 0)",
+              "background": "rgb(242, 182, 197)",
+              "padding": "0px",
+              "border": "0px none rgba(0, 0, 0, 0)",
+              "borderRadius": "0px"
+            }
+          },
+          {
+            "text": "invoice.",
+            "lines": [
+              "invoice."
+            ],
+            "rect": {
+              "x": 34.1015625,
+              "y": 428.69140625,
+              "width": 233.02734375,
+              "height": 51.8359375,
+              "bottom": 480.52734375
+            },
+            "style": {
+              "fontSize": "48px",
+              "fontWeight": "700",
+              "lineHeight": "51.84px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgb(255, 248, 245)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "0px",
+              "border": "0px none rgb(255, 248, 245)",
+              "borderRadius": "0px"
+            }
+          }
+        ],
+        "intro": {
+          "lines": [
+            "I\u2019m Dhiraj. I help software",
+            "companies connect pricing,",
+            "sales quotes and billing."
+          ],
+          "rect": {
+            "x": 23.984375,
+            "y": 518.515625,
+            "width": 253.28125,
+            "height": 74.35546875,
+            "bottom": 592.87109375
+          },
+          "style": {
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "24.8px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "center",
+            "textTransform": "none",
+            "color": "rgb(255, 248, 245)",
+            "background": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "border": "0px none rgb(255, 248, 245)",
+            "borderRadius": "0px"
+          }
+        },
+        "label": {
+          "rect": null,
+          "style": null
+        },
+        "actions": [
+          {
+            "text": "Let\u2019s talk",
+            "href": "#contact",
+            "lines": [
+              "Let\u2019s talk"
+            ],
+            "rect": {
+              "x": 23.984375,
+              "y": 608.8671875,
+              "width": 120.64453125,
+              "height": 47.98828125,
+              "bottom": 656.85546875
+            },
+            "style": {
+              "fontSize": "16px",
+              "fontWeight": "600",
+              "lineHeight": "24px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "none",
+              "color": "rgb(35, 30, 32)",
+              "background": "rgb(255, 248, 245)",
+              "padding": "10px 16px",
+              "border": "1.25px solid rgb(255, 248, 245)",
+              "borderRadius": "2px"
+            },
+            "scrollWidth": 118,
+            "clientWidth": 118
+          },
+          {
+            "text": "Services",
+            "href": "/services/",
+            "lines": [
+              "Services"
+            ],
+            "rect": {
+              "x": 156.62109375,
+              "y": 608.8671875,
+              "width": 120.64453125,
+              "height": 47.98828125,
+              "bottom": 656.85546875
+            },
+            "style": {
+              "fontSize": "16px",
+              "fontWeight": "600",
+              "lineHeight": "24px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "none",
+              "color": "rgb(255, 248, 245)",
+              "background": "rgb(36, 31, 35)",
+              "padding": "10px 16px",
+              "border": "1.25px solid rgba(234, 201, 215, 0.35)",
+              "borderRadius": "2px"
+            },
+            "scrollWidth": 118,
+            "clientWidth": 118
+          }
+        ],
+        "headings": [
+          {
+            "text": "Work experience",
+            "size": "22px",
+            "weight": "600",
+            "lines": [
+              "Work experience"
+            ],
+            "rect": {
+              "x": 60.48828125,
+              "y": 1428.7890625,
+              "width": 180.25390625,
+              "height": 34.9609375,
+              "bottom": 1463.75
+            }
+          },
+          {
+            "text": "Where revenue gets stuck",
+            "size": "22px",
+            "weight": "600",
+            "lines": [
+              "Where revenue gets stuck"
+            ],
+            "rect": {
+              "x": 15.25390625,
+              "y": 6020.21484375,
+              "width": 270.7421875,
+              "height": 34.9609375,
+              "bottom": 6055.17578125
+            }
+          },
+          {
+            "text": "What colleagues say",
+            "size": "22px",
+            "weight": "600",
+            "lines": [
+              "What colleagues say"
+            ],
+            "rect": {
+              "x": 42.67578125,
+              "y": 7567.6953125,
+              "width": 215.8984375,
+              "height": 34.9609375,
+              "bottom": 7602.65625
+            }
+          },
+          {
+            "text": "Get in touch",
+            "size": "22px",
+            "weight": "600",
+            "lines": [
+              "Get in touch"
+            ],
+            "rect": {
+              "x": 85.546875,
+              "y": 8494.12109375,
+              "width": 130.15625,
+              "height": 34.9609375,
+              "bottom": 8529.08203125
+            }
+          }
+        ],
+        "serviceBullets": 0,
+        "serviceDisclosures": 0,
+        "selectionFrames": 0
+      },
+      {
+        "case": "/-320-dark-200-on",
+        "route": "/",
+        "requestedViewportWidth": 320,
+        "width": 320,
+        "clientWidth": 301,
+        "scrollWidth": 301,
+        "theme": "dark",
+        "rootFont": "32px",
+        "fontLoaded": true,
+        "hero": {
+          "x": 23.984375,
+          "y": 339.84375,
+          "width": 253.28125,
+          "height": 1030.72265625,
+          "bottom": 1370.56640625
+        },
+        "copy": {
+          "x": 23.984375,
+          "y": 443.80859375,
+          "width": 253.28125,
+          "height": 838.76953125,
+          "bottom": 1282.578125
+        },
+        "portrait": {
+          "rect": {
+            "x": 118.6328125,
+            "y": 363.828125,
+            "width": 63.984375,
+            "height": 63.984375,
+            "bottom": 427.8125
+          },
+          "centerOffset": 0,
+          "loaded": true
+        },
+        "headlineCenterOffset": 0,
+        "introCenterOffset": 0,
+        "actionGroupCenterOffset": 0,
+        "scene": {
+          "rect": {
+            "x": -0.009765625,
+            "y": 1237.9296875,
+            "width": 301.26953125,
+            "height": 150.625,
+            "bottom": 1388.5546875
+          },
+          "centerOffset": 0,
+          "imageLoaded": true,
+          "blendMode": "screen",
+          "maskComposite": "intersect, intersect",
+          "mask": "linear-gradient(rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.12) 38%, rgba(0, 0, 0, 0.3) 52%, rgb(0, 0, 0) 73%, rgb(0, 0, 0) 94%, rgba(0, 0, 0, 0) 100%), linear-gradient(to right, rgba(0, 0, 0, 0), rgb(0, 0, 0) 14%, rgb(0, 0, 0) 86%, rgba(0, 0, 0, 0))",
+          "filter": "grayscale(1) invert(1)",
+          "opacity": "0.48"
+        },
+        "copyCenterOffset": 0,
+        "heroLines": [
+          {
+            "text": "From",
+            "lines": [
+              "From"
+            ],
+            "rect": {
+              "x": 31.9921875,
+              "y": 455.80078125,
+              "width": 237.265625,
+              "height": 52.421875,
+              "bottom": 508.22265625
+            },
+            "style": {
+              "fontSize": "45.5906px",
+              "fontWeight": "700",
+              "lineHeight": "52.4292px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgb(255, 248, 245)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "0px",
+              "border": "0px none rgb(255, 248, 245)",
+              "borderRadius": "0px"
+            }
+          },
+          {
+            "text": "first lead to",
+            "lines": [
+              "first",
+              "lead to"
+            ],
+            "rect": {
+              "x": 31.9921875,
+              "y": 517.7734375,
+              "width": 237.265625,
+              "height": 104.84375,
+              "bottom": 622.6171875
+            },
+            "style": {
+              "fontSize": "45.5906px",
+              "fontWeight": "700",
+              "lineHeight": "52.4292px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgb(255, 248, 245)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "0px",
+              "border": "0px none rgb(255, 248, 245)",
+              "borderRadius": "0px"
+            }
+          },
+          {
+            "text": "paid",
+            "lines": [
+              "paid"
+            ],
+            "rect": {
+              "x": 31.9921875,
+              "y": 627.6171875,
+              "width": 237.265625,
+              "height": 93.61328125,
+              "bottom": 721.23046875
+            },
+            "style": {
+              "fontSize": "106.378px",
+              "fontWeight": "800",
+              "lineHeight": "93.6127px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgba(0, 0, 0, 0)",
+              "background": "rgb(242, 182, 197)",
+              "padding": "0px",
+              "border": "0px none rgba(0, 0, 0, 0)",
+              "borderRadius": "0px"
+            }
+          },
+          {
+            "text": "invoice.",
+            "lines": [
+              "invoice."
+            ],
+            "rect": {
+              "x": 31.9921875,
+              "y": 726.23046875,
+              "width": 237.265625,
+              "height": 51.97265625,
+              "bottom": 778.203125
+            },
+            "style": {
+              "fontSize": "48.1234px",
+              "fontWeight": "700",
+              "lineHeight": "51.9733px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgb(255, 248, 245)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "0px",
+              "border": "0px none rgb(255, 248, 245)",
+              "borderRadius": "0px"
+            }
+          }
+        ],
+        "intro": {
+          "lines": [
+            "I\u2019m Dhiraj. I",
+            "help software",
+            "companies",
+            "connect pricing,",
+            "sales quotes",
+            "and billing."
+          ],
+          "rect": {
+            "x": 23.984375,
+            "y": 816.19140625,
+            "width": 253.28125,
+            "height": 297.421875,
+            "bottom": 1113.61328125
+          },
+          "style": {
+            "fontSize": "32px",
+            "fontWeight": "400",
+            "lineHeight": "49.6px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "center",
+            "textTransform": "none",
+            "color": "rgb(255, 248, 245)",
+            "background": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "border": "0px none rgb(255, 248, 245)",
+            "borderRadius": "0px"
+          }
+        },
+        "label": {
+          "rect": null,
+          "style": null
+        },
+        "actions": [
+          {
+            "text": "Let\u2019s talk",
+            "href": "#contact",
+            "lines": [
+              "Let\u2019s talk"
+            ],
+            "rect": {
+              "x": 23.984375,
+              "y": 1129.609375,
+              "width": 253.28125,
+              "height": 70.48828125,
+              "bottom": 1200.09765625
+            },
+            "style": {
+              "fontSize": "32px",
+              "fontWeight": "600",
+              "lineHeight": "48px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "none",
+              "color": "rgb(35, 30, 32)",
+              "background": "rgb(255, 248, 245)",
+              "padding": "10px 16px",
+              "border": "1.25px solid rgb(255, 248, 245)",
+              "borderRadius": "2px"
+            },
+            "scrollWidth": 251,
+            "clientWidth": 251
+          },
+          {
+            "text": "Services",
+            "href": "/services/",
+            "lines": [
+              "Services"
+            ],
+            "rect": {
+              "x": 23.984375,
+              "y": 1212.08984375,
+              "width": 253.28125,
+              "height": 70.48828125,
+              "bottom": 1282.578125
+            },
+            "style": {
+              "fontSize": "32px",
+              "fontWeight": "600",
+              "lineHeight": "48px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "none",
+              "color": "rgb(255, 248, 245)",
+              "background": "rgb(36, 31, 35)",
+              "padding": "10px 16px",
+              "border": "1.25px solid rgba(234, 201, 215, 0.35)",
+              "borderRadius": "2px"
+            },
+            "scrollWidth": 251,
+            "clientWidth": 251
+          }
+        ],
+        "headings": [
+          {
+            "text": "Work experience",
+            "size": "44px",
+            "weight": "600",
+            "lines": [
+              "Work",
+              "experience"
+            ],
+            "rect": {
+              "x": 20,
+              "y": 2389.7265625,
+              "width": 261.25,
+              "height": 129.3359375,
+              "bottom": 2519.0625
+            }
+          },
+          {
+            "text": "Where revenue gets stuck",
+            "size": "44px",
+            "weight": "600",
+            "lines": [
+              "Where",
+              "revenue",
+              "gets stuck"
+            ],
+            "rect": {
+              "x": 14.62890625,
+              "y": 9360.83984375,
+              "width": 271.9921875,
+              "height": 188.73046875,
+              "bottom": 9549.5703125
+            }
+          },
+          {
+            "text": "What colleagues say",
+            "size": "44px",
+            "weight": "600",
+            "lines": [
+              "What",
+              "colleagues",
+              "say"
+            ],
+            "rect": {
+              "x": 20,
+              "y": 12893.80859375,
+              "width": 261.25,
+              "height": 188.73046875,
+              "bottom": 13082.5390625
+            }
+          },
+          {
+            "text": "Get in touch",
+            "size": "44px",
+            "weight": "600",
+            "lines": [
+              "Get in",
+              "touch"
+            ],
+            "rect": {
+              "x": 23.984375,
+              "y": 15112.1484375,
+              "width": 253.28125,
+              "height": 129.3359375,
+              "bottom": 15241.484375
+            }
+          }
+        ],
+        "serviceBullets": 0,
+        "serviceDisclosures": 0,
+        "selectionFrames": 0
+      },
+      {
+        "case": "/-390-dark-200-on",
+        "route": "/",
+        "requestedViewportWidth": 390,
+        "width": 390,
+        "clientWidth": 371,
+        "scrollWidth": 371,
+        "theme": "dark",
+        "rootFont": "32px",
+        "fontLoaded": true,
+        "hero": {
+          "x": 23.984375,
+          "y": 339.84375,
+          "width": 323.28125,
+          "height": 1029.921875,
+          "bottom": 1369.765625
+        },
+        "copy": {
+          "x": 23.984375,
+          "y": 443.80859375,
+          "width": 323.28125,
+          "height": 837.96875,
+          "bottom": 1281.77734375
+        },
+        "portrait": {
+          "rect": {
+            "x": 153.6328125,
+            "y": 363.828125,
+            "width": 63.984375,
+            "height": 63.984375,
+            "bottom": 427.8125
+          },
+          "centerOffset": 0,
+          "loaded": true
+        },
+        "headlineCenterOffset": 0,
+        "introCenterOffset": 0,
+        "actionGroupCenterOffset": 0,
+        "scene": {
+          "rect": {
+            "x": -0.009765625,
+            "y": 1202.12890625,
+            "width": 371.26953125,
+            "height": 185.625,
+            "bottom": 1387.75390625
+          },
+          "centerOffset": 0,
+          "imageLoaded": true,
+          "blendMode": "screen",
+          "maskComposite": "intersect, intersect",
+          "mask": "linear-gradient(rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.12) 38%, rgba(0, 0, 0, 0.3) 52%, rgb(0, 0, 0) 73%, rgb(0, 0, 0) 94%, rgba(0, 0, 0, 0) 100%), linear-gradient(to right, rgba(0, 0, 0, 0), rgb(0, 0, 0) 14%, rgb(0, 0, 0) 86%, rgba(0, 0, 0, 0))",
+          "filter": "grayscale(1) invert(1)",
+          "opacity": "0.48"
+        },
+        "copyCenterOffset": 0,
+        "heroLines": [
+          {
+            "text": "From",
+            "lines": [
+              "From"
+            ],
+            "rect": {
+              "x": 31.9921875,
+              "y": 455.80078125,
+              "width": 307.265625,
+              "height": 55.1953125,
+              "bottom": 510.99609375
+            },
+            "style": {
+              "fontSize": "48px",
+              "fontWeight": "700",
+              "lineHeight": "55.2px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgb(255, 248, 245)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "0px",
+              "border": "0px none rgb(255, 248, 245)",
+              "borderRadius": "0px"
+            }
+          },
+          {
+            "text": "first lead to",
+            "lines": [
+              "first",
+              "lead to"
+            ],
+            "rect": {
+              "x": 31.9921875,
+              "y": 520.78125,
+              "width": 307.265625,
+              "height": 110.390625,
+              "bottom": 631.171875
+            },
+            "style": {
+              "fontSize": "48px",
+              "fontWeight": "700",
+              "lineHeight": "55.2px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgb(255, 248, 245)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "0px",
+              "border": "0px none rgb(255, 248, 245)",
+              "borderRadius": "0px"
+            }
+          },
+          {
+            "text": "paid",
+            "lines": [
+              "paid"
+            ],
+            "rect": {
+              "x": 31.9921875,
+              "y": 636.171875,
+              "width": 307.265625,
+              "height": 119.47265625,
+              "bottom": 755.64453125
+            },
+            "style": {
+              "fontSize": "135.778px",
+              "fontWeight": "800",
+              "lineHeight": "119.485px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgba(0, 0, 0, 0)",
+              "background": "rgb(242, 182, 197)",
+              "padding": "0px",
+              "border": "0px none rgba(0, 0, 0, 0)",
+              "borderRadius": "0px"
+            }
+          },
+          {
+            "text": "invoice.",
+            "lines": [
+              "invoice."
+            ],
+            "rect": {
+              "x": 31.9921875,
+              "y": 760.64453125,
+              "width": 307.265625,
+              "height": 66.328125,
+              "bottom": 826.97265625
+            },
+            "style": {
+              "fontSize": "61.4234px",
+              "fontWeight": "700",
+              "lineHeight": "66.3373px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgb(255, 248, 245)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "0px",
+              "border": "0px none rgb(255, 248, 245)",
+              "borderRadius": "0px"
+            }
+          }
+        ],
+        "intro": {
+          "lines": [
+            "I\u2019m Dhiraj. I help",
+            "software companies",
+            "connect pricing,",
+            "sales quotes",
+            "and billing."
+          ],
+          "rect": {
+            "x": 23.984375,
+            "y": 864.9609375,
+            "width": 323.28125,
+            "height": 247.8515625,
+            "bottom": 1112.8125
+          },
+          "style": {
+            "fontSize": "32px",
+            "fontWeight": "400",
+            "lineHeight": "49.6px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "center",
+            "textTransform": "none",
+            "color": "rgb(255, 248, 245)",
+            "background": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "border": "0px none rgb(255, 248, 245)",
+            "borderRadius": "0px"
+          }
+        },
+        "label": {
+          "rect": null,
+          "style": null
+        },
+        "actions": [
+          {
+            "text": "Let\u2019s talk",
+            "href": "#contact",
+            "lines": [
+              "Let\u2019s talk"
+            ],
+            "rect": {
+              "x": 23.984375,
+              "y": 1128.80859375,
+              "width": 323.28125,
+              "height": 70.48828125,
+              "bottom": 1199.296875
+            },
+            "style": {
+              "fontSize": "32px",
+              "fontWeight": "600",
+              "lineHeight": "48px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "none",
+              "color": "rgb(35, 30, 32)",
+              "background": "rgb(255, 248, 245)",
+              "padding": "10px 16px",
+              "border": "1.25px solid rgb(255, 248, 245)",
+              "borderRadius": "2px"
+            },
+            "scrollWidth": 321,
+            "clientWidth": 321
+          },
+          {
+            "text": "Services",
+            "href": "/services/",
+            "lines": [
+              "Services"
+            ],
+            "rect": {
+              "x": 23.984375,
+              "y": 1211.2890625,
+              "width": 323.28125,
+              "height": 70.48828125,
+              "bottom": 1281.77734375
+            },
+            "style": {
+              "fontSize": "32px",
+              "fontWeight": "600",
+              "lineHeight": "48px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "none",
+              "color": "rgb(255, 248, 245)",
+              "background": "rgb(36, 31, 35)",
+              "padding": "10px 16px",
+              "border": "1.25px solid rgba(234, 201, 215, 0.35)",
+              "borderRadius": "2px"
+            },
+            "scrollWidth": 321,
+            "clientWidth": 321
+          }
+        ],
+        "headings": [
+          {
+            "text": "Work experience",
+            "size": "44px",
+            "weight": "600",
+            "lines": [
+              "Work",
+              "experience"
+            ],
+            "rect": {
+              "x": 23.984375,
+              "y": 2384.62890625,
+              "width": 323.28125,
+              "height": 129.3359375,
+              "bottom": 2513.96484375
+            }
+          },
+          {
+            "text": "Where revenue gets stuck",
+            "size": "44px",
+            "weight": "600",
+            "lines": [
+              "Where revenue",
+              "gets stuck"
+            ],
+            "rect": {
+              "x": 14.62890625,
+              "y": 9527.20703125,
+              "width": 341.9921875,
+              "height": 129.3359375,
+              "bottom": 9656.54296875
+            }
+          },
+          {
+            "text": "What colleagues say",
+            "size": "44px",
+            "weight": "600",
+            "lines": [
+              "What",
+              "colleagues say"
+            ],
+            "rect": {
+              "x": 23.984375,
+              "y": 12437.67578125,
+              "width": 323.28125,
+              "height": 129.3359375,
+              "bottom": 12567.01171875
+            }
+          },
+          {
+            "text": "Get in touch",
+            "size": "44px",
+            "weight": "600",
+            "lines": [
+              "Get in touch"
+            ],
+            "rect": {
+              "x": 55.46875,
+              "y": 14203.37890625,
+              "width": 260.29296875,
+              "height": 69.94140625,
+              "bottom": 14273.3203125
+            }
+          }
+        ],
+        "serviceBullets": 0,
+        "serviceDisclosures": 0,
+        "selectionFrames": 0
+      },
+      {
+        "case": "/-390-dark-100-off",
+        "route": "/",
+        "requestedViewportWidth": 390,
+        "width": 390,
+        "clientWidth": 371,
+        "scrollWidth": 371,
+        "theme": "dark",
+        "rootFont": "16px",
+        "fontLoaded": true,
+        "hero": {
+          "x": 23.984375,
+          "y": 214.609375,
+          "width": 323.28125,
+          "height": 572.83203125,
+          "bottom": 787.44140625
+        },
+        "copy": {
+          "x": 23.984375,
+          "y": 318.57421875,
+          "width": 323.28125,
+          "height": 380.87890625,
+          "bottom": 699.453125
+        },
+        "portrait": {
+          "rect": {
+            "x": 153.6328125,
+            "y": 238.59375,
+            "width": 63.984375,
+            "height": 63.984375,
+            "bottom": 302.578125
+          },
+          "centerOffset": 0,
+          "loaded": true
+        },
+        "headlineCenterOffset": -0.009765625,
+        "introCenterOffset": 0,
+        "actionGroupCenterOffset": 0,
+        "scene": {
+          "rect": {
+            "x": -0.009765625,
+            "y": 619.8046875,
+            "width": 371.26953125,
+            "height": 185.625,
+            "bottom": 805.4296875
+          },
+          "centerOffset": 0,
+          "imageLoaded": true,
+          "blendMode": "screen",
+          "maskComposite": "intersect, intersect",
+          "mask": "linear-gradient(rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.12) 38%, rgba(0, 0, 0, 0.3) 52%, rgb(0, 0, 0) 73%, rgb(0, 0, 0) 94%, rgba(0, 0, 0, 0) 100%), linear-gradient(to right, rgba(0, 0, 0, 0), rgb(0, 0, 0) 14%, rgb(0, 0, 0) 86%, rgba(0, 0, 0, 0))",
+          "filter": "grayscale(1) invert(1)",
+          "opacity": "0.48"
+        },
+        "copyCenterOffset": 0,
+        "heroLines": [
+          {
+            "text": "From",
+            "lines": [
+              "From"
+            ],
+            "rect": {
+              "x": 69.1015625,
+              "y": 330.56640625,
+              "width": 233.02734375,
+              "height": 27.59765625,
+              "bottom": 358.1640625
+            },
+            "style": {
+              "fontSize": "24px",
+              "fontWeight": "700",
+              "lineHeight": "27.6px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgb(255, 248, 245)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "0px",
+              "border": "0px none rgb(255, 248, 245)",
+              "borderRadius": "0px"
+            }
+          },
+          {
+            "text": "first lead to",
+            "lines": [
+              "first lead to"
+            ],
+            "rect": {
+              "x": 69.1015625,
+              "y": 365.546875,
+              "width": 233.02734375,
+              "height": 27.59765625,
+              "bottom": 393.14453125
+            },
+            "style": {
+              "fontSize": "24px",
+              "fontWeight": "700",
+              "lineHeight": "27.6px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgb(255, 248, 245)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "0px",
+              "border": "0px none rgb(255, 248, 245)",
+              "borderRadius": "0px"
+            }
+          },
+          {
+            "text": "paid",
+            "lines": [
+              "paid"
+            ],
+            "rect": {
+              "x": 69.1015625,
+              "y": 398.14453125,
+              "width": 233.02734375,
+              "height": 92.9296875,
+              "bottom": 491.07421875
+            },
+            "style": {
+              "fontSize": "105.6px",
+              "fontWeight": "800",
+              "lineHeight": "92.928px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgba(0, 0, 0, 0)",
+              "background": "rgb(242, 182, 197)",
+              "padding": "0px",
+              "border": "0px none rgba(0, 0, 0, 0)",
+              "borderRadius": "0px"
+            }
+          },
+          {
+            "text": "invoice.",
+            "lines": [
+              "invoice."
+            ],
+            "rect": {
+              "x": 69.1015625,
+              "y": 496.07421875,
+              "width": 233.02734375,
+              "height": 51.8359375,
+              "bottom": 547.91015625
+            },
+            "style": {
+              "fontSize": "48px",
+              "fontWeight": "700",
+              "lineHeight": "51.84px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "uppercase",
+              "color": "rgb(255, 248, 245)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "0px",
+              "border": "0px none rgb(255, 248, 245)",
+              "borderRadius": "0px"
+            }
+          }
+        ],
+        "intro": {
+          "lines": [
+            "I\u2019m Dhiraj. I help software companies",
+            "connect pricing, sales quotes and billing."
+          ],
+          "rect": {
+            "x": 23.984375,
+            "y": 585.8984375,
+            "width": 323.28125,
+            "height": 49.5703125,
+            "bottom": 635.46875
+          },
+          "style": {
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "24.8px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "center",
+            "textTransform": "none",
+            "color": "rgb(255, 248, 245)",
+            "background": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "border": "0px none rgb(255, 248, 245)",
+            "borderRadius": "0px"
+          }
+        },
+        "label": {
+          "rect": null,
+          "style": null
+        },
+        "actions": [
+          {
+            "text": "Let\u2019s talk",
+            "href": "#contact",
+            "lines": [
+              "Let\u2019s talk"
+            ],
+            "rect": {
+              "x": 25.625,
+              "y": 651.46484375,
+              "width": 154.00390625,
+              "height": 47.98828125,
+              "bottom": 699.453125
+            },
+            "style": {
+              "fontSize": "16px",
+              "fontWeight": "600",
+              "lineHeight": "24px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "none",
+              "color": "rgb(35, 30, 32)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "10px 16px",
+              "border": "1.25px solid rgb(35, 30, 32)",
+              "borderRadius": "2px"
+            },
+            "scrollWidth": 152,
+            "clientWidth": 152
+          },
+          {
+            "text": "Services",
+            "href": "/services/",
+            "lines": [
+              "Services"
+            ],
+            "rect": {
+              "x": 191.62109375,
+              "y": 651.46484375,
+              "width": 154.00390625,
+              "height": 47.98828125,
+              "bottom": 699.453125
+            },
+            "style": {
+              "fontSize": "16px",
+              "fontWeight": "600",
+              "lineHeight": "24px",
+              "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+              "textAlign": "center",
+              "textTransform": "none",
+              "color": "rgb(35, 30, 32)",
+              "background": "rgba(0, 0, 0, 0)",
+              "padding": "10px 16px",
+              "border": "1.25px solid rgb(35, 30, 32)",
+              "borderRadius": "2px"
+            },
+            "scrollWidth": 152,
+            "clientWidth": 152
+          }
+        ],
+        "headings": [
+          {
+            "text": "Work experience",
+            "size": "22px",
+            "weight": "600",
+            "lines": [
+              "Work experience"
+            ],
+            "rect": {
+              "x": 95.48828125,
+              "y": 1523.3984375,
+              "width": 180.25390625,
+              "height": 34.9609375,
+              "bottom": 1558.359375
+            }
+          },
+          {
+            "text": "Where revenue gets stuck",
+            "size": "22px",
+            "weight": "600",
+            "lines": [
+              "Where revenue gets stuck"
+            ],
+            "rect": {
+              "x": 50.25390625,
+              "y": 6660.7421875,
+              "width": 270.7421875,
+              "height": 34.9609375,
+              "bottom": 6695.703125
+            }
+          },
+          {
+            "text": "What colleagues say",
+            "size": "22px",
+            "weight": "600",
+            "lines": [
+              "What colleagues say"
+            ],
+            "rect": {
+              "x": 77.67578125,
+              "y": 8143.125,
+              "width": 215.8984375,
+              "height": 34.9609375,
+              "bottom": 8178.0859375
+            }
+          },
+          {
+            "text": "Get in touch",
+            "size": "22px",
+            "weight": "600",
+            "lines": [
+              "Get in touch"
+            ],
+            "rect": {
+              "x": 120.546875,
+              "y": 9980.99609375,
+              "width": 130.15625,
+              "height": 34.9609375,
+              "bottom": 10015.95703125
+            }
+          }
+        ],
+        "serviceBullets": 0,
+        "serviceDisclosures": 0,
+        "selectionFrames": 0
+      }
+    ],
+    "refinements": [
+      "INVOICE available-width ceiling19cqw retains the period.",
+      "22px exterior guides through560px remove actual enlarged390px6pxoverflow.",
+      "Desktop-only spacing reduced26px; four affected cases remeasured. Phone overrides unchanged."
+    ],
+    "geometryCssSha256": "08f994208b04ae75f9cee96ff4ee4219b9a0cbaece1fdcd752073123a6abdc26",
+    "finalPaintCssSha256": "202425ebc0a045f0f9424f862091d32da8a20a8a29d84d41305bf57138bf908b",
+    "paintOnlyRefinementAfterGeometry": "Hero grid pseudo opacity.20; no layout, type size or image geometry changes."
+  },
+  "postPublication": {
+    "home": {
+      "actions": [
+        {
+          "href": "#contact",
+          "rect": {
+            "bottom": 753.859375,
+            "height": 48,
+            "width": 154,
+            "x": 514,
+            "y": 705.859375
+          },
+          "size": "16px",
+          "text": "Let\u2019s talk"
+        },
+        {
+          "href": "/services/",
+          "rect": {
+            "bottom": 753.859375,
+            "height": 48,
+            "width": 154,
+            "x": 680,
+            "y": 705.859375
+          },
+          "size": "16px",
+          "text": "Services"
+        }
+      ],
+      "advisorBadge": 0,
+      "clientWidth": 1348,
+      "fontLoaded": true,
+      "gridOpacity": "0.2",
+      "headline": [
+        {
+          "align": "center",
+          "rect": {
+            "bottom": 295,
+            "height": 46,
+            "width": 388.4375,
+            "x": 479.78125,
+            "y": 249
+          },
+          "size": "40px",
+          "text": "From",
+          "weight": "700"
+        },
+        {
+          "align": "center",
+          "rect": {
+            "bottom": 351,
+            "height": 46,
+            "width": 388.4375,
+            "x": 479.78125,
+            "y": 305
+          },
+          "size": "40px",
+          "text": "first lead to",
+          "weight": "700"
+        },
+        {
+          "align": "center",
+          "rect": {
+            "bottom": 511.875,
+            "height": 154.875,
+            "width": 388.4375,
+            "x": 479.78125,
+            "y": 357
+          },
+          "size": "176px",
+          "text": "paid",
+          "weight": "800"
+        },
+        {
+          "align": "center",
+          "rect": {
+            "bottom": 604.265625,
+            "height": 86.390625,
+            "width": 388.4375,
+            "x": 479.78125,
+            "y": 517.875
+          },
+          "size": "80px",
+          "text": "invoice.",
+          "weight": "700"
+        }
+      ],
+      "height": 936,
+      "hero": {
+        "bottom": 869.859375,
+        "height": 732.859375,
+        "width": 760,
+        "x": 294,
+        "y": 137
+      },
+      "intro": {
+        "align": "center",
+        "size": "16px",
+        "text": "I\u2019m Dhiraj. I help software companies connect pricing, sales quotes and billing."
+      },
+      "portrait": {
+        "bottom": 221,
+        "height": 64,
+        "width": 64,
+        "x": 642,
+        "y": 157
+      },
+      "scene": {
+        "blend": "multiply",
+        "loaded": true,
+        "naturalWidth": 540,
+        "rect": {
+          "bottom": 887.859375,
+          "height": 360,
+          "width": 720,
+          "x": 314,
+          "y": 527.859375
+        }
+      },
+      "scrollWidth": 1348,
+      "theme": "light",
+      "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/",
+      "width": 1363
+    },
+    "dark": {
+      "clientWidth": 1348,
+      "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+      "height": 936,
+      "sceneBlend": "screen",
+      "sceneFilter": "grayscale(1) invert(1)",
+      "scrollWidth": 1348,
+      "theme": "dark",
+      "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/",
+      "width": 1363
+    },
+    "services": {
+      "bullets": 27,
+      "clientWidth": 1348,
+      "detailsCount": 0,
+      "headings": [
+        {
+          "tag": "H2",
+          "text": "Strategy"
+        },
+        {
+          "tag": "H3",
+          "text": "GTM Strategy"
+        },
+        {
+          "tag": "H3",
+          "text": "Product & Pricing Strategy"
+        },
+        {
+          "tag": "H3",
+          "text": "Partner Ecosystem"
+        },
+        {
+          "tag": "H2",
+          "text": "Systems"
+        },
+        {
+          "tag": "H3",
+          "text": "Salesforce CRM"
+        },
+        {
+          "tag": "H3",
+          "text": "CPQ & Revenue Cloud"
+        },
+        {
+          "tag": "H3",
+          "text": "Billing Systems"
+        },
+        {
+          "tag": "H2",
+          "text": "Transformation"
+        },
+        {
+          "tag": "H3",
+          "text": "Data Migration"
+        },
+        {
+          "tag": "H3",
+          "text": "M&A Integration"
+        },
+        {
+          "tag": "H3",
+          "text": "Middleware & Integration"
+        }
+      ],
+      "hiddenDetailElements": 0,
+      "scrollWidth": 1348,
+      "serviceText": "Services I offerStrategyI help you choose how to sell, set prices and build partner programs.GTM StrategySegment-to-motion design: sales-led, self-serve, partnerQuote-to-signature funnel and conversionUnified growth metrics across RevOps, Finance and FP&AProduct & Pricing StrategyPackaging and price-book designOne-time, subscription and usage-based modelsPricing experimentation without engineering queuesPartner EcosystemTiered partner programs for SIs, ISVs and resellersPartner price books, rules and discount matricesMarketplace, commissions and payout automationSystemsI set up and connect sales, quoting and billing systems.Salesforce CRMOpportunity-to-order design and approvalsData foundations for forecasting and health scoringAI on CRM data, including Claude via Salesforce MCPCPQ & Revenue CloudSalesforce CPQ, Revenue Cloud, ApttusRamp deals, renewal uplift, amendmentsInstant quoting and approval workflowsBilling SystemsSalesforce Billing, Chargebee, Zuora, GoTransverseGlobal indirect tax and invoice complianceRevenue recognition and cash reconciliationTransformationI move revenue data and connect systems when platforms change or companies merge.Data MigrationContract, invoice and subscription migrationsLTV and financial-accuracy reconciliationData-quality rules that hold after go-liveM&A IntegrationMoving an acquired company's L2C onto the parent stackNew legal entities: O2C, P2P and GL setupTool consolidation and SOX-ready controlsMiddleware & IntegrationCRM \u2194 CPQ \u2194 Billing \u2194 ERP (NetSuite, Oracle, SAP)Workato, Oracle SOA, SAP PI, API-led architectureSnowflake and Fivetran data pipelines",
+      "theme": "dark",
+      "title": "Services & Results \u2014 Dhiraj Mishra | LetsAimIt",
+      "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/services/"
+    },
+    "contact": {
+      "bottom": 627.796875,
+      "heading": "Get in touch",
+      "top": 32.296875,
+      "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#contact",
+      "viewportHeight": 936
+    },
+    "restored": {
+      "heroPresent": true,
+      "scrollY": 0,
+      "theme": "light",
+      "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/"
+    }
+  },
+  "publicScreenshots": [
+    {
+      "file": "dhiraj-hero-v35-desktop-light.jpg",
+      "theme": "light",
+      "source": "Actual public Site v35 Home, browser screenshot after successful publication",
+      "imageWidth": 1348,
+      "imageHeight": 926,
+      "browserViewportWidth": 1363,
+      "browserViewportHeight": 936,
+      "clientWidth": 1348,
+      "bytes": 61223,
+      "sha256": "7dbfa9738e08a118fe15f5fb9a6e8f2b0a891bde5264f7ee44659f4ceafabf67",
+      "rootVisualObservation": "Centered photo, headline, exact intro and both actions form one composition. Architectural details and photographic base are visible; no text or guide collision observed in this desktop capture.",
+      "physicalDevice": false
+    },
+    {
+      "file": "dhiraj-hero-v35-desktop-dark.jpg",
+      "theme": "dark",
+      "source": "Actual public Site v35 Home, browser screenshot after successful publication",
+      "imageWidth": 1348,
+      "imageHeight": 926,
+      "browserViewportWidth": 1363,
+      "browserViewportHeight": 936,
+      "clientWidth": 1348,
+      "bytes": 57352,
+      "sha256": "88ff6bcd716ca708fb321632456c99bc90def37162a44c48ab330937fd2e28cc",
+      "rootVisualObservation": "Centered photo, headline, exact intro and both actions form one composition. Architectural details and photographic base are visible; no text or guide collision observed in this desktop capture.",
+      "physicalDevice": false
+    }
+  ],
+  "limitations": [
+    "No physical-device or Safari testing.",
+    "Local preview screenshot capture timed out; no accepted local screenshot.",
+    "Enlarged display roles are capped to fit and do not uniformly double.",
+    "Enlarged bodycopy can naturally contain a single-word line.",
+    "Source image540px width can be enlarged to720px as subdued background."
+  ],
+  "reviews": {
+    "request": "Entire hero composition based on both supplied references",
+    "status": "completed",
+    "referenceReaders": 24,
+    "implementationAndValidationReviewers": 24,
+    "reviewers": 48,
+    "orchestrators": 4,
+    "actualNewAgentCount": 52,
+    "rootExcluded": true,
+    "priorV34AgentsExcluded": true,
+    "reactivatedReviewersCountedOnce": true,
+    "imageGenerationAgents": 0,
+    "tracks": [
+      {
+        "track": "reference",
+        "orchestrator": "/root/hero35_reference_orchestrator",
+        "orchestratorStatus": "completed",
+        "reviewerCount": 24,
+        "reviewers": [
+          {
+            "number": 1,
+            "focus": "hierarchy",
+            "agent": "/root/hero35_reference_orchestrator/reference01_hierarchy",
+            "status": "completed",
+            "report": "reviews/reference/reviewer-01.md",
+            "report_sha256": "89a46f04d0c522d14d77426b51d9527fcc16dd4008ebe1d57e654d66fd7d17c6",
+            "word_count": 360,
+            "reportSha256": "89a46f04d0c522d14d77426b51d9527fcc16dd4008ebe1d57e654d66fd7d17c6"
+          },
+          {
+            "number": 2,
+            "focus": "focal_ratio",
+            "agent": "/root/hero35_reference_orchestrator/reference02_focal_ratio",
+            "status": "completed",
+            "report": "reviews/reference/reviewer-02.md",
+            "report_sha256": "de55e0e9c5c536995f2154e3783fe5ff853b5c3390ea95fede7d98572bc1077e",
+            "word_count": 340,
+            "reportSha256": "de55e0e9c5c536995f2154e3783fe5ff853b5c3390ea95fede7d98572bc1077e"
+          },
+          {
+            "number": 3,
+            "focus": "setup_rhythm",
+            "agent": "/root/hero35_reference_orchestrator/reference03_setup_rhythm",
+            "status": "completed",
+            "report": "reviews/reference/reviewer-03.md",
+            "report_sha256": "d67637de7cd077811ac64b61576f95c70952828ea55ac9123e88771615e445ae",
+            "word_count": 337,
+            "reportSha256": "d67637de7cd077811ac64b61576f95c70952828ea55ac9123e88771615e445ae"
+          },
+          {
+            "number": 4,
+            "focus": "closing_width",
+            "agent": "/root/hero35_reference_orchestrator/reference04_closing_width",
+            "status": "completed",
+            "report": "reviews/reference/reviewer-04.md",
+            "report_sha256": "b9d21c370a3e665c77299555f8b622aa57a9020586fcfe1c7ad4d7ba60aaf2ae",
+            "word_count": 338,
+            "reportSha256": "b9d21c370a3e665c77299555f8b622aa57a9020586fcfe1c7ad4d7ba60aaf2ae"
+          },
+          {
+            "number": 5,
+            "focus": "center_alignment",
+            "agent": "/root/hero35_reference_orchestrator/reference05_center_alignment",
+            "status": "completed",
+            "report": "reviews/reference/reviewer-05.md",
+            "report_sha256": "56a4950448e6117ac2e6f3103bc610708b0a0dd610ff53b70f73627277b364d8",
+            "word_count": 228,
+            "reportSha256": "56a4950448e6117ac2e6f3103bc610708b0a0dd610ff53b70f73627277b364d8"
+          },
+          {
+            "number": 6,
+            "focus": "grid_rails",
+            "agent": "/root/hero35_reference_orchestrator/reference06_grid_rails",
+            "status": "completed",
+            "report": "reviews/reference/reviewer-06.md",
+            "report_sha256": "dfc1a4cc62a22b64f80a55c1787e25ee3b01c9b146bd484bb2c926ab89fd63de",
+            "word_count": 229,
+            "reportSha256": "dfc1a4cc62a22b64f80a55c1787e25ee3b01c9b146bd484bb2c926ab89fd63de"
+          },
+          {
+            "number": 7,
+            "focus": "dimension_details",
+            "agent": "/root/hero35_reference_orchestrator/reference07_dimension_details",
+            "status": "completed",
+            "report": "reviews/reference/reviewer-07.md",
+            "report_sha256": "5776f3238720409edb6c12b1e223c5a405a05eeab7f50d57c2ba12203f20b97b",
+            "word_count": 243,
+            "reportSha256": "5776f3238720409edb6c12b1e223c5a405a05eeab7f50d57c2ba12203f20b97b"
+          },
+          {
+            "number": 8,
+            "focus": "paper_grain",
+            "agent": "/root/hero35_reference_orchestrator/reference08_paper_grain",
+            "status": "completed",
+            "report": "reviews/reference/reviewer-08.md",
+            "report_sha256": "8ced4ce867c9e3f63b667267c79f6b07390a3094eee324e60a636e726e0f75b5",
+            "word_count": 243,
+            "reportSha256": "8ced4ce867c9e3f63b667267c79f6b07390a3094eee324e60a636e726e0f75b5"
+          },
+          {
+            "number": 9,
+            "focus": "image_dissolve",
+            "agent": "/root/hero35_reference_orchestrator/reference09_image_dissolve",
+            "status": "completed",
+            "report": "reviews/reference/reviewer-09.md",
+            "report_sha256": "408036ab00e562cbfd427a8efbc110d87b94ad4e34eaecb344ccfd1ff714a1e1",
+            "word_count": 236,
+            "reportSha256": "408036ab00e562cbfd427a8efbc110d87b94ad4e34eaecb344ccfd1ff714a1e1"
+          },
+          {
+            "number": 10,
+            "focus": "light_palette",
+            "agent": "/root/hero35_reference_orchestrator/reference10_light_palette",
+            "status": "completed",
+            "report": "reviews/reference/reviewer-10.md",
+            "report_sha256": "d0b1e66760c5a850fb458107eb80589e72f57d6b140cc23ef37d8aab9a92349e",
+            "word_count": 235,
+            "reportSha256": "d0b1e66760c5a850fb458107eb80589e72f57d6b140cc23ef37d8aab9a92349e"
+          },
+          {
+            "number": 11,
+            "focus": "dark_palette",
+            "agent": "/root/hero35_reference_orchestrator/reference11_dark_palette",
+            "status": "completed",
+            "report": "reviews/reference/reviewer-11.md",
+            "report_sha256": "2f1003453e62d9013730e22faf2cbdf03e093a52c35be805329cb012f71fb8d1",
+            "word_count": 239,
+            "reportSha256": "2f1003453e62d9013730e22faf2cbdf03e093a52c35be805329cb012f71fb8d1"
+          },
+          {
+            "number": 12,
+            "focus": "image_legibility",
+            "agent": "/root/hero35_reference_orchestrator/reference12_image_legibility",
+            "status": "completed",
+            "report": "reviews/reference/reviewer-12.md",
+            "report_sha256": "0376f914cc61639d06766d2f3685a6e443d9ec25adc6856d5d07f445464c4710",
+            "word_count": 228,
+            "reportSha256": "0376f914cc61639d06766d2f3685a6e443d9ec25adc6856d5d07f445464c4710"
+          },
+          {
+            "number": 13,
+            "focus": "portrait_placement",
+            "agent": "/root/hero35_reference_orchestrator/reference13_portrait_placement",
+            "status": "completed",
+            "report": "reviews/reference/reviewer-13.md",
+            "report_sha256": "005af306e5b59cbe12eb8fcc98de5693c4c5d44c08ea5f81380f48a7e016f69d",
+            "word_count": 223,
+            "reportSha256": "005af306e5b59cbe12eb8fcc98de5693c4c5d44c08ea5f81380f48a7e016f69d"
+          },
+          {
+            "number": 14,
+            "focus": "integrated_intro",
+            "agent": "/root/hero35_reference_orchestrator/reference14_integrated_intro",
+            "status": "completed",
+            "report": "reviews/reference/reviewer-14.md",
+            "report_sha256": "1338225588193e70ac605bff5ad561c64d286d4349fd1174df6f9579ee66d487",
+            "word_count": 232,
+            "reportSha256": "1338225588193e70ac605bff5ad561c64d286d4349fd1174df6f9579ee66d487"
+          },
+          {
+            "number": 15,
+            "focus": "cta_integration",
+            "agent": "/root/hero35_reference_orchestrator/reference15_cta_integration",
+            "status": "completed",
+            "report": "reviews/reference/reviewer-15.md",
+            "report_sha256": "79853edb1850d15b8c922b8103599f94ce8b76e4c318d106ab3af488b4b03f75",
+            "word_count": 243,
+            "reportSha256": "79853edb1850d15b8c922b8103599f94ce8b76e4c318d106ab3af488b4b03f75"
+          },
+          {
+            "number": 16,
+            "focus": "phone320",
+            "agent": "/root/hero35_reference_orchestrator/reference16_phone320",
+            "status": "completed",
+            "report": "reviews/reference/reviewer-16.md",
+            "report_sha256": "a3203bb7b8c4dde7eded955f925d400738b6c32a3b882a3e776761289b15c627",
+            "word_count": 240,
+            "reportSha256": "a3203bb7b8c4dde7eded955f925d400738b6c32a3b882a3e776761289b15c627"
+          },
+          {
+            "number": 17,
+            "focus": "phone390",
+            "agent": "/root/hero35_reference_orchestrator/reference17_phone390",
+            "status": "completed",
+            "report": "reviews/reference/reviewer-17.md",
+            "report_sha256": "6a432c81f6f3c5e9a8e9559834df085ad561bc310c2a800b84f09d9bd3d1a156",
+            "word_count": 231,
+            "reportSha256": "6a432c81f6f3c5e9a8e9559834df085ad561bc310c2a800b84f09d9bd3d1a156"
+          },
+          {
+            "number": 18,
+            "focus": "tablet",
+            "agent": "/root/hero35_reference_orchestrator/reference18_tablet",
+            "status": "completed",
+            "report": "reviews/reference/reviewer-18.md",
+            "report_sha256": "a544788f055076d67d64fb3bd67a7b9689cb1cea5b70ee28da165e760678a7b5",
+            "word_count": 230,
+            "reportSha256": "a544788f055076d67d64fb3bd67a7b9689cb1cea5b70ee28da165e760678a7b5"
+          },
+          {
+            "number": 19,
+            "focus": "desktop",
+            "agent": "/root/hero35_reference_orchestrator/reference19_desktop",
+            "status": "completed",
+            "report": "reviews/reference/reviewer-19.md",
+            "report_sha256": "773c2f33b42f65023100c5737acbf98c3cbbf1c66e774130ce5f4741ee7b09a6",
+            "word_count": 277,
+            "reportSha256": "773c2f33b42f65023100c5737acbf98c3cbbf1c66e774130ce5f4741ee7b09a6"
+          },
+          {
+            "number": 20,
+            "focus": "word_wrapping",
+            "agent": "/root/hero35_reference_orchestrator/reference20_word_wrapping",
+            "status": "completed",
+            "report": "reviews/reference/reviewer-20.md",
+            "report_sha256": "a732a1f5475518302fea0e7bbf617cb4000c7911c557dcf3a8d4b5547aaa3ac8",
+            "word_count": 222,
+            "reportSha256": "a732a1f5475518302fea0e7bbf617cb4000c7911c557dcf3a8d4b5547aaa3ac8"
+          },
+          {
+            "number": 21,
+            "focus": "visitor_clarity",
+            "agent": "/root/hero35_reference_orchestrator/reference21_visitor_clarity",
+            "status": "completed",
+            "report": "reviews/reference/reviewer-21.md",
+            "report_sha256": "624a00380960b56bfb9500112c0ff1f3888ffff94ea6f9cd295d9edc69509988",
+            "word_count": 226,
+            "reportSha256": "624a00380960b56bfb9500112c0ff1f3888ffff94ea6f9cd295d9edc69509988"
+          },
+          {
+            "number": 22,
+            "focus": "reference_composition",
+            "agent": "/root/hero35_reference_orchestrator/reference22_reference_composition",
+            "status": "completed",
+            "report": "reviews/reference/reviewer-22.md",
+            "report_sha256": "8bf2467209a4393b3cb0186d5b1004e1163e54de519735fd25cbc836d0d0537e",
+            "word_count": 249,
+            "reportSha256": "8bf2467209a4393b3cb0186d5b1004e1163e54de519735fd25cbc836d0d0537e"
+          },
+          {
+            "number": 23,
+            "focus": "identity_preservation",
+            "agent": "/root/hero35_reference_orchestrator/reference23_identity_preservation",
+            "status": "completed",
+            "report": "reviews/reference/reviewer-23.md",
+            "report_sha256": "c7226adebcb0979cb29fefa61a38e8c8bafe939852831a85454807efedd09a25",
+            "word_count": 229,
+            "reportSha256": "c7226adebcb0979cb29fefa61a38e8c8bafe939852831a85454807efedd09a25"
+          },
+          {
+            "number": 24,
+            "focus": "overall_art_direction",
+            "agent": "/root/hero35_reference_orchestrator/reference24_overall_art_direction",
+            "status": "completed",
+            "report": "reviews/reference/reviewer-24.md",
+            "report_sha256": "975899bf611c09a6861d6c535880599d1efd5e9d463f334f0201810400ba22c5",
+            "word_count": 239,
+            "reportSha256": "975899bf611c09a6861d6c535880599d1efd5e9d463f334f0201810400ba22c5"
+          }
+        ],
+        "audit": "reference-audit.md",
+        "status": "completed"
+      },
+      {
+        "track": "type",
+        "orchestrator": "/root/hero35_type_orchestrator",
+        "orchestratorStatus": "completed",
+        "reviewerCount": 8,
+        "reviewers": [
+          {
+            "number": 1,
+            "focus": "font_schema",
+            "agent": "/root/hero35_type_orchestrator/type01_font_schema",
+            "status": "completed",
+            "report": "reviews/type/reviewer-01.md",
+            "words": 183,
+            "both_references_viewed": true,
+            "reportSha256": "4509b1b850654be5e1a75198c8a70333087d26b5234fdbe3f950480dfc9e9fdc"
+          },
+          {
+            "number": 2,
+            "focus": "natural_proportions",
+            "agent": "/root/hero35_type_orchestrator/type02_natural_proportions",
+            "status": "completed",
+            "report": "reviews/type/reviewer-02.md",
+            "words": 228,
+            "both_references_viewed": true,
+            "reportSha256": "768d566727bd8b5e3447daa199473cac1a7dd0b5037ded9ea47fd030eeda4f9f"
+          },
+          {
+            "number": 3,
+            "focus": "center_guides",
+            "agent": "/root/hero35_type_orchestrator/type03_center_guides",
+            "status": "completed",
+            "report": "reviews/type/reviewer-03.md",
+            "words": 200,
+            "both_references_viewed": true,
+            "reportSha256": "1f9377c8b40e15ada02c97e149755b7a6cfa56420287f8b2877818f381c3b092"
+          },
+          {
+            "number": 4,
+            "focus": "intro_wrapping",
+            "agent": "/root/hero35_type_orchestrator/type04_intro_wrapping",
+            "status": "completed",
+            "report": "reviews/type/reviewer-04.md",
+            "words": 207,
+            "both_references_viewed": true,
+            "reportSha256": "8c646d4e88ee078f4b398c5fd718c0164527e19b510a0ea53734eb4d04d6ecc7"
+          },
+          {
+            "number": 5,
+            "focus": "cta_integration",
+            "agent": "/root/hero35_type_orchestrator/type05_cta_integration",
+            "status": "completed",
+            "report": "reviews/type/reviewer-05.md",
+            "words": 184,
+            "both_references_viewed": true,
+            "reportSha256": "4e86fc72fb22f4c7f21b91f5f44f952d776f0a9d915926e01e9e154c2e50a7d9"
+          },
+          {
+            "number": 6,
+            "focus": "portrait_proximity",
+            "agent": "/root/hero35_type_orchestrator/type06_portrait_proximity",
+            "status": "completed",
+            "report": "reviews/type/reviewer-06.md",
+            "words": 213,
+            "both_references_viewed": true,
+            "reportSha256": "377c9b7e0bbb8a8a1087037fff96edf282c4170e4ec2351b5eb1fd3853dd7dc8"
+          },
+          {
+            "number": 7,
+            "focus": "desktop_composition",
+            "agent": "/root/hero35_type_orchestrator/type07_desktop_composition",
+            "status": "completed",
+            "report": "reviews/type/reviewer-07.md",
+            "words": 214,
+            "both_references_viewed": true,
+            "reportSha256": "d07c70297465c2f494857b7b750722a18a5d23ee8a2b80ca100fb4216c16a748"
+          },
+          {
+            "number": 8,
+            "focus": "phone_scaling",
+            "agent": "/root/hero35_type_orchestrator/type08_phone_scaling",
+            "status": "completed",
+            "report": "reviews/type/reviewer-08.md",
+            "words": 217,
+            "both_references_viewed": true,
+            "reportSha256": "795d63f8d1e0977825d0011d6fb47c91d19d83ecfd6a5129805c5136945c659c"
+          }
+        ],
+        "audit": "type-audit.md",
+        "status": "completed"
+      },
+      {
+        "track": "texture",
+        "orchestrator": "/root/hero35_texture_orchestrator",
+        "orchestratorStatus": "completed",
+        "reviewerCount": 8,
+        "reviewers": [
+          {
+            "number": 1,
+            "focus": "light contrast",
+            "agent": "/root/hero35_texture_orchestrator/texture01_light_contrast",
+            "status": "completed",
+            "report": "reviews/texture/reviewer-01.md",
+            "report_sha256": "f5f22776d29ef29f477fd2a9b617ab27ccb17077313a744cc323426d4fc76d0d",
+            "words": 217,
+            "both_references_viewed": true,
+            "reportSha256": "f5f22776d29ef29f477fd2a9b617ab27ccb17077313a744cc323426d4fc76d0d"
+          },
+          {
+            "number": 2,
+            "focus": "dark contrast",
+            "agent": "/root/hero35_texture_orchestrator/texture02_dark_contrast",
+            "status": "completed",
+            "report": "reviews/texture/reviewer-02.md",
+            "report_sha256": "750e9c7832852554790d818d3b320ef195cbc7ac326f68c603f2c8edafb4bf30",
+            "words": 195,
+            "both_references_viewed": true,
+            "reportSha256": "750e9c7832852554790d818d3b320ef195cbc7ac326f68c603f2c8edafb4bf30"
+          },
+          {
+            "number": 3,
+            "focus": "mask crop and clasp",
+            "agent": "/root/hero35_texture_orchestrator/texture03_mask_crop",
+            "status": "completed",
+            "report": "reviews/texture/reviewer-03.md",
+            "report_sha256": "6311ad506675593ecb08431056fb3f1dfd015965ac6b4a908179fbc5a5c503ea",
+            "words": 214,
+            "both_references_viewed": true,
+            "reportSha256": "6311ad506675593ecb08431056fb3f1dfd015965ac6b4a908179fbc5a5c503ea"
+          },
+          {
+            "number": 4,
+            "focus": "paper grain",
+            "agent": "/root/hero35_texture_orchestrator/texture04_paper_grain",
+            "status": "completed",
+            "report": "reviews/texture/reviewer-04.md",
+            "report_sha256": "85d4a5749ad5819b015e5338f1dffc85ea4fde1267e0b3579b0e2c81d7a946b1",
+            "words": 202,
+            "both_references_viewed": true,
+            "reportSha256": "85d4a5749ad5819b015e5338f1dffc85ea4fde1267e0b3579b0e2c81d7a946b1"
+          },
+          {
+            "number": 5,
+            "focus": "source image fidelity",
+            "agent": "/root/hero35_texture_orchestrator/texture05_source_fidelity",
+            "status": "completed",
+            "report": "reviews/texture/reviewer-05.md",
+            "report_sha256": "8c85c97d03fe8f5d405b92a8b7ba28ab56d498420cd210413f0099f37ed38dd9",
+            "words": 189,
+            "both_references_viewed": true,
+            "reportSha256": "8c85c97d03fe8f5d405b92a8b7ba28ab56d498420cd210413f0099f37ed38dd9"
+          },
+          {
+            "number": 6,
+            "focus": "letter-plan fidelity",
+            "agent": "/root/hero35_texture_orchestrator/texture06_plan_fidelity",
+            "status": "completed",
+            "report": "reviews/texture/reviewer-06.md",
+            "report_sha256": "9bd6240f9b1efa22db85a08b51da548509330eae5f9d4b7a8f0b3d3f504f3d77",
+            "words": 221,
+            "both_references_viewed": true,
+            "reportSha256": "9bd6240f9b1efa22db85a08b51da548509330eae5f9d4b7a8f0b3d3f504f3d77"
+          },
+          {
+            "number": 7,
+            "focus": "scene accessibility",
+            "agent": "/root/hero35_texture_orchestrator/texture07_accessibility",
+            "status": "completed",
+            "report": "reviews/texture/reviewer-07.md",
+            "report_sha256": "b2ca8390b5ed30c966b8a73af3ffb63d20c324b0fd442b6e655c66ac897fcaa7",
+            "words": 228,
+            "both_references_viewed": true,
+            "reportSha256": "b2ca8390b5ed30c966b8a73af3ffb63d20c324b0fd442b6e655c66ac897fcaa7"
+          },
+          {
+            "number": 8,
+            "focus": "texture coherence",
+            "agent": "/root/hero35_texture_orchestrator/texture08_coherence",
+            "status": "completed",
+            "report": "reviews/texture/reviewer-08.md",
+            "report_sha256": "e06e1edd90db24975aa63a0bbced7d1838cf49957f0f74d76729b8499fd5b02c",
+            "words": 221,
+            "both_references_viewed": true,
+            "reportSha256": "e06e1edd90db24975aa63a0bbced7d1838cf49957f0f74d76729b8499fd5b02c"
+          }
+        ],
+        "audit": "texture-audit.md",
+        "status": "completed"
+      },
+      {
+        "track": "final",
+        "orchestrator": "/root/hero35_final_orchestrator",
+        "orchestratorStatus": "completed",
+        "reviewerCount": 8,
+        "reviewers": [
+          {
+            "number": 1,
+            "agent": "/root/hero35_final_orchestrator/final01_reference_taste",
+            "focus": "Reference composition and overall taste",
+            "status": "complete; references and current public screenshots actually viewed",
+            "report": "reviews/final/reviewer-01.md",
+            "actualPublicScreenshotsViewed": [
+              "/workspace/shared/dhiraj-hero-v35-desktop-light.jpg",
+              "/workspace/shared/dhiraj-hero-v35-desktop-dark.jpg"
+            ],
+            "referenceImagesViewed": [
+              "/workspace/scratch/ebccf2f20296/upload/image(20261213-134329).png",
+              "/workspace/scratch/ebccf2f20296/upload/image(20261213-134836).png"
+            ],
+            "verdict": "No concrete optical blocker in supplied desktop captures",
+            "reportWords": 210,
+            "reportSha256": "9f1c7920078a7c8d12d72e0c061b4b35818fd9c7bca8b7ea7e174d1126cd9f2d"
+          },
+          {
+            "number": 2,
+            "agent": "/root/hero35_final_orchestrator/final02_optical_gravity",
+            "focus": "Center alignment and optical gravity",
+            "status": "complete; references and current public screenshots actually viewed",
+            "report": "reviews/final/reviewer-02.md",
+            "actualPublicScreenshotsViewed": [
+              "/workspace/shared/dhiraj-hero-v35-desktop-light.jpg",
+              "/workspace/shared/dhiraj-hero-v35-desktop-dark.jpg"
+            ],
+            "referenceImagesViewed": [
+              "/workspace/scratch/ebccf2f20296/upload/image(20261213-134329).png",
+              "/workspace/scratch/ebccf2f20296/upload/image(20261213-134836).png"
+            ],
+            "verdict": "No concrete optical blocker in supplied desktop captures",
+            "reportWords": 203,
+            "reportSha256": "cd5e5093e11a0a5b61bd30ad0e47f46569f20ed498ed38dd56e5f8ace4f6c783"
+          },
+          {
+            "number": 3,
+            "agent": "/root/hero35_final_orchestrator/final03_visitor_clarity",
+            "focus": "First-visit clarity",
+            "status": "complete; references and current public screenshots actually viewed",
+            "report": "reviews/final/reviewer-03.md",
+            "actualPublicScreenshotsViewed": [
+              "/workspace/shared/dhiraj-hero-v35-desktop-light.jpg",
+              "/workspace/shared/dhiraj-hero-v35-desktop-dark.jpg"
+            ],
+            "referenceImagesViewed": [
+              "/workspace/scratch/ebccf2f20296/upload/image(20261213-134329).png",
+              "/workspace/scratch/ebccf2f20296/upload/image(20261213-134836).png"
+            ],
+            "verdict": "No first-visitor clarity blocker in supplied desktop captures",
+            "reportWords": 203,
+            "reportSha256": "ba6d7e1c5c4571f19ca8095246f10ea55587f0a193051a5652d6f685ab12f4d7"
+          },
+          {
+            "number": 4,
+            "agent": "/root/hero35_final_orchestrator/final04_component_coherence",
+            "focus": "Portrait/title/intro/CTA coherence",
+            "status": "complete; references and current public screenshots actually viewed",
+            "report": "reviews/final/reviewer-04.md",
+            "actualPublicScreenshotsViewed": [
+              "/workspace/shared/dhiraj-hero-v35-desktop-light.jpg",
+              "/workspace/shared/dhiraj-hero-v35-desktop-dark.jpg"
+            ],
+            "referenceImagesViewed": [
+              "/workspace/scratch/ebccf2f20296/upload/image(20261213-134329).png",
+              "/workspace/scratch/ebccf2f20296/upload/image(20261213-134836).png"
+            ],
+            "verdict": "No coherence blocker in supplied desktop captures",
+            "reportWords": 189,
+            "reportSha256": "5ddc96a088c3b9acc9b3cb363dc6095b0bad5c2cf05b375abb557445724051f2"
+          },
+          {
+            "number": 5,
+            "agent": "/root/hero35_final_orchestrator/final05_light_blend",
+            "focus": "Light photograph and masking",
+            "status": "complete; references and current public screenshots actually viewed",
+            "report": "reviews/final/reviewer-05.md",
+            "actualPublicScreenshotsViewed": [
+              "/workspace/shared/dhiraj-hero-v35-desktop-light.jpg",
+              "/workspace/shared/dhiraj-hero-v35-desktop-dark.jpg"
+            ],
+            "referenceImagesViewed": [
+              "/workspace/scratch/ebccf2f20296/upload/image(20261213-134329).png",
+              "/workspace/scratch/ebccf2f20296/upload/image(20261213-134836).png"
+            ],
+            "verdict": "No light-blend blocker; full clasp recognizable, tower top intentionally faint",
+            "reportWords": 191,
+            "reportSha256": "9087378d0329d534e1ef4e5401bdc331cb2614d619d3f9e0c5c548aad0923385"
+          },
+          {
+            "number": 6,
+            "agent": "/root/hero35_final_orchestrator/final06_dark_blend",
+            "focus": "Dark photograph and negative effect",
+            "status": "complete; references and current public screenshots actually viewed",
+            "report": "reviews/final/reviewer-06.md",
+            "actualPublicScreenshotsViewed": [
+              "/workspace/shared/dhiraj-hero-v35-desktop-light.jpg",
+              "/workspace/shared/dhiraj-hero-v35-desktop-dark.jpg"
+            ],
+            "referenceImagesViewed": [
+              "/workspace/scratch/ebccf2f20296/upload/image(20261213-134329).png",
+              "/workspace/scratch/ebccf2f20296/upload/image(20261213-134836).png"
+            ],
+            "verdict": "No blocker; mild ghosted negative tonality stays subordinate and recognizable",
+            "reportWords": 197,
+            "reportSha256": "564336d2504665921ef7fe815b3d3ebd4b422eddce5c476e8c0ec193cb9697cb"
+          },
+          {
+            "number": 7,
+            "agent": "/root/hero35_final_orchestrator/final07_responsive_wrapping",
+            "focus": "Responsive geometry and wrapping",
+            "status": "complete; references and current public screenshots actually viewed",
+            "report": "reviews/final/reviewer-07.md",
+            "actualPublicScreenshotsViewed": [
+              "/workspace/shared/dhiraj-hero-v35-desktop-light.jpg",
+              "/workspace/shared/dhiraj-hero-v35-desktop-dark.jpg"
+            ],
+            "referenceImagesViewed": [
+              "/workspace/scratch/ebccf2f20296/upload/image(20261213-134329).png",
+              "/workspace/scratch/ebccf2f20296/upload/image(20261213-134836).png"
+            ],
+            "verdict": "No blocker in desktop stills or reviewed ROOT responsive geometry records",
+            "reportWords": 214,
+            "reportSha256": "4b864c35ba5fecdce8b5d36792ecf6da15e3834c3b7446ee9279d2e31724ce97"
+          },
+          {
+            "number": 8,
+            "agent": "/root/hero35_final_orchestrator/final08_preservation_evidence",
+            "focus": "Scope, behavior and export evidence",
+            "status": "complete; references and current public screenshots actually viewed",
+            "report": "reviews/final/reviewer-08.md",
+            "actualPublicScreenshotsViewed": [
+              "/workspace/shared/dhiraj-hero-v35-desktop-light.jpg",
+              "/workspace/shared/dhiraj-hero-v35-desktop-dark.jpg"
+            ],
+            "referenceImagesViewed": [
+              "/workspace/scratch/ebccf2f20296/upload/image(20261213-134329).png",
+              "/workspace/scratch/ebccf2f20296/upload/image(20261213-134836).png"
+            ],
+            "reportWords": 207,
+            "reportSha256": "6254dce61a32177e23fe3cb30a0223df9b8311629548224c0ac9aea167d7f9b7",
+            "verdict": "No scope or evidence blocker; current release records reviewed, final archive not inspected"
+          }
+        ],
+        "audit": "final-audit.md",
+        "status": "completed"
+      }
+    ],
+    "packagedReferences": {
+      "architecturalPoster": "reference/architectural-poster.png",
+      "cityHandshake": "reference/city-handshake.png"
+    },
+    "publicScreenshots": [
+      "dhiraj-hero-v35-desktop-light.jpg",
+      "dhiraj-hero-v35-desktop-dark.jpg"
+    ],
+    "evidenceBoundary": "All48 reviewers viewed both supplied references. The final8 and their orchestrator additionally viewed both actual public v35 desktop screenshots. Root ran browser measurements and behavior/preservation checks. No physical-device or Safari coverage is claimed."
+  },
+  "opticalTradeoffs": [
+    "Tall tower tip fades strongly; lower skyline and complete clasp remain visible.",
+    "Dark grayscale inversion gives the hands mild photographic-negative tonality; reviewers found no recognition/readability blocker."
+  ]
+}

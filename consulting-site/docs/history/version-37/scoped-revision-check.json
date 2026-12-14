@@ -1,0 +1,42 @@
+{
+  "baselineVersion": 36,
+  "baselineCommit": "df1293f63e3e06c83de0729c45dbfdb69c8f9b3e",
+  "scope": "Remove extra header dropdown/hamburger; keep direct Home/Services and move existing theme button into its old slot",
+  "trees": {
+    "reference/current-published": {
+      "index.html": {
+        "allMarkupOutsideHeaderUnchanged": true,
+        "pageTabsAndActiveStateExact": true,
+        "noDropdownOrHamburger": true,
+        "existingAppearanceControlRetained": true,
+        "wordmarkAndContactRibbonExact": true
+      },
+      "services/index.html": {
+        "allMarkupOutsideHeaderUnchanged": true,
+        "pageTabsAndActiveStateExact": true,
+        "noDropdownOrHamburger": true,
+        "existingAppearanceControlRetained": true,
+        "wordmarkAndContactRibbonExact": true
+      }
+    },
+    "dist": {
+      "index.html": {
+        "allMarkupOutsideHeaderUnchanged": true,
+        "pageTabsAndActiveStateExact": true,
+        "noDropdownOrHamburger": true,
+        "existingAppearanceControlRetained": true,
+        "wordmarkAndContactRibbonExact": true
+      },
+      "services/index.html": {
+        "allMarkupOutsideHeaderUnchanged": true,
+        "pageTabsAndActiveStateExact": true,
+        "noDropdownOrHamburger": true,
+        "existingAppearanceControlRetained": true,
+        "wordmarkAndContactRibbonExact": true
+      }
+    }
+  },
+  "allExistingAssetsAndStylesByteExact": 52,
+  "heroFontMarkupColorsAndTexturesUnchanged": true,
+  "nativeRuntimeChange": "Removed obsolete header-menu event handlers; all appearance and downstream behavior retained"
+}

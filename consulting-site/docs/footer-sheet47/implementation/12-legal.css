@@ -1,0 +1,94 @@
+/* Support copy stays in normal flow; only interactive rows have target minima. */
+#top > .site-footer .footer-company {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  padding-block-start: max(0px, calc(22px - .775em));
+  color: var(--footer-muted);
+  font-size: var(--footer-type-body);
+  font-weight: 400;
+  line-height: 1.55;
+  text-align: left;
+}
+
+#top > .site-footer .footer-company-name,
+#top > .site-footer .footer-location,
+#top > .site-footer .footer-copyright {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  font-size: var(--footer-type-body);
+  font-weight: 400;
+  line-height: 1.55;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+#top > .site-footer .footer-company-name {
+  color: var(--footer-ink);
+}
+
+#top > .site-footer .footer-utility {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 0;
+  min-width: 0;
+  padding: 0;
+}
+
+#top > .site-footer .footer-utility > .privacy-button,
+#top > .site-footer .footer-back-to-top {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  width: 100%;
+  min-width: 44px;
+  max-width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--footer-ink);
+  font-family: inherit;
+  font-size: var(--footer-type-body);
+  font-weight: 600;
+  line-height: 1.55;
+  text-align: left;
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-underline-offset: .2em;
+}
+
+#top > .site-footer .footer-back-to-top > .icon {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+}
+
+#top > .site-footer .footer-back-to-top > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#top > .site-footer .footer-utility > .privacy-button:hover,
+#top > .site-footer .footer-back-to-top:hover {
+  color: var(--footer-accent);
+  text-decoration-line: underline;
+}
+
+#top > .site-footer .legal-row {
+  display: block;
+  min-width: 0;
+  margin: min(1rem, 16px) 0 0;
+  padding: min(.75rem, 12px) 0 0;
+  border-top: 1px solid var(--footer-rule);
+  color: var(--footer-muted);
+  font-size: var(--footer-type-body);
+  font-weight: 400;
+  line-height: 1.55;
+  text-align: left;
+}

@@ -1,27 +1,929 @@
 {
-  "baselineCommit": "f2573a7b152b91d1b6de5414a778155d87d07879",
-  "baselineVersion": 27,
-  "changedSection": "contact",
-  "unaffectedBodyIdentical": true,
-  "comparison": "Parsed body equivalence excluding only #contact; formatting whitespace and comments ignored.",
-  "contact": {
-    "sharedHeadingAndIntroPreserved": true,
-    "literalEmailPreserved": true,
-    "copyEmailDestinationPreserved": true,
-    "formMarkupByteForByte": true,
-    "formFields": 4,
-    "fieldLimits": [
-      100,
-      140,
-      200,
-      5000
+  "status": "passed",
+  "checkedAt": "2026-12-13T22:55:25.337Z",
+  "nodeVersion": "v24.24.0",
+  "baselineVersion": 45,
+  "baselineCommit": "c8c3541cbfd7c34d0a02191a9d5cf0a1799c0b75",
+  "scope": "#engage only",
+  "nativeRoot": null,
+  "verificationBasis": "Bundled native reference versus React; no external checkout is required or claimed",
+  "baselineArtifacts": [
+    {
+      "path": "docs/history/version-45/preservation-manifest.json",
+      "bytes": 10506,
+      "sha256": "dbbc10c2d84c8904f94840672afde3453f5305573577e935f6e6fad9a3208afa"
+    },
+    {
+      "path": "docs/history/version-45/index.html",
+      "bytes": 114054,
+      "sha256": "523bdf161c847ac581ede491a4182333f54975889ec3613c5a48bb28eb537c39"
+    },
+    {
+      "path": "docs/history/version-45/services-index.html",
+      "bytes": 20042,
+      "sha256": "904ec0a479b9b14b93a2b99e8dbe1fad933cf98ffc94c3b64978abb61f96dbd0"
+    },
+    {
+      "path": "docs/history/version-45/pages.css",
+      "bytes": 4449,
+      "sha256": "6b266e20965d06bc59a63eb2cdae83e982ebae9d7efd198118713024fd573915"
+    },
+    {
+      "path": "docs/history/version-45/engagements.js",
+      "bytes": 856,
+      "sha256": "cc143aa61c3a9d861a0073ff8b795ccaa4ae21472e8360a6ac55b4e507d004d7"
+    },
+    {
+      "path": "docs/history/version-45/content.js",
+      "bytes": 16261,
+      "sha256": "1847f9267e25f941a60759468169b81cea860968c72a2cf06b41a39347039fa9"
+    }
+  ],
+  "completedStages": [
+    "Pinned v45 provenance and canonical data",
+    "Every route, outside-scope DOM, exact engagement copy, anchors, renderer and CSS scope",
+    "55 unaffected assets in each native/React/reference tree"
+  ],
+  "checkedTrees": [
+    {
+      "tree": "reference/current-published",
+      "routes": [
+        "/",
+        "/services/"
+      ],
+      "homeBodySha256": "c212233eac74a5a9cddff540bfd2b0ac1b92c5f7ff46a2ffe78f3b205bfed925",
+      "servicesOutsideEngageSha256": "54a657b3246a35198e5ad17f95b2370ad1efb4d3217274d02b7222e495584144",
+      "sectionSha256": "cacbf32ce10294757439b4f99996ea61068bb1808ceb4eaf9b3098fa4ae6448f",
+      "engagementOptions": 4,
+      "essentialTextElements": 12,
+      "resolvedLocalAnchors": 18,
+      "decorativeVisibilityRulesChecked": 2
+    },
+    {
+      "tree": "dist",
+      "routes": [
+        "/",
+        "/services/"
+      ],
+      "homeBodySha256": "c212233eac74a5a9cddff540bfd2b0ac1b92c5f7ff46a2ffe78f3b205bfed925",
+      "servicesOutsideEngageSha256": "54a657b3246a35198e5ad17f95b2370ad1efb4d3217274d02b7222e495584144",
+      "sectionSha256": "cacbf32ce10294757439b4f99996ea61068bb1808ceb4eaf9b3098fa4ae6448f",
+      "engagementOptions": 4,
+      "essentialTextElements": 12,
+      "resolvedLocalAnchors": 18,
+      "decorativeVisibilityRulesChecked": 2
+    }
+  ],
+  "homeBodyUnchanged": true,
+  "everyServicesElementOutsideEngageUnchanged": true,
+  "preservedEarlierScope": "The complete v45 #services and #proof subtrees, header, footer and all other outside-engage elements are equal, preserving the previous Results/Personio assertions.",
+  "exactHeadingOuterHTML": "<h2 id=\"engage-title\"><span class=\"editorial-title-band\" data-title-tone=\"lavender\">How I work</span></h2>",
+  "exactCTAOuterHTML": "<a class=\"engagement-cta\" href=\"/#contact\">Start a conversation</a>",
+  "exactIntroduction": "Scope, length and fees are set per project once we've talked through the problem.",
+  "exactEngagements": [
+    {
+      "title": "Lead-to-Cash Diagnostic",
+      "description": "A fixed-scope review of your flow from lead to cash. You get a ranked list of leaks and a 90-day roadmap."
+    },
+    {
+      "title": "Implementation Sprint",
+      "description": "Hands-on CPQ, billing or integration delivery alongside your team or SI partner, from requirements through go-live."
+    },
+    {
+      "title": "Migration & M&A Support",
+      "description": "Planning, data reconciliation and cut-over for system changes and acquisitions, with financial accuracy as the measure of success."
+    },
+    {
+      "title": "Fractional L2C Leader",
+      "description": "Ongoing product and RevOps leadership for Quote-to-Cash: roadmap, vendors, and a sounding board for your CRO and CFO."
+    }
+  ],
+  "onlyAdditionalCopy": "Four ways to engage.",
+  "canonicalDataUnchanged": true,
+  "existingIDsAndLinksPreserved": true,
+  "localAnchorsResolved": true,
+  "noHiddenEssentialMarkup": true,
+  "noAppendedCSSHidingEssentialContentDetected": true,
+  "css": {
+    "unchangedPrefixBytes": 4449,
+    "unchangedPrefixSha256": "6b266e20965d06bc59a63eb2cdae83e982ebae9d7efd198118713024fd573915",
+    "appendedBytes": 19531,
+    "appendedSha256": "165aa18497ee685e4fe8a28d9c88556495835ad137437f94854f5a805a6c8bd2",
+    "totalSha256": "fe7a80d5d782c42032086552f89f5a6e656f7470e79b4386a33bcf332113c270",
+    "styleRules": 66,
+    "selectorCount": 80,
+    "allSelectorsStrictlyEngageRooted": true,
+    "groupingContexts": [
+      "@media screen and (forced-colors: none)",
+      "@container engage (min-width: 62rem)",
+      "@container engage (min-width: 66rem)",
+      "@container engage (min-width: 44rem)",
+      "@container engage (min-width: 44rem) and (width < 62rem)",
+      "@container engage (width < 44rem)",
+      "@media (forced-colors: active), print",
+      "@media print"
     ],
-    "draftAndCopyFallbackPreserved": true,
-    "noScriptEmailFallbackPreserved": true,
-    "decorativeArtNotInteractive": true
+    "copies": [
+      {
+        "path": "dist/pages.css",
+        "bytes": 23980,
+        "sha256": "fe7a80d5d782c42032086552f89f5a6e656f7470e79b4386a33bcf332113c270"
+      },
+      {
+        "path": "reference/current-published/pages.css",
+        "bytes": 23980,
+        "sha256": "fe7a80d5d782c42032086552f89f5a6e656f7470e79b4386a33bcf332113c270"
+      }
+    ],
+    "auditedSelectors": [
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section"
+        ],
+        "context": []
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-board"
+        ],
+        "context": []
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-board",
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-board *"
+        ],
+        "context": []
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-workspace"
+        ],
+        "context": []
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-brief"
+        ],
+        "context": []
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-intro"
+        ],
+        "context": []
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-intro strong"
+        ],
+        "context": []
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-toolbar"
+        ],
+        "context": []
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-overview"
+        ],
+        "context": []
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-swatches"
+        ],
+        "context": []
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-swatches > span"
+        ],
+        "context": []
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-options"
+        ],
+        "context": []
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-option"
+        ],
+        "context": []
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-option:last-child"
+        ],
+        "context": []
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-option > h3"
+        ],
+        "context": []
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-ribbon"
+        ],
+        "context": []
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-ribbon > p"
+        ],
+        "context": []
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section [data-engagement-tone=\"plum\"]"
+        ],
+        "context": []
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section [data-engagement-tone=\"coral\"]"
+        ],
+        "context": []
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section [data-engagement-tone=\"violet\"]"
+        ],
+        "context": []
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section [data-engagement-tone=\"honey\"]"
+        ],
+        "context": []
+      },
+      {
+        "selectors": [
+          ":root[data-theme=\"dark\"][data-page=\"services\"] #main > #engage.engagement-section .engagement-board"
+        ],
+        "context": [
+          "@media screen and (forced-colors: none)"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-options"
+        ],
+        "context": []
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-options::before"
+        ],
+        "context": []
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-ribbon::after"
+        ],
+        "context": []
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-contact"
+        ],
+        "context": []
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-cta"
+        ],
+        "context": []
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-cta:hover"
+        ],
+        "context": []
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-cta:focus-visible"
+        ],
+        "context": []
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-board"
+        ],
+        "context": [
+          "@container engage (min-width: 62rem)"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-brief"
+        ],
+        "context": [
+          "@container engage (min-width: 62rem)"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-brief > .engagement-contact"
+        ],
+        "context": [
+          "@container engage (min-width: 62rem)"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-workspace"
+        ],
+        "context": [
+          "@container engage (min-width: 62rem)"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-option"
+        ],
+        "context": [
+          "@container engage (min-width: 66rem)"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-option:nth-child(1) > .engagement-ribbon"
+        ],
+        "context": [
+          "@container engage (min-width: 66rem)"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-option:nth-child(2) > .engagement-ribbon"
+        ],
+        "context": [
+          "@container engage (min-width: 66rem)"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-option:nth-child(3) > .engagement-ribbon"
+        ],
+        "context": [
+          "@container engage (min-width: 66rem)"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-option:nth-child(4) > .engagement-ribbon"
+        ],
+        "context": [
+          "@container engage (min-width: 66rem)"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-option"
+        ],
+        "context": [
+          "@container engage (min-width: 44rem)"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-option > h3"
+        ],
+        "context": [
+          "@container engage (min-width: 44rem)"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-ribbon > p"
+        ],
+        "context": [
+          "@container engage (min-width: 44rem) and (width < 62rem)"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-brief"
+        ],
+        "context": [
+          "@container engage (min-width: 44rem) and (width < 62rem)"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-intro"
+        ],
+        "context": [
+          "@container engage (min-width: 44rem) and (width < 62rem)"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-contact"
+        ],
+        "context": [
+          "@container engage (min-width: 44rem) and (width < 62rem)"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-board"
+        ],
+        "context": [
+          "@container engage (width < 44rem)"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-brief"
+        ],
+        "context": [
+          "@container engage (width < 44rem)"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-brief > .engagement-contact"
+        ],
+        "context": [
+          "@container engage (width < 44rem)"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-toolbar"
+        ],
+        "context": [
+          "@container engage (width < 44rem)"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-option"
+        ],
+        "context": [
+          "@container engage (width < 44rem)"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-option > h3"
+        ],
+        "context": [
+          "@container engage (width < 44rem)"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-option > .engagement-ribbon"
+        ],
+        "context": [
+          "@container engage (width < 44rem)"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section"
+        ],
+        "context": [
+          "@media (forced-colors: active), print"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-board",
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-brief",
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-workspace",
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-toolbar",
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-options",
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-option",
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-ribbon"
+        ],
+        "context": [
+          "@media (forced-colors: active), print"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-board :is(h3, p, strong)"
+        ],
+        "context": [
+          "@media (forced-colors: active), print"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-options::before",
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-ribbon::after"
+        ],
+        "context": [
+          "@media (forced-colors: active), print"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-swatches[aria-hidden=\"true\"]"
+        ],
+        "context": [
+          "@media (forced-colors: active), print"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-option:not(:last-child)"
+        ],
+        "context": [
+          "@media (forced-colors: active), print"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-cta",
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-cta:visited",
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-cta:hover",
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-cta:active"
+        ],
+        "context": [
+          "@media (forced-colors: active), print"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-cta:focus-visible"
+        ],
+        "context": [
+          "@media (forced-colors: active), print"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section"
+        ],
+        "context": [
+          "@media print"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-board",
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-workspace",
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-options",
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-option"
+        ],
+        "context": [
+          "@media print"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-brief"
+        ],
+        "context": [
+          "@media print"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-brief > .engagement-contact"
+        ],
+        "context": [
+          "@media print"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-toolbar"
+        ],
+        "context": [
+          "@media print"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-option"
+        ],
+        "context": [
+          "@media print"
+        ]
+      },
+      {
+        "selectors": [
+          "[data-page=\"services\"] #main > #engage.engagement-section .engagement-option:nth-child(n) > .engagement-ribbon"
+        ],
+        "context": [
+          "@media print"
+        ]
+      }
+    ]
   },
-  "nativeBehaviorUnchanged": true,
-  "engageStillAbsent": true,
-  "fragmentLinksValid": 23,
-  "duplicateIds": 0
+  "unaffectedAssetsAndStyles": 55,
+  "unchangedAssetTrees": [
+    "public",
+    "dist",
+    "reference/current-published"
+  ],
+  "unchangedAssets": [
+    {
+      "path": "assets/Plus-Jakarta-Sans-OFL.txt",
+      "bytes": 4402,
+      "sha256": "995c7199cab65954f545996326755daee7b63cc6b42b06c13da1f9502ab08a99"
+    },
+    {
+      "path": "assets/brands/bristlecone.png",
+      "bytes": 12890,
+      "sha256": "636d39072551961b2ce3cfbedd099f337c85960a7f6cd256863168225f233de7"
+    },
+    {
+      "path": "assets/brands/cisco-original.svg",
+      "bytes": 2975,
+      "sha256": "9c75f09f52976bf7e6dd9e4a4f9dd31a1655ab7420b6414e035c51cb6dbac477"
+    },
+    {
+      "path": "assets/brands/docusign-white.svg",
+      "bytes": 3896,
+      "sha256": "6dd60faa0e35f2dfe342c452ed414a084d384d11793bd0f0eb03c2b1c6f1405c"
+    },
+    {
+      "path": "assets/brands/docusign.png",
+      "bytes": 1943,
+      "sha256": "dbb45b8f18b37478c5e7c995d21cfb0966b2cec870771055e60bc3883ae43b41"
+    },
+    {
+      "path": "assets/brands/docusign.svg",
+      "bytes": 3728,
+      "sha256": "8f77cfc832517c619bc1b8d82a6a478ee18d97442b4c78b006b0286cec91e1a8"
+    },
+    {
+      "path": "assets/brands/gotransverse-dark.svg",
+      "bytes": 7431,
+      "sha256": "8828b06e4295a7c70e1c286470a5f6cc83c6d2e9a7a98140bb907497697ed8d0"
+    },
+    {
+      "path": "assets/brands/gotransverse.svg",
+      "bytes": 7468,
+      "sha256": "5e59e36326e17c0014cb18baebff166cf133b79e68bba1ac97376d90d4b82361"
+    },
+    {
+      "path": "assets/brands/intuit.png",
+      "bytes": 1895,
+      "sha256": "eeac3ce6d16c664f752543a9af3b7fa2d8f8adac2d16397b5699467d6ab5cfa6"
+    },
+    {
+      "path": "assets/brands/intuit.svg",
+      "bytes": 1606,
+      "sha256": "d897822300d0478a35cb31a9d8101d0124b779a43b5970ce2d3b7e006d8dcdd1"
+    },
+    {
+      "path": "assets/brands/kt-dark.png",
+      "bytes": 4543,
+      "sha256": "f0e738eea199ec1378136368105e9f0581112212744c6dd7d66792d05ddf0fc4"
+    },
+    {
+      "path": "assets/brands/kt-standard.png",
+      "bytes": 5448,
+      "sha256": "98061b5c773e3b116de14e4b1f5cd073a7387f3d0e2ce2f18d07a1f8c3f054b7"
+    },
+    {
+      "path": "assets/brands/linkedin-white.png",
+      "bytes": 10621,
+      "sha256": "ed22a5ab46c171e3449708ff34923de7298da00ac204c7f85444db05bf888791"
+    },
+    {
+      "path": "assets/brands/linkedin.svg",
+      "bytes": 833,
+      "sha256": "b1f9ca49adf83cc0c5953d1067f56dc0ba8d46b3262b7078792f19b96cb11bcd"
+    },
+    {
+      "path": "assets/brands/pebl.png",
+      "bytes": 21833,
+      "sha256": "7a641887a6be0c7a2a30109657b0f3685155becf8b36509beb5fe5867322cc81"
+    },
+    {
+      "path": "assets/brands/personio.svg",
+      "bytes": 5009,
+      "sha256": "c47c34238499f2207c1d19a1d4718bceef3db046dff71d9d84acdcf8bf54829c"
+    },
+    {
+      "path": "assets/brands/rackspace.png",
+      "bytes": 15962,
+      "sha256": "508f52d2a075606d523469f3b86f96eaa45178561e6fb7fcbc188be30d7fc5a1"
+    },
+    {
+      "path": "assets/brands/salesforce-original.svg",
+      "bytes": 6663,
+      "sha256": "29bc87240df68c546f04cb1bf3398b524b7d5e37a2d56f3b102b62f349244703"
+    },
+    {
+      "path": "assets/brands/salesforce.ico",
+      "bytes": 5430,
+      "sha256": "92842fc6c2f66b46f69458c14621fc2eca5d6c02d7937f9124fe8a3a9a55bc91"
+    },
+    {
+      "path": "assets/brands/slack-original.svg",
+      "bytes": 2101,
+      "sha256": "1f40066b694020057218c46eb2a11982b278d89b2dc8f96a21e4ea04e2b9db3b"
+    },
+    {
+      "path": "assets/brands/slack.png",
+      "bytes": 702,
+      "sha256": "ca3872d0fb85ff9858bcbdc529d6e1db32c029c681c6e723e4f2ecb1c7defea6"
+    },
+    {
+      "path": "assets/brands/webex-dark.png",
+      "bytes": 156229,
+      "sha256": "3cbddcc826fe5c693f97342a8f8a78b6d337dc4853edb04353ffc073d3da1355"
+    },
+    {
+      "path": "assets/brands/webex.png",
+      "bytes": 141917,
+      "sha256": "9cdfb85058e1ffcf1c032e210169ba0fdcf09bcb062fd5e0e07a615d28f79ede"
+    },
+    {
+      "path": "assets/brands/wipro.svg",
+      "bytes": 3658,
+      "sha256": "d4fc0dbea083610e2cb180fd56f33847ebea80fd0906eb545236f24895dee391"
+    },
+    {
+      "path": "assets/coach-and-player-cutout-eb5374fa-1440.webp",
+      "bytes": 77754,
+      "sha256": "78dd29145d8c5a7e9d23774414d7069199e28eea039d70587d18538214f03c8c"
+    },
+    {
+      "path": "assets/collage/evening-session.webp",
+      "bytes": 95858,
+      "sha256": "2d4f3e96c9b90c9f42e8d87c5869eadd1ff825c73e2dc8f1bc5b030b84b740cd"
+    },
+    {
+      "path": "assets/collage/families-after-game.webp",
+      "bytes": 107986,
+      "sha256": "8126f48c433624bd811942b04d304411169bfd9479a98b843813811bceb9f02f"
+    },
+    {
+      "path": "assets/collage/team-after-game.webp",
+      "bytes": 121048,
+      "sha256": "d4a8315a69309f3cb34d960a8e92edaa62cf3ec94bdcb4057299c40780d09ea7"
+    },
+    {
+      "path": "assets/collage/training-session.webp",
+      "bytes": 151212,
+      "sha256": "1b20f2beda60633153a38690a9385074842f634b7f6451cbd43f4931815a012f"
+    },
+    {
+      "path": "assets/dhiraj-profile-476b6bb5.jpg",
+      "bytes": 128213,
+      "sha256": "476b6bb5adf86ac54f1a67319ba27e6905b0b8f4e2b5c3d9f26ee6f6c070ccf0"
+    },
+    {
+      "path": "assets/fonts/archivo-OFL.txt",
+      "bytes": 4388,
+      "sha256": "108b4e57c9c796d3d38d0428ca7ee39de47ad93187302718d9b2d8864b9b716b"
+    },
+    {
+      "path": "assets/fonts/archivo-latin-variable.woff2",
+      "bytes": 88620,
+      "sha256": "8bf863d922e609c511b34742beee66b08e5adc00d5b0ecb001051fa8ffe9e270"
+    },
+    {
+      "path": "assets/hero/city-handshake.png",
+      "bytes": 107405,
+      "sha256": "6fde6b87dbe330656d8cda1dc4dd88e69ead1f4542745fbfbf12d0a0febe0b5c"
+    },
+    {
+      "path": "assets/lead-to-cash-linework.png",
+      "bytes": 1081363,
+      "sha256": "56f8557f1245b605bb99e2b322eeccce24f7cc021fa43a896cc2d5276cace1c7"
+    },
+    {
+      "path": "assets/letsaimit-favicon.svg",
+      "bytes": 16116,
+      "sha256": "bdd861ae70a9058e8dba86b7c4699ef3f9e726980e83f723bd880f077527c5fb"
+    },
+    {
+      "path": "assets/letsaimit-logo.webp",
+      "bytes": 37962,
+      "sha256": "68d728fe9de21896a40d22c56ebdf591740bb3862eac61ecfdfc51a87184e0ab"
+    },
+    {
+      "path": "assets/plus-jakarta-sans-variable.woff2",
+      "bytes": 47556,
+      "sha256": "3a1828fb9fb7c3d864aa97d4160bfdd8b4107e9755abb6a8a927287007350bbf"
+    },
+    {
+      "path": "assets/v3/dhiraj-coaching.webp",
+      "bytes": 196722,
+      "sha256": "6b0599ea8a12eef90e2af6d22a6e12674e78a3575798c0fbe14ab30a876df33a"
+    },
+    {
+      "path": "assets/v3/dhiraj-portrait.webp",
+      "bytes": 20180,
+      "sha256": "8502a6b44b264a8ea9436c3578d6fb471ca697e5bab7879eae5bf2927abe5de7"
+    },
+    {
+      "path": "assets/v3/dhiraj-strategy.webp",
+      "bytes": 90406,
+      "sha256": "5f21f733d323eb4495b95f95ed6c361977b9b1f7c9ce7464b3b84e7e9eff2c66"
+    },
+    {
+      "path": "assets/v3/migration-art.webp",
+      "bytes": 94154,
+      "sha256": "5b1ddf12810181d90ae8fa45d2dad03fb5fcfa98c1323bc3cc1855e735d660f1"
+    },
+    {
+      "path": "assets/v3/quote-art.webp",
+      "bytes": 96844,
+      "sha256": "425ade67a83e870383b47e6d787eebe504bf9014b46d8f4e3afc72bf34a75214"
+    },
+    {
+      "path": "assets/work-strip/connected-revenue-studio.webp",
+      "bytes": 82446,
+      "sha256": "936147fbc1d7615a6c7163e7420815972a235592944dfc79786142faab235786"
+    },
+    {
+      "path": "assets/work-strip/workflow-laptop.webp",
+      "bytes": 39074,
+      "sha256": "83813a8aa16241eaeea0fceab4d9509338571d76f14ffa899eaaefb08eb34c2c"
+    },
+    {
+      "path": "contact-editorial.css",
+      "bytes": 10928,
+      "sha256": "e22b9def52a4d9719d89d266d83ff2d4845ebf6ee27e21b62ff5dd46d0b7a8e7"
+    },
+    {
+      "path": "editorial.css",
+      "bytes": 15613,
+      "sha256": "1fd70e1a982c52c30efb6d7788e72cd0815889495c40d5c7adb33433f22f5508"
+    },
+    {
+      "path": "experience-editorial.css",
+      "bytes": 6200,
+      "sha256": "982d31b9c56a801d043051d55580f35d9c49de1f7e2f0e1e0be95da8f37ebaf5"
+    },
+    {
+      "path": "experience-gallery.css",
+      "bytes": 12341,
+      "sha256": "a2939a4d83f06286c57b03cb092e3b910dd29de9dcdaa9a9433c7c3c5eda38ee"
+    },
+    {
+      "path": "hero-editorial.css",
+      "bytes": 15192,
+      "sha256": "18d093129ed9e0594d9e8a51321e87023b53c5fadf9c1cb093b03c67b0dd7135"
+    },
+    {
+      "path": "recommendations-editorial.css",
+      "bytes": 12145,
+      "sha256": "f11f0c7494be8faf471b8cb1b8360049e4b65ae1b8b38e36d13a3bd99c2ef4d1"
+    },
+    {
+      "path": "results-editorial.css",
+      "bytes": 9260,
+      "sha256": "013157ab78082c5a6fecee31b0f03bf6d5f6b23e2028a546be658b4b413f5ce7"
+    },
+    {
+      "path": "revenue-notes.css",
+      "bytes": 7652,
+      "sha256": "d8262bd56db7666360ae3e11c8372b4ee9c883286512cdd7e94379514641c2d9"
+    },
+    {
+      "path": "section-headings.css",
+      "bytes": 2357,
+      "sha256": "a42d896050815660689ade5978912ec3eabb4d2d5480ee50d6a0ea02a088b291"
+    },
+    {
+      "path": "services-editorial.css",
+      "bytes": 3127,
+      "sha256": "9e0acc915795c6b85cf0bc089f7cbc068d439151454a1a9561230c0263d75c89"
+    },
+    {
+      "path": "style.css",
+      "bytes": 58715,
+      "sha256": "7e7bee3981fcf48a4cb66cb816010138ca34149409d261b1af474f934cd2cc00"
+    }
+  ],
+  "exactNativeRendererAndCSS": true,
+  "rendererCopies": [
+    {
+      "path": "src/gallery/engagements.js",
+      "bytes": 1847,
+      "sha256": "a619f1d09e66fb8f1f8f0ca7ca38fbb54b5d3ab8869f3f7ad519fe87cc41bb7a"
+    },
+    {
+      "path": "reference/engagements.js",
+      "bytes": 1847,
+      "sha256": "a619f1d09e66fb8f1f8f0ca7ca38fbb54b5d3ab8869f3f7ad519fe87cc41bb7a"
+    }
+  ],
+  "comparison": "DOM equality ignores comments and formatting-only whitespace; text is otherwise unchanged. Heading/CTA outerHTML and source/CSS/assets are compared exactly.",
+  "limitations": [
+    "Static source/DOM audit only; no scripts or external resources were executed by JSDOM.",
+    "Responsive geometry, computed visibility, contrast, keyboard behavior and screenshots require the separate browser harness.",
+    "This report makes no claim about publication, live deployment or physical-device testing."
+  ]
 }

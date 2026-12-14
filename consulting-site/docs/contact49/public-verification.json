@@ -1,0 +1,69 @@
+{
+  "publication": {
+    "contactLeft": 264,
+    "copy": "Get in touch\nName\nCompany\nWork email\nHow can I help?\nSend message\nLinkedIn\nEmail",
+    "fields": [
+      {
+        "disabled": false,
+        "font": "16px",
+        "name": "name"
+      },
+      {
+        "disabled": false,
+        "font": "16px",
+        "name": "company"
+      },
+      {
+        "disabled": false,
+        "font": "16px",
+        "name": "email"
+      },
+      {
+        "disabled": false,
+        "font": "16px",
+        "name": "message"
+      }
+    ],
+    "footerLeft": 264,
+    "overflow": 0,
+    "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#contact"
+  },
+  "keyboardFocus": [
+    {
+      "focusVisible": true,
+      "name": "company",
+      "outline": "3px"
+    },
+    {
+      "focusVisible": true,
+      "name": "email",
+      "outline": "3px"
+    },
+    {
+      "focusVisible": true,
+      "name": "message",
+      "outline": "3px"
+    },
+    {
+      "focusVisible": true,
+      "name": "Send message",
+      "outline": "3px"
+    },
+    {
+      "focusVisible": true,
+      "name": "LinkedIn",
+      "outline": "3px"
+    },
+    {
+      "focusVisible": true,
+      "name": "Email",
+      "outline": "3px"
+    },
+    {
+      "focusVisible": true,
+      "name": "Copy email address",
+      "outline": "3px"
+    }
+  ],
+  "screenshot": "public-contact.jpg"
+}

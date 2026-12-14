@@ -1,0 +1,263 @@
+{
+  "orchestrator": "/root/hero35_reference_orchestrator",
+  "reviewer_count_requested": 24,
+  "reviewers": [
+    {
+      "number": 1,
+      "focus": "hierarchy",
+      "agent": "/root/hero35_reference_orchestrator/reference01_hierarchy",
+      "status": "completed",
+      "report": "reviews/reference/reviewer-01.md",
+      "report_sha256": "89a46f04d0c522d14d77426b51d9527fcc16dd4008ebe1d57e654d66fd7d17c6",
+      "word_count": 360,
+      "reportSha256": "89a46f04d0c522d14d77426b51d9527fcc16dd4008ebe1d57e654d66fd7d17c6"
+    },
+    {
+      "number": 2,
+      "focus": "focal_ratio",
+      "agent": "/root/hero35_reference_orchestrator/reference02_focal_ratio",
+      "status": "completed",
+      "report": "reviews/reference/reviewer-02.md",
+      "report_sha256": "de55e0e9c5c536995f2154e3783fe5ff853b5c3390ea95fede7d98572bc1077e",
+      "word_count": 340,
+      "reportSha256": "de55e0e9c5c536995f2154e3783fe5ff853b5c3390ea95fede7d98572bc1077e"
+    },
+    {
+      "number": 3,
+      "focus": "setup_rhythm",
+      "agent": "/root/hero35_reference_orchestrator/reference03_setup_rhythm",
+      "status": "completed",
+      "report": "reviews/reference/reviewer-03.md",
+      "report_sha256": "d67637de7cd077811ac64b61576f95c70952828ea55ac9123e88771615e445ae",
+      "word_count": 337,
+      "reportSha256": "d67637de7cd077811ac64b61576f95c70952828ea55ac9123e88771615e445ae"
+    },
+    {
+      "number": 4,
+      "focus": "closing_width",
+      "agent": "/root/hero35_reference_orchestrator/reference04_closing_width",
+      "status": "completed",
+      "report": "reviews/reference/reviewer-04.md",
+      "report_sha256": "b9d21c370a3e665c77299555f8b622aa57a9020586fcfe1c7ad4d7ba60aaf2ae",
+      "word_count": 338,
+      "reportSha256": "b9d21c370a3e665c77299555f8b622aa57a9020586fcfe1c7ad4d7ba60aaf2ae"
+    },
+    {
+      "number": 5,
+      "focus": "center_alignment",
+      "agent": "/root/hero35_reference_orchestrator/reference05_center_alignment",
+      "status": "completed",
+      "report": "reviews/reference/reviewer-05.md",
+      "report_sha256": "56a4950448e6117ac2e6f3103bc610708b0a0dd610ff53b70f73627277b364d8",
+      "word_count": 228,
+      "reportSha256": "56a4950448e6117ac2e6f3103bc610708b0a0dd610ff53b70f73627277b364d8"
+    },
+    {
+      "number": 6,
+      "focus": "grid_rails",
+      "agent": "/root/hero35_reference_orchestrator/reference06_grid_rails",
+      "status": "completed",
+      "report": "reviews/reference/reviewer-06.md",
+      "report_sha256": "dfc1a4cc62a22b64f80a55c1787e25ee3b01c9b146bd484bb2c926ab89fd63de",
+      "word_count": 229,
+      "reportSha256": "dfc1a4cc62a22b64f80a55c1787e25ee3b01c9b146bd484bb2c926ab89fd63de"
+    },
+    {
+      "number": 7,
+      "focus": "dimension_details",
+      "agent": "/root/hero35_reference_orchestrator/reference07_dimension_details",
+      "status": "completed",
+      "report": "reviews/reference/reviewer-07.md",
+      "report_sha256": "5776f3238720409edb6c12b1e223c5a405a05eeab7f50d57c2ba12203f20b97b",
+      "word_count": 243,
+      "reportSha256": "5776f3238720409edb6c12b1e223c5a405a05eeab7f50d57c2ba12203f20b97b"
+    },
+    {
+      "number": 8,
+      "focus": "paper_grain",
+      "agent": "/root/hero35_reference_orchestrator/reference08_paper_grain",
+      "status": "completed",
+      "report": "reviews/reference/reviewer-08.md",
+      "report_sha256": "8ced4ce867c9e3f63b667267c79f6b07390a3094eee324e60a636e726e0f75b5",
+      "word_count": 243,
+      "reportSha256": "8ced4ce867c9e3f63b667267c79f6b07390a3094eee324e60a636e726e0f75b5"
+    },
+    {
+      "number": 9,
+      "focus": "image_dissolve",
+      "agent": "/root/hero35_reference_orchestrator/reference09_image_dissolve",
+      "status": "completed",
+      "report": "reviews/reference/reviewer-09.md",
+      "report_sha256": "408036ab00e562cbfd427a8efbc110d87b94ad4e34eaecb344ccfd1ff714a1e1",
+      "word_count": 236,
+      "reportSha256": "408036ab00e562cbfd427a8efbc110d87b94ad4e34eaecb344ccfd1ff714a1e1"
+    },
+    {
+      "number": 10,
+      "focus": "light_palette",
+      "agent": "/root/hero35_reference_orchestrator/reference10_light_palette",
+      "status": "completed",
+      "report": "reviews/reference/reviewer-10.md",
+      "report_sha256": "d0b1e66760c5a850fb458107eb80589e72f57d6b140cc23ef37d8aab9a92349e",
+      "word_count": 235,
+      "reportSha256": "d0b1e66760c5a850fb458107eb80589e72f57d6b140cc23ef37d8aab9a92349e"
+    },
+    {
+      "number": 11,
+      "focus": "dark_palette",
+      "agent": "/root/hero35_reference_orchestrator/reference11_dark_palette",
+      "status": "completed",
+      "report": "reviews/reference/reviewer-11.md",
+      "report_sha256": "2f1003453e62d9013730e22faf2cbdf03e093a52c35be805329cb012f71fb8d1",
+      "word_count": 239,
+      "reportSha256": "2f1003453e62d9013730e22faf2cbdf03e093a52c35be805329cb012f71fb8d1"
+    },
+    {
+      "number": 12,
+      "focus": "image_legibility",
+      "agent": "/root/hero35_reference_orchestrator/reference12_image_legibility",
+      "status": "completed",
+      "report": "reviews/reference/reviewer-12.md",
+      "report_sha256": "0376f914cc61639d06766d2f3685a6e443d9ec25adc6856d5d07f445464c4710",
+      "word_count": 228,
+      "reportSha256": "0376f914cc61639d06766d2f3685a6e443d9ec25adc6856d5d07f445464c4710"
+    },
+    {
+      "number": 13,
+      "focus": "portrait_placement",
+      "agent": "/root/hero35_reference_orchestrator/reference13_portrait_placement",
+      "status": "completed",
+      "report": "reviews/reference/reviewer-13.md",
+      "report_sha256": "005af306e5b59cbe12eb8fcc98de5693c4c5d44c08ea5f81380f48a7e016f69d",
+      "word_count": 223,
+      "reportSha256": "005af306e5b59cbe12eb8fcc98de5693c4c5d44c08ea5f81380f48a7e016f69d"
+    },
+    {
+      "number": 14,
+      "focus": "integrated_intro",
+      "agent": "/root/hero35_reference_orchestrator/reference14_integrated_intro",
+      "status": "completed",
+      "report": "reviews/reference/reviewer-14.md",
+      "report_sha256": "1338225588193e70ac605bff5ad561c64d286d4349fd1174df6f9579ee66d487",
+      "word_count": 232,
+      "reportSha256": "1338225588193e70ac605bff5ad561c64d286d4349fd1174df6f9579ee66d487"
+    },
+    {
+      "number": 15,
+      "focus": "cta_integration",
+      "agent": "/root/hero35_reference_orchestrator/reference15_cta_integration",
+      "status": "completed",
+      "report": "reviews/reference/reviewer-15.md",
+      "report_sha256": "79853edb1850d15b8c922b8103599f94ce8b76e4c318d106ab3af488b4b03f75",
+      "word_count": 243,
+      "reportSha256": "79853edb1850d15b8c922b8103599f94ce8b76e4c318d106ab3af488b4b03f75"
+    },
+    {
+      "number": 16,
+      "focus": "phone320",
+      "agent": "/root/hero35_reference_orchestrator/reference16_phone320",
+      "status": "completed",
+      "report": "reviews/reference/reviewer-16.md",
+      "report_sha256": "a3203bb7b8c4dde7eded955f925d400738b6c32a3b882a3e776761289b15c627",
+      "word_count": 240,
+      "reportSha256": "a3203bb7b8c4dde7eded955f925d400738b6c32a3b882a3e776761289b15c627"
+    },
+    {
+      "number": 17,
+      "focus": "phone390",
+      "agent": "/root/hero35_reference_orchestrator/reference17_phone390",
+      "status": "completed",
+      "report": "reviews/reference/reviewer-17.md",
+      "report_sha256": "6a432c81f6f3c5e9a8e9559834df085ad561bc310c2a800b84f09d9bd3d1a156",
+      "word_count": 231,
+      "reportSha256": "6a432c81f6f3c5e9a8e9559834df085ad561bc310c2a800b84f09d9bd3d1a156"
+    },
+    {
+      "number": 18,
+      "focus": "tablet",
+      "agent": "/root/hero35_reference_orchestrator/reference18_tablet",
+      "status": "completed",
+      "report": "reviews/reference/reviewer-18.md",
+      "report_sha256": "a544788f055076d67d64fb3bd67a7b9689cb1cea5b70ee28da165e760678a7b5",
+      "word_count": 230,
+      "reportSha256": "a544788f055076d67d64fb3bd67a7b9689cb1cea5b70ee28da165e760678a7b5"
+    },
+    {
+      "number": 19,
+      "focus": "desktop",
+      "agent": "/root/hero35_reference_orchestrator/reference19_desktop",
+      "status": "completed",
+      "report": "reviews/reference/reviewer-19.md",
+      "report_sha256": "773c2f33b42f65023100c5737acbf98c3cbbf1c66e774130ce5f4741ee7b09a6",
+      "word_count": 277,
+      "reportSha256": "773c2f33b42f65023100c5737acbf98c3cbbf1c66e774130ce5f4741ee7b09a6"
+    },
+    {
+      "number": 20,
+      "focus": "word_wrapping",
+      "agent": "/root/hero35_reference_orchestrator/reference20_word_wrapping",
+      "status": "completed",
+      "report": "reviews/reference/reviewer-20.md",
+      "report_sha256": "a732a1f5475518302fea0e7bbf617cb4000c7911c557dcf3a8d4b5547aaa3ac8",
+      "word_count": 222,
+      "reportSha256": "a732a1f5475518302fea0e7bbf617cb4000c7911c557dcf3a8d4b5547aaa3ac8"
+    },
+    {
+      "number": 21,
+      "focus": "visitor_clarity",
+      "agent": "/root/hero35_reference_orchestrator/reference21_visitor_clarity",
+      "status": "completed",
+      "report": "reviews/reference/reviewer-21.md",
+      "report_sha256": "624a00380960b56bfb9500112c0ff1f3888ffff94ea6f9cd295d9edc69509988",
+      "word_count": 226,
+      "reportSha256": "624a00380960b56bfb9500112c0ff1f3888ffff94ea6f9cd295d9edc69509988"
+    },
+    {
+      "number": 22,
+      "focus": "reference_composition",
+      "agent": "/root/hero35_reference_orchestrator/reference22_reference_composition",
+      "status": "completed",
+      "report": "reviews/reference/reviewer-22.md",
+      "report_sha256": "8bf2467209a4393b3cb0186d5b1004e1163e54de519735fd25cbc836d0d0537e",
+      "word_count": 249,
+      "reportSha256": "8bf2467209a4393b3cb0186d5b1004e1163e54de519735fd25cbc836d0d0537e"
+    },
+    {
+      "number": 23,
+      "focus": "identity_preservation",
+      "agent": "/root/hero35_reference_orchestrator/reference23_identity_preservation",
+      "status": "completed",
+      "report": "reviews/reference/reviewer-23.md",
+      "report_sha256": "c7226adebcb0979cb29fefa61a38e8c8bafe939852831a85454807efedd09a25",
+      "word_count": 229,
+      "reportSha256": "c7226adebcb0979cb29fefa61a38e8c8bafe939852831a85454807efedd09a25"
+    },
+    {
+      "number": 24,
+      "focus": "overall_art_direction",
+      "agent": "/root/hero35_reference_orchestrator/reference24_overall_art_direction",
+      "status": "completed",
+      "report": "reviews/reference/reviewer-24.md",
+      "report_sha256": "975899bf611c09a6861d6c535880599d1efd5e9d463f334f0201810400ba22c5",
+      "word_count": 239,
+      "reportSha256": "975899bf611c09a6861d6c535880599d1efd5e9d463f334f0201810400ba22c5"
+    }
+  ],
+  "reviewer_count_completed": 24,
+  "references": [
+    {
+      "path": "/workspace/scratch/ebccf2f20296/upload/image(20261213-134329).png",
+      "sha256": "526579c555cb39bfc3ed05ab68034bb77ee91914d150cadf90bd276a696b0bd1"
+    },
+    {
+      "path": "/workspace/scratch/ebccf2f20296/upload/image(20261213-134836).png",
+      "sha256": "6fde6b87dbe330656d8cda1dc4dd88e69ead1f4542745fbfbf12d0a0febe0b5c"
+    }
+  ],
+  "method": "24 distinct child agents, 12 sequential pairs, each instructed to view both references and each returned a report confirming both actual views; no browser or production mutations by reviewers.",
+  "evidence_limits": [
+    "Reference reading and design recommendations only",
+    "No rendered candidate screenshots, live browser tests or pixel-match approval in this review phase",
+    "Do not add these24 to prior v34 counts as if they were the same reviewers"
+  ]
+}

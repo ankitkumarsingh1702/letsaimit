@@ -1,0 +1,55 @@
+{
+  "baselineVersion": 31,
+  "baselineCommit": "708d39b57c2f59d51d05edbdc10cf9221d648254",
+  "scope": "Whole hero component and eight main section titles",
+  "trees": {
+    "reference/current-published": {
+      "outsideScopeUnchanged": true,
+      "titleWordsPreserved": 8,
+      "heroWordsAndPortraitPreserved": true,
+      "services": 9,
+      "serviceBullets": 27,
+      "serviceDisclosures": 0,
+      "selectionFrames": 0,
+      "anchorsValid": true
+    },
+    "dist": {
+      "outsideScopeUnchanged": true,
+      "titleWordsPreserved": 8,
+      "heroWordsAndPortraitPreserved": true,
+      "services": 9,
+      "serviceBullets": 27,
+      "serviceDisclosures": 0,
+      "selectionFrames": 0,
+      "anchorsValid": true
+    }
+  },
+  "contentPreserved": true,
+  "originalUnchangedAssetsAndStyles": 47,
+  "changedStyles": [
+    "section-headings.css"
+  ],
+  "addedStyles": [
+    "hero-editorial.css"
+  ],
+  "typeSchema": {
+    "hero": {
+      "desktop": 44,
+      "phone": 32,
+      "weight": 800
+    },
+    "mainTitle": {
+      "desktop": 24,
+      "phone": 22,
+      "weight": 600
+    },
+    "heroIntro": {
+      "size": 16,
+      "weight": 400
+    },
+    "heroActionsAndLabel": {
+      "size": 14
+    },
+    "otherSectionRoles": "unchanged"
+  }
+}

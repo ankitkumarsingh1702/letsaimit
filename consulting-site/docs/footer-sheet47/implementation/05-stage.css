@@ -1,0 +1,44 @@
+/* Shared footer foundation. Decoration and sheet geometry have separate owners. */
+#top > .site-footer {
+  --footer-type-brand: 1.5rem;
+  --footer-type-nav: 1rem;
+  --footer-type-body: .875rem;
+  container-name: footer;
+  container-type: inline-size;
+  position: relative;
+  left: 50%;
+  width: min(1152px, calc(100vw - 40px));
+  max-width: none;
+  min-width: 0;
+  margin-block: 48px 0;
+  margin-inline: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transform: translateX(-50%);
+  color: var(--footer-ink);
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: var(--footer-type-body);
+  font-weight: 400;
+  line-height: 1.55;
+  text-align: left;
+}
+
+#top > .site-footer,
+#top > .site-footer *,
+#top > .site-footer *::before,
+#top > .site-footer *::after {
+  box-sizing: border-box;
+}
+
+#top > .site-footer .footer-stage {
+  position: relative;
+  isolation: isolate;
+  display: flow-root;
+  width: 100%;
+  min-width: 0;
+  padding-block-end: min(1.5rem, 24px);
+  border-radius: 6px;
+  background: var(--footer-stage);
+  color: var(--footer-ink);
+}

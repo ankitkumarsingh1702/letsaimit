@@ -34,3 +34,15 @@
   line-height: var(--line-action);
   font-weight: 600;
 }
+
+#contact .contact-privacy-note {
+  margin: 0;
+  color: var(--editorial-muted);
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 400;
+}
+#contact .contact-privacy-note a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

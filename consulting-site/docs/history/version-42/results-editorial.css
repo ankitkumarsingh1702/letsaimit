@@ -1,0 +1,114 @@
+/* Results and Personio share the established 16px / 14px type roles.
+   The numbers and the evidence are readable without an interaction. */
+:is(#proof, #personio) {
+  --result-type-title: 1rem;
+  --result-type-copy: .875rem;
+  container: results / inline-size;
+  font-size: var(--result-type-copy);
+}
+:is(#proof, #personio) > .section-heading { margin-bottom: 24px; }
+#proof .result-companies { display: grid; gap: 24px; }
+:is(#proof, #personio) .result-company {
+  --result-mark: var(--editorial-honey);
+  position: relative;
+  min-width: 0;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--editorial-border);
+  text-align: left;
+  scroll-margin-top: 40px;
+}
+#proof .result-company--docusign { --result-mark: var(--editorial-poster-coral); }
+#proof .result-company--pebl { --result-mark: var(--editorial-poster-violet); }
+#proof .result-company--intuit { --result-mark: var(--editorial-poster-coral); }
+#personio .result-company--personio { --result-mark: var(--editorial-poster-violet); }
+:is(#proof, #personio) .result-company:last-child { padding-bottom: 0; border-bottom: 0; }
+#proof .result-company-heading h3 {
+  margin: 0;
+  color: var(--editorial-ink);
+  font-family: inherit;
+  font-size: var(--result-type-title);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+:is(#proof, #personio) .result-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px 28px;
+  margin: 14px 0 0;
+}
+:is(#proof, #personio) .result-metric { min-width: 0; scroll-margin-top: 40px; }
+:is(#proof, #personio) .result-metrics dt {
+  display: table;
+  max-width: 100%;
+  padding-bottom: 3px;
+  border-bottom: 3px solid var(--result-mark);
+  color: var(--editorial-accent);
+  font-family: inherit;
+  font-size: var(--result-type-title);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  letter-spacing: -.015em;
+  white-space: normal;
+  text-wrap: balance;
+}
+:is(#proof, #personio) .result-metrics dd {
+  max-width: 32ch;
+  margin: 7px 0 0;
+  color: var(--editorial-muted);
+  font-size: var(--result-type-copy);
+  font-weight: 400;
+  line-height: 1.55;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+#personio .result-engagement {
+  margin: 0;
+  color: var(--editorial-accent);
+  font-size: var(--result-type-copy);
+  font-weight: 600;
+  line-height: 1.55;
+}
+#personio .result-intro { margin: 8px 0 0; }
+:is(#proof, #personio) .result-detail-copy {
+  padding-top: 16px;
+  color: var(--editorial-muted);
+  font-size: var(--result-type-copy);
+  line-height: 1.55;
+}
+:is(#proof, #personio) .result-detail-copy p,
+:is(#proof, #personio) .result-detail-copy li,
+#personio .result-intro {
+  color: var(--editorial-muted);
+  font-family: inherit;
+  font-size: var(--result-type-copy);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: 0;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+:is(#proof, #personio) .result-detail-copy p { margin: 0; }
+:is(#proof, #personio) .result-detail-copy p + p { margin-top: 12px; }
+:is(#proof, #personio) .result-detail-copy strong { color: var(--editorial-ink); font-weight: 600; }
+#personio .result-work-notes { margin: 16px 0 0; padding: 0; list-style: none; }
+#personio .result-work-notes li { margin: 0; padding-inline-start: 15px; position: relative; }
+#personio .result-work-notes li::before {
+  content: ''; position: absolute; top: .65em; left: 0;
+  width: 4px; height: 4px; background: var(--editorial-accent);
+}
+#personio .result-work-notes li + li { margin-top: 12px; }
+@container results (max-width: 30em) {
+  :is(#proof, #personio) .result-metrics { grid-template-columns: minmax(0, 1fr); }
+}
+@media (forced-colors: active) {
+  :is(#proof, #personio) .result-metrics dt { color: CanvasText; border-color: Highlight; }
+  #personio .result-work-notes li::before { background: CanvasText; }
+}
+@media print {
+  :is(#proof, #personio) .result-metrics { grid-template-columns: minmax(0, 1fr); }
+  #proof .result-company { break-inside: avoid; }
+}

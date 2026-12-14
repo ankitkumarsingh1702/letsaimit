@@ -1,6 +1,6 @@
 import { build } from 'vite';
 import react from '@vitejs/plugin-react';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 
@@ -21,5 +21,7 @@ const { renderDocument } = await import(pathToFileURL(path.join(root, '.ssr/entr
 const file = path.join(root, 'dist/index.html');
 const template = await readFile(file, 'utf8');
 if (!template.includes('<!--APP_HTML-->')) throw new Error('Missing prerender placeholder.');
-await writeFile(file, renderDocument(template));
-console.log('Built React components and prerendered the complete original document.');
+await writeFile(file, renderDocument(template, 'home'));
+await mkdir(path.join(root, 'dist/services'), { recursive: true });
+await writeFile(path.join(root, 'dist/services/index.html'), renderDocument(template, 'services'));
+console.log('Built and prerendered Home and Services from the same React components.');

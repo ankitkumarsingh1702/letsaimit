@@ -1,0 +1,111 @@
+{
+  "orchestrator": "/root/hero35_texture_orchestrator",
+  "reviewer_count_requested": 8,
+  "reviewers": [
+    {
+      "number": 1,
+      "focus": "light contrast",
+      "agent": "/root/hero35_texture_orchestrator/texture01_light_contrast",
+      "status": "completed",
+      "report": "reviews/texture/reviewer-01.md",
+      "report_sha256": "f5f22776d29ef29f477fd2a9b617ab27ccb17077313a744cc323426d4fc76d0d",
+      "words": 217,
+      "both_references_viewed": true,
+      "reportSha256": "f5f22776d29ef29f477fd2a9b617ab27ccb17077313a744cc323426d4fc76d0d"
+    },
+    {
+      "number": 2,
+      "focus": "dark contrast",
+      "agent": "/root/hero35_texture_orchestrator/texture02_dark_contrast",
+      "status": "completed",
+      "report": "reviews/texture/reviewer-02.md",
+      "report_sha256": "750e9c7832852554790d818d3b320ef195cbc7ac326f68c603f2c8edafb4bf30",
+      "words": 195,
+      "both_references_viewed": true,
+      "reportSha256": "750e9c7832852554790d818d3b320ef195cbc7ac326f68c603f2c8edafb4bf30"
+    },
+    {
+      "number": 3,
+      "focus": "mask crop and clasp",
+      "agent": "/root/hero35_texture_orchestrator/texture03_mask_crop",
+      "status": "completed",
+      "report": "reviews/texture/reviewer-03.md",
+      "report_sha256": "6311ad506675593ecb08431056fb3f1dfd015965ac6b4a908179fbc5a5c503ea",
+      "words": 214,
+      "both_references_viewed": true,
+      "reportSha256": "6311ad506675593ecb08431056fb3f1dfd015965ac6b4a908179fbc5a5c503ea"
+    },
+    {
+      "number": 4,
+      "focus": "paper grain",
+      "agent": "/root/hero35_texture_orchestrator/texture04_paper_grain",
+      "status": "completed",
+      "report": "reviews/texture/reviewer-04.md",
+      "report_sha256": "85d4a5749ad5819b015e5338f1dffc85ea4fde1267e0b3579b0e2c81d7a946b1",
+      "words": 202,
+      "both_references_viewed": true,
+      "reportSha256": "85d4a5749ad5819b015e5338f1dffc85ea4fde1267e0b3579b0e2c81d7a946b1"
+    },
+    {
+      "number": 5,
+      "focus": "source image fidelity",
+      "agent": "/root/hero35_texture_orchestrator/texture05_source_fidelity",
+      "status": "completed",
+      "report": "reviews/texture/reviewer-05.md",
+      "report_sha256": "8c85c97d03fe8f5d405b92a8b7ba28ab56d498420cd210413f0099f37ed38dd9",
+      "words": 189,
+      "both_references_viewed": true,
+      "reportSha256": "8c85c97d03fe8f5d405b92a8b7ba28ab56d498420cd210413f0099f37ed38dd9"
+    },
+    {
+      "number": 6,
+      "focus": "letter-plan fidelity",
+      "agent": "/root/hero35_texture_orchestrator/texture06_plan_fidelity",
+      "status": "completed",
+      "report": "reviews/texture/reviewer-06.md",
+      "report_sha256": "9bd6240f9b1efa22db85a08b51da548509330eae5f9d4b7a8f0b3d3f504f3d77",
+      "words": 221,
+      "both_references_viewed": true,
+      "reportSha256": "9bd6240f9b1efa22db85a08b51da548509330eae5f9d4b7a8f0b3d3f504f3d77"
+    },
+    {
+      "number": 7,
+      "focus": "scene accessibility",
+      "agent": "/root/hero35_texture_orchestrator/texture07_accessibility",
+      "status": "completed",
+      "report": "reviews/texture/reviewer-07.md",
+      "report_sha256": "b2ca8390b5ed30c966b8a73af3ffb63d20c324b0fd442b6e655c66ac897fcaa7",
+      "words": 228,
+      "both_references_viewed": true,
+      "reportSha256": "b2ca8390b5ed30c966b8a73af3ffb63d20c324b0fd442b6e655c66ac897fcaa7"
+    },
+    {
+      "number": 8,
+      "focus": "texture coherence",
+      "agent": "/root/hero35_texture_orchestrator/texture08_coherence",
+      "status": "completed",
+      "report": "reviews/texture/reviewer-08.md",
+      "report_sha256": "e06e1edd90db24975aa63a0bbced7d1838cf49957f0f74d76729b8499fd5b02c",
+      "words": 221,
+      "both_references_viewed": true,
+      "reportSha256": "e06e1edd90db24975aa63a0bbced7d1838cf49957f0f74d76729b8499fd5b02c"
+    }
+  ],
+  "completed_reviewers": 8,
+  "final_native_react_css_bytes": 14803,
+  "final_native_react_css_sha256": "202425ebc0a045f0f9424f862091d32da8a20a8a29d84d41305bf57138bf908b",
+  "model_report": "texture-contrast-model.json",
+  "evidence_limit": "All reviewers viewed both source images. No accepted local candidate screenshot, physical-device, assistive-technology or live interaction test was performed by this track.",
+  "references": [
+    {
+      "filename": "image(20261213-134329).png",
+      "bytes": 814323,
+      "sha256": "526579c555cb39bfc3ed05ab68034bb77ee91914d150cadf90bd276a696b0bd1"
+    },
+    {
+      "filename": "image(20261213-134836).png",
+      "bytes": 107405,
+      "sha256": "6fde6b87dbe330656d8cda1dc4dd88e69ead1f4542745fbfbf12d0a0febe0b5c"
+    }
+  ]
+}

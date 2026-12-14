@@ -1,0 +1,27 @@
+
+> dhiraj-portfolio-react@1.0.0 test
+> node --test tests/*.test.mjs
+
+✔ photo motion follows scroll, reverses, settles, respects a changed preference, and cleans up (118.833322ms)
+✔ old bookmarks keep their query and exact target on the new Services route (7.748567ms)
+✔ Home career links reach visible metrics on the Services page and preserve independent details (258.723315ms)
+✔ first visit follows the OS, while a manual appearance choice survives OS changes (71.101492ms)
+✔ appearance, disclosures, copy and cleanup retain the original behavior (75.260045ms)
+✔ contact form validates, composes the exact email draft, and resets copy state (62.27394ms)
+✔ clipboard fallback and privacy dialog handlers remain available (50.108703ms)
+✔ prerendered React hydrates without mismatches or additional layout wrappers (131.357447ms)
+✔ header has direct Home and Services links; appearance changes never open navigation (83.703815ms)
+✔ Services has three readable sections and theme, navigation and privacy work without a contact form (13.848209ms)
+✔ Services prerender hydrates on its direct route without changing content or wrappers (22.244266ms)
+✔ Back restoration applies the appearance chosen on the other page (11.99903ms)
+✔ recommendations are complete without scripting, with the exact existing external destination (179.174258ms)
+✔ readers can reach all six authentic recommendations and wrap in both directions (70.946666ms)
+✔ keyboard group changes retain visible focus, and cleanup/remount restores usable fallback (112.799621ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1305.619104

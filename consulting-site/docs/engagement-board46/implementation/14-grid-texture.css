@@ -1,0 +1,37 @@
+/* Sparse guides stay beneath the opaque reading bands and shared row rules. */
+[data-page="services"] #main > #engage.engagement-section .engagement-options {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-page="services"] #main > #engage.engagement-section .engagement-options::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: radial-gradient(
+    circle,
+    var(--editorial-grid) .7px,
+    transparent .9px
+  );
+  background-size: 25% min(.5rem, 8px);
+  background-repeat: repeat;
+  opacity: .65;
+  pointer-events: none;
+}
+
+/* The 12px maximum hatch stays inside the 14px tail; the reading inset is clear. */
+[data-page="services"] #main > #engage.engagement-section .engagement-ribbon::after {
+  content: "";
+  position: absolute;
+  inset-block: min(.25rem, 4px);
+  inset-inline-end: min(.125rem, 2px);
+  inline-size: calc(var(--engage-ribbon-tail) - min(.125rem, 2px));
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--engage-tone, var(--editorial-accent)) 0 1px,
+    transparent 1px 4px
+  );
+  opacity: .14;
+  pointer-events: none;
+}
