@@ -1,0 +1,36 @@
+{
+  "finalScope": "passed",
+  "checkedAt": "2026-12-13T22:51:02.780Z",
+  "outsideEngageUnchanged": true,
+  "homeUnchanged": true,
+  "unchangedAssets": 55,
+  "exactNativeRendererAndCSS": true,
+  "browserCases": 20,
+  "allCasesUnchangedFromRawSources": true,
+  "strictViewportEquality": true,
+  "allLayoutIssuesEmpty": true,
+  "rawSourceHashes": [
+    {
+      "path": "browser-balanced-run.json",
+      "rawCases": 20,
+      "successful": 18,
+      "shaVerified": true
+    },
+    {
+      "path": "tablet1020-light.json",
+      "rawCases": 1,
+      "successful": 1,
+      "shaVerified": true
+    },
+    {
+      "path": "tablet1020-dark.json",
+      "rawCases": 1,
+      "successful": 1,
+      "shaVerified": true
+    }
+  ],
+  "contrastInputAndCheckerHashesVerified": true,
+  "contrastStatus": "passed-computed-surfaces",
+  "contrastPairs": 260,
+  "minimumComputedRatio": 6.109801774352772
+}

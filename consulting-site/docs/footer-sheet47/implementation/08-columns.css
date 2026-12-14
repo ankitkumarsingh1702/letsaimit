@@ -1,0 +1,24 @@
+/* Source order stays intact as the footer moves between one, two and four columns. */
+#top > .site-footer .footer-columns {
+  --footer-column-gap: min(1.5rem, 24px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--footer-column-gap);
+  row-gap: min(1rem, 16px);
+  align-items: start;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+#top > .site-footer .footer-columns > .footer-column {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+}
+
+@container footer (min-width: 54rem) {
+  #top > .site-footer .footer-columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+}

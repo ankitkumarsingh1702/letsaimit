@@ -1,0 +1,16 @@
+{
+  "baselineVersion": 35,
+  "existingImplementationFilesCompared": 105,
+  "changedExistingImplementationFiles": [
+    "index.html",
+    "public/hero-editorial.css",
+    "src/entry-server.jsx"
+  ],
+  "otherExistingImplementationFilesByteExact": true,
+  "nativeProductionSnapshotFiles": 57,
+  "nativeProductionSnapshotExact": true,
+  "newFontAssets": [
+    "public/assets/fonts/archivo-latin-variable.woff2",
+    "public/assets/fonts/archivo-OFL.txt"
+  ]
+}

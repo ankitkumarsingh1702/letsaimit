@@ -1,0 +1,3 @@
+Evidence: Both renderers initialize `<fieldset disabled>`; runtimes attach submit prevention before enabling. The independent `mailto:` anchor remains usable without JavaScript. However, `contact-editorial.css` hides `.contact-compose` while disabled, and closed `<details>` conceals fields.
+
+Required: render the form directly; remove disabled-state hiding and retain readable disabled colors. Keep all fields and submit disabled until handlers attach; disable again before cleanup removes handlers. Leave Email/LinkedIn outside the fieldset. Verify blocked scripts and forced initialization failure preserve visible fields and working Email, with no accidental GET or submission navigation.

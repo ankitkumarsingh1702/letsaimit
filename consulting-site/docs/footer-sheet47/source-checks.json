@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "nativeBuild": "passed",
+  "nativeRuntimeSyntax": "passed",
+  "reactBuild": "passed",
+  "scopedRevision": {
+    "outsideFooterUnchanged": true,
+    "headerPrefixPreserved": true,
+    "originalLinksAndPrivacyPreserved": true,
+    "unchangedSharedAssets": 55,
+    "unchangedProductionFiles": 58
+  },
+  "preservation": {
+    "bodyMarkupEquivalent": true,
+    "routes": [
+      "/",
+      "/services/"
+    ],
+    "exactAssetsAndStylesheets": 56,
+    "cssByteForByte": true,
+    "assetsByteForByte": true
+  },
+  "behaviorTests": {
+    "passed": 15,
+    "failed": 0,
+    "evidence": "final-behavior-tests.txt"
+  },
+  "productionCSSSha256": "63e46518e2b700de6b46822c026de8a6c4b06dd641554aa5181d438dcad932d0",
+  "temporaryQAFilesRemoved": true
+}

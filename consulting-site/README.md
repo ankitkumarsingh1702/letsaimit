@@ -1,94 +1,66 @@
-# Dhiraj Mishra — complete React source
+# Dhiraj Mishra / LetsAimIt — React Export
 
-The full consulting portfolio in React + Vite, with the production build, local font and images, company marks, interactions, artwork, source references and design guidelines.
+React equivalent of Dhiraj Mishra’s lead-to-cash advisory portfolio, matching the published Site v49.
 
-**Contact:** https://dhiraj-mishra-advisory.one92843.chatgpt.site/#contact  
-**Export date:** 11 December 2026  
-**Published Site version:** 28  
-**Source commit:** `4bc4e62934ee4f169821f70a4fb288aceff19ec1`
+- Live: [Portfolio](https://consulting.letsaimit.com/)
+- Contact: [Get in touch](https://consulting.letsaimit.com/#contact)
+- Source commit: `11ac1f9c82e1ad0a5da68d01fcab610bebb6b178`
+- Exported: `2026-12-14T10:11:02.135225+05:30`
+- Baseline: public v48, `ed8411ad8edf7f502e943dada68331693f99800e`.
 
-Final publication metadata is recorded in `docs/verification.json` and `reference/preservation-manifest.json`.
+## Current revision
 
-## This revision
+Contact now shows four fields directly: **Name**, **Company**, **Work email**, and **How can I help?**, followed by **Send message**. Company is optional; the other fields are required. LinkedIn, Email and an accessible 44px copy button sit below the form. The intro, navigation, identity panel, badge and disclosure are removed.
 
-Only **Get in touch** (`#contact`) changes. The supplied Pinterest reference becomes a centered 1:2 composition with a textured plum identity panel, a warm utility panel, compact navigation, the real email address and the original Write a note disclosure. A raised envelope badge supplies the reference’s dimensional accent. Faint envelope-fold linework beneath the panels preserves depth without adding oversized readable type.
+The warm textured surface retains the 820px outer rail, 40px desktop / 24px phone insets and footer alignment. Name and Company share a desktop row and stack in narrow containers. Plus Jakarta Sans uses 14px labels/status/social text and 16px inputs/action text. The shared **Get in touch** heading remains 24px desktop / 22px phone.
 
-The section identifies Dhiraj as an independent advisor and reuses the existing offering: helping software companies connect pricing, sales quotes and billing. Explore points to Services, Results and Work Experience. LinkedIn, email and LetsAimIt use the existing destinations. There are no invented contact channels or newsletter features.
+Changes are confined to Contact, its runtime and the accurate Privacy form sentence. Header, footer, other sections and unrelated behavior are preserved against v48.
 
-The original four-field form is preserved exactly, including labels, maximum lengths, validation, mailto draft preparation, explanatory text, status and copy fallback. **Prepare email opens a draft for review in the visitor’s email application; it does not send a message to a server.** Until JavaScript enables the fieldset, the scripting-dependent copy/disclosure controls are hidden and the literal email link remains usable.
+## LetsAimIt enquiry integration
 
-The entire page body outside `#contact` is equivalent to published version 27. The preceding Recommendations design, Services, Results, Work Experience, hero, header, footer and all existing assets remain intact. The earlier removal of `#engage` stays intact.
+The consulting deployment uses the existing LetsAimIt Supabase backend. Configure `VITE_CONSULTING_SUPABASE_URL` and `VITE_CONSULTING_SUPABASE_PUBLISHABLE_KEY` on the consulting branch. Only a public `sb_publishable_` key belongs in this browser build; never configure a service-role or secret key here.
 
-## Typography
+On a validated Send action, `src/behavior/contact-submit.js` posts to `/rest/v1/rpc/submit_consulting_enquiry` with `{payload:{submissionId,consent:{agreed:true,version:'2026-12-14'},data:{name,company,email,message}}}`. The visible processing notice explains that sending shares the enquiry with approved admins so they can respond. It is not marketing consent.
 
-The locally bundled **Plus Jakarta Sans** remains the only page font. This section follows the existing shared heading schema:
+A complete matching backend receipt confirms durable acceptance and permits an unchanged draft to reset. Notifications and admin recipients are owned by the backend. The UI says **Message received**, which is not a claim of inbox delivery. Unknown/error/timeout responses retain the draft and the request UUID for an exact retry; editing the payload creates a new attempt. No enquiry drafts or keys are written to browser storage. The separate Email link remains a real `mailto:` link.
 
-| Role | Desktop | Phone | Weight |
-| --- | --- | --- | --- |
-| Section heading | 24px | 22px | 500 |
-| Dhiraj identity | 16px | 16px | 600 |
-| Body, navigation, email, labels, fields, status and controls | 14px | 14px | 400 / 600 |
+The supplied reference snapshot remains unchanged. `npm run verify` explicitly declares the contact notice/form description and updated privacy explanation as intended body adaptations, verifies the rest of both pages against that snapshot, and verifies all supplied asset hashes. `reference/`, `docs/contact49/` and `verify-scoped-revision.mjs` record the original export before this backend integration; that historical scope checker is not a current deployment gate.
 
-Supporting copy has 1.55 line-height. Rem values respect visitor text enlargement. Ordinary words wrap naturally; the email can break within its address when necessary. The section title retains the shared centered frame and highlight.
+## Source map
 
-Read `docs/design-guidelines/contact.md` before editing. Earlier section guidelines are included. The reusable Portfolio Editorial Consistency skill is installed separately with ID `6b1bc3db25848191a9d64103162fd477`; this source remains usable without that personal skill.
+Native paths belong to the separate native checkout; React paths belong to this export.
 
-## Run and build
+| Native source | React equivalent |
+| --- | --- |
+| `contact.js` | `src/gallery/contact.js`, `src/components/Contact.jsx` |
+| `dist/contact-form.js` | `src/behavior/contact-form.js` |
+| `dist/contact-submit.js` | `src/behavior/contact-submit.js` |
+| `dist/app.js` | `src/behavior/portfolio.js` |
+| `dist/contact-editorial.css` | `public/contact-editorial.css` |
+| `dist/assets/` | `public/assets/` |
+| `build.mjs` | `scripts/build.mjs` |
 
-Use Node.js 22.12 or later.
+`reference/current-published/` holds the native reference snapshot; `reference/preservation-manifest.json` records preservation metadata. Native authored `dist` files must not be deleted as disposable output.
+
+## Run
+
+Node.js 22.12 or later:
 
 ```bash
 npm ci
 npm run dev
-```
-
-For a production build:
-
-```bash
 npm run build
 npm run preview
-```
-
-Serve `dist/` at the domain root over HTTP. Root-relative assets do not resolve by opening HTML as a local file. The complete page is prerendered and readable before JavaScript loads.
-
-## Source map
-
-| Path | Purpose |
-| --- | --- |
-| `src/components/Contact.jsx` | Active React contact section |
-| `src/gallery/contact.js` | Renderer shared with the native Site |
-| `src/data/contact-data.js` | Existing email and LinkedIn destination |
-| `public/contact-editorial.css` | Scoped layout, typography, material and responsive states |
-| `src/gallery/section-headings.js` | Shared title words and highlights |
-| `src/behavior/portfolio.js` | Preserved contact/page behavior |
-| `reference/current-published/` | Matching native production files |
-| `docs/history/version-27/` | Previous release baseline and verification |
-| `docs/contact-redesign/` | Reference/quality reviews and browser evidence |
-
-## Verification
-
-```bash
 npm run verify
 npm test
-node scripts/verify-scoped-revision.mjs
 ```
 
-All **11 behavior and hydration tests** pass, including exact email-draft construction, validation, clipboard fallback, disclosure behavior and hydration. The strict preservation check confirms complete native/React body equivalence and **47 exact asset/stylesheet hashes**. A separate scope check confirms that the body outside `#contact` remains equivalent to version 27, with **23 valid fragment links** and no duplicate IDs. Of the 50 previous native production files, 49 remain byte-for-byte unchanged; generated HTML changes only to load the new scoped CSS and replace this section. Existing native interaction code is unchanged.
+Serve `dist` from the domain root. Home and Services are prerendered and retain essential content without JavaScript.
 
-Live Chromium viewport checks cover **320, 390, 768, 1024 and 1280** widths, light/dark appearance, the open form and 200% text at 320/768. A narrow identity column at enlarged tablet text was found and fixed by a rem-based container breakpoint. Final repeated cases found no local text overflow. Keyboard Enter opens the disclosure, Tab reaches Name with visible focus, and an empty submit focuses the required Name field. Copy email produced its success feedback. Exact clipboard payload and fallback are covered by the behavior tests.
+## Original export verification
 
-A script-disabled browser iframe verified that the literal email and fallback explanation remain visible while the scripting-dependent controls are hidden. No message was sent during verification. Field boundaries use a stronger dedicated border token; panel edges remain subtle.
+Native build/runtime syntax, React build, Home/Services body parity and scoped preservation passed. The final whole-suite run passed 25 tests with no failures or skipped cases. The semantic audit passed all 28 checks.
 
-Local preview screenshot capture timed out. Viewport results are live DOM geometry, computed styles, accessibility and control checks; they are not physical-device, Safari or pixel-difference tests. See `docs/contact-redesign/browser-qa.json` for observations and limitations. The published desktop section was then visually inspected from a successful screenshot. The public page confirmed centered 820px layout, the 24/16/14px schema, loaded brand icon, the exact clipboard email readback, and opening/closing of the original form. See `docs/contact-redesign/public-release-check.json`.
+Ten local Cloud Chrome layout cases passed: 320, 390, 800 and 1440px in light/dark, plus 390px with a 32px root in both themes. Scrollbar-adjusted client widths are recorded. These are controlled viewports and root-text enlargement, not physical-phone, Safari or browser-zoom coverage. Submission retained drafts; copying the actual email succeeded.
 
-Four orchestration leads coordinated **24 fresh reference readers** and **26 fresh quality reviewers** for this contact revision. Their exact rosters and original reports are included in `docs/contact-redesign/`. Source-review findings are separate from root build and browser evidence.
-
-## Earlier changes preserved
-
-Recommendations retains all six approved quotations and authors, its selector/toolbar and the original LinkedIn link. Services remains three sequential rows with all nine service titles and 27 capability bullets. Results retains five company rows and all eight visible primary figures. Personio’s EUR 646K remains annual recurring revenue **at stake**; 12,200 remains the scope of the 2027 renewal program. Neither is relabelled as completed sales.
-
-## Editing notes
-
-Keep new styles scoped to `#contact`. Preserve stylesheet order: base → editorial → experience styles → revenue notes → section headings → services → results → recommendations → contact. Mirror authorized changes in the native/React renderer and stylesheet. Do not add a second font-size system or change other sections to fix a local layout issue.
-
-Existing canonical and social URLs are retained. Connecting `consulting.letsaimit.com` is a separate domain operation.
+Publication succeeded. The live Contact section and exact footer alignment were verified. A public desktop screenshot was captured and visually reviewed; keyboard traversal through the fields and actions showed 3px focus rings. Local-preview screenshot capture timed out and is not counted as visual approval. See `docs/contact49/` for the full evidence, 52-contributor roster and backend handoff.

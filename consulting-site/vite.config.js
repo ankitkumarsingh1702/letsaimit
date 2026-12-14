@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { pageForPath } from './src/gallery/page-navigation.js';
 
 export default defineConfig({
   base: '/',
@@ -18,7 +19,8 @@ export default defineConfig({
           );
           if (context.server) {
             const { renderDocument } = await context.server.ssrLoadModule('/src/entry-server.jsx');
-            result = renderDocument(result);
+            const pathname = new URL(context.originalUrl || context.path || '/', 'http://localhost').pathname;
+            result = renderDocument(result, pageForPath(pathname));
           }
           return result;
         },

@@ -1,0 +1,41 @@
+/* Keep the existing Home/Services navigation in one calm, left-aligned stack. */
+#top > .site-footer .footer-nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  justify-content: start;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  color: var(--footer-ink);
+  font-size: var(--footer-type-nav);
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: left;
+}
+
+#top > .site-footer .footer-nav > a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-width: 44px;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0;
+  color: var(--footer-ink);
+  font-size: var(--footer-type-nav);
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  text-underline-offset: .2em;
+  text-decoration-thickness: 1px;
+}
+
+#top > .site-footer .footer-nav > a:hover {
+  color: var(--footer-accent);
+  text-decoration-line: underline;
+}

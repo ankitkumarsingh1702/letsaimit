@@ -1,0 +1,71 @@
+{
+  "siteVersion": 48,
+  "home": {
+    "columns": [
+      175,
+      175,
+      175,
+      175
+    ],
+    "contact": {
+      "bottom": 5620.828125,
+      "left": 264,
+      "right": 1084,
+      "top": 5025.328125,
+      "width": 820
+    },
+    "footer": {
+      "bottom": 6086.3125,
+      "left": 194,
+      "right": 1154,
+      "top": 5668.828125,
+      "width": 960
+    },
+    "footerText": "LetsAimIt\nLetsAimIt\nHome\nServices\n\nLetsAimIt Private Limited\n\nBengaluru, India\n\nEmail\nLinkedIn\nPrivacy\nBack to top\n\n© 2026 Dhiraj Mishra",
+    "frame": {
+      "bottom": 6086.3125,
+      "left": 194,
+      "right": 1154,
+      "top": 31,
+      "width": 960
+    },
+    "sheet": {
+      "bottom": 6062.3125,
+      "left": 264,
+      "right": 1084,
+      "top": 5817.625,
+      "width": 820
+    },
+    "theme": "light",
+    "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#footer",
+    "viewport": 1363
+  },
+  "services": {
+    "columns": [
+      210,
+      210,
+      210,
+      210
+    ],
+    "engage": {
+      "left": 98,
+      "right": 1250,
+      "width": 1152
+    },
+    "footer": {
+      "left": 98,
+      "right": 1250,
+      "width": 1152
+    },
+    "sheet": {
+      "left": 194,
+      "right": 1154,
+      "width": 960
+    },
+    "theme": "light",
+    "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/services/#footer",
+    "viewport": 1363
+  },
+  "screenshot": "public-home-grid.jpg",
+  "visualInspection": "Home desktop screenshot inspected by primary agent; sheet edges align with Contact and four columns appear equal."
+}

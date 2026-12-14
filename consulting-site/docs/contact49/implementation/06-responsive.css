@@ -1,0 +1,35 @@
+/* Keep the established phone rail and reflow against available contact width. */
+@media (max-width: 760px) {
+  #contact {
+    width: auto;
+    max-width: none;
+    margin-inline: 24px;
+  }
+}
+
+/* rem thresholds let root text enlargement trigger the single-column layout. */
+@container contact-layout (max-width: 34rem) {
+  #contact .contact-surface {
+    padding: 20px 16px;
+  }
+
+  #contact .form-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #contact .form-submit {
+    width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+@container contact-layout (max-width: 16rem) {
+  #contact .contact-surface {
+    padding: 16px 12px;
+  }
+
+  #contact .form-submit {
+    padding-inline: 12px;
+  }
+}

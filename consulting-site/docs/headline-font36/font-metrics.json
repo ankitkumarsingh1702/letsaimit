@@ -1,0 +1,410 @@
+{
+  "fontToolsVersion": "4.61.1",
+  "harfbuzzAvailable": false,
+  "metadata": [
+    {
+      "file": "Anton-Regular.ttf",
+      "family": [
+        "Anton"
+      ],
+      "typographicFamily": [],
+      "subfamily": [
+        "Regular"
+      ],
+      "typographicSubfamily": [],
+      "postscriptName": [
+        "Anton-Regular"
+      ],
+      "weightClass": 400,
+      "widthClass": 5,
+      "unitsPerEm": 2048,
+      "capHeight": 1760,
+      "axes": []
+    },
+    {
+      "file": "Archivo-variable.ttf",
+      "family": [
+        "Archivo SemiBold"
+      ],
+      "typographicFamily": [
+        "Archivo"
+      ],
+      "subfamily": [
+        "Regular"
+      ],
+      "typographicSubfamily": [
+        "SemiBold"
+      ],
+      "postscriptName": [
+        "Archivo-SemiBold"
+      ],
+      "weightClass": 600,
+      "widthClass": 5,
+      "unitsPerEm": 1000,
+      "capHeight": 686,
+      "axes": [
+        {
+          "tag": "wght",
+          "minimum": 100.0,
+          "default": 600.0,
+          "maximum": 900.0
+        },
+        {
+          "tag": "wdth",
+          "minimum": 62.0,
+          "default": 100.0,
+          "maximum": 125.0
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "variant": "Anton400",
+      "axes": null,
+      "unitsPerEm": 2048,
+      "reportedCapHeight": 1760,
+      "actualHBounds": [
+        78,
+        0,
+        944,
+        1760
+      ],
+      "capHeightEm": 0.859375,
+      "texts": {
+        "PAID": {
+          "unshapedAdvanceUnits": 3435,
+          "unshapedAdvanceEm": 1.67724609375,
+          "advanceToCapHeight": 1.9517045454545454
+        },
+        "INVOICE": {
+          "unshapedAdvanceUnits": 5719,
+          "unshapedAdvanceEm": 2.79248046875,
+          "advanceToCapHeight": 3.2494318181818183
+        },
+        "INVOICE.": {
+          "unshapedAdvanceUnits": 6187,
+          "unshapedAdvanceEm": 3.02099609375,
+          "advanceToCapHeight": 3.515340909090909
+        },
+        "FROM": {
+          "unshapedAdvanceUnits": 4317,
+          "unshapedAdvanceEm": 2.10791015625,
+          "advanceToCapHeight": 2.452840909090909
+        },
+        "FIRST LEAD TO": {
+          "unshapedAdvanceUnits": 10439,
+          "unshapedAdvanceEm": 5.09716796875,
+          "advanceToCapHeight": 5.93125
+        }
+      }
+    },
+    {
+      "variant": "Archivo900-wdth62",
+      "axes": {
+        "wght": 900,
+        "wdth": 62
+      },
+      "unitsPerEm": 1000,
+      "reportedCapHeight": 686,
+      "actualHBounds": [
+        40,
+        0,
+        473,
+        688
+      ],
+      "capHeightEm": 0.688,
+      "texts": {
+        "PAID": {
+          "unshapedAdvanceUnits": 1787,
+          "unshapedAdvanceEm": 1.787,
+          "advanceToCapHeight": 2.5973837209302326
+        },
+        "INVOICE": {
+          "unshapedAdvanceUnits": 3063,
+          "unshapedAdvanceEm": 3.063,
+          "advanceToCapHeight": 4.4520348837209305
+        },
+        "INVOICE.": {
+          "unshapedAdvanceUnits": 3285,
+          "unshapedAdvanceEm": 3.285,
+          "advanceToCapHeight": 4.774709302325581
+        },
+        "FROM": {
+          "unshapedAdvanceUnits": 2170,
+          "unshapedAdvanceEm": 2.17,
+          "advanceToCapHeight": 3.1540697674418605
+        },
+        "FIRST LEAD TO": {
+          "unshapedAdvanceUnits": 5300,
+          "unshapedAdvanceEm": 5.3,
+          "advanceToCapHeight": 7.703488372093023
+        }
+      }
+    },
+    {
+      "variant": "Archivo900-wdth70",
+      "axes": {
+        "wght": 900,
+        "wdth": 70
+      },
+      "unitsPerEm": 1000,
+      "reportedCapHeight": 686,
+      "actualHBounds": [
+        47.1573486328125,
+        0,
+        533.2059326171875,
+        688
+      ],
+      "capHeightEm": 0.688,
+      "texts": {
+        "PAID": {
+          "unshapedAdvanceUnits": 1968,
+          "unshapedAdvanceEm": 1.968,
+          "advanceToCapHeight": 2.86046511627907
+        },
+        "INVOICE": {
+          "unshapedAdvanceUnits": 3404,
+          "unshapedAdvanceEm": 3.404,
+          "advanceToCapHeight": 4.9476744186046515
+        },
+        "INVOICE.": {
+          "unshapedAdvanceUnits": 3649,
+          "unshapedAdvanceEm": 3.649,
+          "advanceToCapHeight": 5.303779069767442
+        },
+        "FROM": {
+          "unshapedAdvanceUnits": 2398,
+          "unshapedAdvanceEm": 2.398,
+          "advanceToCapHeight": 3.48546511627907
+        },
+        "FIRST LEAD TO": {
+          "unshapedAdvanceUnits": 5894,
+          "unshapedAdvanceEm": 5.894,
+          "advanceToCapHeight": 8.56686046511628
+        }
+      }
+    },
+    {
+      "variant": "Archivo900-wdth75",
+      "axes": {
+        "wght": 900,
+        "wdth": 75
+      },
+      "unitsPerEm": 1000,
+      "reportedCapHeight": 686,
+      "actualHBounds": [
+        51.6314697265625,
+        0,
+        570.8411865234375,
+        688
+      ],
+      "capHeightEm": 0.688,
+      "texts": {
+        "PAID": {
+          "unshapedAdvanceUnits": 2081,
+          "unshapedAdvanceEm": 2.081,
+          "advanceToCapHeight": 3.0247093023255816
+        },
+        "INVOICE": {
+          "unshapedAdvanceUnits": 3617,
+          "unshapedAdvanceEm": 3.617,
+          "advanceToCapHeight": 5.257267441860465
+        },
+        "INVOICE.": {
+          "unshapedAdvanceUnits": 3877,
+          "unshapedAdvanceEm": 3.877,
+          "advanceToCapHeight": 5.6351744186046515
+        },
+        "FROM": {
+          "unshapedAdvanceUnits": 2539,
+          "unshapedAdvanceEm": 2.539,
+          "advanceToCapHeight": 3.690406976744186
+        },
+        "FIRST LEAD TO": {
+          "unshapedAdvanceUnits": 6263,
+          "unshapedAdvanceEm": 6.263,
+          "advanceToCapHeight": 9.103197674418604
+        }
+      }
+    },
+    {
+      "variant": "Archivo900-wdth85",
+      "axes": {
+        "wght": 900,
+        "wdth": 85
+      },
+      "unitsPerEm": 1000,
+      "reportedCapHeight": 686,
+      "actualHBounds": [
+        60.5797119140625,
+        0,
+        646.1116943359375,
+        688
+      ],
+      "capHeightEm": 0.688,
+      "texts": {
+        "PAID": {
+          "unshapedAdvanceUnits": 2307,
+          "unshapedAdvanceEm": 2.307,
+          "advanceToCapHeight": 3.3531976744186047
+        },
+        "INVOICE": {
+          "unshapedAdvanceUnits": 4042,
+          "unshapedAdvanceEm": 4.042,
+          "advanceToCapHeight": 5.875
+        },
+        "INVOICE.": {
+          "unshapedAdvanceUnits": 4331,
+          "unshapedAdvanceEm": 4.331,
+          "advanceToCapHeight": 6.295058139534884
+        },
+        "FROM": {
+          "unshapedAdvanceUnits": 2824,
+          "unshapedAdvanceEm": 2.824,
+          "advanceToCapHeight": 4.104651162790698
+        },
+        "FIRST LEAD TO": {
+          "unshapedAdvanceUnits": 7005,
+          "unshapedAdvanceEm": 7.005,
+          "advanceToCapHeight": 10.181686046511627
+        }
+      }
+    },
+    {
+      "variant": "Archivo900-wdth100",
+      "axes": {
+        "wght": 900,
+        "wdth": 100
+      },
+      "unitsPerEm": 1000,
+      "reportedCapHeight": 686,
+      "actualHBounds": [
+        74,
+        0,
+        759,
+        688
+      ],
+      "capHeightEm": 0.688,
+      "texts": {
+        "PAID": {
+          "unshapedAdvanceUnits": 2647,
+          "unshapedAdvanceEm": 2.647,
+          "advanceToCapHeight": 3.8473837209302326
+        },
+        "INVOICE": {
+          "unshapedAdvanceUnits": 4682,
+          "unshapedAdvanceEm": 4.682,
+          "advanceToCapHeight": 6.805232558139535
+        },
+        "INVOICE.": {
+          "unshapedAdvanceUnits": 5015,
+          "unshapedAdvanceEm": 5.015,
+          "advanceToCapHeight": 7.289244186046512
+        },
+        "FROM": {
+          "unshapedAdvanceUnits": 3250,
+          "unshapedAdvanceEm": 3.25,
+          "advanceToCapHeight": 4.723837209302325
+        },
+        "FIRST LEAD TO": {
+          "unshapedAdvanceUnits": 8118,
+          "unshapedAdvanceEm": 8.118,
+          "advanceToCapHeight": 11.799418604651162
+        }
+      }
+    },
+    {
+      "variant": "Archivo700-wdth100",
+      "axes": {
+        "wght": 700,
+        "wdth": 100
+      },
+      "unitsPerEm": 1000,
+      "reportedCapHeight": 686,
+      "actualHBounds": [
+        75.565185546875,
+        0,
+        678.3929443359375,
+        686.434814453125
+      ],
+      "capHeightEm": 0.686434814453125,
+      "texts": {
+        "PAID": {
+          "unshapedAdvanceUnits": 2445,
+          "unshapedAdvanceEm": 2.445,
+          "advanceToCapHeight": 3.5618822771218333
+        },
+        "INVOICE": {
+          "unshapedAdvanceUnits": 4259,
+          "unshapedAdvanceEm": 4.259,
+          "advanceToCapHeight": 6.204522134258441
+        },
+        "INVOICE.": {
+          "unshapedAdvanceUnits": 4566,
+          "unshapedAdvanceEm": 4.566,
+          "advanceToCapHeight": 6.651760522428749
+        },
+        "FROM": {
+          "unshapedAdvanceUnits": 3017,
+          "unshapedAdvanceEm": 3.017,
+          "advanceToCapHeight": 4.395173345634589
+        },
+        "FIRST LEAD TO": {
+          "unshapedAdvanceUnits": 7536,
+          "unshapedAdvanceEm": 7.536,
+          "advanceToCapHeight": 10.978464147398828
+        }
+      }
+    },
+    {
+      "variant": "Archivo700-wdth115",
+      "axes": {
+        "wght": 700,
+        "wdth": 115
+      },
+      "unitsPerEm": 1000,
+      "reportedCapHeight": 686,
+      "actualHBounds": [
+        85.42545326054096,
+        0,
+        800.8919635415077,
+        686.9043510109186
+      ],
+      "capHeightEm": 0.6869043510109186,
+      "texts": {
+        "PAID": {
+          "unshapedAdvanceUnits": 2817,
+          "unshapedAdvanceEm": 2.817,
+          "advanceToCapHeight": 4.101007652454399
+        },
+        "INVOICE": {
+          "unshapedAdvanceUnits": 4939,
+          "unshapedAdvanceEm": 4.939,
+          "advanceToCapHeight": 7.190229604356507
+        },
+        "INVOICE.": {
+          "unshapedAdvanceUnits": 5258,
+          "unshapedAdvanceEm": 5.258,
+          "advanceToCapHeight": 7.654631961876191
+        },
+        "FROM": {
+          "unshapedAdvanceUnits": 3523,
+          "unshapedAdvanceEm": 3.523,
+          "advanceToCapHeight": 5.1288072274039225
+        },
+        "FIRST LEAD TO": {
+          "unshapedAdvanceUnits": 8819,
+          "unshapedAdvanceEm": 8.819,
+          "advanceToCapHeight": 12.838759846288728
+        }
+      }
+    }
+  ],
+  "notes": [
+    "Actual H bounds are outline measurements in font units.",
+    "Unshaped advances sum hmtx values and exclude kerning/tracking.",
+    "Shaped advances, when present, use HarfBuzz default direction/script with kerning; CSS letter spacing remains excluded.",
+    "No production files modified."
+  ]
+}

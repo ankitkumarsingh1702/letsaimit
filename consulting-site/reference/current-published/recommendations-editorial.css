@@ -100,6 +100,12 @@
   transition: border-color .16s ease, box-shadow .16s ease;
 }
 #recommendations .rec-tile img { width: 48%; height: 48%; object-fit: contain; }
+#recommendations .rec-tile .rec-wordmark { width: 78%; height: auto; max-height: 52%; }
+#recommendations .rec-tile img[src$="salesforce-original.svg"] { width: max(40px, 60%); height: 60%; }
+/* The current Intuit press-kit wordmark stays in its original blue. A soft
+ * blush surface preserves its identity and contrast in either appearance. */
+#recommendations .rec-selector--intuit .rec-tile { background: linear-gradient(145deg, #f7e6e9, #f4dce2); }
+#recommendations .rec-selector--intuit .rec-wordmark { width: 70%; }
 #recommendations .rec-initials {
   display: grid;
   place-items: center;
@@ -218,11 +224,11 @@
 /* Keep names readable when the visitor enlarges text. At normal phone sizes
  * the three-square composition is preserved; enlarged labels get full rows. */
 @container rec-selectors (max-width: 14rem) {
-  #recommendations .rec-selectors .rec-selector { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: 12px; grid-column: 1 / -1; }
+  #recommendations .rec-selectors .rec-selector { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: center; gap: 12px; grid-column: 1 / -1; }
   #recommendations .rec-selector:nth-child(3n+1) { grid-row: 1; }
   #recommendations .rec-selector:nth-child(3n+2) { grid-row: 2; }
   #recommendations .rec-selector:nth-child(3n) { grid-row: 3; }
-  #recommendations .rec-tile { width: 44px; border-radius: 12px; }
+  #recommendations .rec-tile { width: 72px; border-radius: 12px; }
   #recommendations .rec-selector-name { margin-top: 0; text-wrap: pretty; }
   #recommendations .rec-initials { width: 100%; }
 }

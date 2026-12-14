@@ -1,0 +1,2212 @@
+[
+  {
+    "route": "/",
+    "requestedWidth": 1280,
+    "actualWidth": 1280,
+    "theme": "dark",
+    "overflow": 0,
+    "menuCount": 0,
+    "logos": [
+      {
+        "asset": "/assets/brands/docusign.svg",
+        "placement": "work",
+        "complete": true,
+        "naturalWidth": 300,
+        "naturalHeight": 60,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "display": "none",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/docusign-white.svg",
+        "placement": "work",
+        "complete": true,
+        "naturalWidth": 300,
+        "naturalHeight": 60,
+        "rect": {
+          "x": 264.12109375,
+          "y": 987.44140625,
+          "width": 103.984375,
+          "height": 20.91796875
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/salesforce-original.svg",
+        "placement": "work",
+        "complete": true,
+        "naturalWidth": 214,
+        "naturalHeight": 150,
+        "rect": {
+          "x": 573.7890625,
+          "y": 983.90625,
+          "width": 40,
+          "height": 27.98828125
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/slack-original.svg",
+        "placement": "work",
+        "complete": true,
+        "naturalWidth": 54,
+        "naturalHeight": 54,
+        "rect": {
+          "x": 625.78125,
+          "y": 988.90625,
+          "width": 17.98828125,
+          "height": 17.98828125
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/pebl.png",
+        "placement": "work",
+        "complete": true,
+        "naturalWidth": 192,
+        "naturalHeight": 192,
+        "rect": {
+          "x": 917.08984375,
+          "y": 988.90625,
+          "width": 17.98828125,
+          "height": 17.98828125
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/personio.svg",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 489,
+        "naturalHeight": 93,
+        "rect": {
+          "x": 213.33984375,
+          "y": 1792.96875,
+          "width": 119.23828125,
+          "height": 22.67578125
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/pebl.png",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 192,
+        "naturalHeight": 192,
+        "rect": {
+          "x": 511.34765625,
+          "y": 1783.02734375,
+          "width": 42.578125,
+          "height": 42.578125
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/salesforce-original.svg",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 214,
+        "naturalHeight": 150,
+        "rect": {
+          "x": 809.375,
+          "y": 1786.30859375,
+          "width": 47.98828125,
+          "height": 35.99609375
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/docusign.svg",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 300,
+        "naturalHeight": 60,
+        "rect": {
+          "x": 213.33984375,
+          "y": 2213.45703125,
+          "width": 111.9921875,
+          "height": 22.51953125
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/intuit.svg",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 266,
+        "naturalHeight": 84,
+        "rect": {
+          "x": 521.34765625,
+          "y": 2212.55859375,
+          "width": 100,
+          "height": 31.5625
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/gotransverse.svg",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 111,
+        "naturalHeight": 65,
+        "rect": {
+          "x": 809.375,
+          "y": 2203.45703125,
+          "width": 72.6953125,
+          "height": 42.55859375
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/rackspace.png",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 640,
+        "naturalHeight": 197,
+        "rect": {
+          "x": 213.33984375,
+          "y": 2626.796875,
+          "width": 119.23828125,
+          "height": 36.69921875
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/cisco-original.svg",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 108,
+        "naturalHeight": 57,
+        "rect": {
+          "x": 511.34765625,
+          "y": 2623.84765625,
+          "width": 81.9921875,
+          "height": 42.578125
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/kt-standard.png",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 429,
+        "naturalHeight": 350,
+        "rect": {
+          "x": 809.375,
+          "y": 2623.8671875,
+          "width": 52.1875,
+          "height": 42.55859375
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/bristlecone.png",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 1693,
+        "naturalHeight": 191,
+        "rect": {
+          "x": 213.33984375,
+          "y": 3055.9375,
+          "width": 170.3515625,
+          "height": 19.19921875
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/wipro.svg",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 300,
+        "naturalHeight": 120,
+        "rect": {
+          "x": 511.34765625,
+          "y": 3046.0546875,
+          "width": 95.99609375,
+          "height": 38.984375
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/pebl.png",
+        "placement": "recommendation",
+        "complete": true,
+        "naturalWidth": 192,
+        "naturalHeight": 192,
+        "rect": {
+          "x": 348.37890625,
+          "y": 4530.68359375,
+          "width": 50.3125,
+          "height": 50.3125
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/salesforce-original.svg",
+        "placement": "recommendation",
+        "complete": true,
+        "naturalWidth": 214,
+        "naturalHeight": 150,
+        "rect": {
+          "x": 463.41796875,
+          "y": 4524.39453125,
+          "width": 62.890625,
+          "height": 62.890625
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/salesforce-original.svg",
+        "placement": "recommendation",
+        "complete": true,
+        "naturalWidth": 214,
+        "naturalHeight": 150,
+        "rect": {
+          "x": 584.74609375,
+          "y": 4524.39453125,
+          "width": 62.890625,
+          "height": 62.890625
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/docusign.svg",
+        "placement": "recommendation",
+        "complete": true,
+        "naturalWidth": 300,
+        "naturalHeight": 60,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "display": "none",
+        "visibility": "hidden",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/docusign-white.svg",
+        "placement": "recommendation",
+        "complete": true,
+        "naturalWidth": 300,
+        "naturalHeight": 60,
+        "rect": {
+          "x": 332.63671875,
+          "y": 4547.6171875,
+          "width": 81.77734375,
+          "height": 16.4453125
+        },
+        "display": "block",
+        "visibility": "hidden",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/intuit.svg",
+        "placement": "recommendation",
+        "complete": true,
+        "naturalWidth": 266,
+        "naturalHeight": 84,
+        "rect": {
+          "x": 579.4921875,
+          "y": 4544.2578125,
+          "width": 73.37890625,
+          "height": 23.1640625
+        },
+        "display": "block",
+        "visibility": "hidden",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/linkedin.svg",
+        "placement": "footer",
+        "complete": true,
+        "naturalWidth": 64,
+        "naturalHeight": 64,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "display": "none",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/linkedin-white.png",
+        "placement": "footer",
+        "complete": true,
+        "naturalWidth": 840,
+        "naturalHeight": 779,
+        "rect": {
+          "x": 571.640625,
+          "y": 5956.26953125,
+          "width": 17.98828125,
+          "height": 16.6796875
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      }
+    ]
+  },
+  {
+    "route": "/",
+    "requestedWidth": 320,
+    "actualWidth": 320,
+    "theme": "dark",
+    "overflow": 0,
+    "menuCount": 0,
+    "logos": [
+      {
+        "asset": "/assets/brands/docusign.svg",
+        "placement": "work",
+        "complete": true,
+        "naturalWidth": 300,
+        "naturalHeight": 60,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "display": "none",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/docusign-white.svg",
+        "placement": "work",
+        "complete": true,
+        "naturalWidth": 300,
+        "naturalHeight": 60,
+        "rect": {
+          "x": -163.26171875,
+          "y": 833.61328125,
+          "width": 103.984375,
+          "height": 20.91796875
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/salesforce-original.svg",
+        "placement": "work",
+        "complete": true,
+        "naturalWidth": 214,
+        "naturalHeight": 150,
+        "rect": {
+          "x": 94.39453125,
+          "y": 830.078125,
+          "width": 40,
+          "height": 27.98828125
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/slack-original.svg",
+        "placement": "work",
+        "complete": true,
+        "naturalWidth": 54,
+        "naturalHeight": 54,
+        "rect": {
+          "x": 146.38671875,
+          "y": 835.078125,
+          "width": 17.98828125,
+          "height": 17.98828125
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/pebl.png",
+        "placement": "work",
+        "complete": true,
+        "naturalWidth": 192,
+        "naturalHeight": 192,
+        "rect": {
+          "x": 385.68359375,
+          "y": 835.078125,
+          "width": 17.98828125,
+          "height": 17.98828125
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/personio.svg",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 489,
+        "naturalHeight": 93,
+        "rect": {
+          "x": 40.8984375,
+          "y": 1514.74609375,
+          "width": 109.70703125,
+          "height": 20.859375
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/pebl.png",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 192,
+        "naturalHeight": 192,
+        "rect": {
+          "x": 40.8984375,
+          "y": 1907.8125,
+          "width": 39.1796875,
+          "height": 39.1796875
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/salesforce-original.svg",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 214,
+        "naturalHeight": 150,
+        "rect": {
+          "x": 40.8984375,
+          "y": 2311.640625,
+          "width": 47.98828125,
+          "height": 35.99609375
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/docusign.svg",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 300,
+        "naturalHeight": 60,
+        "rect": {
+          "x": 40.8984375,
+          "y": 2720.8203125,
+          "width": 109.70703125,
+          "height": 22.05078125
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/intuit.svg",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 266,
+        "naturalHeight": 84,
+        "rect": {
+          "x": 50.8984375,
+          "y": 3123.359375,
+          "width": 100,
+          "height": 31.5625
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/gotransverse.svg",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 111,
+        "naturalHeight": 65,
+        "rect": {
+          "x": 40.8984375,
+          "y": 3516.73828125,
+          "width": 66.89453125,
+          "height": 39.16015625
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/rackspace.png",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 640,
+        "naturalHeight": 197,
+        "rect": {
+          "x": 40.8984375,
+          "y": 3921.66015625,
+          "width": 109.70703125,
+          "height": 33.75
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/cisco-original.svg",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 108,
+        "naturalHeight": 57,
+        "rect": {
+          "x": 40.8984375,
+          "y": 4321.171875,
+          "width": 81.9921875,
+          "height": 39.1796875
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/kt-standard.png",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 429,
+        "naturalHeight": 350,
+        "rect": {
+          "x": 40.8984375,
+          "y": 4723.41796875,
+          "width": 48.0078125,
+          "height": 39.16015625
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/bristlecone.png",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 1693,
+        "naturalHeight": 191,
+        "rect": {
+          "x": 40.8984375,
+          "y": 5136.3671875,
+          "width": 156.73828125,
+          "height": 17.67578125
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/wipro.svg",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 300,
+        "naturalHeight": 120,
+        "rect": {
+          "x": 40.8984375,
+          "y": 5527.94921875,
+          "width": 95.99609375,
+          "height": 38.984375
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/pebl.png",
+        "placement": "recommendation",
+        "complete": true,
+        "naturalWidth": 192,
+        "naturalHeight": 192,
+        "rect": {
+          "x": 56.11328125,
+          "y": 7803.828125,
+          "width": 32.51953125,
+          "height": 32.51953125
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/salesforce-original.svg",
+        "placement": "recommendation",
+        "complete": true,
+        "naturalWidth": 214,
+        "naturalHeight": 150,
+        "rect": {
+          "x": 130.29296875,
+          "y": 7799.765625,
+          "width": 40.64453125,
+          "height": 40.64453125
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/salesforce-original.svg",
+        "placement": "recommendation",
+        "complete": true,
+        "naturalWidth": 214,
+        "naturalHeight": 150,
+        "rect": {
+          "x": 208.53515625,
+          "y": 7799.765625,
+          "width": 40.64453125,
+          "height": 40.64453125
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/docusign.svg",
+        "placement": "recommendation",
+        "complete": true,
+        "naturalWidth": 300,
+        "naturalHeight": 60,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "display": "none",
+        "visibility": "hidden",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/docusign-white.svg",
+        "placement": "recommendation",
+        "complete": true,
+        "naturalWidth": 300,
+        "naturalHeight": 60,
+        "rect": {
+          "x": 45.95703125,
+          "y": 7814.765625,
+          "width": 52.83203125,
+          "height": 10.625
+        },
+        "display": "block",
+        "visibility": "hidden",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/intuit.svg",
+        "placement": "recommendation",
+        "complete": true,
+        "naturalWidth": 266,
+        "naturalHeight": 84,
+        "rect": {
+          "x": 205.13671875,
+          "y": 7812.59765625,
+          "width": 47.421875,
+          "height": 14.9609375
+        },
+        "display": "block",
+        "visibility": "hidden",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/linkedin.svg",
+        "placement": "footer",
+        "complete": true,
+        "naturalWidth": 64,
+        "naturalHeight": 64,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "display": "none",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/linkedin-white.png",
+        "placement": "footer",
+        "complete": true,
+        "naturalWidth": 840,
+        "naturalHeight": 779,
+        "rect": {
+          "x": 91.640625,
+          "y": 9595.72265625,
+          "width": 17.98828125,
+          "height": 16.6796875
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      }
+    ]
+  },
+  {
+    "route": "/",
+    "requestedWidth": 320,
+    "actualWidth": 320,
+    "theme": "dark",
+    "overflow": 0,
+    "menuCount": 0,
+    "logos": [
+      {
+        "asset": "/assets/brands/docusign.svg",
+        "placement": "work",
+        "complete": true,
+        "naturalWidth": 300,
+        "naturalHeight": 60,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "display": "none",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/docusign-white.svg",
+        "placement": "work",
+        "complete": true,
+        "naturalWidth": 300,
+        "naturalHeight": 60,
+        "rect": {
+          "x": -163.26171875,
+          "y": 833.61328125,
+          "width": 103.984375,
+          "height": 20.91796875
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/salesforce-original.svg",
+        "placement": "work",
+        "complete": true,
+        "naturalWidth": 214,
+        "naturalHeight": 150,
+        "rect": {
+          "x": 94.39453125,
+          "y": 830.078125,
+          "width": 40,
+          "height": 27.98828125
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/slack-original.svg",
+        "placement": "work",
+        "complete": true,
+        "naturalWidth": 54,
+        "naturalHeight": 54,
+        "rect": {
+          "x": 146.38671875,
+          "y": 835.078125,
+          "width": 17.98828125,
+          "height": 17.98828125
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/pebl.png",
+        "placement": "work",
+        "complete": true,
+        "naturalWidth": 192,
+        "naturalHeight": 192,
+        "rect": {
+          "x": 385.68359375,
+          "y": 835.078125,
+          "width": 17.98828125,
+          "height": 17.98828125
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/personio.svg",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 489,
+        "naturalHeight": 93,
+        "rect": {
+          "x": 40.8984375,
+          "y": 1514.74609375,
+          "width": 109.70703125,
+          "height": 20.859375
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/pebl.png",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 192,
+        "naturalHeight": 192,
+        "rect": {
+          "x": 40.8984375,
+          "y": 1907.8125,
+          "width": 39.1796875,
+          "height": 39.1796875
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/salesforce-original.svg",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 214,
+        "naturalHeight": 150,
+        "rect": {
+          "x": 40.8984375,
+          "y": 2311.640625,
+          "width": 47.98828125,
+          "height": 35.99609375
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/docusign.svg",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 300,
+        "naturalHeight": 60,
+        "rect": {
+          "x": 40.8984375,
+          "y": 2720.8203125,
+          "width": 109.70703125,
+          "height": 22.05078125
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/intuit.svg",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 266,
+        "naturalHeight": 84,
+        "rect": {
+          "x": 50.8984375,
+          "y": 3123.359375,
+          "width": 100,
+          "height": 31.5625
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/gotransverse.svg",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 111,
+        "naturalHeight": 65,
+        "rect": {
+          "x": 40.8984375,
+          "y": 3516.73828125,
+          "width": 66.89453125,
+          "height": 39.16015625
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/rackspace.png",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 640,
+        "naturalHeight": 197,
+        "rect": {
+          "x": 40.8984375,
+          "y": 3921.66015625,
+          "width": 109.70703125,
+          "height": 33.75
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/cisco-original.svg",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 108,
+        "naturalHeight": 57,
+        "rect": {
+          "x": 40.8984375,
+          "y": 4321.171875,
+          "width": 81.9921875,
+          "height": 39.1796875
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/kt-standard.png",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 429,
+        "naturalHeight": 350,
+        "rect": {
+          "x": 40.8984375,
+          "y": 4723.41796875,
+          "width": 48.0078125,
+          "height": 39.16015625
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/bristlecone.png",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 1693,
+        "naturalHeight": 191,
+        "rect": {
+          "x": 40.8984375,
+          "y": 5136.3671875,
+          "width": 156.73828125,
+          "height": 17.67578125
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/wipro.svg",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 300,
+        "naturalHeight": 120,
+        "rect": {
+          "x": 40.8984375,
+          "y": 5527.94921875,
+          "width": 95.99609375,
+          "height": 38.984375
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/pebl.png",
+        "placement": "recommendation",
+        "complete": true,
+        "naturalWidth": 192,
+        "naturalHeight": 192,
+        "rect": {
+          "x": 56.11328125,
+          "y": 7803.828125,
+          "width": 32.51953125,
+          "height": 32.51953125
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/salesforce-original.svg",
+        "placement": "recommendation",
+        "complete": true,
+        "naturalWidth": 214,
+        "naturalHeight": 150,
+        "rect": {
+          "x": 130.29296875,
+          "y": 7799.765625,
+          "width": 40.64453125,
+          "height": 40.64453125
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/salesforce-original.svg",
+        "placement": "recommendation",
+        "complete": true,
+        "naturalWidth": 214,
+        "naturalHeight": 150,
+        "rect": {
+          "x": 208.53515625,
+          "y": 7799.765625,
+          "width": 40.64453125,
+          "height": 40.64453125
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/docusign.svg",
+        "placement": "recommendation",
+        "complete": true,
+        "naturalWidth": 300,
+        "naturalHeight": 60,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "display": "none",
+        "visibility": "hidden",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/docusign-white.svg",
+        "placement": "recommendation",
+        "complete": true,
+        "naturalWidth": 300,
+        "naturalHeight": 60,
+        "rect": {
+          "x": 45.95703125,
+          "y": 7814.765625,
+          "width": 52.83203125,
+          "height": 10.625
+        },
+        "display": "block",
+        "visibility": "hidden",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/intuit.svg",
+        "placement": "recommendation",
+        "complete": true,
+        "naturalWidth": 266,
+        "naturalHeight": 84,
+        "rect": {
+          "x": 205.13671875,
+          "y": 7812.59765625,
+          "width": 47.421875,
+          "height": 14.9609375
+        },
+        "display": "block",
+        "visibility": "hidden",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/linkedin.svg",
+        "placement": "footer",
+        "complete": true,
+        "naturalWidth": 64,
+        "naturalHeight": 64,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "display": "none",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/linkedin-white.png",
+        "placement": "footer",
+        "complete": true,
+        "naturalWidth": 840,
+        "naturalHeight": 779,
+        "rect": {
+          "x": 91.640625,
+          "y": 9595.72265625,
+          "width": 17.98828125,
+          "height": 16.6796875
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      }
+    ]
+  },
+  {
+    "route": "/",
+    "requestedWidth": 390,
+    "actualWidth": 390,
+    "theme": "light",
+    "overflow": 0,
+    "menuCount": 0,
+    "logos": [
+      {
+        "asset": "/assets/brands/docusign.svg",
+        "placement": "work",
+        "complete": true,
+        "naturalWidth": 300,
+        "naturalHeight": 60,
+        "rect": {
+          "x": -180.7421875,
+          "y": 808.828125,
+          "width": 103.984375,
+          "height": 20.91796875
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/docusign-white.svg",
+        "placement": "work",
+        "complete": true,
+        "naturalWidth": 300,
+        "naturalHeight": 60,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "display": "none",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/salesforce-original.svg",
+        "placement": "work",
+        "complete": true,
+        "naturalWidth": 214,
+        "naturalHeight": 150,
+        "rect": {
+          "x": 128.92578125,
+          "y": 805.29296875,
+          "width": 40,
+          "height": 27.98828125
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/slack-original.svg",
+        "placement": "work",
+        "complete": true,
+        "naturalWidth": 54,
+        "naturalHeight": 54,
+        "rect": {
+          "x": 180.91796875,
+          "y": 810.29296875,
+          "width": 17.98828125,
+          "height": 17.98828125
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/pebl.png",
+        "placement": "work",
+        "complete": true,
+        "naturalWidth": 192,
+        "naturalHeight": 192,
+        "rect": {
+          "x": 472.2265625,
+          "y": 810.29296875,
+          "width": 17.98828125,
+          "height": 17.98828125
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/personio.svg",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 489,
+        "naturalHeight": 93,
+        "rect": {
+          "x": 49.84375,
+          "y": 1547.421875,
+          "width": 135.76171875,
+          "height": 25.80078125
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/pebl.png",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 192,
+        "naturalHeight": 192,
+        "rect": {
+          "x": 49.84375,
+          "y": 1990.1953125,
+          "width": 43.984375,
+          "height": 43.984375
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/salesforce-original.svg",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 214,
+        "naturalHeight": 150,
+        "rect": {
+          "x": 49.84375,
+          "y": 2446.03515625,
+          "width": 47.98828125,
+          "height": 35.99609375
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/docusign.svg",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 300,
+        "naturalHeight": 60,
+        "rect": {
+          "x": 49.84375,
+          "y": 2904.62890625,
+          "width": 111.9921875,
+          "height": 22.51953125
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/intuit.svg",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 266,
+        "naturalHeight": 84,
+        "rect": {
+          "x": 59.84375,
+          "y": 3353.06640625,
+          "width": 100,
+          "height": 31.5625
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/gotransverse.svg",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 111,
+        "naturalHeight": 65,
+        "rect": {
+          "x": 49.84375,
+          "y": 3797.63671875,
+          "width": 75.09765625,
+          "height": 43.96484375
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/rackspace.png",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 640,
+        "naturalHeight": 197,
+        "rect": {
+          "x": 49.84375,
+          "y": 4250.5859375,
+          "width": 135.76171875,
+          "height": 41.77734375
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/cisco-original.svg",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 108,
+        "naturalHeight": 57,
+        "rect": {
+          "x": 49.84375,
+          "y": 4701.328125,
+          "width": 81.9921875,
+          "height": 43.984375
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/kt-standard.png",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 429,
+        "naturalHeight": 350,
+        "rect": {
+          "x": 49.84375,
+          "y": 5153.203125,
+          "width": 53.90625,
+          "height": 43.96484375
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/bristlecone.png",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 1693,
+        "naturalHeight": 191,
+        "rect": {
+          "x": 49.84375,
+          "y": 5617.109375,
+          "width": 175.99609375,
+          "height": 19.84375
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/wipro.svg",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 300,
+        "naturalHeight": 120,
+        "rect": {
+          "x": 49.84375,
+          "y": 6059.39453125,
+          "width": 95.99609375,
+          "height": 38.984375
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/pebl.png",
+        "placement": "recommendation",
+        "complete": true,
+        "naturalWidth": 192,
+        "naturalHeight": 192,
+        "rect": {
+          "x": 66.77734375,
+          "y": 8294.86328125,
+          "width": 41.15234375,
+          "height": 41.15234375
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/salesforce-original.svg",
+        "placement": "recommendation",
+        "complete": true,
+        "naturalWidth": 214,
+        "naturalHeight": 150,
+        "rect": {
+          "x": 159.8828125,
+          "y": 8289.70703125,
+          "width": 51.4453125,
+          "height": 51.4453125
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/salesforce-original.svg",
+        "placement": "recommendation",
+        "complete": true,
+        "naturalWidth": 214,
+        "naturalHeight": 150,
+        "rect": {
+          "x": 258.14453125,
+          "y": 8289.70703125,
+          "width": 51.46484375,
+          "height": 51.46484375
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/docusign.svg",
+        "placement": "recommendation",
+        "complete": true,
+        "naturalWidth": 300,
+        "naturalHeight": 60,
+        "rect": {
+          "x": 53.90625,
+          "y": 8308.7109375,
+          "width": 66.875,
+          "height": 13.4375
+        },
+        "display": "block",
+        "visibility": "hidden",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/docusign-white.svg",
+        "placement": "recommendation",
+        "complete": true,
+        "naturalWidth": 300,
+        "naturalHeight": 60,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "display": "none",
+        "visibility": "hidden",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/intuit.svg",
+        "placement": "recommendation",
+        "complete": true,
+        "naturalWidth": 266,
+        "naturalHeight": 84,
+        "rect": {
+          "x": 253.8671875,
+          "y": 8305.9765625,
+          "width": 60.0390625,
+          "height": 18.9453125
+        },
+        "display": "block",
+        "visibility": "hidden",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/linkedin.svg",
+        "placement": "footer",
+        "complete": true,
+        "naturalWidth": 64,
+        "naturalHeight": 64,
+        "rect": {
+          "x": 126.640625,
+          "y": 10044.53125,
+          "width": 17.98828125,
+          "height": 17.98828125
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/linkedin-white.png",
+        "placement": "footer",
+        "complete": true,
+        "naturalWidth": 840,
+        "naturalHeight": 779,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "display": "none",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      }
+    ]
+  },
+  {
+    "route": "/",
+    "requestedWidth": 390,
+    "actualWidth": 390,
+    "theme": "dark",
+    "overflow": 0,
+    "menuCount": 0,
+    "logos": [
+      {
+        "asset": "/assets/brands/docusign.svg",
+        "placement": "work",
+        "complete": true,
+        "naturalWidth": 300,
+        "naturalHeight": 60,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "display": "none",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/docusign-white.svg",
+        "placement": "work",
+        "complete": true,
+        "naturalWidth": 300,
+        "naturalHeight": 60,
+        "rect": {
+          "x": -180.7421875,
+          "y": -2394.921875,
+          "width": 103.984375,
+          "height": 20.91796875
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/salesforce-original.svg",
+        "placement": "work",
+        "complete": true,
+        "naturalWidth": 214,
+        "naturalHeight": 150,
+        "rect": {
+          "x": 128.92578125,
+          "y": -2398.45703125,
+          "width": 40,
+          "height": 27.98828125
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/slack-original.svg",
+        "placement": "work",
+        "complete": true,
+        "naturalWidth": 54,
+        "naturalHeight": 54,
+        "rect": {
+          "x": 180.91796875,
+          "y": -2393.45703125,
+          "width": 17.98828125,
+          "height": 17.98828125
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/pebl.png",
+        "placement": "work",
+        "complete": true,
+        "naturalWidth": 192,
+        "naturalHeight": 192,
+        "rect": {
+          "x": 472.2265625,
+          "y": -2393.45703125,
+          "width": 17.98828125,
+          "height": 17.98828125
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/personio.svg",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 489,
+        "naturalHeight": 93,
+        "rect": {
+          "x": 49.84375,
+          "y": -1656.328125,
+          "width": 135.76171875,
+          "height": 25.80078125
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/pebl.png",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 192,
+        "naturalHeight": 192,
+        "rect": {
+          "x": 49.84375,
+          "y": -1213.5546875,
+          "width": 43.984375,
+          "height": 43.984375
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/salesforce-original.svg",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 214,
+        "naturalHeight": 150,
+        "rect": {
+          "x": 49.84375,
+          "y": -757.71484375,
+          "width": 47.98828125,
+          "height": 35.99609375
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/docusign.svg",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 300,
+        "naturalHeight": 60,
+        "rect": {
+          "x": 49.84375,
+          "y": -299.12109375,
+          "width": 111.9921875,
+          "height": 22.51953125
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/intuit.svg",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 266,
+        "naturalHeight": 84,
+        "rect": {
+          "x": 59.84375,
+          "y": 149.31640625,
+          "width": 100,
+          "height": 31.5625
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/gotransverse.svg",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 111,
+        "naturalHeight": 65,
+        "rect": {
+          "x": 49.84375,
+          "y": 593.88671875,
+          "width": 75.09765625,
+          "height": 43.96484375
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/rackspace.png",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 640,
+        "naturalHeight": 197,
+        "rect": {
+          "x": 49.84375,
+          "y": 1046.8359375,
+          "width": 135.76171875,
+          "height": 41.77734375
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/cisco-original.svg",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 108,
+        "naturalHeight": 57,
+        "rect": {
+          "x": 49.84375,
+          "y": 1497.578125,
+          "width": 81.9921875,
+          "height": 43.984375
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/kt-standard.png",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 429,
+        "naturalHeight": 350,
+        "rect": {
+          "x": 49.84375,
+          "y": 1949.453125,
+          "width": 53.90625,
+          "height": 43.96484375
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/bristlecone.png",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 1693,
+        "naturalHeight": 191,
+        "rect": {
+          "x": 49.84375,
+          "y": 2413.359375,
+          "width": 175.99609375,
+          "height": 19.84375
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/wipro.svg",
+        "placement": "career",
+        "complete": true,
+        "naturalWidth": 300,
+        "naturalHeight": 120,
+        "rect": {
+          "x": 49.84375,
+          "y": 2855.64453125,
+          "width": 95.99609375,
+          "height": 38.984375
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/pebl.png",
+        "placement": "recommendation",
+        "complete": true,
+        "naturalWidth": 192,
+        "naturalHeight": 192,
+        "rect": {
+          "x": 66.77734375,
+          "y": 5091.11328125,
+          "width": 41.15234375,
+          "height": 41.15234375
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/salesforce-original.svg",
+        "placement": "recommendation",
+        "complete": true,
+        "naturalWidth": 214,
+        "naturalHeight": 150,
+        "rect": {
+          "x": 159.8828125,
+          "y": 5085.95703125,
+          "width": 51.4453125,
+          "height": 51.4453125
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/salesforce-original.svg",
+        "placement": "recommendation",
+        "complete": true,
+        "naturalWidth": 214,
+        "naturalHeight": 150,
+        "rect": {
+          "x": 258.14453125,
+          "y": 5085.95703125,
+          "width": 51.46484375,
+          "height": 51.46484375
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/docusign.svg",
+        "placement": "recommendation",
+        "complete": true,
+        "naturalWidth": 300,
+        "naturalHeight": 60,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "display": "none",
+        "visibility": "hidden",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/docusign-white.svg",
+        "placement": "recommendation",
+        "complete": true,
+        "naturalWidth": 300,
+        "naturalHeight": 60,
+        "rect": {
+          "x": 53.90625,
+          "y": 5104.9609375,
+          "width": 66.875,
+          "height": 13.4375
+        },
+        "display": "block",
+        "visibility": "hidden",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/intuit.svg",
+        "placement": "recommendation",
+        "complete": true,
+        "naturalWidth": 266,
+        "naturalHeight": 84,
+        "rect": {
+          "x": 253.8671875,
+          "y": 5102.2265625,
+          "width": 60.0390625,
+          "height": 18.9453125
+        },
+        "display": "block",
+        "visibility": "hidden",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/linkedin.svg",
+        "placement": "footer",
+        "complete": true,
+        "naturalWidth": 64,
+        "naturalHeight": 64,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "display": "none",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      },
+      {
+        "asset": "/assets/brands/linkedin-white.png",
+        "placement": "footer",
+        "complete": true,
+        "naturalWidth": 840,
+        "naturalHeight": 779,
+        "rect": {
+          "x": 126.640625,
+          "y": 6841.4453125,
+          "width": 17.98828125,
+          "height": 16.6796875
+        },
+        "display": "block",
+        "visibility": "visible",
+        "fit": "contain",
+        "filter": "none",
+        "insideContainer": true
+      }
+    ]
+  }
+]

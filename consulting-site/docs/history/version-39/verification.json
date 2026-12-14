@@ -1,0 +1,80 @@
+{
+  "projectId": "appgprj_6b19481175a081919ddf0e10f46ce43d",
+  "siteVersion": 39,
+  "sourceCommit": "802ed6545a71259ea00695dd75e47ee3253640c6",
+  "savedVersionId": "appgprj_6b19481175a081919ddf0e10f46ce43d~appgver_7621709135648191bfd7ce937bd12c02",
+  "deploymentId": "appgdep_6b1ee7853cb48191be1df35da762b718",
+  "status": "succeeded",
+  "audience": "public",
+  "publicUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site",
+  "publishedAt": "2026-12-13T18:44:33.445257+00:00",
+  "archive": {
+    "archive_format": "tar",
+    "sediment_file_id": "file_000000008cd081fa954522280ab7ce28",
+    "content_hash": "sha256:f0bcfa4c5065e4897118e03a64663bf93b19a1b2ea79c7c11c03e8ff56486417",
+    "size_bytes": 3461120,
+    "file_count": 62
+  },
+  "scope": "Corporate logo identity and responsive presentation only, including final Intuit career-logo contrast backing",
+  "baselineVersion": 37,
+  "baselineCommit": "eedbd0e8779efe553a7c19d206c592139b028858",
+  "nativeBuild": "passed",
+  "nativeSyntaxCheck": "passed",
+  "reactBuild": "passed",
+  "behaviorTests": {
+    "passed": 15,
+    "failed": 0,
+    "revision": "v38 logo markup/runtime; v39 changes one CSS selector only"
+  },
+  "nativeReactParity": {
+    "pages": 2,
+    "sharedAssetsAndStyles": 56
+  },
+  "scopeVerification": "All non-logo markup, hero, header, Services content, claims and destinations exact against v37; 49 unaffected existing assets/styles exact",
+  "responsive": {
+    "cases": 16,
+    "requestedWidths": [
+      320,
+      390,
+      768,
+      1280
+    ],
+    "actualWidths": [
+      320,
+      390,
+      767,
+      1280
+    ],
+    "routes": [
+      "/",
+      "/services/"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "zeroOverflow": true,
+    "allLogosLoaded": true,
+    "logoContainersFit": true,
+    "menuAbsent": true,
+    "contrastFollowup": "5 recorded measurements, 4 unique viewport/theme combinations; actual 390px light screenshot viewed; dark background inspected in live DOM"
+  },
+  "public": {
+    "version": 39,
+    "intuitPath": "/assets/brands/intuit.svg",
+    "intuitBacking": "rgb(252, 248, 243)",
+    "intuitLoaded": true,
+    "lightScreenshotViewed": true,
+    "darkVariantsAndImageLoadingVerified": true,
+    "originalLightRestored": true,
+    "menuCountAfterToggle": 0,
+    "zeroOverflow": true
+  },
+  "reviewerCount": 2,
+  "reviewers": [
+    "/root/logo_identity_a38",
+    "/root/logo_identity_b38"
+  ],
+  "physicalDeviceOrSafariTesting": false,
+  "limitations": "Some clipped/full screenshot calls and the final local dark-phone screenshot timed out; no successful capture is claimed for those calls. The final public light screenshot and local phone-light screenshot were obtained and visually inspected."
+}

@@ -1,0 +1,292 @@
+# 🤫 hussh Editorial Design Guideline
+
+**Canonical specification for colors (Light + Dark mode), typography & font sizing schema, section architecture, Hero treatments, and unified Header/Footer across `https://www.hussh.si/`, `/one`, and `/one/try`.**
+
+> [!NOTE]
+> A repo copy of this exact guideline has also been saved to [EDITORIAL_DESIGN_GUIDELINE.md](file:///Users/ankit.kumar/Desktop/hushh-search-console/docs/EDITORIAL_DESIGN_GUIDELINE.md) so you can commit or share it directly with design and engineering.
+>
+> **Companion docs:** [BRAND.md](file:///Users/ankit.kumar/Desktop/hushh-search-console/docs/BRAND.md) (voice & naming) · [DESIGN-BAR.md](file:///Users/ankit.kumar/Desktop/hushh-search-console/docs/DESIGN-BAR.md) (craft rubric) · [FOUNDATION_UI_CHECKLIST.md](file:///Users/ankit.kumar/Desktop/hushh-search-console/docs/FOUNDATION_UI_CHECKLIST.md) (app-shell Foundation palette).
+
+---
+
+## 1. Design Principles
+
+1. **Warm Editorial Surfaces, Never Sterile White or Pure Black:** Light mode rests on warm ivory paper (`#FAF6F0` / `#FCF8F3`); dark mode rests on deep plum-charcoal (`#241F23` / `#221C24` / `#201D22`). Pure `#000000` is never used as a page background.
+2. **OS-Driven Light + Dark Parity:** Every route and section declares `color-scheme: light` by default and switches cleanly via `@media (prefers-color-scheme: dark)` with `color-scheme: dark`. Never leave `<body>` light-only (prevents macOS/iOS overscroll flashes).
+3. **Strict Contrast Discipline:** Every primary heading, body paragraph, button, and filter chip targets **WCAG 2.2 AA (≥ 4.5:1)** minimum, with core editorial pairs engineered to **WCAG AAA (≥ 7:1)**.
+4. **One Typeface, One 7-Step Scale:** All reading, UI, navigation, and footer text uses **`Plus Jakarta Sans`** across 7 semantic tokens (`--type-section` through `--type-caption`). Only poster Heroes use optical `clamp()` / `cqw` display sizing.
+5. **One Unified Footer Across Routes:** Every editorial marketing page renders the exact same `home-v58` footer (3 columns with `Discover`/`More`, compact brand intro + `Open Agent One`, slim legal bar with `Legal & privacy` disclosure, and adaptive embossed `hussh-relief.svg`).
+
+---
+
+## 2. Color System (Light Mode & Dark Mode)
+
+### 2.1 Core Editorial Surface & Ink Tokens
+
+Shared across page bodies, editorial sections, cards, inputs, modals, and buttons:
+
+| Token | Light Mode | Dark Mode | Contrast (Light) | Contrast (Dark) | Usage |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| `--editorial-paper` | `#FAF6F0` | `#241F23` | — | — | Primary page & section canvas |
+| `--editorial-paper-alt` | `#FCF8F3` | `#221C24` | — | — | Alternate / spotlight section canvas (Agents, FAQ, Ecosystem) |
+| `--editorial-card` | `#FFFAF4` | `#2E272D` | — | — | Elevated cards, FAQ answer sheets, dialogs, secondary buttons |
+| `--editorial-card-pure` | `#FFFFFF` | `#2E272D` | — | — | Pure card / search input fill |
+| `--editorial-card-soft` | `#F4ECE4` | `#352C34` | — | — | Subtle recessed pills, tags, secondary wells |
+| `--editorial-ink` | `#231E20` | `#FFF8F5` | **15.26:1** (AAA) | **15.44:1** (AAA) | Primary headings (`h1`–`h3`), body emphasis, strong labels |
+| `--editorial-muted` | `#574F53` | `#D6C9D1` | **7.36:1** (AAA) | **10.14:1** (AAA) | Descriptions, subheadings, captions, placeholders |
+| `--editorial-accent` | `#66254F` | `#F2B6C5` | **10.22:1** (AAA) | **9.48:1** (AAA) | Primary brand plum / dark rose blush: links, emphasis words, focus rings |
+| `--editorial-accent-hover` | `#501A3D` | `#F7DCE5` | **12.50:1** (AAA) | **12.40:1** (AAA) | Accent hover states |
+| `--editorial-accent-soft` | `#F4DCE2` | `#503548` | — | — | Soft plum/blush highlight fill, active chips, icon wells |
+| `--editorial-orchid-soft` | `#EFE6F2` | `#35293D` | — | — | Soft orchid card / visual stage tint |
+| `--editorial-honey-soft` | `#FCE7C3` | `#49382B` | — | — | Warm honey accent card tint |
+| `--editorial-honey` | `#F7C66A` | `#F7C66A` | — | — | Warm honey badge / highlight accent |
+| `--editorial-amber-text` | `#86501D` | `#F7C66A` | **6.31:1** (AA) | **9.78:1** (AAA) | Warm amber text accent (Puppy One / ochre highlights) |
+| `--editorial-rule` | `#938B8A` | `#A69AA1` | — | — | Hairline rules, leader lines, dividers |
+| `--editorial-border` | `rgb(102 37 79 / 0.16)` or `#E0D1C4` | `rgb(234 201 215 / 0.18)` | — | — | Card borders, toolbar outlines, separators |
+| `--editorial-btn-bg` | `#231E20` | `#FFF8F5` | **15.26:1** (AAA) | **15.44:1** (AAA) | Standard dark/light inverted primary pill CTA |
+| `--editorial-btn-hover` | `#66254F` | `#F2B6C5` | **10.22:1** (AAA) | **9.48:1** (AAA) | Primary pill CTA hover |
+| `--editorial-btn-ink` | `#FFFAF8` | `#231E20` | **15.26:1** (AAA) | **15.44:1** (AAA) | Label text inside primary pill CTA |
+
+---
+
+### 2.2 Hero & Editorial Poster Palette
+
+Derived directly from the homepage `#slide-1` portrait poster ([portrait-hero.css](file:///Users/ankit.kumar/Desktop/hushh-search-console/src/components/home-v58/styles/portrait-hero.css)) and applied across `/one` and `/one/try` Heroes:
+
+| Semantic Role | Light Mode | Dark Mode | Usage |
+| :--- | :---: | :---: | :--- |
+| **Hero Canvas** | `#FAF6F0` *(or `#FFFFFF` on `/` portrait)* | `#241F23` | Full-bleed Hero background |
+| **Drafting Grid** | `rgb(102 37 79 / 7.5%–8%)` | `rgb(234 201 215 / 8.5%–9%)` | Subtle 24px–28px radial-masked graph paper |
+| **Poster Plum / Berry** | `#66254F` (hover `#501A3D`) | `#8F376B` / `#F2B6C5` | Primary Hero CTA, "AI team." ribbon, poster dot, AI accent |
+| **Poster Deep Coral** | `#C14B5B` | `#F7A584` | Selection corner handles, editorial display highlight |
+| **Poster Coral** | `#ED805C` | `#F7A584` | "Agent One" signoff bar, illustration fills |
+| **Poster Honey Gold** | `#F7C66A` / `#F0AE39` | `#F7C66A` | "Meet your" badge, dark-mode "AI" highlight, sticker badges |
+| **Poster Violet** | `#80629F` | `#BAA0D3` | Illustration fills, ecosystem ribbon stop |
+| **Brand Wordmark `ssh`** | `#AA5701` (poster) / `#D4A574` (chrome) | `#D4A574` | `hu` in primary ink + `ssh` in ochre/gold |
+| **Hero Primary CTA** | BG `#66254F` / Text `#FFFAF8` | BG `#FFF8F5` / Text `#231E20` (hover `#F2B6C5`) | `Try One on web`, `Open One` |
+| **Hero Secondary CTA** | BG `#FFFAF4` / Border `rgb(35 30 32 / 0.42)` / Text `#231E20` | BG `#2E272D` / Border `rgb(234 201 215 / 0.35)` / Text `#FFF8F5` | `Get the iPhone app` |
+
+---
+
+### 2.3 Heading Selection Highlight Box (`HeadingSelection`)
+
+Used on signature editorial callout words (`"Agent One"`, `"Your call."`, `"Everyday essentials."`, `"Try One on the web."`, `"everyday"`):
+
+| Token | Light Mode | Dark Mode | Contrast |
+| :--- | :---: | :---: | :---: |
+| `--selection-fill` | `#F4DCE2` | `#503548` | — |
+| `--selection-ink` | `#66254F` | `#F7DCE5` | **8.33:1** (L) / **8.40:1** (D) — AAA |
+| `--selection-frame` | `#99586C` | `#C589A0` | 1px–2px solid border |
+| `--selection-handle` | `#C14B5B` | `#F7A584` | 5×5px (inline) or 12×12px (poster) corner squares |
+
+---
+
+### 2.4 Section-Specific Themes & Interactive Accents
+
+#### A. Always-Dark Spotlight Theme (`#slide-2` on `/`)
+Used when a section intentionally holds a dark theatrical stage in both OS themes (`data-appearance="dark"`):
+- Canvas: `#221C24` | Halo: `#77415D → #432B3D`
+- Primary Ink: `#FFF3F4` (15.38:1 AAA) | Accent: `#F2B1C1` (9.40:1 AAA) | Underline: `#7A586C`
+- Capability Ribbons: `#A94D79 → #803357` and `#834168 → #A94D79` with `#FFFAF8` text
+
+#### B. Warm Honey Product Theme (`#puppy-one` on `/`)
+- Light: Canvas `#FFF9F0`, Glow `#FCE7C3`, Ink `#302325` (14.4:1), Accent `#86501D` (6.31:1), Caption `#665047` (7.16:1), Rule `#BA8B54`
+- Dark: Canvas `#2B2221`, Glow `#69503B`, Ink `#FFF6ED` (14.5:1), Accent `#F7C66A` (9.78:1), Caption `#E4D3C6` (10.66:1), Rule `#B79365`
+
+#### C. Interactive Filter Chips & Category Tones (`/one/try` & Gallery)
+
+| Tone (`data-tone`) | Light Surface | Light Accent | Dark Surface | Dark Accent | Dark Label Ink |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Default / Plum** | `#F4DCE2` | `#66254F` | `#3D2B38` | `#F2B6C5` | `#F7DCE5` |
+| **Lilac** (`lilac`) | `#E7D7FB` | `#64349E` | `#392C47` | `#C9B0E8` | `#E9D9FB` |
+| **Peach** (`peach`) | `#FFDBAC` | `#974008` | `#453124` | `#F7C66A` | `#FCE0B8` |
+| **Sky** (`sky`) | `#C4E8EE` | `#00647A` | `#223B42` | `#7ED6C8` | `#C4ECF2` |
+| **Sage** (`sage`) | `#C5E8D4` | `#076345` | `#233B32` | `#8AD4AE` | `#C7EEDB` |
+| **Pink** (`pink`) | `#F8D2DF` | `#9C3059` | `#452936` | `#F2B6C5` | `#FAD4E2` |
+| **Slate** (`slate`) | `#D8E3ED` | `#3D526D` | `#2D3542` | `#B6C7DC` | `#D8E4F0` |
+| **Active (`aria-pressed="true"`)** | `#66254F` (text `#FFFAF8`) | `#FFFAF8` icon bg | `#FFF8F5` (text `#231E20`) | `#66254F` icon bg | `#231E20` |
+
+#### D. Global Header & Unified Footer Tokens
+
+| Role | Header Light | Header Dark | Footer Light | Footer Dark |
+| :--- | :---: | :---: | :---: | :---: |
+| **Surface** | `#FFFFFF` | `#201D22` | `#FAF9F7` | `#201D22` |
+| **Primary Ink** | `#1D1D1F` | `#FFF8F5` | `#302B30` | `#F5EEF2` |
+| **Body / Link Ink** | `#1D1D1F` (hover `#5F5E62`) | `#FFF8F5` (hover `#D6C9D1`) | `#514A50` | `#E0D7DD` |
+| **Muted / Legal Ink** | `#574F53` | `#B7AAB3` | `#70656D` | `#B7AAB3` |
+| **Accent / Focus** | `#66254F` | `#F2B6C5` | `#66254F` | `#EAC9D7` |
+| **Divider / Border** | `rgba(0, 0, 0, 0.06)` | `rgb(234 201 215 / 0.15)` | `rgb(78 57 72 / 0.12)` | `rgb(234 201 215 / 0.15)` |
+| **Wordmark `ssh`** | `#D4A574` | `#D4A574` | `#D4A574` | `#D4A574` |
+| **Primary Pill CTA** | BG `#1D1D1F` / Text `#FFFFFF` | BG `#FFF8F5` / Text `#231E20` | Text link `600` `#66254F` | Text link `600` `#EAC9D7` |
+| **Relief Wordmark** | — | — | `hussh-relief.svg` (`#FCFBFA → #F2EFED`) | `hussh-relief.svg` (`#302B33 → #28232C`) |
+
+> [!IMPORTANT]
+> Never use off-brand `#0071E3` blue focus rings or `#3434E8` cobalt buttons. All focus outlines use `3px solid var(--editorial-accent)` (`#66254F` light / `#F2B6C5` dark).
+
+---
+
+## 3. Typography & Font Sizing Schema
+
+### 3.1 Font Loading
+- **Font Family:** `--home-font: "Plus Jakarta Sans", system-ui, sans-serif;`
+- **Source:** Self-hosted variable WOFF2 (`/fonts/plus-jakarta-sans-latin-variable.woff2` or `/home-v58/assets/fonts/61f3d372952e3dd5.woff2`), preloaded in `<head>` with `font-display: swap`.
+- **Weight Axis:** `font-weight: 400 800;` (`400` body/links/captions · `500` subtle labels · `600` CTAs/nav/chips/eyebrows · `700` headings/wordmark).
+
+### 3.2 Canonical 7-Step Responsive Type Scale
+
+Applies to **all non-hero sections, cards, navigation, controls, and footer** across `/`, `/one`, and `/one/try`:
+
+| Token | Mobile (`< 48rem` / `< 768px`) | Tablet (`≥ 48rem` / `768px`) | Desktop (`≥ 64rem` / `1024px`) | Weight | Line Height | Letter Spacing | Element Mapping |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **`--type-section`** | `1.75rem` (**28px**) | `2.125rem` (**34px**) | `2.5rem` (**40px**) | `700` | `1.16` | `-0.04em` | Section `h2` (`text-wrap: balance`), `/one` rotating headline |
+| **`--type-card`** | `1.5rem` (**24px**) | `1.625rem` (**26px**) | `1.75rem` (**28px**) | `700` | `1.22` | `-0.035em` | Card `h3`, FAQ question heading, modal `h2`, poster prefix/signoff |
+| **`--type-step`** | `1.125rem` (**18px**) | `1.25rem` (**20px**) | `1.25rem` (**20px**) | `650`–`700` | `1.25`–`1.30` | `-0.02em` | Step headings, prompt quotes, gallery titles, poster `by hussh` |
+| **`--type-body`** | `1rem` (**16px**) | `1rem` (**16px**) | `1rem` (**16px**) | `400` | `1.55` | `0` | Body copy, card descriptions, FAQ answers, search input, footer intro |
+| **`--type-action`** | `0.9375rem` (**15px**) | `0.9375rem` (**15px**) | `0.9375rem` (**15px**) | `600` *(links: `400`)* | `1.40` | `0` | Pill buttons, hero CTAs, filter chips, `Open Agent One` CTA, footer links |
+| **`--type-label`** | `0.875rem` (**14px**) | `0.875rem` (**14px**) | `0.875rem` (**14px**) | `600` *(tags: `400`)* | `1.45` | `0` *(footer heading: `0.045em`)* | Eyebrows, badges, sticker pills, footer column headings, mobile nav links |
+| **`--type-caption`** | `0.8125rem` (**13px**) | `0.8125rem` (**13px**) | `0.8125rem` (**13px**) | `400` *(nav/CTA: `500`–`600`)* | `1.55` | `0` | Legal/copyright, micro-notes, desktop header nav & pill CTA, metadata |
+
+### 3.3 Hero Optical Display Scale
+
+| Route | Display Masthead (`h1`) | Tagline / Secondary Display | Sub-copy & Actions |
+| :--- | :--- | :--- | :--- |
+| **`/` (Homepage `#slide-1`)** | SVG optical wordmark (`Agent One`, fallback `clamp(2rem, 6vw, 4rem)`) | `clamp(2rem, min(4.6vw, 6.6svh), 4.3rem)` (`700`, `1.18`, `-0.04em`) | Caption `0.9375rem` (`500`), CTA `1rem` (`600`) |
+| **`/one` (Overview `#top`)** | `One.` — `clamp(4.75rem, 12.5cqw, 7.5rem)` (`700`, `0.96`, `-0.06em`) | `Your private AI agent` — `clamp(1.5rem, min(4.6vw, 6.6svh), 3.25rem)` (`700`, `1.18`, `-0.04em`) | Brand `--type-step`, Rotating line `--type-section`, CTAs `--type-action`, Stickers `--type-label` |
+| **`/one/try` (Try Hero `.one-try-intro`)** | `AI team.` — `clamp(2.25rem, 7.4cqw, 5rem)` (`700`, `-0.045em`) | `everyday` — `clamp(2rem, 6.4cqw, 4.3rem)` (`700`, `-0.04em`) | Prefix/Signoff `--type-card`, Description `--type-body`, CTA `--type-action` |
+
+---
+
+## 4. Copy-Paste CSS Foundation
+
+```css
+:root {
+  --home-font: "Plus Jakarta Sans", system-ui, sans-serif;
+  --type-section: 1.75rem;
+  --type-card: 1.5rem;
+  --type-step: 1.125rem;
+  --type-body: 1rem;
+  --type-action: 0.9375rem;
+  --type-label: 0.875rem;
+  --type-caption: 0.8125rem;
+
+  --editorial-paper: #faf6f0;
+  --editorial-paper-alt: #fcf8f3;
+  --editorial-card: #fffaf4;
+  --editorial-card-pure: #ffffff;
+  --editorial-card-soft: #f4ece4;
+  --editorial-ink: #231e20;
+  --editorial-muted: #574f53;
+  --editorial-accent: #66254f;
+  --editorial-accent-hover: #501a3d;
+  --editorial-accent-soft: #f4dce2;
+  --editorial-orchid-soft: #efe6f2;
+  --editorial-honey-soft: #fce7c3;
+  --editorial-honey: #f7c66a;
+  --editorial-amber-text: #86501d;
+  --editorial-rule: #938b8a;
+  --editorial-border: rgb(102 37 79 / 0.16);
+  --editorial-btn-bg: #231e20;
+  --editorial-btn-hover: #66254f;
+  --editorial-btn-ink: #fffaf8;
+
+  --selection-fill: #f4dce2;
+  --selection-ink: #66254f;
+  --selection-frame: #99586c;
+  --selection-handle: #c14b5b;
+}
+
+@media (min-width: 48rem) {
+  :root { --type-section: 2.125rem; --type-card: 1.625rem; --type-step: 1.25rem; }
+}
+@media (min-width: 64rem) {
+  :root { --type-section: 2.5rem; --type-card: 1.75rem; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --editorial-paper: #241f23;
+    --editorial-paper-alt: #221c24;
+    --editorial-card: #2e272d;
+    --editorial-card-pure: #2e272d;
+    --editorial-card-soft: #352c34;
+    --editorial-ink: #fff8f5;
+    --editorial-muted: #d6c9d1;
+    --editorial-accent: #f2b6c5;
+    --editorial-accent-hover: #f7dce5;
+    --editorial-accent-soft: #503548;
+    --editorial-orchid-soft: #35293d;
+    --editorial-honey-soft: #49382b;
+    --editorial-honey: #f7c66a;
+    --editorial-amber-text: #f7c66a;
+    --editorial-rule: #a69aa1;
+    --editorial-border: rgb(234 201 215 / 0.18);
+    --editorial-btn-bg: #fff8f5;
+    --editorial-btn-hover: #f2b6c5;
+    --editorial-btn-ink: #231e20;
+
+    --selection-fill: #503548;
+    --selection-ink: #f7dce5;
+    --selection-frame: #c589a0;
+    --selection-handle: #f7a584;
+  }
+}
+```
+
+---
+
+## 5. Section-by-Section Architecture
+
+### 5.1 Global Chrome
+- **Header (`.unified-header`):** Sticky `65px` bar (`--hx-header-h: 65px`), brand mark (`🤫 hussh` with `#D4A574` `ssh`), 7 top-level nav targets (zero overlap at `1200px+`), search, `Get Agent One` pill CTA, and account icon. Mobile sheet uses backdrop scrim, `<main inert>`, body scroll lock, keyboard focus trap, and `Escape` focus restoration.
+- **Back-to-Top (`.hx-top`):** `44px × 44px` circular pill in bottom-right, Light/Dark aware.
+
+### 5.2 Homepage (`https://www.hussh.si/` — `src/components/home-v58/`)
+
+| Order | Section | Surface (Light → Dark) | Type Roles | Visual Pattern |
+| :---: | :--- | :--- | :--- | :--- |
+| 1 | `#slide-1` Hero | `#FFFFFF` (Light poster) | Optical masthead + `.portrait-tagline` | Interactive portrait stage + orbital tiles |
+| 2 | `#slide-2` Agent One | `#221C24` (Always dark) | `--type-section`, `--type-step`, `--type-action` | 3D handset + magenta capability ribbons |
+| 3 | `#puppy-one` Puppy One | `#FFF9F0` → `#2B2221` | `--type-section`, `--type-body`, `--type-action` | Warm honey glow + MacBook Pro visual |
+| 4 | `#slide-3` How It Works | `#FAF6F0` → `#241F23` | `--type-section`, `--type-step`, `--type-body` | `HeadingSelection` + scroll-driven dial assembly |
+| 5 | `#slide-your-info` Market | `#FAF6F0` → `#241F23` | `--type-section`, `--type-card`, `--type-body`, `--type-label` | 5 flip-tile pairs + light-pinned paper hang-tag |
+| 6 | `#slide-4` Ecosystem | `#FCF8F3` → `#241F23` | `--type-section`, `--type-body`, `--type-label`, `--type-caption` | Multi-stop silk ribbon + dark-dimmed photo grid |
+| 7 | `#slide-6` Footer | `#FAF9F7` → `#201D22` | `--type-body`, `--type-action`, `--type-label`, `--type-caption` | 3 columns + `hussh-relief.svg` wordmark |
+
+### 5.3 Agent One Overview (`https://www.hussh.si/one` — `src/components/agent-one-v63/`)
+
+| Order | Section | Surface (Light → Dark) | Type Roles | Visual Pattern |
+| :---: | :--- | :--- | :--- | :--- |
+| 1 | `#top` Poster Hero | `#FAF6F0` → `#241F23` | Optical `One.` + tagline + `--type-section` rotating line + `--type-action` CTAs | Drafting grid, `HeadingSelection` tagline, 4 sticker pills |
+| 2 | Earn / Information Asset | `#FAF6F0` → `#241F23` | `--type-section`, `--type-body`, `--type-action`, `--type-label`, `--type-caption` | Framed demo video player, custom timeline, captions, SVG callouts |
+| 3 | Agents Grid (`#agents`) | `#FCF8F3` → `#221C24` | `--type-section`, `--type-card`, `--type-body`, `--type-action`, `--type-label` | Spotlight agent cards with editorial accents & barcode ribbons |
+| 4 | Web & Mobile Feed | `#FAF6F0` → `#241F23` | `--type-section`, `--type-card`, `--type-body`, `--type-action`, `--type-label` | `HeadingSelection` title + masonry tiles & phone screens |
+| 5 | FAQ Deck (`#faq`) | `#FCF8F3` → `#221C24` | `--type-card`, `--type-step`, `--type-body`, `--type-label` | Rotating Q&A deck (`#F4DCE2`/`#503548` question, `#FFFAF4`/`#2E272D` answer) |
+| 6 | Unified Footer | `#FAF9F7` → `#201D22` | Same as `#slide-6` | Exact `home-v58` footer + `hussh-relief.svg` |
+
+### 5.4 Try the Agents (`https://www.hussh.si/one/try` — `src/components/agent-one-try-v68/`)
+
+| Order | Section | Surface (Light → Dark) | Type Roles | Visual Pattern |
+| :---: | :--- | :--- | :--- | :--- |
+| 1 | `.one-try-intro` Poster Hero | `#FAF6F0` → `#241F23` | `--type-card` prefix/brand + optical `everyday`/`AI team.` + `--type-body` + `--type-action` | Drafting grid, honey/plum/coral stack, `HeadingSelection` frame, 4 editorial stickers |
+| 2 | Tools (`.one-try-tools`) | `#FAF6F0` → `#241F23` | `--type-action`, `--type-body`, `--type-label` | 9 semantic tone filter chips + rounded searchbar + reset |
+| 3 | Featured Pairs & Services | `#FAF6F0` → `#241F23` | `--type-card`, `--type-body`, `--type-action`, `--type-label` | One + Finance pair, Drive + Mail pair, expandable details & prompt copy |
+| 4 | Meeting Prompt Banner | `#FAF6F0` → `#241F23` | Optical display + `--type-step` prompt | Editorial blush/plum headline with SVG flourishes |
+| 5 | Everyday Essentials Gallery | `#FAF6F0` → `#241F23` | `--type-section` (`HeadingSelection`), `--type-step`, `--type-body`, `--type-label` | 10 agent cards with notched art frames, tone-matched CTAs, preview `<dialog>` |
+| 6 | Unified Footer | `#FAF9F7` → `#201D22` | Same as `#slide-6` | Exact `home-v58` footer + `hussh-relief.svg` |
+
+### 5.5 Unified Footer Spec (`SiteFooter`)
+- **Left Column:** `🤫 hussh` (`href="/"`), intro copy (`Your mail, files, and calendar in one private chat.`), `Open Agent One` underlined action link (`600`, `--type-action`).
+- **3 Directory Columns:** `Products` (Agent One, Puppy One, Tag One + `Discover`), `Explore` (Guide, Businesses, People + `More`), `Company` (About hussh, Contact, Careers + `More`). Collapses to `<details>` accordions below `48rem`.
+- **Legal Bar:** Copyright on left; `Privacy Policy`, `Terms of Use`, and `Legal & privacy` disclosure (with `[data-privacy-choices]`) on right.
+- **Relief Wordmark:** `/home-v58/assets/footer/hussh-relief.svg` (lazy-loaded, Light/Dark adaptive embossed SVG).
+
+---
+
+## 6. Layout, Motion, Accessibility & Pre-Ship QA
+
+- **Container:** `max-width: 72rem` (`1152px`), zero horizontal overflow down to `320px`.
+- **Scroll:** Continuous desktop scroll required (`npm run verify:desktop-scroll`).
+- **Tap Targets:** Minimum `44px × 44px` (`2.75rem`).
+- **Dark-Mode Media:** Bright photos dimmed with `filter: brightness(0.86) saturate(0.87)`.
+- **Reduced Motion & Forced Colors:** Always support `@media (prefers-reduced-motion: reduce)` and `@media (forced-colors: active)`.
+- **Brand & Copy Guards:** Lowercase `hussh`, only `🤫`/`🐶`/flag emoji (`npm run verify:emoji`), no new em dashes (`npm run verify:copy`), and verify with `npm run verify:navigation`, `npm run verify:brand`, `npm run verify:design-bar`, and `npm run test:types`.

@@ -1,0 +1,219 @@
+{
+  "release": {
+    "projectId": "appgprj_6b19481175a081919ddf0e10f46ce43d",
+    "publishedUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site",
+    "sourceCommit": "b4081b910ec21ffcad17baf9504baa35f663fb7a",
+    "savedSiteVersion": 29,
+    "savedSiteVersionId": "appgprj_6b19481175a081919ddf0e10f46ce43d~appgver_500cfa95df2481918ad887e44173e486",
+    "deploymentId": "appgdep_6b1c43d1ab088191b6c01dfbf0695122",
+    "releaseState": "published",
+    "publishedAt": "2026-12-11T18:41:38.672185+00:00",
+    "revisionBaselineVersion": 28,
+    "revisionBaselineCommit": "4bc4e62934ee4f169821f70a4fb288aceff19ec1",
+    "verifiedSectionUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#services"
+  },
+  "scope": {
+    "baselineCommit": "4bc4e62934ee4f169821f70a4fb288aceff19ec1",
+    "baselineVersion": 28,
+    "changedSection": "services",
+    "unaffectedBodyIdentical": true,
+    "comparison": "Native and React parsed body equivalence against version 28, excluding only #services; formatting whitespace and comments ignored.",
+    "services": {
+      "sharedHeadingPreserved": true,
+      "categoryNamesAndDescriptionsPreserved": true,
+      "categories": 3,
+      "serviceHeadings": 9,
+      "capabilityBullets": 27,
+      "originalCopyAndOrderPreserved": true,
+      "approvedServiceDataExact": true,
+      "categoryAssociationsPreserved": true,
+      "retainedDiagrams": 3,
+      "diagramMarkupUnchanged": true,
+      "capabilitiesInOrdinaryVisibleDom": true,
+      "disclosureElements": 0,
+      "nativeReactMarkupIdentical": true
+    },
+    "nativeBehaviorUnchanged": true,
+    "fragmentLinksValid": 23,
+    "reactFragmentLinksValid": 23,
+    "duplicateIds": 0
+  },
+  "checks": {
+    "nativeBuild": "passed",
+    "reactProductionBuild": "passed",
+    "testsPassed": 11,
+    "testsFailed": 0,
+    "nativeReactBodyParity": "passed",
+    "exactAssetsAndStylesheets": 47,
+    "originalNativeProductionFilesUnchanged": 49,
+    "nativeBehaviorUnchanged": true
+  },
+  "public": {
+    "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#services",
+    "status": "verified",
+    "desktopScreenshotVisuallyReviewed": true,
+    "clientWidth": 1348,
+    "scrollWidth": 1348,
+    "centerOffset": 0,
+    "sectionWidth": 880,
+    "overviewColumns": [
+      556,
+      300
+    ],
+    "overviewGap": 24,
+    "headingGap": 24,
+    "outerMargin": 72,
+    "topPadding": 40,
+    "typePx": {
+      "sectionTitle": 24,
+      "itemTitle": 16,
+      "body": 14
+    },
+    "font": "Plus Jakarta Sans",
+    "capabilityHeadings": 9,
+    "capabilityBullets": 27,
+    "disclosures": 0,
+    "allServiceTextVisible": true,
+    "readingTextOverflow": 0,
+    "anchorNavigationVerified": true,
+    "theme": "light"
+  },
+  "browser": {
+    "date": "2026-12-12",
+    "section": "#services",
+    "method": "Live Chromium rendered DOM, accessibility tree, computed styles and geometry. Authored viewport iframe uses actual production HTML/CSS/behavior; full-page desktop spacing checked separately.",
+    "cases": [
+      {
+        "label": "1280 light",
+        "clientWidth": 1280,
+        "sectionWidth": 880,
+        "layout": "grid",
+        "type": [
+          "24px",
+          "16px",
+          "14px"
+        ]
+      },
+      {
+        "label": "390 light",
+        "clientWidth": 371,
+        "sectionWidth": 323.28125,
+        "layout": "single-column",
+        "type": [
+          "22px",
+          "16px",
+          "14px"
+        ]
+      },
+      {
+        "label": "320 dark",
+        "clientWidth": 301,
+        "sectionWidth": 261.25,
+        "layout": "single-column",
+        "type": [
+          "22px",
+          "16px",
+          "14px"
+        ]
+      },
+      {
+        "label": "768 dark 200% text",
+        "clientWidth": 748,
+        "sectionWidth": 636.73828125,
+        "layout": "single-column",
+        "type": [
+          "48px",
+          "32px",
+          "28px"
+        ]
+      },
+      {
+        "label": "320 dark 200% text",
+        "clientWidth": 301,
+        "sectionWidth": 261.25,
+        "layout": "single-column",
+        "type": [
+          "44px",
+          "32px",
+          "28px"
+        ]
+      },
+      {
+        "label": "1024 light scripts disabled",
+        "clientWidth": 1023,
+        "sectionWidth": 879.74609375,
+        "layout": "grid",
+        "type": [
+          "24px",
+          "16px",
+          "14px"
+        ]
+      }
+    ],
+    "allCases": {
+      "capabilityHeadings": 9,
+      "capabilityBullets": 27,
+      "disclosures": 0,
+      "hiddenReadingContent": 0,
+      "documentHorizontalOverflow": false,
+      "maxCenterOffsetPx": 0.37
+    },
+    "textOverflowChecks": {
+      "cases": [
+        "320 dark",
+        "768 dark 200% text",
+        "320 dark 200% text",
+        "1024 light scripts disabled"
+      ],
+      "readingTextOverflow": 0
+    },
+    "mobileReadingOrder": "Intro, three capabilities, then decorative artwork; all service text is consecutive.",
+    "noScript": "Sandboxed iframe with scripts disabled exposes all nine capabilities and 27 bullets without interaction.",
+    "fullPageDesktop": {
+      "sectionWidth": 880,
+      "outerMargin": 72,
+      "topPadding": 40,
+      "distanceFromPreviousSectionToHeading": 111.9921875,
+      "headingToContentGap": 24,
+      "textToDiagramGap": 24,
+      "bodyFont": "14px"
+    },
+    "limitations": [
+      "Local preview screenshot timed out; no local pixel-difference or physical-device test was performed.",
+      "Text-enlargement checks used 200% root text through an authored control; they are not OS or browser zoom emulation.",
+      "Diagram connector pseudo-elements and heading frame handles extend slightly beyond their individual element boxes; no page overflow or clipped reading text was observed.",
+      "Isolated viewport fixture masks outer spacing; only the separately recorded full-page desktop measurement establishes that transition."
+    ]
+  },
+  "reviews": {
+    "initialReviews": [
+      "services_layout_review",
+      "services_behavior_review"
+    ],
+    "additionalReviewsRequestedByUser": [
+      {
+        "agent": "services_whitespace_audit",
+        "focus": "Outer/inner whitespace",
+        "finding": "Generic section margins added 208px before the desktop title and 144px on phone. Applied scoped 72+40 and48+32; inner gaps already compact."
+      },
+      {
+        "agent": "services_proportion_audit",
+        "focus": "Balanced desktop grid",
+        "finding": "556px text +24px gap+300px diagram, lower426/426px columns with28px gutter. Keep the wider useful text column."
+      },
+      {
+        "agent": "services_readability_audit",
+        "focus": "Immediate reading and content hierarchy",
+        "finding": "All9capabilities/27bullets are essential offer information; do not collapse. Preserve approved technical wording and plain-language group introductions."
+      },
+      {
+        "agent": "services_responsive_audit",
+        "focus": "Viewport and font reflow",
+        "finding": "44rem breakpoint, consistent24/22\u201316\u201314 type, full text before aria-hidden art; source review found no additional responsive defect."
+      }
+    ],
+    "totalReviewers": 6,
+    "reviewBoundary": "Independent source reviews. Root browser/build evidence recorded separately.",
+    "collapseDecision": "No Services content is collapsed; the conditional extra collapse review was unnecessary."
+  }
+}

@@ -8,9 +8,9 @@ const contexts = [
   { mark: 'pebl.png', tone: 'honey' },
   { mark: 'salesforce-original.svg', tone: 'orchid' },
   { mark: 'salesforce-original.svg', tone: 'blush' },
-  { mark: 'docusign.png', tone: 'honey' },
+  { mark: 'docusign.svg', dark: 'docusign-white.svg', wordmark: 'docusign', tone: 'honey' },
   { initials: 'DB', tone: 'orchid' },
-  { mark: 'intuit.png', tone: 'blush' },
+  { mark: 'intuit.svg', wordmark: 'intuit', tone: 'blush' },
 ];
 const icon = path => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${path}</svg>`;
 const previous = icon('<path d="m14 6-6 6 6 6"/>');
@@ -20,9 +20,9 @@ const quotation = icon('<path d="M9 6H4v6h5v-6ZM4 18c3 0 5-2 5-6M20 6h-5v6h5v-6Z
 function selector(person, index) {
   const context = contexts[index];
   const visual = context.mark
-    ? `<img src="/assets/brands/${context.mark}" alt="" width="52" height="52" decoding="async">`
+    ? `<img${context.wordmark?` class="rec-wordmark${context.dark?' brand-variant-light':''}"`:''} src="/assets/brands/${context.mark}" alt="" width="${context.wordmark==='intuit'?266:context.wordmark?70:52}" height="${context.wordmark==='intuit'?84:context.wordmark?15:52}" decoding="async">${context.dark?`<img class="rec-wordmark brand-variant-dark" src="/assets/brands/${context.dark}" alt="" width="70" height="15" decoding="async">`:''}`
     : `<span class="rec-initials" aria-hidden="true">${context.initials}</span>`;
-  return `<button class="rec-selector rec-selector--${context.tone}" type="button" data-rec-index="${index}" aria-controls="recommendation-${index + 1}" aria-pressed="false" aria-label="Read recommendation from ${esc(person.name)}"><span class="rec-tile">${visual}</span><span class="rec-selector-name">${esc(person.name)}</span></button>`;
+  return `<button class="rec-selector rec-selector--${context.tone}${context.wordmark?` rec-selector--${context.wordmark}`:''}" type="button" data-rec-index="${index}" aria-controls="recommendation-${index + 1}" aria-pressed="false" aria-label="Read recommendation from ${esc(person.name)}"><span class="rec-tile">${visual}</span><span class="rec-selector-name">${esc(person.name)}</span></button>`;
 }
 
 function recommendation(person, index) {

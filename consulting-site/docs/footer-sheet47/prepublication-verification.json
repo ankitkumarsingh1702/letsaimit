@@ -1,0 +1,121 @@
+{
+  "state": "built and verified; publication pending",
+  "checkedAt": "2026-12-14T05:20:35.935651+05:30",
+  "baselineVersion": 46,
+  "baselineCommit": "9a3440e5fee9277c167fb13e2d207512b96d6b63",
+  "scope": "Shared #top > footer on Home and Services",
+  "checks": {
+    "status": "passed",
+    "nativeBuild": "passed",
+    "nativeRuntimeSyntax": "passed",
+    "reactBuild": "passed",
+    "scopedRevision": {
+      "outsideFooterUnchanged": true,
+      "headerPrefixPreserved": true,
+      "originalLinksAndPrivacyPreserved": true,
+      "unchangedSharedAssets": 55,
+      "unchangedProductionFiles": 58
+    },
+    "preservation": {
+      "bodyMarkupEquivalent": true,
+      "routes": [
+        "/",
+        "/services/"
+      ],
+      "exactAssetsAndStylesheets": 56,
+      "cssByteForByte": true,
+      "assetsByteForByte": true
+    },
+    "behaviorTests": {
+      "passed": 15,
+      "failed": 0,
+      "evidence": "final-behavior-tests.txt"
+    },
+    "productionCSSSha256": "63e46518e2b700de6b46822c026de8a6c4b06dd641554aa5181d438dcad932d0",
+    "temporaryQAFilesRemoved": true
+  },
+  "browser": {
+    "engine": "Cloud Chrome; controlled same-origin iframe viewports",
+    "measuredCases": 24,
+    "normalServicesWidths": [
+      320,
+      390,
+      560,
+      800,
+      1020,
+      1200,
+      1440
+    ],
+    "doubledRootServicesWidths": [
+      320,
+      390,
+      1440
+    ],
+    "homeWidths": [
+      320,
+      1440
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "allGeometryAndContentChecksPassed": true,
+    "contrastPairs": 240,
+    "minimumComputedContrast": 7.6391222693343765,
+    "matrixEvidence": "browser-layout.json",
+    "actualKeyboardFocus": "Back to top focused by Tab; measured3.75px outline and1.25px offset",
+    "screenshotState": "Preview screenshot transport failed even for a plain HTML diagnostic; public screenshots pending."
+  },
+  "functional": {
+    "privacyOpened": true,
+    "privacyClosed": true,
+    "keyboardFocus": {
+      "focusVisible": true,
+      "focused": true,
+      "outline": "rgb(102, 37, 79) solid 3.75px",
+      "outlineOffset": "1.25px",
+      "outlineWidth": "3.75px",
+      "rect": {
+        "bottom": 3309.84375,
+        "height": 43.984375,
+        "left": 973.515625,
+        "right": 1166.640625,
+        "top": 3265.859375,
+        "width": 193.125,
+        "x": 973.515625,
+        "y": 3265.859375
+      }
+    },
+    "backToTop": {
+      "hash": "#top",
+      "rect": {
+        "bottom": 3403.26171875,
+        "height": 3370.76171875,
+        "left": 230.625,
+        "right": 1190.625,
+        "top": 32.5,
+        "width": 960,
+        "x": 230.625,
+        "y": 32.5
+      },
+      "scrollY": 7.5,
+      "targetVisible": true
+    }
+  },
+  "agents": {
+    "referenceReaders": 24,
+    "implementationContributors": 24,
+    "productionFragmentContributors": 19,
+    "verificationAndSyncContributors": 5,
+    "coordinators": 4,
+    "totalActualSubagents": 52,
+    "concurrency": "Executed in bounded waves; not52 simultaneous agents."
+  },
+  "limitations": [
+    "Browser evidence uses controlled Chrome iframe widths, not physical phones or Safari.",
+    "Doubled-root cases test text enlargement, not OS/browser zoom equivalence.",
+    "Contrast uses measured computed solid surfaces; no pixel sampling or full accessibility-conformance claim.",
+    "44px CSS targets may measure43.984px after current browser pixel rounding at observedDPR0.8.",
+    "Visual screenshot review remains pending until a functioning capture route is available."
+  ]
+}

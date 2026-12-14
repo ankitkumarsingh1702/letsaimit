@@ -1,0 +1,52 @@
+{
+  "baselineVersion": 37,
+  "baselineCommit": "eedbd0e8779efe553a7c19d206c592139b028858",
+  "scope": "Authentic corporate wordmarks and responsive logo presentation only",
+  "trees": {
+    "reference/current-published": {
+      "index.html": {
+        "nonLogoMarkupExact": true,
+        "headerExact": true,
+        "noDropdown": true,
+        "allLogoFilesExist": true,
+        "obsoleteFaviconsUnreferenced": true
+      },
+      "services/index.html": {
+        "nonLogoMarkupExact": true,
+        "headerExact": true,
+        "noDropdown": true,
+        "allLogoFilesExist": true,
+        "obsoleteFaviconsUnreferenced": true
+      }
+    },
+    "dist": {
+      "index.html": {
+        "nonLogoMarkupExact": true,
+        "headerExact": true,
+        "noDropdown": true,
+        "allLogoFilesExist": true,
+        "obsoleteFaviconsUnreferenced": true
+      },
+      "services/index.html": {
+        "nonLogoMarkupExact": true,
+        "headerExact": true,
+        "noDropdown": true,
+        "allLogoFilesExist": true,
+        "obsoleteFaviconsUnreferenced": true
+      }
+    }
+  },
+  "unchangedExistingAssetsAndStyles": 49,
+  "changedStyles": [
+    "editorial.css",
+    "experience-gallery.css",
+    "recommendations-editorial.css"
+  ],
+  "newOriginalLogoFiles": [
+    "assets/brands/intuit.svg",
+    "assets/brands/docusign.svg",
+    "assets/brands/docusign-white.svg",
+    "assets/brands/linkedin-white.png"
+  ],
+  "heroHeaderClaimsDestinationsAndBehaviorsPreserved": true
+}

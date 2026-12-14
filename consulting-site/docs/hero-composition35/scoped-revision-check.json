@@ -1,0 +1,52 @@
+{
+  "baselineVersion": 34,
+  "baselineCommit": "5f1bc516a734ddcc256b7f0baf9d8e3948339d0d",
+  "scope": "Full Home hero composition including the portrait, headline, introduction, CTA pair and user-provided photographic base; all content outside the hero retained",
+  "trees": {
+    "reference/current-published": {
+      "outsideFullHeroUnchanged": true,
+      "headlineAndIntroductionExact": true,
+      "ctaWordsOrderAndDestinationsExact": true,
+      "portraitExact": true,
+      "standaloneAdvisorLabelRemoved": true,
+      "decorativeUserImage": true,
+      "introAndActionsShareComposition": true,
+      "allEightOtherMainTitlesExact": true,
+      "services": 9,
+      "serviceBullets": 27,
+      "serviceDisclosures": 0,
+      "anchorsValid": true
+    },
+    "dist": {
+      "outsideFullHeroUnchanged": true,
+      "headlineAndIntroductionExact": true,
+      "ctaWordsOrderAndDestinationsExact": true,
+      "portraitExact": true,
+      "standaloneAdvisorLabelRemoved": true,
+      "decorativeUserImage": true,
+      "introAndActionsShareComposition": true,
+      "allEightOtherMainTitlesExact": true,
+      "services": 9,
+      "serviceBullets": 27,
+      "serviceDisclosures": 0,
+      "anchorsValid": true
+    }
+  },
+  "nativeServicesHtmlByteExact": true,
+  "originalUnchangedAssetsAndStyles": 48,
+  "changedStyles": [
+    "hero-editorial.css"
+  ],
+  "newAssets": [
+    "assets/hero/city-handshake.png"
+  ],
+  "suppliedImageByteExact": true,
+  "typeSchema": {
+    "setup": "24–40px;18cqw available-width ceiling",
+    "focal": "4.4 × setup =105.6–176px;42cqw available-width ceiling",
+    "closing": "2 × setup =48–80px;19cqw available-width ceiling",
+    "introAndActions": "1rem; introduction1.55 line-height/actions1.5",
+    "font": "local Plus Jakarta Sans",
+    "outsideHero": "unchanged"
+  }
+}

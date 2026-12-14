@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-13",
+  "baselineVersion": 31,
+  "baselineCommit": "708d39b57c2f59d51d05edbdc10cf9221d648254",
+  "requestedScope": "Whole Home hero and all eight main titles across Home and Services",
+  "state": "validated candidate; publication identity recorded in the matching React export after deployment",
+  "nativeBuild": "passed",
+  "nativeCheck": "passed",
+  "reactBuild": "passed",
+  "reactPreservation": {
+    "passed": true,
+    "routes": [
+      "/",
+      "/services/"
+    ],
+    "exactAssetsAndStylesheets": 49,
+    "additionalLayoutWrappers": 0,
+    "prerenderedWithoutJavaScript": true
+  },
+  "scopedPreservation": {
+    "passed": true,
+    "outsideHeroAndTitleMarkupUnchanged": true,
+    "heroAndTitleWordsUnchanged": true,
+    "originalUnchangedAssetsAndStyles": 47,
+    "serviceNames": 9,
+    "serviceBullets": 27,
+    "servicesDisclosures": 0,
+    "internalAnchorsValid": true
+  },
+  "behaviorTests": {
+    "passed": 15,
+    "failed": 0,
+    "note": "Existing behavior suite run during this task; final CSS/proximity and formatting-whitespace adjustments do not change runtime behavior."
+  },
+  "browser": "browser-layout.json",
+  "screenshots": "Capture timed out; no accepted revised screenshot or physical-device claim.",
+  "reviews": {
+    "reviewers": 48,
+    "orchestrators": 4,
+    "total": 52,
+    "completed": true,
+    "roster": "review-roster.json"
+  }
+}

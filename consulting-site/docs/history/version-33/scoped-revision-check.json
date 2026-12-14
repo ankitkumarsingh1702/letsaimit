@@ -1,0 +1,44 @@
+{
+  "baselineVersion": 32,
+  "baselineCommit": "a206c8dd6e0fcc932d0f0a6ab5cebfd8747e6caf",
+  "scope": "Only hero headline and explanation; CTA and all other sections retained",
+  "trees": {
+    "reference/current-published": {
+      "outsideHeadlineAndIntroUnchanged": true,
+      "approvedWordsPreserved": true,
+      "heroActionsExact": true,
+      "portraitExact": true,
+      "advisorLabelExact": true,
+      "allEightMainTitlesExact": true,
+      "services": 9,
+      "serviceBullets": 27,
+      "serviceDisclosures": 0,
+      "anchorsValid": true
+    },
+    "dist": {
+      "outsideHeadlineAndIntroUnchanged": true,
+      "approvedWordsPreserved": true,
+      "heroActionsExact": true,
+      "portraitExact": true,
+      "advisorLabelExact": true,
+      "allEightMainTitlesExact": true,
+      "services": 9,
+      "serviceBullets": 27,
+      "serviceDisclosures": 0,
+      "anchorsValid": true
+    }
+  },
+  "nativeServicesHtmlByteExact": true,
+  "originalUnchangedAssetsAndStyles": 48,
+  "changedStyles": [
+    "hero-editorial.css"
+  ],
+  "ctaStyleRulesExact": true,
+  "typeSchema": {
+    "focal": "clamp(3rem,12vw,5rem)",
+    "kickers": "clamp(1.25rem,3.5vw,1.5rem)",
+    "intro": "1rem / 1.55",
+    "font": "local Plus Jakarta Sans",
+    "outsideHero": "unchanged"
+  }
+}

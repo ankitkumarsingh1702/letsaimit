@@ -1,0 +1,286 @@
+{
+  "cards": [
+    {
+      "body": "Salesforce$1.7BSlack invoice contracts migrated$1.7B of Slack invoice contracts migrated onto Salesforce Billing: 99.99% of eligible contracts, 99.99% financial accuracy, 100% of data-quality issues resolved.$4.2B AOVEnterprise deals automated$4.2B AOV of highly customised enterprise deals automated across provisioning, commissions and revenue recognition, reducing SOX risk.",
+      "copySize": "14px",
+      "logoInsideTile": true,
+      "logoLoaded": true,
+      "logoRect": {
+        "bottom": 1171.25,
+        "height": 30,
+        "left": 370.65625,
+        "right": 418.65625,
+        "top": 1141.25,
+        "width": 48,
+        "x": 370.65625,
+        "y": 1141.25
+      },
+      "logoTile": {
+        "bottom": 1178.25,
+        "height": 44,
+        "left": 354.65625,
+        "right": 434.65625,
+        "top": 1134.25,
+        "width": 80,
+        "x": 354.65625,
+        "y": 1134.25
+      },
+      "metricSize": "24px",
+      "metricValues": [
+        "$1.7B",
+        "$4.2B AOV"
+      ],
+      "title": "Salesforce",
+      "titleSize": "16px"
+    },
+    {
+      "body": "DocuSign3 days \u2192 <1 hrAverage partner order time3 days \u2192 <1 hr average partner order cycle, after introducing partner price books, business rules and a discount matrix.",
+      "copySize": "14px",
+      "logoInsideTile": true,
+      "logoLoaded": true,
+      "logoRect": {
+        "bottom": 1219.25,
+        "height": 30,
+        "left": 756.328125,
+        "right": 822.328125,
+        "top": 1189.25,
+        "width": 66,
+        "x": 756.328125,
+        "y": 1189.25
+      },
+      "logoTile": {
+        "bottom": 1226.25,
+        "height": 44,
+        "left": 749.328125,
+        "right": 829.328125,
+        "top": 1182.25,
+        "width": 80,
+        "x": 749.328125,
+        "y": 1182.25
+      },
+      "metricSize": "24px",
+      "metricValues": [
+        "3 days \u2192 <1 hr"
+      ],
+      "title": "DocuSign",
+      "titleSize": "16px"
+    },
+    {
+      "body": "Pebl50% fasterTime to quote50% faster time-to-quote with AE-driven instant quoting; 70% AE adoption in 30 days and CSAT of 4/5 or higher.+40%Signed master service agreements+40% signed MSAs from SMB self-serve quoting with e-signature, and 25% less drop-off from quote to signature.",
+      "copySize": "14px",
+      "logoInsideTile": true,
+      "logoLoaded": true,
+      "logoRect": {
+        "bottom": 1171.25,
+        "height": 30,
+        "left": 1158.984375,
+        "right": 1208.984375,
+        "top": 1141.25,
+        "width": 50,
+        "x": 1158.984375,
+        "y": 1141.25
+      },
+      "logoTile": {
+        "bottom": 1178.25,
+        "height": 44,
+        "left": 1143.984375,
+        "right": 1223.984375,
+        "top": 1134.25,
+        "width": 80,
+        "x": 1143.984375,
+        "y": 1134.25
+      },
+      "metricSize": "24px",
+      "metricValues": [
+        "50% faster",
+        "+40%"
+      ],
+      "title": "Pebl",
+      "titleSize": "16px"
+    },
+    {
+      "body": "Intuit240 hrs / qtrFinance time saved240 hrs / qtr of finance time saved by redesigning cash reconciliation across 4M+ gateway and billing transactions.",
+      "copySize": "14px",
+      "logoInsideTile": true,
+      "logoLoaded": true,
+      "logoRect": {
+        "bottom": 1679.125,
+        "height": 30,
+        "left": 361.65625,
+        "right": 427.65625,
+        "top": 1649.125,
+        "width": 66,
+        "x": 361.65625,
+        "y": 1649.125
+      },
+      "logoTile": {
+        "bottom": 1686.125,
+        "height": 44,
+        "left": 354.65625,
+        "right": 434.65625,
+        "top": 1642.125,
+        "width": 80,
+        "x": 354.65625,
+        "y": 1642.125
+      },
+      "metricSize": "24px",
+      "metricValues": [
+        "240 hrs / qtr"
+      ],
+      "title": "Intuit",
+      "titleSize": "16px"
+    },
+    {
+      "body": "Personio RenewalsEUR 646KARR a year at stake, surfaced in the renewal-quote business caseConsulting engagement, 2026Consulting engagement for a European HR SaaS company running product-led and sales-led motions on one subscription pipeline.12,2002027 renewals in the uplift pricing programBuilt the case for refreshing renewal quotes before auto-closure: about 1 in 10 renewals change after T-120, with around 1,233 rework hours a year.Supported renewal uplift pricing toward 80%+ automation, against 62.5% manual today: tracker, user stories, test pack, and a Workato, HubSpot and Salesforce notification design.",
+      "copySize": "14px",
+      "logoInsideTile": true,
+      "logoLoaded": true,
+      "logoRect": {
+        "bottom": 1727.125,
+        "height": 30,
+        "left": 756.328125,
+        "right": 822.328125,
+        "top": 1697.125,
+        "width": 66,
+        "x": 756.328125,
+        "y": 1697.125
+      },
+      "logoTile": {
+        "bottom": 1734.125,
+        "height": 44,
+        "left": 749.328125,
+        "right": 829.328125,
+        "top": 1690.125,
+        "width": 80,
+        "x": 749.328125,
+        "y": 1690.125
+      },
+      "metricSize": "24px",
+      "metricValues": [
+        "EUR 646K",
+        "12,200"
+      ],
+      "title": "Personio\nRenewals",
+      "titleSize": "16px"
+    },
+    {
+      "body": "Personio Systems and data1,950Fields inventoriedIn 2026, I helped connect self-serve and sales-led subscriptions across Salesforce CPQ, Chargebee and Workato.Designed the PLG refactor of the Chargebee \u2192 Workato \u2192 Salesforce CPQ pipeline, so a self-serve seat change produces the same Opportunity, Quote, Order, Contract and Subscription as a sales-led one.Quantified the data gap with live Salesforce checks: 15.4% of 63,540 PLG sessions never completed, and 32.4% of active subscriptions had no Chargebee ID.Led an SFDC clean-up: 1,950 fields inventoried, 19 validation rules phased in from report to warn to block, and a role-based CPQ Smart Approval redesign.",
+      "copySize": "14px",
+      "logoInsideTile": true,
+      "logoLoaded": true,
+      "logoRect": {
+        "bottom": 1679.125,
+        "height": 30,
+        "left": 1150.984375,
+        "right": 1216.984375,
+        "top": 1649.125,
+        "width": 66,
+        "x": 1150.984375,
+        "y": 1649.125
+      },
+      "logoTile": {
+        "bottom": 1686.125,
+        "height": 44,
+        "left": 1143.984375,
+        "right": 1223.984375,
+        "top": 1642.125,
+        "width": 80,
+        "x": 1143.984375,
+        "y": 1642.125
+      },
+      "metricSize": "24px",
+      "metricValues": [
+        "1,950"
+      ],
+      "title": "Personio\nSystems and data",
+      "titleSize": "16px"
+    }
+  ],
+  "headingHTML": "<h2 id=\"proof-title\"><span class=\"editorial-title-band\" data-title-tone=\"honey\">Results</span></h2>",
+  "mainSections": [
+    "services",
+    "proof",
+    "engage"
+  ],
+  "notes": 5,
+  "overflow": 0,
+  "scrollY": 0,
+  "section": {
+    "bottom": 2352.8125,
+    "height": 1345.6875,
+    "left": 98,
+    "right": 1250,
+    "top": 1007.125,
+    "width": 1152,
+    "x": 98,
+    "y": 1007.125
+  },
+  "services": {
+    "paragraphs": 9,
+    "svg": 0
+  },
+  "theme": "dark",
+  "title": {
+    "size": "24px",
+    "text": "Results"
+  },
+  "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/services/#proof",
+  "viewport": [
+    1363,
+    936
+  ],
+  "themesReviewed": [
+    "light",
+    "dark"
+  ],
+  "finalLogoCheck": [
+    {
+      "brand": "Salesforce",
+      "height": 30,
+      "insideTile": true,
+      "loaded": true,
+      "width": 48
+    },
+    {
+      "brand": "DocuSign",
+      "height": 30,
+      "insideTile": true,
+      "loaded": true,
+      "width": 66
+    },
+    {
+      "brand": "Pebl",
+      "height": 30,
+      "insideTile": true,
+      "loaded": true,
+      "width": 50
+    },
+    {
+      "brand": "Intuit",
+      "height": 30,
+      "insideTile": true,
+      "loaded": true,
+      "width": 66
+    },
+    {
+      "brand": "Personio",
+      "height": 30,
+      "insideTile": true,
+      "loaded": true,
+      "width": 66
+    },
+    {
+      "brand": "Personio",
+      "height": 30,
+      "insideTile": true,
+      "loaded": true,
+      "width": 66
+    }
+  ],
+  "screenshots": [
+    "proof45-public-light.jpg",
+    "proof45-public-dark.jpg"
+  ],
+  "sourceCommit": "c8c3541cbfd7c34d0a02191a9d5cf0a1799c0b75",
+  "siteVersion": 45
+}

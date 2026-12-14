@@ -1,0 +1,278 @@
+{
+  "light": {
+    "clientWidth": 1348,
+    "disclosures": 0,
+    "fontLoaded": true,
+    "groupCount": 3,
+    "horizontalOverflow": 0,
+    "labels": [
+      {
+        "fill": "rgb(252, 231, 195)",
+        "ink": "rgb(35, 30, 32)",
+        "text": "GTM Strategy"
+      },
+      {
+        "fill": "rgb(252, 231, 195)",
+        "ink": "rgb(35, 30, 32)",
+        "text": "Product & Pricing Strategy"
+      },
+      {
+        "fill": "rgb(252, 231, 195)",
+        "ink": "rgb(35, 30, 32)",
+        "text": "Partner Ecosystem"
+      },
+      {
+        "fill": "rgb(239, 230, 242)",
+        "ink": "rgb(35, 30, 32)",
+        "text": "Salesforce CRM"
+      },
+      {
+        "fill": "rgb(239, 230, 242)",
+        "ink": "rgb(35, 30, 32)",
+        "text": "CPQ & Revenue Cloud"
+      },
+      {
+        "fill": "rgb(239, 230, 242)",
+        "ink": "rgb(35, 30, 32)",
+        "text": "Billing Systems"
+      },
+      {
+        "fill": "rgb(244, 220, 226)",
+        "ink": "rgb(35, 30, 32)",
+        "text": "Data Migration"
+      },
+      {
+        "fill": "rgb(244, 220, 226)",
+        "ink": "rgb(35, 30, 32)",
+        "text": "M&A Integration"
+      },
+      {
+        "fill": "rgb(244, 220, 226)",
+        "ink": "rgb(35, 30, 32)",
+        "text": "Middleware & Integration"
+      }
+    ],
+    "menuCount": 0,
+    "nav": [
+      "Home",
+      "Services"
+    ],
+    "paper": "rgb(250, 246, 240)",
+    "paragraphCount": 9,
+    "paragraphs": [
+      {
+        "display": "inline",
+        "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+        "leading": "21px",
+        "size": "12px",
+        "text": "GTM Strategy. I match customer segments to sales-led, self-serve and partner approaches, work on the quote-to-signature funnel and conversion, and align revenue operations (RevOps), Finance and financial planning and analysis (FP&A) around shared growth metrics.",
+        "wrap": "pretty"
+      },
+      {
+        "display": "block",
+        "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+        "leading": "21px",
+        "size": "12px",
+        "text": "Product & Pricing Strategy. I design packaging and price books for one-time, subscription and usage-based models, and enable pricing experiments without waiting in engineering queues.",
+        "wrap": "balance"
+      },
+      {
+        "display": "block",
+        "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+        "leading": "21px",
+        "size": "12px",
+        "text": "Partner Ecosystem. I build tiered programs for systems integrators (SIs), independent software vendors (ISVs) and resellers, with partner price books, rules and discount matrices, plus marketplace, commission and payout automation.",
+        "wrap": "balance"
+      },
+      {
+        "display": "inline",
+        "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+        "leading": "21px",
+        "size": "12px",
+        "text": "Salesforce CRM. I design opportunity-to-order processes and approvals, build data foundations for forecasting and health scoring, and apply AI to CRM data, including Claude via Salesforce MCP.",
+        "wrap": "pretty"
+      },
+      {
+        "display": "block",
+        "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+        "leading": "21px",
+        "size": "12px",
+        "text": "CPQ & Revenue Cloud. I work with Salesforce CPQ, Revenue Cloud and Apttus on ramp deals, renewal price uplifts and contract amendments, with instant quoting and approval workflows.",
+        "wrap": "balance"
+      },
+      {
+        "display": "block",
+        "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+        "leading": "21px",
+        "size": "12px",
+        "text": "Billing Systems. I work with Salesforce Billing, Chargebee, Zuora and GoTransverse on global indirect tax and invoice compliance, revenue recognition and cash reconciliation.",
+        "wrap": "balance"
+      },
+      {
+        "display": "inline",
+        "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+        "leading": "21px",
+        "size": "12px",
+        "text": "Data Migration. I migrate contracts, invoices and subscriptions, reconcile lifetime value (LTV) and verify financial accuracy, and establish data-quality rules that hold after go-live.",
+        "wrap": "pretty"
+      },
+      {
+        "display": "block",
+        "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+        "leading": "21px",
+        "size": "12px",
+        "text": "M&A Integration. I move an acquired company's lead-to-cash onto the parent company's systems, set up order-to-cash, procure-to-pay and general ledger for new legal entities, and consolidate tools with SOX-ready controls.",
+        "wrap": "balance"
+      },
+      {
+        "display": "block",
+        "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+        "leading": "21px",
+        "size": "12px",
+        "text": "Middleware & Integration. I connect CRM, CPQ, Billing and ERP (NetSuite, Oracle, SAP) in both directions using Workato, Oracle SOA, SAP PI and API-led architecture, and build Snowflake and Fivetran data pipelines.",
+        "wrap": "balance"
+      }
+    ],
+    "theme": "light",
+    "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/services/",
+    "viewport": 1363
+  },
+  "dark": {
+    "clientWidth": 1348,
+    "disclosures": 0,
+    "fontLoaded": true,
+    "groupCount": 3,
+    "horizontalOverflow": 0,
+    "labels": [
+      {
+        "fill": "rgb(73, 56, 43)",
+        "ink": "rgb(255, 248, 245)",
+        "text": "GTM Strategy"
+      },
+      {
+        "fill": "rgb(73, 56, 43)",
+        "ink": "rgb(255, 248, 245)",
+        "text": "Product & Pricing Strategy"
+      },
+      {
+        "fill": "rgb(73, 56, 43)",
+        "ink": "rgb(255, 248, 245)",
+        "text": "Partner Ecosystem"
+      },
+      {
+        "fill": "rgb(53, 41, 61)",
+        "ink": "rgb(255, 248, 245)",
+        "text": "Salesforce CRM"
+      },
+      {
+        "fill": "rgb(53, 41, 61)",
+        "ink": "rgb(255, 248, 245)",
+        "text": "CPQ & Revenue Cloud"
+      },
+      {
+        "fill": "rgb(53, 41, 61)",
+        "ink": "rgb(255, 248, 245)",
+        "text": "Billing Systems"
+      },
+      {
+        "fill": "rgb(80, 53, 72)",
+        "ink": "rgb(255, 248, 245)",
+        "text": "Data Migration"
+      },
+      {
+        "fill": "rgb(80, 53, 72)",
+        "ink": "rgb(255, 248, 245)",
+        "text": "M&A Integration"
+      },
+      {
+        "fill": "rgb(80, 53, 72)",
+        "ink": "rgb(255, 248, 245)",
+        "text": "Middleware & Integration"
+      }
+    ],
+    "menuCount": 0,
+    "nav": [
+      "Home",
+      "Services"
+    ],
+    "paper": "rgb(36, 31, 35)",
+    "paragraphCount": 9,
+    "paragraphs": [
+      {
+        "display": "inline",
+        "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+        "leading": "21px",
+        "size": "12px",
+        "text": "GTM Strategy. I match customer segments to sales-led, self-serve and partner approaches, work on the quote-to-signature funnel and conversion, and align revenue operations (RevOps), Finance and financial planning and analysis (FP&A) around shared growth metrics.",
+        "wrap": "pretty"
+      },
+      {
+        "display": "block",
+        "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+        "leading": "21px",
+        "size": "12px",
+        "text": "Product & Pricing Strategy. I design packaging and price books for one-time, subscription and usage-based models, and enable pricing experiments without waiting in engineering queues.",
+        "wrap": "balance"
+      },
+      {
+        "display": "block",
+        "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+        "leading": "21px",
+        "size": "12px",
+        "text": "Partner Ecosystem. I build tiered programs for systems integrators (SIs), independent software vendors (ISVs) and resellers, with partner price books, rules and discount matrices, plus marketplace, commission and payout automation.",
+        "wrap": "balance"
+      },
+      {
+        "display": "inline",
+        "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+        "leading": "21px",
+        "size": "12px",
+        "text": "Salesforce CRM. I design opportunity-to-order processes and approvals, build data foundations for forecasting and health scoring, and apply AI to CRM data, including Claude via Salesforce MCP.",
+        "wrap": "pretty"
+      },
+      {
+        "display": "block",
+        "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+        "leading": "21px",
+        "size": "12px",
+        "text": "CPQ & Revenue Cloud. I work with Salesforce CPQ, Revenue Cloud and Apttus on ramp deals, renewal price uplifts and contract amendments, with instant quoting and approval workflows.",
+        "wrap": "balance"
+      },
+      {
+        "display": "block",
+        "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+        "leading": "21px",
+        "size": "12px",
+        "text": "Billing Systems. I work with Salesforce Billing, Chargebee, Zuora and GoTransverse on global indirect tax and invoice compliance, revenue recognition and cash reconciliation.",
+        "wrap": "balance"
+      },
+      {
+        "display": "inline",
+        "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+        "leading": "21px",
+        "size": "12px",
+        "text": "Data Migration. I migrate contracts, invoices and subscriptions, reconcile lifetime value (LTV) and verify financial accuracy, and establish data-quality rules that hold after go-live.",
+        "wrap": "pretty"
+      },
+      {
+        "display": "block",
+        "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+        "leading": "21px",
+        "size": "12px",
+        "text": "M&A Integration. I move an acquired company's lead-to-cash onto the parent company's systems, set up order-to-cash, procure-to-pay and general ledger for new legal entities, and consolidate tools with SOX-ready controls.",
+        "wrap": "balance"
+      },
+      {
+        "display": "block",
+        "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+        "leading": "21px",
+        "size": "12px",
+        "text": "Middleware & Integration. I connect CRM, CPQ, Billing and ERP (NetSuite, Oracle, SAP) in both directions using Workato, Oracle SOA, SAP PI and API-led architecture, and build Snowflake and Fivetran data pipelines.",
+        "wrap": "balance"
+      }
+    ],
+    "theme": "dark",
+    "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/services/",
+    "viewport": 1363
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "status": "Public Site v35 published and verified. All52 new agents completed; final8 reviewed both actual public desktop screenshots with no blocking visual defect.",
+  "projectId": "appgprj_6b19481175a081919ddf0e10f46ce43d",
+  "baselineVersion": 34,
+  "baselineCommit": "5f1bc516a734ddcc256b7f0baf9d8e3948339d0d",
+  "scope": "#main > section.hero.reading",
+  "sourceOfTruth": {
+    "native": "build.mjs + authored dist/hero-editorial.css",
+    "react": "src/components/Hero.jsx + public/hero-editorial.css"
+  },
+  "behaviorTests": {
+    "command": "npm test",
+    "passed": 15,
+    "failed": 0,
+    "durationMs": 11774.189091,
+    "note": "Existing behavior tests run after full-hero DOM change. Subsequent refinements change only CSS presentation."
+  },
+  "responsive": {
+    "cases": 12,
+    "actualWidths": [
+      320,
+      360,
+      390,
+      560,
+      561,
+      767,
+      1280
+    ],
+    "zeroHorizontalOverflow": true,
+    "fontLoadedInAllCases": true,
+    "imageLoadedInAllCases": true,
+    "maxCenterErrorCssPx": 0.01953125,
+    "normalHeadlineRows": 4,
+    "normalIntroLines": "3 at320/360;2 at390 andabove",
+    "largeText": "32pxroot at320/390: completePAID andINVOICE, middlephrase reflows,body32px,actionsstack",
+    "shortDesktop": "1280px layout CTA bottom753.984375px",
+    "method": "Desktop Chrome using authored iframe with actual native HTML/CSS/assets and DOM Range line measurements"
+  },
+  "preservation": {
+    "bodyMarkupEquivalentBothRoutes": true,
+    "sharedAssetsAndStyles": 50,
+    "unchangedPreExistingAssetsAndStyles": 48,
+    "outsideFullHeroMarkupUnchanged": true,
+    "nativeServicesHtmlByteExactToV34": true,
+    "serviceTitles": 9,
+    "serviceBullets": 27,
+    "serviceDisclosures": 0,
+    "otherMainTitlesExact": 8,
+    "imageByteExactToUserAttachment": true
+  },
+  "contrastModel": {
+    "method": "Conservative source-layer compositing, not screenshot-pixel certification",
+    "planPrimaryOpacity": 0.16,
+    "planSecondaryOpacity": 0.1,
+    "maximumPlanOverlap": 0.244,
+    "heroGridGroupOpacity": 0.2,
+    "lightConservativeRatio": 4.6658184314,
+    "darkConservativeRatio": 5.2201667143,
+    "lightIncludes": "Maximum blackgrain .042*.65 and both .08 plum grid strokes through .20 group opacity",
+    "darkIncludes": "Maximum screengrain .035*.65 and both .09 blush grid strokes through .20 group opacity",
+    "imageAndDraftGuidesOverlapFocalWord": false,
+    "sourceReview": "Independent light/dark calculations confirmed and adopted; see texture-contrast-model.json"
+  },
+  "limitations": [
+    "No physical-device or Safari testing.",
+    "Local preview screenshot capture timed out; no accepted local screenshot.",
+    "Enlarged display roles are capped to fit and do not uniformly double.",
+    "Enlarged bodycopy can naturally contain a single-word line.",
+    "Source image540px width can be enlarged to720px as subdued background."
+  ],
+  "cssSha256": "202425ebc0a045f0f9424f862091d32da8a20a8a29d84d41305bf57138bf908b",
+  "completedPrePublicationReviewers": {
+    "imageReaders": 24,
+    "typeReviewers": 8,
+    "textureReviewers": 8,
+    "orchestrators": 3,
+    "totalCompletedAgents": 43
+  },
+  "builds": {
+    "native": "npm run build and npm run check passed; repeated by supported publish workflow",
+    "react": "Fresh npm run build passed after finalCSS",
+    "parity": "npm run verify passed after freshReact build",
+    "scope": "node scripts/verify-scoped-revision.mjs passed againstv34"
+  },
+  "release": {
+    "projectId": "appgprj_6b19481175a081919ddf0e10f46ce43d",
+    "siteVersion": 35,
+    "sourceCommit": "e6ad91d6f5174e3b8840c37d4110069020423617",
+    "savedVersionId": "appgprj_6b19481175a081919ddf0e10f46ce43d~appgver_5456d1257d4481919f14f10762e62111",
+    "deploymentId": "appgdep_6b1eac4919588191bd1839ee52a2556d",
+    "status": "succeeded",
+    "publicUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site",
+    "audience": "public",
+    "publishedAt": "2026-12-13T14:31:51.015779+00:00",
+    "archive": {
+      "archive_format": "tar",
+      "sediment_file_id": "file_00000000f6cc8211b923f9dff7eeb292",
+      "content_hash": "sha256:88bee3261eac871fe37baeda010b3f0f0b5ebde586831e5311763beec3ec3414",
+      "size_bytes": 3348480,
+      "file_count": 56
+    },
+    "releaseState": "published",
+    "publishedUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site",
+    "savedSiteVersion": 35,
+    "revisionBaselineVersion": 34,
+    "revisionBaselineCommit": "5f1bc516a734ddcc256b7f0baf9d8e3948339d0d"
+  },
+  "publicScreenshots": [
+    {
+      "file": "dhiraj-hero-v35-desktop-light.jpg",
+      "theme": "light",
+      "source": "Actual public Site v35 Home, browser screenshot after successful publication",
+      "imageWidth": 1348,
+      "imageHeight": 926,
+      "browserViewportWidth": 1363,
+      "browserViewportHeight": 936,
+      "clientWidth": 1348,
+      "bytes": 61223,
+      "sha256": "7dbfa9738e08a118fe15f5fb9a6e8f2b0a891bde5264f7ee44659f4ceafabf67",
+      "rootVisualObservation": "Centered photo, headline, exact intro and both actions form one composition. Architectural details and photographic base are visible; no text or guide collision observed in this desktop capture.",
+      "physicalDevice": false
+    },
+    {
+      "file": "dhiraj-hero-v35-desktop-dark.jpg",
+      "theme": "dark",
+      "source": "Actual public Site v35 Home, browser screenshot after successful publication",
+      "imageWidth": 1348,
+      "imageHeight": 926,
+      "browserViewportWidth": 1363,
+      "browserViewportHeight": 936,
+      "clientWidth": 1348,
+      "bytes": 57352,
+      "sha256": "88ff6bcd716ca708fb321632456c99bc90def37162a44c48ab330937fd2e28cc",
+      "rootVisualObservation": "Centered photo, headline, exact intro and both actions form one composition. Architectural details and photographic base are visible; no text or guide collision observed in this desktop capture.",
+      "physicalDevice": false
+    }
+  ],
+  "liveVerificationFile": "public-live-verification.json",
+  "finalReview": {
+    "reviewers": 8,
+    "orchestrators": 1,
+    "status": "completed",
+    "screenshotsActuallyViewed": 2,
+    "blockingDefects": 0,
+    "audit": "final-audit.md",
+    "roster": "final-roster.json"
+  },
+  "completedReviewTeam": {
+    "referenceReaders": 24,
+    "implementationAndValidationReviewers": 24,
+    "orchestrators": 4,
+    "totalNewAgents": 52,
+    "roster": "review-roster.json"
+  },
+  "opticalTradeoffs": [
+    "Tall tower tip fades strongly; lower skyline and complete clasp remain visible.",
+    "Dark grayscale inversion gives the hands mild photographic-negative tonality; reviewers found no recognition/readability blocker."
+  ]
+}

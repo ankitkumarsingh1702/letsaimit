@@ -1,0 +1,5 @@
+# Enlarged-text implementation review
+
+Reviewed [saved measurements](/workspace/shared/services40-balanced-layout.json) and [final CSS](/workspace/scratch/ebccf2f20296/dhiraj-portfolio/.sites-checkout/dist/services-editorial.css) at 320/390/1280px, both themes, comparing 16px/32px roots. CSS `.75rem` with `1.75` leading yields 12px/21px normally and 24px/42px at 200% text sizing; Plus Jakarta Sans loaded throughout. All twelve cases retain nine displayed paragraphs, zero horizontal overflow, every measured text element inside its rail, and zero group-center offset. The audited CSS contains no clipping, ellipsis, line clamp, or fixed text height. Enlarged rails measure 253.28/323.28/760px.
+
+Qualification: enlarged 320px ends four paragraphs with lone words: “metrics.”, “queues.”, “reconciliation.”, “pipelines.” Enlarged 390px has five: “queues.”, “automation.”, “workflows.”, “reconciliation.”, “controls.” Both themes match. These are visible wrapping outcomes. Normal-size cases and enlarged 1280px have none. Evidence verifies root-font enlargement, not browser zoom or physical-device testing.

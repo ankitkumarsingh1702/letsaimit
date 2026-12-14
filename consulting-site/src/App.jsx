@@ -8,51 +8,26 @@ import Experience from './components/Experience.jsx';
 import RevenueLeaks from './components/RevenueLeaks.jsx';
 import Services from './components/Services.jsx';
 import Results from './components/Results.jsx';
+import Engagements from './components/Engagements.jsx';
 import Recommendations from './components/Recommendations.jsx';
 import Contact from './components/Contact.jsx';
 import PrivacyDialog from './components/PrivacyDialog.jsx';
 
-export default function App() {
+export default function App({ page = 'home' }) {
   useEffect(() => initializePortfolio(), []);
-  return (
-    <>
-      <a className={"skip-link"} href={"#main"}>
-        {"Skip to content"}
-      </a>
-      {"\n"}
-      <div className={"paper"} id={"top"}>
-        {"\n"}
-        <SiteHeader />
-        {"\n"}
-        <main id={"main"} tabIndex={"-1"}>
-          {"\n"}
-          <Hero />
-          {"\n"}
-          <WorkStrip />
-          {"\n"}
-          <Experience />
-          {"\n"}
-          <RevenueLeaks />
-          {"\n"}
-          <Services />
-          {"\n"}
-          <Results />
-          {"\n"}
-          <Recommendations />
-          {"\n"}
-          <Contact />
-          {"\n"}
-        </main>
-        {"\n"}
-        <Footer />
-        {"\n"}
-      </div>
-      {"\n"}
-      <PrivacyDialog />
-      {"\n"}
-      <div className={"toast"} id={"toast"} role={"status"}>
-      </div>
-      {"\n"}
-    </>
-  );
+  return <>
+    <a className="skip-link" href="#main">Skip to content</a>
+    <div className="paper" id="top">
+      <SiteHeader page={page} />
+      {page === 'home' && <noscript><p className="route-fallback">Find services, results and ways to work together on the <a href="/services/">Services page</a>.</p></noscript>}
+      <main id="main" tabIndex="-1">
+        {page === 'services'
+          ? <><Services pageHeading /><Results /><Engagements /></>
+          : <><Hero /><WorkStrip /><Experience /><RevenueLeaks /><Recommendations /><Contact /></>}
+      </main>
+      <Footer />
+    </div>
+    <PrivacyDialog />
+    <div className="toast" id="toast" role="status"></div>
+  </>;
 }

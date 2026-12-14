@@ -1,0 +1,23 @@
+{
+  "projectId": "appgprj_6b19481175a081919ddf0e10f46ce43d",
+  "siteVersion": 35,
+  "sourceCommit": "e6ad91d6f5174e3b8840c37d4110069020423617",
+  "savedVersionId": "appgprj_6b19481175a081919ddf0e10f46ce43d~appgver_5456d1257d4481919f14f10762e62111",
+  "deploymentId": "appgdep_6b1eac4919588191bd1839ee52a2556d",
+  "status": "succeeded",
+  "publicUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site",
+  "audience": "public",
+  "publishedAt": "2026-12-13T14:31:51.015779+00:00",
+  "archive": {
+    "archive_format": "tar",
+    "sediment_file_id": "file_00000000f6cc8211b923f9dff7eeb292",
+    "content_hash": "sha256:88bee3261eac871fe37baeda010b3f0f0b5ebde586831e5311763beec3ec3414",
+    "size_bytes": 3348480,
+    "file_count": 56
+  },
+  "releaseState": "published",
+  "publishedUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site",
+  "savedSiteVersion": 35,
+  "revisionBaselineVersion": 34,
+  "revisionBaselineCommit": "5f1bc516a734ddcc256b7f0baf9d8e3948339d0d"
+}

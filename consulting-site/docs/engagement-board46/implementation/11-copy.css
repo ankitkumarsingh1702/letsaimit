@@ -1,0 +1,17 @@
+/* Each complete description uses its ribbon's full available reading measure. */
+[data-page="services"] #main > #engage.engagement-section .engagement-ribbon > p {
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  font-family: inherit;
+  font-size: var(--engage-copy);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: 0;
+  color: var(--editorial-muted);
+  text-align: left;
+  white-space: normal;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}

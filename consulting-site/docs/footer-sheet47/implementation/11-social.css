@@ -1,0 +1,69 @@
+/* Labelled actions keep the authentic theme logos on an opaque sheet surface. */
+#top > .site-footer .social-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: stretch;
+  align-items: start;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+#top > .site-footer .footer-action-link {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  width: 100%;
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 6px;
+  border: 1px solid var(--footer-border);
+  border-radius: 3px;
+  background: var(--footer-sheet);
+  color: var(--footer-ink);
+  font-size: var(--footer-type-body);
+  font-weight: 600;
+  line-height: 1.55;
+  text-align: left;
+  text-decoration: none;
+  white-space: normal;
+}
+
+#top > .site-footer .footer-action-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#top > .site-footer .footer-action-link > img,
+#top > .site-footer .footer-action-link > .icon {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+#top > .site-footer .footer-action-link--primary {
+  border-color: var(--footer-action-bg);
+  background: var(--footer-action-bg);
+  color: var(--footer-action-ink);
+}
+
+#top > .site-footer .footer-action-link--primary:hover {
+  border-color: var(--footer-action-hover);
+  background: var(--footer-action-hover);
+  color: var(--footer-action-ink);
+}
+
+#top > .site-footer .footer-action-link--secondary {
+  border-color: var(--footer-accent);
+}
+
+#top > .site-footer .footer-action-link--secondary:hover {
+  color: var(--footer-accent);
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}

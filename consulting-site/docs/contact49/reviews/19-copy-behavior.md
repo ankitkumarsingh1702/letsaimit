@@ -1,0 +1,3 @@
+Evidence: native `dist/app.js:52–83` and React `src/behavior/portfolio.js:62–94` copy through Clipboard API/fallback and announce through `#toast[role=status]`. The fallback removes its textarea and restores prior focus with `preventScroll` in `finally`; React guards inactive lifecycle. Both failure strings still say “Copy the displayed email address,” which becomes inaccurate after simplification.
+
+Required: replace with “Could not copy email address. Please use the Email link.” Preserve success feedback and focus restoration. Give the new icon button an explicit accessible name containing “Copy email address” and the address, plus a 44px target.

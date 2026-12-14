@@ -1,0 +1,75 @@
+{
+  "review": "quality/export coordinator 4",
+  "state": "local draft verified; final publication metadata and ZIP remain assigned to root",
+  "verifiedAt": "2026-12-13T21:01:31.309Z",
+  "baselineVersion": 43,
+  "baselineCommit": "0b7020bd8fc72b1001d2a4f026489dd93978c07b",
+  "reactBuild": "passed",
+  "preservationVerification": "passed",
+  "scopedRevisionVerification": "passed",
+  "behaviorTests": {
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "log": "behavior-tests.log"
+  },
+  "parity": {
+    "routes": 2,
+    "sharedFiles": 56,
+    "nativeReferenceHTMLByteIdentical": true,
+    "nativeReactBodyEquivalent": true,
+    "sharedFilesByteIdentical": true
+  },
+  "preservation": {
+    "baselineVersion": 43,
+    "baselineCommit": "0b7020bd8fc72b1001d2a4f026489dd93978c07b",
+    "scope": "Merge Results and Personio into six pinned evidence cards",
+    "checkedTrees": [
+      {
+        "tree": "reference/current-published",
+        "routes": 2,
+        "cards": 6,
+        "metrics": 9,
+        "companyDescriptions": 6,
+        "personioNotes": 5
+      },
+      {
+        "tree": "dist",
+        "routes": 2,
+        "cards": 6,
+        "metrics": 9,
+        "companyDescriptions": 6,
+        "personioNotes": 5
+      }
+    ],
+    "homeBodyUnchanged": true,
+    "servicesAndEngageExact": true,
+    "headerAndFooterExact": true,
+    "resultsHeadingExact": true,
+    "everythingOutsideMergedResultsUnchanged": true,
+    "existingAnchorsAndLinksRetained": true,
+    "localAnchorLinksResolved": true,
+    "canonicalResultsAndPersonioDataUnchanged": true,
+    "originalCompanyDescriptions": 6,
+    "originalCompanyMetricLabels": 6,
+    "completePersonioMetricQualifiers": 2,
+    "personioNotesPreserved": 5,
+    "personioIntroAndEngagementLinePreserved": true,
+    "personioConnectionSentencePreserved": true,
+    "fieldsHeadlineSupportedByExistingNote": true,
+    "hiddenResultContent": 0,
+    "unaffectedAssetsAndStyles": 55,
+    "unchangedAssetTrees": [
+      "public",
+      "dist",
+      "reference/current-published"
+    ],
+    "exactNativeRendererAndCSS": true
+  },
+  "rendererSHA256": "8bebe9c9d70d84c0c5834d46481c19209f2858de3973c86d15056934e16c5b1c",
+  "resultsCSSSHA256": "9e1373244fa7137d118fc76786e4484fa38cc4a32dc6b8f278bacab92d4af430",
+  "browserTestingByThisCoordinator": false,
+  "nativeFilesModifiedByThisCoordinator": false,
+  "publicationOrZIPPerformedByThisCoordinator": false,
+  "completedCoordinatorReviewsInThisReport": 1
+}

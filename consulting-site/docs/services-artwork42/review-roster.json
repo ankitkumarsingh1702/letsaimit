@@ -1,0 +1,84 @@
+{
+  "latestRequestedTeam": {
+    "reviewers": 12,
+    "coordinators": 2,
+    "uniqueTotal": 14,
+    "repeatFollowupsCountedAgain": false
+  },
+  "members": [
+    {
+      "name": "/root/s42_strategy01",
+      "category": "strategy",
+      "role": "capability/artwork reviewer"
+    },
+    {
+      "name": "/root/s42_strategy02",
+      "category": "strategy",
+      "role": "capability/artwork reviewer"
+    },
+    {
+      "name": "/root/s42_strategy03",
+      "category": "strategy",
+      "role": "capability/artwork reviewer"
+    },
+    {
+      "name": "/root/s42_strategy04",
+      "category": "strategy",
+      "role": "capability/artwork reviewer"
+    },
+    {
+      "name": "/root/s42_systems01",
+      "category": "systems",
+      "role": "capability/artwork reviewer"
+    },
+    {
+      "name": "/root/s42_systems02",
+      "category": "systems",
+      "role": "capability/artwork reviewer"
+    },
+    {
+      "name": "/root/s42_systems03",
+      "category": "systems",
+      "role": "capability/artwork reviewer"
+    },
+    {
+      "name": "/root/s42_systems04",
+      "category": "systems",
+      "role": "capability/artwork reviewer"
+    },
+    {
+      "name": "/root/s42_transformation01",
+      "category": "transformation",
+      "role": "capability/artwork reviewer"
+    },
+    {
+      "name": "/root/s42_transformation02",
+      "category": "transformation",
+      "role": "capability/artwork reviewer"
+    },
+    {
+      "name": "/root/s42_transformation03",
+      "category": "transformation",
+      "role": "capability/artwork reviewer"
+    },
+    {
+      "name": "/root/s42_transformation04",
+      "category": "transformation",
+      "role": "capability/artwork reviewer"
+    },
+    {
+      "name": "/root/s42_art_director",
+      "role": "art coordinator and geometry implementation follow-up"
+    },
+    {
+      "name": "/root/s42_quality_director",
+      "role": "quality coordinator and React sync/test follow-up"
+    }
+  ],
+  "supplementalEarlierReferenceReaders": [
+    "/root/s42_read01",
+    "/root/s42_read02",
+    "/root/s42_read03"
+  ],
+  "supplementalNote": "Earlier reference work predates the latest 12+2 request. These three are not members of the14-person team and are not counted as extra completion claims."
+}

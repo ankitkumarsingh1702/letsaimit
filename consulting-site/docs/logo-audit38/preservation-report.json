@@ -1,0 +1,15 @@
+{
+  "sourceCommit": "802ed6545a71259ea00695dd75e47ee3253640c6",
+  "bodyMarkupEquivalent": true,
+  "pagesCompared": [
+    "/",
+    "/services/"
+  ],
+  "comparison": "Same element order, attributes, classes, IDs and text. Only formatting whitespace and framework comments are ignored.",
+  "exactAssetsAndStylesheets": 56,
+  "cssByteForByte": true,
+  "assetsByteForByte": true,
+  "additionalLayoutWrappers": 0,
+  "prerenderedWithoutJavaScript": true,
+  "videoElements": 0
+}

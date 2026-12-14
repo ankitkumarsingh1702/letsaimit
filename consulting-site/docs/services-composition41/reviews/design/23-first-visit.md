@@ -1,0 +1,5 @@
+# First-visit clarity
+
+I viewed the uploaded reference. Its small graphic captions repeat the highlighted terms, making each dashed connection immediately legible. Follow that pattern: repeat each exact service title beneath its workflow graphic, with the same accent as its title in the central paragraph. Repetition here identifies the relationship; adding a capability subtitle would introduce a competing reading layer. Keep long titles on two compact lines rather than abbreviating them or shrinking their type.
+
+Place Strategy, Systems and Transformation clearly above their respective compositions. Within each, preserve three distinct, immediately readable title-and-paragraph units; a single uninterrupted quotation would make nine services harder to scan. Workflow shapes should communicate branching, approval, reconciliation or connection without requiring invented labels. Existing capability phrases are a fallback only when the diagram would otherwise be ambiguous, replacing the caption rather than becoming additional copy. Each leader must resolve visibly to one service, including on phones.

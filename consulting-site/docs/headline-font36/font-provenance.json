@@ -1,0 +1,12 @@
+{
+  "family": "Archivo",
+  "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/archivo/Archivo%5Bwdth,wght%5D.ttf",
+  "sourceSha256": "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053",
+  "fontFile": "assets/fonts/archivo-latin-variable.woff2",
+  "fontBytes": 88620,
+  "sha256": "8bf863d922e609c511b34742beee66b08e5adc00d5b0ecb001051fa8ffe9e270",
+  "licenseFile": "assets/fonts/archivo-OFL.txt",
+  "subset": "U+0020\u201300FF and U+2010\u2013203A; variable weight/width axes and original outlines retained",
+  "fontToolsVersion": "4.61.1",
+  "exactReferenceFamilyIdentified": false
+}

@@ -1,0 +1,119 @@
+{
+  "projectId": "appgprj_6b19481175a081919ddf0e10f46ce43d",
+  "siteVersion": 40,
+  "sourceCommit": "4c7b1c6b444111b10ac944ac3ba728035080c2fc",
+  "savedVersionId": "appgprj_6b19481175a081919ddf0e10f46ce43d~appgver_ae02defaf590819197234a603fa172d9",
+  "deploymentId": "appgdep_6b1eef55d7a08191908583b6b33948a0",
+  "status": "succeeded",
+  "audience": "public",
+  "publicUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site",
+  "publishedAt": "2026-12-13T19:17:54.229939+00:00",
+  "archive": {
+    "archive_format": "tar",
+    "sediment_file_id": "file_00000000afe881fa8bf54083083555ee",
+    "content_hash": "sha256:ecbbcc4a0c893b3654be5c00b56d7163e0da4221fdd57e0c17a14102e6c104f3",
+    "size_bytes": 3471360,
+    "file_count": 62
+  },
+  "baselineVersion": 39,
+  "baselineCommit": "802ed6545a71259ea00695dd75e47ee3253640c6",
+  "scope": "Services I offer only: nine centered paragraphs with inline categories and flat highlights",
+  "nativeBuild": "passed",
+  "nativeSyntaxCheck": "passed",
+  "reactBuild": "passed",
+  "behaviorTests": {
+    "passed": 15,
+    "failed": 0,
+    "log": "behavior-tests.log"
+  },
+  "parity": {
+    "routes": 2,
+    "sharedFiles": 56,
+    "markupComparison": "normalized DOM equivalence",
+    "sharedFilesByteIdentical": true
+  },
+  "preservation": {
+    "homeBodyUnchanged": true,
+    "servicesOutsideTargetUnchanged": true,
+    "mainServicesTitleUnchanged": true,
+    "unaffectedAssetsAndStylesByteIdentical": 55,
+    "originalBulletStringsRetained": 27,
+    "serviceNamesRetained": 9,
+    "categoryAnchorsRetained": 6
+  },
+  "responsive": {
+    "browser": "Cloud Chrome",
+    "data": "browser-layout.json",
+    "cases": 14,
+    "normalTextCases": 8,
+    "enlargedTextCases": 6,
+    "requestedWidths": [
+      320,
+      390,
+      768,
+      1280
+    ],
+    "actualWidths": [
+      320,
+      390,
+      767,
+      1280
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "normalRootPx": 16,
+    "normalParagraphPx": 12,
+    "normalLeadingPx": 21,
+    "enlargedRootPx": 32,
+    "enlargedParagraphPx": 24,
+    "enlargedLeadingPx": 42,
+    "horizontalOverflowCases": 0,
+    "allMeasuredTextInsideRail": true,
+    "groupCenterOffsetPx": 0,
+    "normalSingleWordFinalLines": 0,
+    "enlargedSingleWordFinalLinesPerTheme": {
+      "320": 4,
+      "390": 5,
+      "1280": 0
+    },
+    "enlargementMethod": "root font-size doubled; not browser zoom"
+  },
+  "visualReview": {
+    "initialDesktopScreenshot": "initial-desktop-light.jpg",
+    "initialScreenshotActuallyViewed": true,
+    "initialScreenshotPrecedesWrappingCorrection": true,
+    "finalScreenshotObtained": false,
+    "limitation": "Final phone and desktop screenshot capture calls timed out. Final layout, wrapping, text sizes and colors were measured in the live browser; no successful final screenshot is claimed."
+  },
+  "physicalDeviceOrSafariTesting": false,
+  "testHarnessIncludedInDeployment": false,
+  "reviewers": {
+    "design": 24,
+    "implementationAndQA": 24,
+    "total": 48,
+    "roster": "review-roster.json"
+  },
+  "verifiedAt": "2026-12-14T00:47:22.972009+05:30",
+  "publicVerification": {
+    "route": "/services/",
+    "paragraphs": 9,
+    "groups": 3,
+    "font": "Plus Jakarta Sans",
+    "fontSize": "12px",
+    "lineHeight": "21px",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "overflow": 0,
+    "navigation": [
+      "Home",
+      "Services"
+    ],
+    "menuAbsentAfterToggle": true,
+    "originalLightRestored": true,
+    "evidence": "public-verification.json"
+  }
+}

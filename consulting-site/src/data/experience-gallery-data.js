@@ -156,9 +156,9 @@ export const galleryRecords = [
     "logos": [
       {
         "key": "docusign",
-        "src": "/assets/brands/docusign.png",
-        "width": 36,
-        "height": 36
+        "src": "/assets/brands/docusign.svg",
+        "width": 112,
+        "height": 24
       }
     ],
     "primary": {
@@ -201,9 +201,9 @@ export const galleryRecords = [
     "logos": [
       {
         "key": "intuit",
-        "src": "/assets/brands/intuit.png",
-        "width": 36,
-        "height": 36
+        "src": "/assets/brands/intuit.svg",
+        "width": 100,
+        "height": 32
       }
     ],
     "primary": {

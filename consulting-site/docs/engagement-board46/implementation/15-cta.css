@@ -1,0 +1,55 @@
+/* Keep the real action in the brief's normal flow; responsive rail placement follows. */
+[data-page="services"] #main > #engage.engagement-section .engagement-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+[data-page="services"] #main > #engage.engagement-section .engagement-cta {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  height: auto;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--editorial-accent);
+  border-radius: .375rem;
+  background: var(--editorial-primary-bg);
+  color: var(--editorial-primary-ink);
+  box-shadow: none;
+  font-family: inherit;
+  font-size: var(--engage-copy);
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: 0;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+[data-page="services"] #main > #engage.engagement-section .engagement-cta:hover {
+  border-color: var(--editorial-primary-hover);
+  background: var(--editorial-primary-hover);
+  color: var(--editorial-primary-ink);
+  text-decoration: none;
+}
+
+[data-page="services"] #main > #engage.engagement-section .engagement-cta:focus-visible {
+  outline: 3px solid var(--editorial-accent);
+  outline-offset: 4px;
+}

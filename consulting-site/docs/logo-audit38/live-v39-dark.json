@@ -1,0 +1,128 @@
+{
+  "intuitBacking": "rgb(252, 248, 243)",
+  "logos": [
+    {
+      "complete": true,
+      "display": "none",
+      "src": "/assets/brands/docusign.svg"
+    },
+    {
+      "complete": true,
+      "display": "block",
+      "src": "/assets/brands/docusign-white.svg"
+    },
+    {
+      "complete": true,
+      "display": "block",
+      "src": "/assets/brands/salesforce-original.svg"
+    },
+    {
+      "complete": true,
+      "display": "block",
+      "src": "/assets/brands/slack-original.svg"
+    },
+    {
+      "complete": true,
+      "display": "block",
+      "src": "/assets/brands/pebl.png"
+    },
+    {
+      "complete": true,
+      "display": "block",
+      "src": "/assets/brands/personio.svg"
+    },
+    {
+      "complete": true,
+      "display": "block",
+      "src": "/assets/brands/pebl.png"
+    },
+    {
+      "complete": true,
+      "display": "block",
+      "src": "/assets/brands/salesforce-original.svg"
+    },
+    {
+      "complete": true,
+      "display": "block",
+      "src": "/assets/brands/docusign.svg"
+    },
+    {
+      "complete": true,
+      "display": "block",
+      "src": "/assets/brands/intuit.svg"
+    },
+    {
+      "complete": true,
+      "display": "block",
+      "src": "/assets/brands/gotransverse.svg"
+    },
+    {
+      "complete": true,
+      "display": "block",
+      "src": "/assets/brands/rackspace.png"
+    },
+    {
+      "complete": true,
+      "display": "block",
+      "src": "/assets/brands/cisco-original.svg"
+    },
+    {
+      "complete": true,
+      "display": "block",
+      "src": "/assets/brands/kt-standard.png"
+    },
+    {
+      "complete": true,
+      "display": "block",
+      "src": "/assets/brands/bristlecone.png"
+    },
+    {
+      "complete": true,
+      "display": "block",
+      "src": "/assets/brands/wipro.svg"
+    },
+    {
+      "complete": true,
+      "display": "block",
+      "src": "/assets/brands/pebl.png"
+    },
+    {
+      "complete": true,
+      "display": "block",
+      "src": "/assets/brands/salesforce-original.svg"
+    },
+    {
+      "complete": true,
+      "display": "block",
+      "src": "/assets/brands/salesforce-original.svg"
+    },
+    {
+      "complete": true,
+      "display": "none",
+      "src": "/assets/brands/docusign.svg"
+    },
+    {
+      "complete": true,
+      "display": "block",
+      "src": "/assets/brands/docusign-white.svg"
+    },
+    {
+      "complete": true,
+      "display": "block",
+      "src": "/assets/brands/intuit.svg"
+    },
+    {
+      "complete": true,
+      "display": "none",
+      "src": "/assets/brands/linkedin.svg"
+    },
+    {
+      "complete": true,
+      "display": "block",
+      "src": "/assets/brands/linkedin-white.png"
+    }
+  ],
+  "menuCount": 0,
+  "overflow": 0,
+  "theme": "dark"
+}

@@ -1,0 +1,55 @@
+{
+  "light": {
+    "connectors": 9,
+    "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+    "fontSize": "14px",
+    "groups": [
+      {
+        "categoryFirst": true,
+        "title": "Strategy"
+      },
+      {
+        "categoryFirst": true,
+        "title": "Systems"
+      },
+      {
+        "categoryFirst": true,
+        "title": "Transformation"
+      }
+    ],
+    "highlights": [
+      "rgb(252, 231, 195)",
+      "rgb(239, 230, 242)",
+      "rgb(244, 220, 226)"
+    ],
+    "lineHeight": "23.8px",
+    "menuAbsent": true,
+    "navigation": [
+      "Home",
+      "Services"
+    ],
+    "notes": 9,
+    "overflow": 0,
+    "paragraphs": 9,
+    "proseWidth": 840,
+    "schematics": 9,
+    "stageWidth": 1120,
+    "textColor": "rgb(35, 30, 32)",
+    "theme": "light",
+    "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/services/"
+  },
+  "dark": {
+    "fontSize": "14px",
+    "highlights": [
+      "rgb(73, 56, 43)",
+      "rgb(53, 41, 61)",
+      "rgb(80, 53, 72)"
+    ],
+    "menuAbsent": true,
+    "overflow": 0,
+    "textColor": "rgb(255, 248, 245)",
+    "theme": "dark"
+  },
+  "originalLightRestored": true,
+  "screenshotObtained": false
+}

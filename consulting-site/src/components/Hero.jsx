@@ -1,32 +1,42 @@
-// Preserved from the published portfolio. Class names and DOM structure are intentional.
+// Full-hero composition kept equivalent to the native build.
 export default function Hero() {
   return (
-    <section className={"hero reading"} aria-labelledby={"hero-title"}>
-      {"\n"}
-      <img className={"hero-portrait"} src={"/assets/dhiraj-profile-476b6bb5.jpg"} alt={"Dhiraj Mishra"} width={"80"} height={"80"} fetchPriority={"high"} />
-      {"\n"}
-      <h1 id={"hero-title"}>
-        <span className="hero-title-label">Independent advisor</span>
-        {"\n"}
-        <span className="hero-title-line">From first lead</span>
-        {"\n"}
-        <span className="hero-title-line">to <span className="hero-title-highlight">paid invoice.</span></span>
-      </h1>
-      {"\n"}
-      <p className={"hero-description"}>
-        {"I’m Dhiraj. I help software companies connect pricing, sales quotes "}
-        <span className="hero-copy-ending">and billing.</span>
-      </p>
-      {"\n"}
-      <div className={"hero-actions"}>
-        {"\n"}
-        <div className="hero-action-links">
-          <a className="button hero-cta hero-action hero-action--primary" href="#contact"><span className="hero-action-label">Let’s talk</span><span className="hero-action-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></span></a>
-          <a className="hero-services-link hero-action hero-action--secondary" href="#services"><span className="hero-action-label">Services</span><span className="hero-action-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></span></a>
-        </div>
-        {"\n"}
-      </div>
-      {"\n"}
+    <section className="hero reading" aria-labelledby="hero-title">
+    {"\n"}
+    <img className="hero-portrait" src="/assets/dhiraj-profile-476b6bb5.jpg" alt="Dhiraj Mishra" width="80" height="80" fetchPriority="high" />
+    {"\n"}
+    <div className="hero-poster">
+    {"\n"}
+    <div className="hero-blueprint-copy">
+    {"\n"}
+    <h1 id="hero-title" className="hero-blueprint-title"><span className="hero-draft-line hero-draft-line--lead">From</span>
+    {"\n"}
+    <span className="hero-draft-line hero-draft-line--bridge">first lead to</span>
+    {"\n"}
+    <span className="hero-draft-line hero-draft-line--focus">paid</span>
+    {"\n"}
+    <span className="hero-draft-line hero-draft-line--signoff">invoice.</span></h1>
+    {"\n"}
+    <p className="hero-description">I’m Dhiraj. I help software companies connect pricing, sales quotes <span className="hero-copy-ending">and billing.</span></p>
+    {"\n"}
+    <div className="hero-actions">
+    {"\n"}
+    <div className="hero-action-links">
+    {"\n"}
+    <a className="hero-cta poster-action poster-action--primary" href="#contact">Let’s talk</a>
+    {"\n"}
+    <a className="hero-services-link poster-action poster-action--secondary" href="/services/">Services</a>
+    {"\n"}
+    </div>
+    {"\n"}
+    </div>
+    {"\n"}
+    </div>
+    {"\n"}
+    </div>
+    {"\n"}
+    <div className="hero-scene" aria-hidden="true"><img src="/assets/hero/city-handshake.png" alt="" width="540" height="360" decoding="async" /></div>
+    {"\n"}
     </section>
   );
 }

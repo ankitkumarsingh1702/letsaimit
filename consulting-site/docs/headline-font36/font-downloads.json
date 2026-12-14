@@ -1,0 +1,30 @@
+[
+  {
+    "file": "Anton-Regular.ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/anton/Anton-Regular.ttf",
+    "bytes": 170812,
+    "sha256": "a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab",
+    "status": "downloaded"
+  },
+  {
+    "file": "Anton-OFL.txt",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/anton/OFL.txt",
+    "bytes": 4484,
+    "sha256": "ee67e6ee22790b7929f1a3769ca2801d565c64b5a9096942c1adf5596de9c9e4",
+    "status": "downloaded"
+  },
+  {
+    "file": "Archivo-variable.ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/archivo/Archivo%5Bwdth,wght%5D.ttf",
+    "bytes": 658596,
+    "sha256": "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053",
+    "status": "downloaded"
+  },
+  {
+    "file": "Archivo-OFL.txt",
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/archivo/OFL.txt",
+    "bytes": 4388,
+    "sha256": "108b4e57c9c796d3d38d0428ca7ee39de47ad93187302718d9b2d8864b9b716b",
+    "status": "downloaded"
+  }
+]

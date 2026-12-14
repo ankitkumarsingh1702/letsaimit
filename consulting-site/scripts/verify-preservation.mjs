@@ -1,12 +1,35 @@
-import { parse } from 'parse5';
+import { parse, parseFragment } from 'parse5';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
+import { contactPrivacyExplanation, contactProcessingNoticeMarkup } from '../src/data/contact-policy.js';
 
 const manifest = JSON.parse(await readFile('reference/preservation-manifest.json', 'utf8'));
-const original = parse(await readFile('reference/current-published/index.html', 'utf8'));
-const converted = parse(await readFile('dist/index.html', 'utf8'));
 const find = (node, name) => node.nodeName === name ? node : (node.childNodes || []).map(n => find(n, name)).find(Boolean);
+const findWhere = (node, match) => match(node) ? node : (node.childNodes || []).map(n => findWhere(n, match)).find(Boolean);
+const hasId = id => node => node.attrs?.some(attribute => attribute.name === 'id' && attribute.value === id);
+const text = node => node.nodeName === '#text' ? node.value : (node.childNodes || []).map(text).join('');
+const originalPrivacyExplanation = 'The contact form is not connected yet and does not send your message. Please use the email link to get in touch.';
+
+// These are the only deliberate body changes required to connect the supplied
+// form to the existing backend. The source reference remains untouched.
+function applyDeclaredContactChanges(original) {
+  const dialog = findWhere(original, hasId('privacy-dialog'));
+  const paragraph = dialog?.childNodes.find(node => node.nodeName === 'p' && text(node).trim() === originalPrivacyExplanation);
+  assert.ok(paragraph, 'Reference must contain the exact original privacy explanation');
+  paragraph.childNodes = [{ nodeName: '#text', value: contactPrivacyExplanation, parentNode: paragraph }];
+
+  const form = findWhere(original, hasId('contact-form'));
+  if (!form) return;
+  assert.ok(!form.attrs.some(attribute => attribute.name === 'aria-describedby'), 'Reference form description unexpectedly changed');
+  form.attrs.push({ name: 'aria-describedby', value: 'contact-privacy-note' });
+  const fieldset = findWhere(form, node => node.nodeName === 'fieldset');
+  const actionIndex = fieldset.childNodes.findIndex(node => node.attrs?.some(attribute => attribute.name === 'class' && attribute.value === 'contact-form-actions'));
+  assert.ok(actionIndex >= 0, 'Reference contact actions must remain identifiable');
+  const notice = parseFragment(contactProcessingNoticeMarkup).childNodes[0];
+  notice.parentNode = fieldset;
+  fieldset.childNodes.splice(actionIndex, 0, notice);
+}
 function canonical(node) {
   if (node.nodeName === '#comment') return null;
   if (node.nodeName === '#text') {
@@ -19,8 +42,6 @@ function canonical(node) {
     children: (node.childNodes || []).map(canonical).filter(Boolean),
   };
 }
-const oldBody = canonical(find(original, 'body'));
-const newBody = canonical(find(converted, 'body'));
 function firstDifference(a, b, path = 'body') {
   if (Object.is(a, b)) return null;
   if (typeof a !== typeof b || a == null || b == null || typeof a !== 'object') {
@@ -32,8 +53,13 @@ function firstDifference(a, b, path = 'body') {
   }
   return null;
 }
-const difference = firstDifference(oldBody, newBody);
-if (difference) throw new Error(`React markup differs: ${JSON.stringify(difference)}`);
+for (const path of ['index.html', 'services/index.html']) {
+  const original = parse(await readFile('reference/current-published/' + path, 'utf8'));
+  const converted = parse(await readFile('dist/' + path, 'utf8'));
+  applyDeclaredContactChanges(original);
+  const difference = firstDifference(canonical(find(original, 'body')), canonical(find(converted, 'body')));
+  if (difference) throw new Error(`React markup differs at ${path}: ${JSON.stringify(difference)}`);
+}
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 for (const item of manifest.assets) {
@@ -42,8 +68,11 @@ for (const item of manifest.assets) {
 }
 const report = {
   sourceCommit: manifest.sourceCommit,
-  bodyMarkupEquivalent: true,
-  comparison: 'Same element order, attributes, classes, IDs and text. Only formatting whitespace and framework comments are ignored.',
+  bodyMarkupEquivalent: false,
+  bodyEquivalentExceptDeclaredAdaptations: true,
+  pagesCompared: ["/", "/services/"],
+  comparison: 'Body matches the supplied source after the explicit contact-processing notice/description and privacy-explanation adaptations. Only formatting whitespace and framework comments are otherwise ignored.',
+  declaredAdaptations: ['Visible contact-processing notice and form aria-describedby', 'Privacy explanation describing saved enquiries and approved admin notifications'],
   exactAssetsAndStylesheets: manifest.assets.length,
   cssByteForByte: true,
   assetsByteForByte: true,

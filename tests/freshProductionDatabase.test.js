@@ -27,8 +27,8 @@ test('fresh production acceptance checks the complete migration set without enab
     for(const [,name] of source.matchAll(/create table\s+([\w.]+)/gi))createdTables.push(name);
     await db.exec(source);
   }
-  assert.equal(files.length,19);
-  assert.equal(createdTables.length,25);
+  assert.equal(files.length,26);
+  assert.equal(createdTables.length,27);
   for(const table of createdTables)assert.ok(acceptance.includes("'"+table+"'"),'Acceptance covers '+table);
   const bootstrap=await readFile(new URL('../supabase/bootstrap-owner.sql',import.meta.url),'utf8');
   await db.exec(bootstrap.replace('REPLACE_WITH_OWNER_GMAIL',ownerEmail));
@@ -88,12 +88,57 @@ test('fresh production acceptance checks the complete migration set without enab
     await expectFailure('FRESH_BACKEND_SERVICE_RPC_GRANT');
     await db.exec('revoke execute on function public.ingest_owned_billing_webhook(text,text,text,text,text,uuid) from anon');
   });
+  await t.test('SMTP send boundaries remain service-only on a fresh target',async()=>{
+    for(const name of ['begin_admin_notification_send','begin_billing_email_send','begin_coaching_email_send']){
+      await db.exec(`grant execute on function public.${name}(uuid,uuid) to authenticated`);
+      await expectFailure('FRESH_BACKEND_SERVICE_RPC_GRANT');
+      await db.exec(`revoke execute on function public.${name}(uuid,uuid) from authenticated`);
+    }
+    await verify();
+  });
   await t.test('production workers cannot route into the UAT backend',async()=>{
     await db.query('update vault.decrypted_secrets set decrypted_secret=$1 where name=$2',[
       'https://'+uatRef+'.supabase.co/functions/v1/admin-notifications','letsaimit_notification_worker_url']);
     await expectFailure('FRESH_BACKEND_VAULT_URL_MISMATCH');
     await db.query('update vault.decrypted_secrets set decrypted_secret=$1 where name=$2',[
       'https://'+productionRef+'.supabase.co/functions/v1/admin-notifications','letsaimit_notification_worker_url']);
+    await verify();
+  });
+  await t.test('public enquiries require RPC-only writes, private reads and an available submission function',async()=>{
+    await db.exec('alter table public.enquiries disable row level security');
+    await expectFailure('FRESH_BACKEND_RLS_MISSING');
+    await db.exec('alter table public.enquiries enable row level security');
+    for(const [role,privilege] of [['anon','select'],['anon','insert'],['authenticated','update']]){
+      await db.exec(`grant ${privilege} on public.enquiries to ${role}`);
+      await expectFailure('FRESH_BACKEND_ENQUIRY_TABLE_GRANT');
+      await db.exec(`revoke ${privilege} on public.enquiries from ${role}`);
+    }
+    await db.exec('revoke execute on function public.submit_enquiry(jsonb) from anon');
+    await expectFailure('FRESH_BACKEND_PUBLIC_RPC_GRANT');
+    await db.exec('grant execute on function public.submit_enquiry(jsonb) to anon');
+    await db.exec('grant select(payload_fingerprint) on public.enquiries to authenticated');
+    await expectFailure('FRESH_BACKEND_ENQUIRY_INTERNAL_COLUMN_GRANT');
+    await db.exec('revoke select(payload_fingerprint) on public.enquiries from authenticated');
+    await db.exec('revoke select(notes) on public.enquiries from authenticated');
+    await expectFailure('FRESH_BACKEND_ENQUIRY_READ_COLUMN_GRANT');
+    await db.exec('grant select(notes) on public.enquiries to authenticated');
+    await db.exec('grant execute on function public.save_enquiry_follow_up(uuid,text,text,text,bigint,uuid) to anon');
+    await expectFailure('FRESH_BACKEND_AUTHENTICATED_RPC_GRANT');
+    await db.exec('revoke execute on function public.save_enquiry_follow_up(uuid,text,text,text,bigint,uuid) from anon');
+    await verify();
+  });
+  await t.test('consulting intake stays private even to app service roles, with only the public bounded save RPC exposed',async()=>{
+    await db.exec('alter table public.consulting_enquiries disable row level security');
+    await expectFailure('FRESH_BACKEND_RLS_MISSING');
+    await db.exec('alter table public.consulting_enquiries enable row level security');
+    for(const role of ['anon','authenticated','service_role']){
+      await db.exec(`grant select on public.consulting_enquiries to ${role}`);
+      await expectFailure('FRESH_BACKEND_CONSULTING_TABLE_GRANT');
+      await db.exec(`revoke select on public.consulting_enquiries from ${role}`);
+    }
+    await db.exec('revoke execute on function public.submit_consulting_enquiry(jsonb) from anon');
+    await expectFailure('FRESH_BACKEND_PUBLIC_RPC_GRANT');
+    await db.exec('grant execute on function public.submit_consulting_enquiry(jsonb) to anon');
     await verify();
   });
 });

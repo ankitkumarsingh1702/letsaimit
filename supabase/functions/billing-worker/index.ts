@@ -29,7 +29,7 @@ const provider = {
   findByReceipt: (invoice: Record<string, unknown>) => getProvider().findByReceipt(invoice),
   cancelInvoice: (invoice: Record<string, unknown>) => getProvider().cancelInvoice(invoice),
 };
-Deno.serve(createBillingWorker({ secret: env("NOTIFICATION_CRON_SECRET"), dashboardOrigin: config.dashboardOrigin, rpc, provider, sendEmail, assertReady: () => {
+Deno.serve(createBillingWorker({ secret: env("NOTIFICATION_CRON_SECRET"), dashboardOrigin: config.dashboardOrigin, rpc, provider, sendEmail, log: (entry: unknown) => console.info(JSON.stringify(entry)), assertReady: () => {
   // Accounting/cancellation recovery must not depend on SMTP being available.
   if (!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(supabaseUrl) || !serviceKey || !/^rzp_live_[a-zA-Z0-9]+$/.test(env("RAZORPAY_KEY_ID")) || !env("RAZORPAY_KEY_SECRET")) throw new Error("configuration_error");
   getProvider();

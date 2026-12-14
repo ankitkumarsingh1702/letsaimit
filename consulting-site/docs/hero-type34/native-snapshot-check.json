@@ -1,0 +1,7 @@
+{
+  "nativeProductionFiles": 54,
+  "referenceFiles": 54,
+  "missing": [],
+  "different": [],
+  "comparison": "Every native production output file compared byte-for-byte;temporary harness excluded."
+}

@@ -1,0 +1,124 @@
+{
+  "home": {
+    "actions": [
+      {
+        "href": "#contact",
+        "text": "Let’s talk"
+      },
+      {
+        "href": "/services/",
+        "text": "Services"
+      }
+    ],
+    "client": 1348,
+    "fontLoaded": true,
+    "h1": 1,
+    "headings": [
+      {
+        "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+        "size": "24px",
+        "text": "Work experience",
+        "weight": "600"
+      },
+      {
+        "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+        "size": "24px",
+        "text": "Where revenue gets stuck",
+        "weight": "600"
+      },
+      {
+        "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+        "size": "24px",
+        "text": "What colleagues say",
+        "weight": "600"
+      },
+      {
+        "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+        "size": "24px",
+        "text": "Get in touch",
+        "weight": "600"
+      }
+    ],
+    "intro": {
+      "font": "\"Plus Jakarta Sans\", sans-serif",
+      "size": "16px",
+      "text": "I’m Dhiraj. I help software companies connect pricing, sales quotes and billing.",
+      "weight": "400"
+    },
+    "scroll": 1348,
+    "tiers": [
+      {
+        "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+        "size": "40px",
+        "text": "From",
+        "weight": "700"
+      },
+      {
+        "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+        "size": "40px",
+        "text": "first lead to",
+        "weight": "700"
+      },
+      {
+        "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+        "size": "176px",
+        "text": "paid",
+        "weight": "800"
+      },
+      {
+        "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+        "size": "40px",
+        "text": "invoice.",
+        "weight": "700"
+      }
+    ],
+    "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/",
+    "viewport": 1363,
+    "newPlanPaint": true
+  },
+  "services": {
+    "client": 1348,
+    "h1": 1,
+    "headings": [
+      {
+        "size": "24px",
+        "text": "Services I offer",
+        "weight": "600"
+      },
+      {
+        "size": "24px",
+        "text": "Results",
+        "weight": "600"
+      },
+      {
+        "size": "24px",
+        "text": "Recent work with Personio",
+        "weight": "600"
+      },
+      {
+        "size": "24px",
+        "text": "How I work",
+        "weight": "600"
+      }
+    ],
+    "scroll": 1348,
+    "serviceBullets": 27,
+    "serviceDisclosures": 0,
+    "serviceNames": 9,
+    "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/services/",
+    "viewport": 1363
+  },
+  "contact": {
+    "heading": "Get in touch",
+    "scrollY": 4928,
+    "targetPresent": true,
+    "targetTop": 32.203125,
+    "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#contact"
+  },
+  "screenshot": {
+    "accepted": true,
+    "path": "dhiraj-hero-v34-desktop.jpg",
+    "source": "live public Home, default unclipped browser capture",
+    "visualReview": "Four-tier hierarchy, complete introduction, visible constructed linework, no letter or guide overlap observed in the accepted desktop image. Natural signoff remains shorter than reference."
+  }
+}

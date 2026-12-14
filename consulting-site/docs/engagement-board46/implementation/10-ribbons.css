@@ -1,0 +1,21 @@
+/* Flat reading bands; ::after is reserved for the trailing texture fragment. */
+[data-page="services"] #main > #engage.engagement-section .engagement-ribbon {
+  --engage-ribbon-tail: min(.875rem, 14px);
+  --engage-ribbon-inset: min(.625rem, 10px);
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding-block: min(.625rem, 10px);
+  padding-inline-start: var(--engage-ribbon-inset);
+  padding-inline-end: calc(var(--engage-ribbon-tail) + var(--engage-ribbon-inset));
+  border-inline-start: min(.25rem, 4px) solid var(--engage-tone, var(--editorial-accent));
+  border-radius: min(.25rem, 4px);
+  background-color: var(--editorial-card);
+  background-image: linear-gradient(
+    90deg,
+    var(--engage-tone-soft, var(--editorial-accent-soft)) 0 64%,
+    color-mix(in srgb, var(--engage-tone-soft, var(--editorial-accent-soft)) 72%, var(--editorial-card)) calc(100% - var(--engage-ribbon-tail)),
+    var(--editorial-paper) 100%
+  );
+  box-shadow: none;
+}

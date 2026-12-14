@@ -1,0 +1,296 @@
+{
+  "status": "passed",
+  "checkedAt": "2026-12-14T03:51:43.161Z",
+  "nodeVersion": "v24.24.0",
+  "baselineVersion": 46,
+  "baselineCommit": "9a3440e5fee9277c167fb13e2d207512b96d6b63",
+  "scope": "#top > footer only",
+  "nativeRoot": "/workspace/scratch/ebccf2f20296/dhiraj-portfolio/.sites-checkout",
+  "verificationBasis": "Actual native checkout, bundled native snapshot and built React export",
+  "pinnedBaselineArtifacts": [
+    {
+      "path": "docs/history/version-46/build.mjs",
+      "bytes": 13204,
+      "sha256": "9339e7b1776550325ada28e1125d7072f356f82b7dfdc4617eba95f295aa2554"
+    },
+    {
+      "path": "docs/history/version-46/content.js",
+      "bytes": 16261,
+      "sha256": "1847f9267e25f941a60759468169b81cea860968c72a2cf06b41a39347039fa9"
+    },
+    {
+      "path": "docs/history/version-46/index.html",
+      "bytes": 114054,
+      "sha256": "523bdf161c847ac581ede491a4182333f54975889ec3613c5a48bb28eb537c39"
+    },
+    {
+      "path": "docs/history/version-46/page-chrome.js",
+      "bytes": 2799,
+      "sha256": "8d980302fb637ecaa7cd6f60695cddb1c569078dde4204c296e6edefa9676c2a"
+    },
+    {
+      "path": "docs/history/version-46/pages.css",
+      "bytes": 23980,
+      "sha256": "fe7a80d5d782c42032086552f89f5a6e656f7470e79b4386a33bcf332113c270"
+    },
+    {
+      "path": "docs/history/version-46/preservation-manifest.json",
+      "bytes": 10425,
+      "sha256": "e6f5341eedc63ad5435ee2a6b238fbc4c9bc0adb665be3f1ab729736d5393573"
+    },
+    {
+      "path": "docs/history/version-46/production-manifest.json",
+      "bytes": 10025,
+      "sha256": "15283b60b2fccb54da472e6337019a48515a2770e86cc21785a2a8e8bb2e9e1f"
+    },
+    {
+      "path": "docs/history/version-46/services-index.html",
+      "bytes": 21092,
+      "sha256": "bba4f095f1c0b9c4a98f8a154de67a4ab1f1851fd1ba26c5897e7aa0bdc84ff1"
+    }
+  ],
+  "completeBodiesOutsideFooterUnchanged": true,
+  "completeNativeReactBodyParity": true,
+  "existingIDsAndDestinationMultisetPreserved": true,
+  "privacyMarkupAndRuntimeUnchanged": true,
+  "exactVisibleFooterCopy": true,
+  "exactAuthenticAssetsAndAccessibleNames": true,
+  "noAdditionalDestinationOrClaim": true,
+  "headerPrefix": {
+    "bytes": 1666,
+    "sha256": "f84414c8404a33729c727fb3974f2cb84712b66fadc20adb40250d658b21db00"
+  },
+  "rendererCopies": [
+    {
+      "path": "src/gallery/page-chrome.js",
+      "bytes": 3777,
+      "sha256": "c9e768a94b3bebf6329fcf2f2b2f615a5d0106a9900b20e3ae3703e86a5cb6e3"
+    },
+    {
+      "path": "reference/page-chrome.js",
+      "bytes": 3777,
+      "sha256": "c9e768a94b3bebf6329fcf2f2b2f615a5d0106a9900b20e3ae3703e86a5cb6e3"
+    },
+    {
+      "path": "/workspace/scratch/ebccf2f20296/dhiraj-portfolio/.sites-checkout/page-chrome.js",
+      "bytes": 3777,
+      "sha256": "c9e768a94b3bebf6329fcf2f2b2f615a5d0106a9900b20e3ae3703e86a5cb6e3"
+    }
+  ],
+  "css": {
+    "unchangedPrefixBytes": 23980,
+    "unchangedPrefixSha256": "fe7a80d5d782c42032086552f89f5a6e656f7470e79b4386a33bcf332113c270",
+    "appendedBytes": 16434,
+    "appendedSha256": "3539b40b3adc3e85938264ceaa5c550ad7f28284367e052fa2467d67149af6c6",
+    "totalSha256": "b981b10d0d2df264638cc02099e772824bf9550827c61b1315e9f6347d03a465",
+    "styleRules": 67,
+    "selectorCount": 85,
+    "everySelectorFooterRooted": true,
+    "onlyFooterCustomProperties": true,
+    "contexts": [
+      "@supports ((background-clip: text) or (-webkit-background-clip: text))",
+      "@container footer (min-width: 54rem)",
+      "@container footer (width < 54rem)",
+      "@container footer (min-width: 16rem) and (width < 54rem)",
+      "@container footer (min-width: 32rem) and (width < 54rem)",
+      "@media screen",
+      "@media screen and (max-width: 760px)",
+      "@media (forced-colors: active), print",
+      "@media print"
+    ],
+    "exactCopies": [
+      "public/pages.css",
+      "dist/pages.css",
+      "reference/current-published/pages.css",
+      "/workspace/scratch/ebccf2f20296/dhiraj-portfolio/.sites-checkout/dist/pages.css"
+    ]
+  },
+  "productionFiles": 61,
+  "unchangedProductionFiles": 58,
+  "nativeTrees": [
+    "reference/current-published",
+    "/workspace/scratch/ebccf2f20296/dhiraj-portfolio/.sites-checkout/dist"
+  ],
+  "unchangedSharedAssets": 55,
+  "assetTrees": [
+    "public",
+    "dist",
+    "reference/current-published",
+    "/workspace/scratch/ebccf2f20296/dhiraj-portfolio/.sites-checkout/dist"
+  ],
+  "currentAssetManifestEntries": 56,
+  "checkedTrees": [
+    {
+      "tree": "reference/current-published",
+      "cases": [
+        {
+          "route": "/",
+          "outsideFooterSha256": "44f445bc2122fc4cb9f1bed77126d43853b47cbfb454ddb4f34adfd1c7b57689",
+          "footerSha256": "fcf320d2128b487ae3ccd42fe4e6a8c8af7ec3686a7baf780283d1a900eadb2b",
+          "resolvedLocalAnchors": 14,
+          "links": [
+            {
+              "href": "https://letsaimit.com/",
+              "text": "LetsAimIt",
+              "ariaLabel": null
+            },
+            {
+              "href": "/",
+              "text": "Home",
+              "ariaLabel": null
+            },
+            {
+              "href": "/services/",
+              "text": "Services",
+              "ariaLabel": "Services — See what I cover"
+            },
+            {
+              "href": "mailto:dhirajkmishra184@gmail.com",
+              "text": "Email",
+              "ariaLabel": "Email Dhiraj Mishra"
+            },
+            {
+              "href": "https://www.linkedin.com/in/dhiraj-mishra-20274717",
+              "text": "LinkedIn",
+              "ariaLabel": "Dhiraj Mishra on LinkedIn"
+            },
+            {
+              "href": "#top",
+              "text": "Back to top",
+              "ariaLabel": "Back to top"
+            }
+          ],
+          "decorativeVisibilityRulesChecked": 12
+        },
+        {
+          "route": "/services/",
+          "outsideFooterSha256": "3523baa0c9c52924177e3f6d2ec78129a9eaa8d16a09121a28dcc888048d36b2",
+          "footerSha256": "fcf320d2128b487ae3ccd42fe4e6a8c8af7ec3686a7baf780283d1a900eadb2b",
+          "resolvedLocalAnchors": 4,
+          "links": [
+            {
+              "href": "https://letsaimit.com/",
+              "text": "LetsAimIt",
+              "ariaLabel": null
+            },
+            {
+              "href": "/",
+              "text": "Home",
+              "ariaLabel": null
+            },
+            {
+              "href": "/services/",
+              "text": "Services",
+              "ariaLabel": "Services — See what I cover"
+            },
+            {
+              "href": "mailto:dhirajkmishra184@gmail.com",
+              "text": "Email",
+              "ariaLabel": "Email Dhiraj Mishra"
+            },
+            {
+              "href": "https://www.linkedin.com/in/dhiraj-mishra-20274717",
+              "text": "LinkedIn",
+              "ariaLabel": "Dhiraj Mishra on LinkedIn"
+            },
+            {
+              "href": "#top",
+              "text": "Back to top",
+              "ariaLabel": "Back to top"
+            }
+          ],
+          "decorativeVisibilityRulesChecked": 12
+        }
+      ]
+    },
+    {
+      "tree": "dist",
+      "cases": [
+        {
+          "route": "/",
+          "outsideFooterSha256": "44f445bc2122fc4cb9f1bed77126d43853b47cbfb454ddb4f34adfd1c7b57689",
+          "footerSha256": "fcf320d2128b487ae3ccd42fe4e6a8c8af7ec3686a7baf780283d1a900eadb2b",
+          "resolvedLocalAnchors": 14,
+          "links": [
+            {
+              "href": "https://letsaimit.com/",
+              "text": "LetsAimIt",
+              "ariaLabel": null
+            },
+            {
+              "href": "/",
+              "text": "Home",
+              "ariaLabel": null
+            },
+            {
+              "href": "/services/",
+              "text": "Services",
+              "ariaLabel": "Services — See what I cover"
+            },
+            {
+              "href": "mailto:dhirajkmishra184@gmail.com",
+              "text": "Email",
+              "ariaLabel": "Email Dhiraj Mishra"
+            },
+            {
+              "href": "https://www.linkedin.com/in/dhiraj-mishra-20274717",
+              "text": "LinkedIn",
+              "ariaLabel": "Dhiraj Mishra on LinkedIn"
+            },
+            {
+              "href": "#top",
+              "text": "Back to top",
+              "ariaLabel": "Back to top"
+            }
+          ],
+          "decorativeVisibilityRulesChecked": 12
+        },
+        {
+          "route": "/services/",
+          "outsideFooterSha256": "3523baa0c9c52924177e3f6d2ec78129a9eaa8d16a09121a28dcc888048d36b2",
+          "footerSha256": "fcf320d2128b487ae3ccd42fe4e6a8c8af7ec3686a7baf780283d1a900eadb2b",
+          "resolvedLocalAnchors": 4,
+          "links": [
+            {
+              "href": "https://letsaimit.com/",
+              "text": "LetsAimIt",
+              "ariaLabel": null
+            },
+            {
+              "href": "/",
+              "text": "Home",
+              "ariaLabel": null
+            },
+            {
+              "href": "/services/",
+              "text": "Services",
+              "ariaLabel": "Services — See what I cover"
+            },
+            {
+              "href": "mailto:dhirajkmishra184@gmail.com",
+              "text": "Email",
+              "ariaLabel": "Email Dhiraj Mishra"
+            },
+            {
+              "href": "https://www.linkedin.com/in/dhiraj-mishra-20274717",
+              "text": "LinkedIn",
+              "ariaLabel": "Dhiraj Mishra on LinkedIn"
+            },
+            {
+              "href": "#top",
+              "text": "Back to top",
+              "ariaLabel": "Back to top"
+            }
+          ],
+          "decorativeVisibilityRulesChecked": 12
+        }
+      ]
+    }
+  ],
+  "comparison": "DOM equality ignores comments and formatting-only whitespace. All source prefixes, authored CSS prefixes, image attributes, runtime scripts and preserved asset bytes are compared exactly.",
+  "limitations": [
+    "Static DOM/source audit only; JSDOM does not execute scripts or load resources.",
+    "Responsive geometry, actual font rendering, focus, contrast and Privacy/Back to top behavior require the separate real-browser checks.",
+    "No publication, live deployment or physical-device verification is claimed."
+  ]
+}

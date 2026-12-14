@@ -1,0 +1,24 @@
+/* Wide-only gutter marks: 24px gaps leave 9px beside controls and 3px beyond focus. */
+@container footer (min-width: 54rem) {
+  #top > .site-footer .footer-columns > .footer-column {
+    position: relative;
+    align-self: stretch;
+    align-content: start;
+  }
+
+  #top > .site-footer .footer-columns > .footer-column:nth-child(n + 2)::before {
+    content: "";
+    position: absolute;
+    inset-block: 3px;
+    inset-inline-start: calc(var(--footer-column-gap) / -2 - 3px);
+    width: 6px;
+    pointer-events: none;
+    background-image:
+      linear-gradient(var(--footer-rule), var(--footer-rule)),
+      linear-gradient(var(--footer-rule), var(--footer-rule)),
+      linear-gradient(var(--footer-rule), var(--footer-rule));
+    background-size: 1px 100%, 6px 1px, 6px 1px;
+    background-position: center, center 3px, center calc(100% - 3px);
+    background-repeat: no-repeat;
+  }
+}

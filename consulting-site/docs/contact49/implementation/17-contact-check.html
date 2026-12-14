@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact viewport review</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #faf6f0; color: #231e20; font: 14px/1.5 system-ui, sans-serif; }
+    header, .report-region { padding: 16px; }
+    h1, h2 { margin: 0 0 8px; font-size: 18px; }
+    p { margin: 0 0 12px; max-width: 80ch; }
+    .controls { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+    label { display: flex; flex-direction: column; gap: 4px; }
+    button, select { min-height: 44px; padding: 8px 12px; border: 1px solid #938b8a; border-radius: 4px; background: #fffaf4; color: inherit; font: inherit; }
+    button { cursor: pointer; }
+    button:disabled, select:disabled { opacity: .65; cursor: wait; }
+    button:focus-visible, select:focus-visible { outline: 3px solid #66254f; outline-offset: 3px; }
+    #status { display: block; margin-top: 12px; font-weight: 600; }
+    .preview-region { overflow: auto; padding: 12px; border-block: 1px solid #938b8a; }
+    .preview-stage { display: flex; justify-content: center; width: max-content; min-width: 100%; }
+    iframe { display: block; flex: none; width: 1440px; max-width: none; height: 1200px; border: 0; background: #faf6f0; }
+    #report { margin: 0; padding: 16px; max-height: 480px; overflow: auto; background: #fffaf4; border: 1px solid #938b8a; font: 13px/1.5 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+    @media (forced-colors: active) { body, button, select, #report { background: Canvas; color: CanvasText; } button, select, #report, .preview-region { border-color: CanvasText; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Contact viewport review</h1>
+    <p>Home page only. Show contact records the selected settings. Run viewport checks records ten actual iframe measurements: four widths in both themes at 16px root size, plus 390px in both themes at 32px. Fonts and animation frames settle before capture. Appearance overrides stay inside this preview.</p>
+    <div class="controls">
+      <label for="width">Viewport width<select id="width" disabled><option>320</option><option>390</option><option>800</option><option selected>1440</option></select></label>
+      <label for="theme">Appearance<select id="theme" disabled><option value="light">Light</option><option value="dark">Dark</option></select></label>
+      <label for="scale">Root font size<select id="scale" disabled><option value="16">16 px (100%)</option><option value="32">32 px (200%)</option></select></label>
+      <button id="show" type="button" disabled>Show contact</button>
+      <button id="suite" type="button" disabled>Run viewport checks</button>
+    </div>
+    <span id="status" role="status" aria-live="polite" aria-atomic="true">Loading the Home preview and measurement module…</span>
+  </header>
+  <main>
+    <section class="preview-region" aria-label="Contact viewport preview"><div class="preview-stage"><iframe id="preview" title="Home contact viewport preview" width="1440" height="1200" src="/#contact"></iframe></div></section>
+    <section class="report-region" aria-labelledby="report-title"><h2 id="report-title">Complete measurement report</h2><pre id="report">{"schemaVersion":1,"mode":"single","running":false,"cases":[]}</pre></section>
+  </main>
+  <script type="module">
+    const iframe = document.querySelector('#preview'), report = document.querySelector('#report'), status = document.querySelector('#status');
+    const width = document.querySelector('#width'), theme = document.querySelector('#theme'), scale = document.querySelector('#scale');
+    const controls = [...document.querySelectorAll('.controls select, .controls button')];
+    const widths = [320, 390, 800, 1440], themes = ['light', 'dark'];
+    const matrix = [...widths.flatMap(width => themes.map(theme => ({width, rootFont: 16, theme}))), ...themes.map(theme => ({width: 390, rootFont: 32, theme}))];
+    let measureContactLayout, busy = false, envelope = {schemaVersion: 1, mode: 'single', running: false, cases: []};
+    const selected = () => ({width: Number(width.value), rootFont: Number(scale.value), theme: theme.value});
+    const select = request => { width.value = String(request.width); scale.value = String(request.rootFont); theme.value = request.theme; };
+    const write = () => { report.textContent = JSON.stringify(envelope, null, 2); };
+    const lock = value => { busy = value; controls.forEach(control => { control.disabled = value; }); };
+    const errorRecord = (error, stage) => ({stage, name: error?.name || 'Error', message: error?.message || String(error)});
+    async function deadline(promise, milliseconds, message) {
+      let timer;
+      try { return await Promise.race([promise, new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(message)), milliseconds); })]); }
+      finally { clearTimeout(timer); }
+    }
+    async function homeDocument() {
+      let current;
+      try { current = iframe.contentDocument; } catch {}
+      const isHome = doc => doc && doc.URL !== 'about:blank' && doc.location.origin === location.origin && doc.location.pathname === '/';
+      if (isHome(current) && current.readyState === 'complete') return current;
+      let cleanup = () => {};
+      const pending = new Promise((resolve, reject) => {
+        const inspect = () => {
+          try {
+            const doc = iframe.contentDocument;
+            if (!doc) throw new Error('The iframe is inaccessible; serve this harness beside the native Home preview on the same origin.');
+            if (doc.URL === 'about:blank' || doc.readyState !== 'complete') return;
+            if (!isHome(doc)) throw new Error('The iframe loaded an unexpected route: ' + doc.location.href);
+            resolve(doc);
+          } catch (error) { reject(error); }
+        };
+        const failed = () => reject(new Error('The Home iframe failed to load.'));
+        iframe.addEventListener('load', inspect); iframe.addEventListener('error', failed);
+        cleanup = () => { iframe.removeEventListener('load', inspect); iframe.removeEventListener('error', failed); };
+        if (!current || (current.URL !== 'about:blank' && !isHome(current))) iframe.src = '/#contact';
+        else inspect();
+      });
+      try { return await deadline(pending, 20000, 'The native Home preview did not finish loading within 20 seconds.'); }
+      finally { cleanup(); }
+    }
+    async function frames(doc) {
+      if (!doc.defaultView) throw new Error('The iframe has no active window.');
+      await deadline(new Promise(resolve => doc.defaultView.requestAnimationFrame(() => doc.defaultView.requestAnimationFrame(resolve))), 10000, 'Iframe animation frames did not settle within 10 seconds.');
+    }
+    function observed() {
+      try {
+        const doc = iframe.contentDocument, view = doc?.defaultView;
+        return doc && view ? {source: doc.location.href, width: view.innerWidth, clientWidth: doc.documentElement.clientWidth, iframeWidth: iframe.getBoundingClientRect().width, rootFont: parseFloat(view.getComputedStyle(doc.documentElement).fontSize), theme: doc.documentElement.dataset.theme, devicePixelRatio: view.devicePixelRatio} : null;
+      } catch { return null; }
+    }
+    async function configure(request) {
+      if (!widths.includes(request.width) || ![16, 32].includes(request.rootFont) || !themes.includes(request.theme)) throw new Error('Unsupported viewport, root size or appearance.');
+      iframe.width = String(request.width); iframe.style.width = request.width + 'px';
+      const doc = await homeDocument();
+      // Preview-only overrides: do not call the site's preference controls or write storage.
+      doc.documentElement.style.fontSize = request.rootFont + 'px'; doc.documentElement.dataset.theme = request.theme;
+      await frames(doc);
+      if (!doc.fonts) throw new Error('FontFaceSet is unavailable; font readiness cannot be verified.');
+      await deadline(doc.fonts.ready, 15000, 'Iframe fonts did not settle within 15 seconds.');
+      // Decode failures settle too; the measurement module records broken logos as failed checks.
+      await deadline(Promise.all([...doc.querySelectorAll('#contact .contact-direct img')].map(img => img.decode().catch(() => undefined))), 15000, 'Contact images did not settle within 15 seconds.');
+      await frames(doc);
+      const actual = observed();
+      if (!actual || actual.width !== request.width || actual.iframeWidth !== request.width) throw new Error(`Requested width ${request.width}px differs from the observed iframe/viewport width; no tolerance or substitution is applied.`);
+      if (actual.rootFont !== request.rootFont || actual.theme !== request.theme) throw new Error('The observed root size or appearance differs from the request.');
+      if (iframe.contentDocument !== doc || doc.location.pathname !== '/') throw new Error('The iframe navigated during configuration.');
+      if (!doc.querySelector('#contact .contact-surface #contact-form')) throw new Error('The Home preview does not contain the integrated contact form.');
+      return {doc, configuration: {...actual, fontStatus: doc.fonts.status, appearanceMethod: 'iframe-data-theme', appearancePreferenceTouched: false}};
+    }
+    async function showContact(doc) {
+      const contact = doc.querySelector('#contact');
+      if (!contact) throw new Error('The Home preview has no #contact section.');
+      contact.scrollIntoView({block: 'start', inline: 'nearest', behavior: 'instant'});
+      await frames(doc);
+    }
+    async function capture(request) {
+      const startedAt = new Date().toISOString(); let stage = 'configuration';
+      try {
+        const {doc, configuration} = await configure(request);
+        await showContact(doc); stage = 'measurement';
+        const measured = await measureContactLayout(doc, request);
+        if (!measured || !measured.checks || !Object.keys(measured.checks).length || Object.values(measured.checks).some(value => typeof value !== 'boolean')) throw new Error('The measurement module did not return nonempty boolean checks.');
+        if (measured.actual?.width !== request.width || measured.actual?.rootFont !== request.rootFont || measured.actual?.theme !== request.theme) throw new Error('The measurement module observed a different configuration.');
+        const result = {...measured, harness: {startedAt, finishedAt: new Date().toISOString(), measurementCompleted: true, configuration, keyboardTraversalPerformed: false}};
+        JSON.stringify(result); return result;
+      } catch (error) { return {requested: {...request}, harness: {startedAt, finishedAt: new Date().toISOString(), measurementCompleted: false, observed: observed(), keyboardTraversalPerformed: false}, error: errorRecord(error, stage)}; }
+    }
+    async function exclusive(action) {
+      if (busy) return; lock(true);
+      try { await action(); }
+      catch (error) { envelope.running = false; envelope.error = errorRecord(error, 'harness'); write(); status.textContent = 'Error: ' + (error.message || String(error)); }
+      finally { lock(typeof measureContactLayout !== 'function'); }
+    }
+    function finish() {
+      envelope.running = false; envelope.finishedAt = new Date().toISOString(); envelope.progress.current = null;
+      envelope.harnessErrorCount = envelope.cases.filter(item => !item.harness.measurementCompleted).length;
+      envelope.casesWithFailedChecks = envelope.cases.filter(item => item.harness.measurementCompleted && Object.values(item.checks).some(value => !value)).length;
+      write();
+      status.textContent = `Complete. ${envelope.cases.length}/${envelope.progress.total} case records; ${envelope.harnessErrorCount} measurement errors; ${envelope.casesWithFailedChecks} cases with failed checks.${envelope.restorationError ? ' Preview restoration also failed.' : ''}`;
+    }
+    document.querySelector('#show').addEventListener('click', () => exclusive(async () => {
+      const request = selected();
+      envelope = {schemaVersion: 1, mode: 'single', running: true, startedAt: new Date().toISOString(), progress: {completed: 0, total: 1, current: request}, cases: []};
+      status.textContent = 'Preparing and measuring the contact preview…'; write();
+      envelope.cases.push(await capture(request)); envelope.progress.completed = 1; finish();
+    }));
+    document.querySelector('#suite').addEventListener('click', () => exclusive(async () => {
+      const initial = selected();
+      envelope = {schemaVersion: 1, mode: 'grid-10', running: true, startedAt: new Date().toISOString(), progress: {completed: 0, total: matrix.length, current: null}, cases: []}; write();
+      for (const request of matrix) {
+        select(request); envelope.progress.current = request;
+        status.textContent = `Running ${envelope.cases.length + 1}/${matrix.length}: ${request.width}px, root ${request.rootFont}px, ${request.theme}.`; write();
+        envelope.cases.push(await capture(request)); envelope.progress.completed = envelope.cases.length; write();
+      }
+      select(initial); status.textContent = 'Restoring the initial contact preview…';
+      try { const {doc} = await configure(initial); await showContact(doc); }
+      catch (error) { envelope.restorationError = errorRecord(error, 'restore-preview'); }
+      finish();
+    }));
+    exclusive(async () => {
+      ({measureContactLayout} = await deadline(import('./16-contact-measure.js'), 20000, 'The sibling measurement module did not load within 20 seconds.'));
+      if (typeof measureContactLayout !== 'function') throw new Error('The sibling module must export measureContactLayout.');
+      await configure(selected());
+      status.textContent = 'Ready. Select settings and Show contact, or run all ten viewport checks.';
+    });
+  </script>
+</body>
+</html>

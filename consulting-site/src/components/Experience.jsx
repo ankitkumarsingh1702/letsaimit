@@ -1,3 +1,5 @@
+import SectionTitle from './SectionTitle.jsx';
+import { serviceHref } from '../gallery/page-navigation.js';
 import records from '../data/experience-gallery-data.js';
 import { galleryNotchPath, galleryMedia, galleryDetails } from '../gallery/experience-gallery-render.js';
 
@@ -11,7 +13,7 @@ function Plus() {
 export default function Experience() {
   return (
     <section className="section reading career" id="experience" aria-labelledby="experience-title">
-      <header className="section-heading"><h2 id="experience-title">Work <span className="editorial-title-highlight">experience</span></h2></header>
+      <header className="section-heading"><SectionTitle id="experience" /></header>
       <svg className="career-gallery-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><clipPath id="career-gallery-notch" clipPathUnits="objectBoundingBox"><path d={galleryNotchPath} /></clipPath></defs></svg>
       <ol className="career-gallery-grid" role="list">
         {records.map(record => {
@@ -26,7 +28,7 @@ export default function Experience() {
                 <h3 className="career-gallery-title" id={titleId}>{record.company}</h3>
                 <p className="career-gallery-summary">{record.summary}</p>
                 <div className="career-gallery-actions">
-                  <a className="career-gallery-launch" href={record.primary.href} aria-label={accessibleAction}><span className="career-gallery-circle" aria-hidden="true"><Arrow /></span><span className="career-gallery-label">{record.primary.label}</span></a>
+                  <a className="career-gallery-launch" href={serviceHref(record.primary.href)} aria-label={accessibleAction}><span className="career-gallery-circle" aria-hidden="true"><Arrow /></span><span className="career-gallery-label">{record.primary.label}</span></a>
                   <details className="career-gallery-disclosure">
                     <summary className="career-gallery-more" aria-label={`More about ${record.company}`} aria-controls={detailId}><span>More about</span><Plus /></summary>
                     <div className="career-gallery-detail" id={detailId} dangerouslySetInnerHTML={{ __html: galleryDetails(record) }} />

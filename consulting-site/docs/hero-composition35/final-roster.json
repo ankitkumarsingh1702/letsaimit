@@ -1,0 +1,179 @@
+{
+  "orchestrator": "/root/hero35_final_orchestrator",
+  "requestedReviewers": 8,
+  "state": "complete",
+  "reviewers": [
+    {
+      "number": 1,
+      "agent": "/root/hero35_final_orchestrator/final01_reference_taste",
+      "focus": "Reference composition and overall taste",
+      "status": "complete; references and current public screenshots actually viewed",
+      "report": "reviews/final/reviewer-01.md",
+      "actualPublicScreenshotsViewed": [
+        "/workspace/shared/dhiraj-hero-v35-desktop-light.jpg",
+        "/workspace/shared/dhiraj-hero-v35-desktop-dark.jpg"
+      ],
+      "referenceImagesViewed": [
+        "/workspace/scratch/ebccf2f20296/upload/image(20261213-134329).png",
+        "/workspace/scratch/ebccf2f20296/upload/image(20261213-134836).png"
+      ],
+      "verdict": "No concrete optical blocker in supplied desktop captures",
+      "reportWords": 210,
+      "reportSha256": "9f1c7920078a7c8d12d72e0c061b4b35818fd9c7bca8b7ea7e174d1126cd9f2d"
+    },
+    {
+      "number": 2,
+      "agent": "/root/hero35_final_orchestrator/final02_optical_gravity",
+      "focus": "Center alignment and optical gravity",
+      "status": "complete; references and current public screenshots actually viewed",
+      "report": "reviews/final/reviewer-02.md",
+      "actualPublicScreenshotsViewed": [
+        "/workspace/shared/dhiraj-hero-v35-desktop-light.jpg",
+        "/workspace/shared/dhiraj-hero-v35-desktop-dark.jpg"
+      ],
+      "referenceImagesViewed": [
+        "/workspace/scratch/ebccf2f20296/upload/image(20261213-134329).png",
+        "/workspace/scratch/ebccf2f20296/upload/image(20261213-134836).png"
+      ],
+      "verdict": "No concrete optical blocker in supplied desktop captures",
+      "reportWords": 203,
+      "reportSha256": "cd5e5093e11a0a5b61bd30ad0e47f46569f20ed498ed38dd56e5f8ace4f6c783"
+    },
+    {
+      "number": 3,
+      "agent": "/root/hero35_final_orchestrator/final03_visitor_clarity",
+      "focus": "First-visit clarity",
+      "status": "complete; references and current public screenshots actually viewed",
+      "report": "reviews/final/reviewer-03.md",
+      "actualPublicScreenshotsViewed": [
+        "/workspace/shared/dhiraj-hero-v35-desktop-light.jpg",
+        "/workspace/shared/dhiraj-hero-v35-desktop-dark.jpg"
+      ],
+      "referenceImagesViewed": [
+        "/workspace/scratch/ebccf2f20296/upload/image(20261213-134329).png",
+        "/workspace/scratch/ebccf2f20296/upload/image(20261213-134836).png"
+      ],
+      "verdict": "No first-visitor clarity blocker in supplied desktop captures",
+      "reportWords": 203,
+      "reportSha256": "ba6d7e1c5c4571f19ca8095246f10ea55587f0a193051a5652d6f685ab12f4d7"
+    },
+    {
+      "number": 4,
+      "agent": "/root/hero35_final_orchestrator/final04_component_coherence",
+      "focus": "Portrait/title/intro/CTA coherence",
+      "status": "complete; references and current public screenshots actually viewed",
+      "report": "reviews/final/reviewer-04.md",
+      "actualPublicScreenshotsViewed": [
+        "/workspace/shared/dhiraj-hero-v35-desktop-light.jpg",
+        "/workspace/shared/dhiraj-hero-v35-desktop-dark.jpg"
+      ],
+      "referenceImagesViewed": [
+        "/workspace/scratch/ebccf2f20296/upload/image(20261213-134329).png",
+        "/workspace/scratch/ebccf2f20296/upload/image(20261213-134836).png"
+      ],
+      "verdict": "No coherence blocker in supplied desktop captures",
+      "reportWords": 189,
+      "reportSha256": "5ddc96a088c3b9acc9b3cb363dc6095b0bad5c2cf05b375abb557445724051f2"
+    },
+    {
+      "number": 5,
+      "agent": "/root/hero35_final_orchestrator/final05_light_blend",
+      "focus": "Light photograph and masking",
+      "status": "complete; references and current public screenshots actually viewed",
+      "report": "reviews/final/reviewer-05.md",
+      "actualPublicScreenshotsViewed": [
+        "/workspace/shared/dhiraj-hero-v35-desktop-light.jpg",
+        "/workspace/shared/dhiraj-hero-v35-desktop-dark.jpg"
+      ],
+      "referenceImagesViewed": [
+        "/workspace/scratch/ebccf2f20296/upload/image(20261213-134329).png",
+        "/workspace/scratch/ebccf2f20296/upload/image(20261213-134836).png"
+      ],
+      "verdict": "No light-blend blocker; full clasp recognizable, tower top intentionally faint",
+      "reportWords": 191,
+      "reportSha256": "9087378d0329d534e1ef4e5401bdc331cb2614d619d3f9e0c5c548aad0923385"
+    },
+    {
+      "number": 6,
+      "agent": "/root/hero35_final_orchestrator/final06_dark_blend",
+      "focus": "Dark photograph and negative effect",
+      "status": "complete; references and current public screenshots actually viewed",
+      "report": "reviews/final/reviewer-06.md",
+      "actualPublicScreenshotsViewed": [
+        "/workspace/shared/dhiraj-hero-v35-desktop-light.jpg",
+        "/workspace/shared/dhiraj-hero-v35-desktop-dark.jpg"
+      ],
+      "referenceImagesViewed": [
+        "/workspace/scratch/ebccf2f20296/upload/image(20261213-134329).png",
+        "/workspace/scratch/ebccf2f20296/upload/image(20261213-134836).png"
+      ],
+      "verdict": "No blocker; mild ghosted negative tonality stays subordinate and recognizable",
+      "reportWords": 197,
+      "reportSha256": "564336d2504665921ef7fe815b3d3ebd4b422eddce5c476e8c0ec193cb9697cb"
+    },
+    {
+      "number": 7,
+      "agent": "/root/hero35_final_orchestrator/final07_responsive_wrapping",
+      "focus": "Responsive geometry and wrapping",
+      "status": "complete; references and current public screenshots actually viewed",
+      "report": "reviews/final/reviewer-07.md",
+      "actualPublicScreenshotsViewed": [
+        "/workspace/shared/dhiraj-hero-v35-desktop-light.jpg",
+        "/workspace/shared/dhiraj-hero-v35-desktop-dark.jpg"
+      ],
+      "referenceImagesViewed": [
+        "/workspace/scratch/ebccf2f20296/upload/image(20261213-134329).png",
+        "/workspace/scratch/ebccf2f20296/upload/image(20261213-134836).png"
+      ],
+      "verdict": "No blocker in desktop stills or reviewed ROOT responsive geometry records",
+      "reportWords": 214,
+      "reportSha256": "4b864c35ba5fecdce8b5d36792ecf6da15e3834c3b7446ee9279d2e31724ce97"
+    },
+    {
+      "number": 8,
+      "agent": "/root/hero35_final_orchestrator/final08_preservation_evidence",
+      "focus": "Scope, behavior and export evidence",
+      "status": "complete; references and current public screenshots actually viewed",
+      "report": "reviews/final/reviewer-08.md",
+      "actualPublicScreenshotsViewed": [
+        "/workspace/shared/dhiraj-hero-v35-desktop-light.jpg",
+        "/workspace/shared/dhiraj-hero-v35-desktop-dark.jpg"
+      ],
+      "referenceImagesViewed": [
+        "/workspace/scratch/ebccf2f20296/upload/image(20261213-134329).png",
+        "/workspace/scratch/ebccf2f20296/upload/image(20261213-134836).png"
+      ],
+      "reportWords": 207,
+      "reportSha256": "6254dce61a32177e23fe3cb30a0223df9b8311629548224c0ac9aea167d7f9b7",
+      "verdict": "No scope or evidence blocker; current release records reviewed, final archive not inspected"
+    }
+  ],
+  "actualReviewersSpawned": 8,
+  "publishedCommit": "e6ad91d6f5174e3b8840c37d4110069020423617",
+  "publicEvidence": {
+    "pixelSize": "1348\u00d7926",
+    "browserViewport": "1363\u00d7936",
+    "cssClientWidth": 1348,
+    "liveVerification": "/workspace/shared/dhiraj-hero-v35-live-verification.json"
+  },
+  "actualReviewersCompleted": 8,
+  "orchestratorImagesActuallyViewed": [
+    "/workspace/scratch/ebccf2f20296/upload/image(20261213-134329).png",
+    "/workspace/scratch/ebccf2f20296/upload/image(20261213-134836).png",
+    "/workspace/shared/dhiraj-hero-v35-desktop-light.jpg",
+    "/workspace/shared/dhiraj-hero-v35-desktop-dark.jpg"
+  ],
+  "publicScreenshots": [
+    {
+      "path": "/workspace/shared/dhiraj-hero-v35-desktop-light.jpg",
+      "bytes": 61223,
+      "sha256": "7dbfa9738e08a118fe15f5fb9a6e8f2b0a891bde5264f7ee44659f4ceafabf67"
+    },
+    {
+      "path": "/workspace/shared/dhiraj-hero-v35-desktop-dark.jpg",
+      "bytes": 57352,
+      "sha256": "88ff6bcd716ca708fb321632456c99bc90def37162a44c48ab330937fd2e28cc"
+    }
+  ],
+  "evidenceBoundary": "Direct optical review of two actual public desktop screenshots. Responsive and behavior findings attributed to ROOT records. No browser use, new tests, physical-device or Safari testing by this final-review team."
+}

@@ -68,7 +68,7 @@ export default [
     "logos": [
       {
         "key": "docusign",
-        "src": "/assets/brands/docusign.png",
+        "src": "/assets/brands/docusign.svg",
         "width": 36,
         "height": 36
       }
@@ -85,7 +85,7 @@ export default [
     "logos": [
       {
         "key": "intuit",
-        "src": "/assets/brands/intuit.png",
+        "src": "/assets/brands/intuit.svg",
         "width": 36,
         "height": 36
       }

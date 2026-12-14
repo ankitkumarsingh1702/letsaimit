@@ -1,5 +1,6 @@
 import { initializePhotoCollage } from './collage.js';
 import { initializeRecommendations } from './recommendations.js';
+import { initializeContactForm } from './contact-form.js';
 
 initializeRecommendations();
 
@@ -23,38 +24,22 @@ appearanceQuery?.addEventListener('change', event => {
   root.dataset.theme = event.matches ? 'dark' : 'light';
   syncTheme();
 });
+// A page restored by Back must reflect appearance changes made on the other page.
+window.addEventListener('pageshow', event => {
+  if (!event.persisted) return;
+  try {
+    const saved = localStorage.getItem('letsaimit-appearance');
+    appearanceOverride = saved === 'light' || saved === 'dark' ? saved : null;
+  } catch {}
+  root.dataset.theme = appearanceOverride || (appearanceQuery?.matches ? 'dark' : 'light');
+  syncTheme();
+});
+
 themeButton.addEventListener('click', () => {
   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
   appearanceOverride = root.dataset.theme;
   try { localStorage.setItem('letsaimit-appearance', root.dataset.theme); } catch {}
   syncTheme();
-});
-
-// Native disclosure navigation works without JavaScript; these add dismissal.
-const headerMenu = document.querySelector('.header-menu');
-const menuToggle = headerMenu.querySelector('summary');
-function syncMenu() {
-  menuToggle.setAttribute('aria-expanded', String(headerMenu.open));
-  menuToggle.setAttribute('aria-label', headerMenu.open ? 'Close navigation menu' : 'Open navigation menu');
-}
-function closeMenu(returnFocus = false) {
-  headerMenu.open = false;
-  syncMenu();
-  if (returnFocus) menuToggle.focus();
-}
-syncMenu();
-headerMenu.addEventListener('toggle', syncMenu);
-headerMenu.addEventListener('click', event => {
-  if (event.target.closest('a')) closeMenu();
-});
-document.addEventListener('click', event => {
-  if (headerMenu.open && !headerMenu.contains(event.target)) closeMenu();
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && headerMenu.open) {
-    event.preventDefault();
-    closeMenu(true);
-  }
 });
 
 let toastTimer;
@@ -92,41 +77,13 @@ async function copy(text) {
     }
   }
 }
-document.querySelector('.copy-email').addEventListener('click', async (event) => {
+document.querySelector('.copy-email')?.addEventListener('click', async (event) => {
   const button = event.currentTarget;
   const success = await copy(button.dataset.email);
-  notify(success ? 'Email address copied.' : 'Copy the displayed email address.');
+  notify(success ? 'Email address copied.' : 'Could not copy. Please use Email.');
 });
 
-const form = document.querySelector('#contact-form');
-let composedMessage = '';
-form.addEventListener('submit', (event) => {
-  event.preventDefault();
-  if (!form.reportValidity()) return;
-  const data = new FormData(form);
-  const name = data.get('name').trim();
-  const company = data.get('company').trim();
-  const email = data.get('email').trim();
-  const message = data.get('message').trim();
-  if (!name || !message) {
-    document.querySelector('#form-status').textContent = 'Please add your name and a short note.';
-    return;
-  }
-  const subject = `Lead-to-Cash conversation${company ? ' — ' + company : ''}`;
-  composedMessage = `Hi Dhiraj,\n\n${message}\n\n${name}${company ? '\n' + company : ''}\n${email}`;
-  document.querySelector('#form-status').textContent = 'Your draft is ready. If your email app did not open, copy the message and email Dhiraj.';
-  document.querySelector('.copy-message').hidden = false;
-  window.location.href = `mailto:dhirajkmishra184@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(composedMessage)}`;
-});
-form.querySelector('fieldset').disabled = false;
-form.addEventListener('input', () => {
-  document.querySelector('.copy-message').hidden = true;
-  document.querySelector('#form-status').textContent = '';
-});
-document.querySelector('.copy-message').addEventListener('click', async () => {
-  const success = await copy(composedMessage);
-  notify(success ? 'Message copied. Paste it into your email.' : 'Select your note above to copy it.');
-});
+initializeContactForm();
 
 const privacyDialog = document.querySelector('#privacy-dialog');
 document.querySelector('.privacy-button').addEventListener('click', () => privacyDialog.showModal());

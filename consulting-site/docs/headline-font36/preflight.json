@@ -1,0 +1,21 @@
+{
+  "state": "candidate verified before publication",
+  "baselineVersion": 35,
+  "baselineCommit": "e6ad91d6f5174e3b8840c37d4110069020423617",
+  "scope": "#hero-title font and optical proportions only",
+  "nativeBuild": "passed",
+  "nativeCheck": "passed",
+  "reactBuild": "passed",
+  "reactBodyAndSharedAssetParity": "passed: two routes,52 shared files",
+  "scopeGate": "passed: full body unchanged,49 original assets unchanged,non-headline CSS unchanged,Services HTML exact",
+  "browserMeasurements": "10 Chrome cases;320,360,390,767,1280px;light/dark,enlarged root,no-script",
+  "localScreenshot": "protocol timeout;not visually approved locally",
+  "newReviewers": [
+    "/root/headline_font_reference36",
+    "/root/headline_scope_review36"
+  ],
+  "newReviewerCount": 2,
+  "existingBehaviorTests": "not rerun;runtime and body unchanged;prior results retained in version35 history",
+  "publicOpticalCheck": "pending publication;final record will accompany the release export",
+  "temporaryProductionHarnessRemoved": true
+}

@@ -1,0 +1,66 @@
+{
+  "projectId": "appgprj_6b19481175a081919ddf0e10f46ce43d",
+  "siteVersion": 37,
+  "sourceCommit": "eedbd0e8779efe553a7c19d206c592139b028858",
+  "savedVersionId": "appgprj_6b19481175a081919ddf0e10f46ce43d~appgver_8fbca4e73760819182d481f5863755d1",
+  "deploymentId": "appgdep_6b1ece5af5b4819187040f976061a184",
+  "status": "succeeded",
+  "audience": "public",
+  "publicUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site",
+  "publishedAt": "2026-12-13T16:57:11.530746+00:00",
+  "archive": {
+    "archive_format": "tar",
+    "sediment_file_id": "file_000000001d0c81fa8e8e5ddf1b310d50",
+    "content_hash": "sha256:2cd8e0daa1e8f564aef925c55188361859f0ef8f097a577935a4944bf47de596",
+    "size_bytes": 3440640,
+    "file_count": 58
+  },
+  "scope": "Only header dropdown removal and existing appearance-control placement",
+  "baselineVersion": 36,
+  "baselineCommit": "df1293f63e3e06c83de0729c45dbfdb69c8f9b3e",
+  "nativeBuild": "passed",
+  "nativeSyntaxCheck": "passed",
+  "reactBuild": "passed",
+  "behaviorTests": {
+    "passed": 15,
+    "failed": 0
+  },
+  "nativeReactParity": {
+    "pages": 2,
+    "sharedAssetsAndStyles": 52
+  },
+  "outsideHeaderUnchanged": true,
+  "allCssByteExact": true,
+  "responsive": {
+    "cases": 6,
+    "widths": [
+      320,
+      390,
+      1280
+    ],
+    "routes": [
+      "/",
+      "/services/"
+    ],
+    "visibleTabs": [
+      "Home",
+      "Services"
+    ],
+    "menuAbsent": true,
+    "zeroOverflow": true
+  },
+  "public": {
+    "bothTabsClicked": true,
+    "appearanceControlVerified": true,
+    "menuCountAfterToggle": 0,
+    "originalLightRestored": true,
+    "screenshotViewed": true,
+    "screenshotPixels": [
+      976,
+      136
+    ]
+  },
+  "reviewerCount": 1,
+  "reviewer": "/root/header_scope37",
+  "physicalDeviceOrSafariTesting": false
+}

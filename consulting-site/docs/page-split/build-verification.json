@@ -1,0 +1,13 @@
+{
+  "nativeBuild": "passed",
+  "reactBuild": "passed",
+  "testsPassed": 15,
+  "testsFailed": 0,
+  "nativeReactBodyParity": "passed on both physical routes",
+  "sharedAssetAndStylesheetHashes": 48,
+  "originalMediaAndUnaffectedStylesUnchanged": 44,
+  "nativeDeployableFiles": 53,
+  "temporaryQaFilesRemoved": true,
+  "duplicateIds": 0,
+  "allInternalAnchorsValid": true
+}

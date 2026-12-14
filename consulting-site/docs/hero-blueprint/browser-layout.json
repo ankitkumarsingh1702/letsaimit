@@ -1,0 +1,2519 @@
+{
+  "method": "Authored iframe with actual production HTML/CSS and rendered text Range measurements",
+  "reports": [
+    {
+      "case": "/-320-dark-200-on",
+      "route": "/",
+      "requestedViewportWidth": 320,
+      "width": 320,
+      "clientWidth": 301,
+      "scrollWidth": 301,
+      "theme": "dark",
+      "rootFont": "32px",
+      "fontLoaded": true,
+      "hero": {
+        "x": 23.984375,
+        "y": 339.84375,
+        "width": 253.28125,
+        "height": 1138.06640625,
+        "bottom": 1477.91015625
+      },
+      "copy": {
+        "x": 31.9921875,
+        "y": 543.49609375,
+        "width": 237.265625,
+        "height": 775.41015625,
+        "bottom": 1318.90625
+      },
+      "copyCenterOffset": 0,
+      "heroLines": [
+        {
+          "text": "From first lead",
+          "lines": [
+            "From",
+            "first lead"
+          ],
+          "rect": {
+            "x": 31.9921875,
+            "y": 555.48828125,
+            "width": 237.265625,
+            "height": 103.984375,
+            "bottom": 659.47265625
+          },
+          "style": {
+            "fontSize": "40px",
+            "fontWeight": "700",
+            "lineHeight": "52px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "left",
+            "textTransform": "uppercase",
+            "color": "rgb(255, 248, 245)",
+            "background": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "border": "0px none rgb(255, 248, 245)",
+            "borderRadius": "0px"
+          }
+        },
+        {
+          "text": "to paid",
+          "lines": [
+            "to paid"
+          ],
+          "rect": {
+            "x": 31.9921875,
+            "y": 664.47265625,
+            "width": 237.265625,
+            "height": 51.9921875,
+            "bottom": 716.46484375
+          },
+          "style": {
+            "fontSize": "40px",
+            "fontWeight": "700",
+            "lineHeight": "52px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "left",
+            "textTransform": "uppercase",
+            "color": "rgb(255, 248, 245)",
+            "background": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "border": "0px none rgb(255, 248, 245)",
+            "borderRadius": "0px"
+          }
+        },
+        {
+          "text": "invoice.",
+          "lines": [
+            "invo",
+            "ice."
+          ],
+          "rect": {
+            "x": 31.9921875,
+            "y": 721.46484375,
+            "width": 237.265625,
+            "height": 206.46484375,
+            "bottom": 927.9296875
+          },
+          "style": {
+            "fontSize": "96px",
+            "fontWeight": "800",
+            "lineHeight": "101.76px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "left",
+            "textTransform": "uppercase",
+            "color": "rgba(0, 0, 0, 0)",
+            "background": "rgb(242, 182, 197)",
+            "padding": "3px 0px 0px",
+            "border": "0px none rgba(0, 0, 0, 0)",
+            "borderRadius": "0px"
+          }
+        }
+      ],
+      "intro": {
+        "lines": [
+          "I’m Dhiraj. I help",
+          "software",
+          "companies",
+          "connect",
+          "pricing, sales",
+          "quotes and",
+          "billing."
+        ],
+        "rect": {
+          "x": 31.9921875,
+          "y": 961.9140625,
+          "width": 237.265625,
+          "height": 356.9921875,
+          "bottom": 1318.90625
+        },
+        "style": {
+          "fontSize": "32px",
+          "fontWeight": "400",
+          "lineHeight": "49.6px",
+          "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+          "textAlign": "left",
+          "textTransform": "none",
+          "color": "rgb(214, 201, 209)",
+          "background": "rgba(0, 0, 0, 0)",
+          "padding": "10px 0px 0px",
+          "border": "0px none rgb(214, 201, 209)",
+          "borderRadius": "0px"
+        }
+      },
+      "label": {
+        "rect": {
+          "x": 37.69939422607422,
+          "y": 438.0630798339844,
+          "width": 225.87074279785156,
+          "height": 105.16288757324219,
+          "bottom": 543.2259674072266
+        },
+        "style": {
+          "fontSize": "28px",
+          "fontWeight": "500",
+          "lineHeight": "40.6px",
+          "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+          "textAlign": "center",
+          "textTransform": "none",
+          "color": "rgb(255, 248, 245)",
+          "background": "rgb(34, 28, 36)",
+          "padding": "5px 10px",
+          "border": "1.25px solid rgb(255, 248, 245)",
+          "borderRadius": "0px"
+        }
+      },
+      "actions": [
+        {
+          "text": "Let’s talk",
+          "lines": [
+            "Let’s talk"
+          ],
+          "rect": {
+            "x": 23.984375,
+            "y": 1336.89453125,
+            "width": 253.28125,
+            "height": 64.51171875,
+            "bottom": 1401.40625
+          },
+          "style": {
+            "fontSize": "28px",
+            "fontWeight": "600",
+            "lineHeight": "42px",
+            "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+            "textAlign": "center",
+            "textTransform": "none",
+            "color": "rgb(255, 250, 248)",
+            "background": "rgb(102, 37, 79)",
+            "padding": "10px 18px",
+            "border": "1.25px solid rgb(102, 37, 79)",
+            "borderRadius": "6px"
+          },
+          "scrollWidth": 251,
+          "clientWidth": 251
+        },
+        {
+          "text": "Services",
+          "lines": [
+            "Services"
+          ],
+          "rect": {
+            "x": 23.984375,
+            "y": 1413.3984375,
+            "width": 253.28125,
+            "height": 64.51171875,
+            "bottom": 1477.91015625
+          },
+          "style": {
+            "fontSize": "28px",
+            "fontWeight": "600",
+            "lineHeight": "42px",
+            "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+            "textAlign": "center",
+            "textTransform": "none",
+            "color": "rgb(35, 30, 32)",
+            "background": "rgb(252, 248, 243)",
+            "padding": "10px 18px",
+            "border": "1.25px solid rgba(35, 30, 32, 0.42)",
+            "borderRadius": "6px"
+          },
+          "scrollWidth": 251,
+          "clientWidth": 251
+        }
+      ],
+      "headings": [
+        {
+          "text": "Work experience",
+          "size": "44px",
+          "weight": "600",
+          "lines": [
+            "Work",
+            "experience"
+          ],
+          "rect": {
+            "x": 20,
+            "y": 2497.0703125,
+            "width": 261.25,
+            "height": 129.3359375,
+            "bottom": 2626.40625
+          }
+        },
+        {
+          "text": "Where revenue gets stuck",
+          "size": "44px",
+          "weight": "600",
+          "lines": [
+            "Where",
+            "revenue",
+            "gets stuck"
+          ],
+          "rect": {
+            "x": 14.62890625,
+            "y": 9468.18359375,
+            "width": 271.9921875,
+            "height": 188.73046875,
+            "bottom": 9656.9140625
+          }
+        },
+        {
+          "text": "What colleagues say",
+          "size": "44px",
+          "weight": "600",
+          "lines": [
+            "What",
+            "colleagues",
+            "say"
+          ],
+          "rect": {
+            "x": 20,
+            "y": 13001.15234375,
+            "width": 261.25,
+            "height": 188.73046875,
+            "bottom": 13189.8828125
+          }
+        },
+        {
+          "text": "Get in touch",
+          "size": "44px",
+          "weight": "600",
+          "lines": [
+            "Get in",
+            "touch"
+          ],
+          "rect": {
+            "x": 23.984375,
+            "y": 15219.4921875,
+            "width": 253.28125,
+            "height": 129.3359375,
+            "bottom": 15348.828125
+          }
+        }
+      ],
+      "serviceBullets": 0,
+      "serviceDisclosures": 0,
+      "selectionFrames": 0
+    },
+    {
+      "case": "/-320-light-100-on",
+      "route": "/",
+      "requestedViewportWidth": 320,
+      "width": 320,
+      "clientWidth": 301,
+      "scrollWidth": 301,
+      "theme": "light",
+      "rootFont": "16px",
+      "fontLoaded": true,
+      "hero": {
+        "x": 23.984375,
+        "y": 147.2265625,
+        "width": 253.28125,
+        "height": 479.6875,
+        "bottom": 626.9140625
+      },
+      "copy": {
+        "x": 49.4921875,
+        "y": 289.9609375,
+        "width": 202.265625,
+        "height": 270.9765625,
+        "bottom": 560.9375
+      },
+      "copyCenterOffset": 0,
+      "heroLines": [
+        {
+          "text": "From first lead",
+          "lines": [
+            "From first lead"
+          ],
+          "rect": {
+            "x": 49.4921875,
+            "y": 301.953125,
+            "width": 202.265625,
+            "height": 25.99609375,
+            "bottom": 327.94921875
+          },
+          "style": {
+            "fontSize": "20px",
+            "fontWeight": "700",
+            "lineHeight": "26px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "left",
+            "textTransform": "uppercase",
+            "color": "rgb(35, 30, 32)",
+            "background": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "border": "0px none rgb(35, 30, 32)",
+            "borderRadius": "0px"
+          }
+        },
+        {
+          "text": "to paid",
+          "lines": [
+            "to paid"
+          ],
+          "rect": {
+            "x": 49.4921875,
+            "y": 332.94921875,
+            "width": 202.265625,
+            "height": 25.99609375,
+            "bottom": 358.9453125
+          },
+          "style": {
+            "fontSize": "20px",
+            "fontWeight": "700",
+            "lineHeight": "26px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "left",
+            "textTransform": "uppercase",
+            "color": "rgb(35, 30, 32)",
+            "background": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "border": "0px none rgb(35, 30, 32)",
+            "borderRadius": "0px"
+          }
+        },
+        {
+          "text": "invoice.",
+          "lines": [
+            "invoice."
+          ],
+          "rect": {
+            "x": 49.4921875,
+            "y": 363.9453125,
+            "width": 202.265625,
+            "height": 53.8671875,
+            "bottom": 417.8125
+          },
+          "style": {
+            "fontSize": "48px",
+            "fontWeight": "800",
+            "lineHeight": "50.88px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "left",
+            "textTransform": "uppercase",
+            "color": "rgba(0, 0, 0, 0)",
+            "background": "rgb(102, 37, 79)",
+            "padding": "3px 0px 0px",
+            "border": "0px none rgba(0, 0, 0, 0)",
+            "borderRadius": "0px"
+          }
+        }
+      ],
+      "intro": {
+        "lines": [
+          "I’m Dhiraj. I help",
+          "software companies",
+          "connect pricing, sales",
+          "quotes and billing."
+        ],
+        "rect": {
+          "x": 49.4921875,
+          "y": 451.796875,
+          "width": 202.265625,
+          "height": 109.140625,
+          "bottom": 560.9375
+        },
+        "style": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "24.8px",
+          "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+          "textAlign": "left",
+          "textTransform": "none",
+          "color": "rgb(87, 79, 83)",
+          "background": "rgba(0, 0, 0, 0)",
+          "padding": "10px 0px 0px",
+          "border": "0px none rgb(87, 79, 83)",
+          "borderRadius": "0px"
+        }
+      },
+      "label": {
+        "rect": {
+          "x": 98.86201477050781,
+          "y": 246.9640350341797,
+          "width": 163.15487670898438,
+          "height": 41.208648681640625,
+          "bottom": 288.1726837158203
+        },
+        "style": {
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "lineHeight": "20.3px",
+          "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+          "textAlign": "center",
+          "textTransform": "none",
+          "color": "rgb(35, 30, 32)",
+          "background": "rgb(252, 248, 243)",
+          "padding": "5px 10px",
+          "border": "1.25px solid rgb(35, 30, 32)",
+          "borderRadius": "0px"
+        }
+      },
+      "actions": [
+        {
+          "text": "Let’s talk",
+          "lines": [
+            "Let’s talk"
+          ],
+          "rect": {
+            "x": 23.984375,
+            "y": 578.92578125,
+            "width": 120.64453125,
+            "height": 47.98828125,
+            "bottom": 626.9140625
+          },
+          "style": {
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "21px",
+            "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+            "textAlign": "center",
+            "textTransform": "none",
+            "color": "rgb(255, 250, 248)",
+            "background": "rgb(102, 37, 79)",
+            "padding": "10px 18px",
+            "border": "1.25px solid rgb(102, 37, 79)",
+            "borderRadius": "6px"
+          },
+          "scrollWidth": 118,
+          "clientWidth": 118
+        },
+        {
+          "text": "Services",
+          "lines": [
+            "Services"
+          ],
+          "rect": {
+            "x": 156.62109375,
+            "y": 578.92578125,
+            "width": 120.64453125,
+            "height": 47.98828125,
+            "bottom": 626.9140625
+          },
+          "style": {
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "21px",
+            "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+            "textAlign": "center",
+            "textTransform": "none",
+            "color": "rgb(35, 30, 32)",
+            "background": "rgb(252, 248, 243)",
+            "padding": "10px 18px",
+            "border": "1.25px solid rgba(35, 30, 32, 0.42)",
+            "borderRadius": "6px"
+          },
+          "scrollWidth": 118,
+          "clientWidth": 118
+        }
+      ],
+      "headings": [
+        {
+          "text": "Work experience",
+          "size": "22px",
+          "weight": "600",
+          "lines": [
+            "Work experience"
+          ],
+          "rect": {
+            "x": 60.48828125,
+            "y": 1310.859375,
+            "width": 180.25390625,
+            "height": 34.9609375,
+            "bottom": 1345.8203125
+          }
+        },
+        {
+          "text": "Where revenue gets stuck",
+          "size": "22px",
+          "weight": "600",
+          "lines": [
+            "Where revenue gets stuck"
+          ],
+          "rect": {
+            "x": 15.25390625,
+            "y": 5902.28515625,
+            "width": 270.7421875,
+            "height": 34.9609375,
+            "bottom": 5937.24609375
+          }
+        },
+        {
+          "text": "What colleagues say",
+          "size": "22px",
+          "weight": "600",
+          "lines": [
+            "What colleagues say"
+          ],
+          "rect": {
+            "x": 42.67578125,
+            "y": 7449.765625,
+            "width": 215.8984375,
+            "height": 34.9609375,
+            "bottom": 7484.7265625
+          }
+        },
+        {
+          "text": "Get in touch",
+          "size": "22px",
+          "weight": "600",
+          "lines": [
+            "Get in touch"
+          ],
+          "rect": {
+            "x": 85.546875,
+            "y": 8376.19140625,
+            "width": 130.15625,
+            "height": 34.9609375,
+            "bottom": 8411.15234375
+          }
+        }
+      ],
+      "serviceBullets": 0,
+      "serviceDisclosures": 0,
+      "selectionFrames": 0
+    },
+    {
+      "case": "/-390-light-100-on",
+      "route": "/",
+      "requestedViewportWidth": 390,
+      "width": 390,
+      "clientWidth": 371,
+      "scrollWidth": 371,
+      "theme": "light",
+      "rootFont": "16px",
+      "fontLoaded": true,
+      "hero": {
+        "x": 23.984375,
+        "y": 147.2265625,
+        "width": 323.28125,
+        "height": 479.6875,
+        "bottom": 626.9140625
+      },
+      "copy": {
+        "x": 84.4921875,
+        "y": 289.9609375,
+        "width": 202.265625,
+        "height": 270.9765625,
+        "bottom": 560.9375
+      },
+      "copyCenterOffset": 0,
+      "heroLines": [
+        {
+          "text": "From first lead",
+          "lines": [
+            "From first lead"
+          ],
+          "rect": {
+            "x": 84.4921875,
+            "y": 301.953125,
+            "width": 202.265625,
+            "height": 25.99609375,
+            "bottom": 327.94921875
+          },
+          "style": {
+            "fontSize": "20px",
+            "fontWeight": "700",
+            "lineHeight": "26px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "left",
+            "textTransform": "uppercase",
+            "color": "rgb(35, 30, 32)",
+            "background": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "border": "0px none rgb(35, 30, 32)",
+            "borderRadius": "0px"
+          }
+        },
+        {
+          "text": "to paid",
+          "lines": [
+            "to paid"
+          ],
+          "rect": {
+            "x": 84.4921875,
+            "y": 332.94921875,
+            "width": 202.265625,
+            "height": 25.99609375,
+            "bottom": 358.9453125
+          },
+          "style": {
+            "fontSize": "20px",
+            "fontWeight": "700",
+            "lineHeight": "26px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "left",
+            "textTransform": "uppercase",
+            "color": "rgb(35, 30, 32)",
+            "background": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "border": "0px none rgb(35, 30, 32)",
+            "borderRadius": "0px"
+          }
+        },
+        {
+          "text": "invoice.",
+          "lines": [
+            "invoice."
+          ],
+          "rect": {
+            "x": 84.4921875,
+            "y": 363.9453125,
+            "width": 202.265625,
+            "height": 53.8671875,
+            "bottom": 417.8125
+          },
+          "style": {
+            "fontSize": "48px",
+            "fontWeight": "800",
+            "lineHeight": "50.88px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "left",
+            "textTransform": "uppercase",
+            "color": "rgba(0, 0, 0, 0)",
+            "background": "rgb(102, 37, 79)",
+            "padding": "3px 0px 0px",
+            "border": "0px none rgba(0, 0, 0, 0)",
+            "borderRadius": "0px"
+          }
+        }
+      ],
+      "intro": {
+        "lines": [
+          "I’m Dhiraj. I help",
+          "software companies",
+          "connect pricing, sales",
+          "quotes and billing."
+        ],
+        "rect": {
+          "x": 84.4921875,
+          "y": 451.796875,
+          "width": 202.265625,
+          "height": 109.140625,
+          "bottom": 560.9375
+        },
+        "style": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "24.8px",
+          "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+          "textAlign": "left",
+          "textTransform": "none",
+          "color": "rgb(87, 79, 83)",
+          "background": "rgba(0, 0, 0, 0)",
+          "padding": "10px 0px 0px",
+          "border": "0px none rgb(87, 79, 83)",
+          "borderRadius": "0px"
+        }
+      },
+      "label": {
+        "rect": {
+          "x": 168.86203002929688,
+          "y": 246.9640350341797,
+          "width": 163.15487670898438,
+          "height": 41.208648681640625,
+          "bottom": 288.1726837158203
+        },
+        "style": {
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "lineHeight": "20.3px",
+          "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+          "textAlign": "center",
+          "textTransform": "none",
+          "color": "rgb(35, 30, 32)",
+          "background": "rgb(252, 248, 243)",
+          "padding": "5px 10px",
+          "border": "1.25px solid rgb(35, 30, 32)",
+          "borderRadius": "0px"
+        }
+      },
+      "actions": [
+        {
+          "text": "Let’s talk",
+          "lines": [
+            "Let’s talk"
+          ],
+          "rect": {
+            "x": 23.984375,
+            "y": 578.92578125,
+            "width": 155.64453125,
+            "height": 47.98828125,
+            "bottom": 626.9140625
+          },
+          "style": {
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "21px",
+            "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+            "textAlign": "center",
+            "textTransform": "none",
+            "color": "rgb(255, 250, 248)",
+            "background": "rgb(102, 37, 79)",
+            "padding": "10px 18px",
+            "border": "1.25px solid rgb(102, 37, 79)",
+            "borderRadius": "6px"
+          },
+          "scrollWidth": 153,
+          "clientWidth": 153
+        },
+        {
+          "text": "Services",
+          "lines": [
+            "Services"
+          ],
+          "rect": {
+            "x": 191.62109375,
+            "y": 578.92578125,
+            "width": 155.64453125,
+            "height": 47.98828125,
+            "bottom": 626.9140625
+          },
+          "style": {
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "21px",
+            "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+            "textAlign": "center",
+            "textTransform": "none",
+            "color": "rgb(35, 30, 32)",
+            "background": "rgb(252, 248, 243)",
+            "padding": "10px 18px",
+            "border": "1.25px solid rgba(35, 30, 32, 0.42)",
+            "borderRadius": "6px"
+          },
+          "scrollWidth": 153,
+          "clientWidth": 153
+        }
+      ],
+      "headings": [
+        {
+          "text": "Work experience",
+          "size": "22px",
+          "weight": "600",
+          "lines": [
+            "Work experience"
+          ],
+          "rect": {
+            "x": 95.48828125,
+            "y": 1362.87109375,
+            "width": 180.25390625,
+            "height": 34.9609375,
+            "bottom": 1397.83203125
+          }
+        },
+        {
+          "text": "Where revenue gets stuck",
+          "size": "22px",
+          "weight": "600",
+          "lines": [
+            "Where revenue gets stuck"
+          ],
+          "rect": {
+            "x": 50.25390625,
+            "y": 6500.21484375,
+            "width": 270.7421875,
+            "height": 34.9609375,
+            "bottom": 6535.17578125
+          }
+        },
+        {
+          "text": "What colleagues say",
+          "size": "22px",
+          "weight": "600",
+          "lines": [
+            "What colleagues say"
+          ],
+          "rect": {
+            "x": 77.67578125,
+            "y": 7982.59765625,
+            "width": 215.8984375,
+            "height": 34.9609375,
+            "bottom": 8017.55859375
+          }
+        },
+        {
+          "text": "Get in touch",
+          "size": "22px",
+          "weight": "600",
+          "lines": [
+            "Get in touch"
+          ],
+          "rect": {
+            "x": 120.546875,
+            "y": 8881.5625,
+            "width": 130.15625,
+            "height": 34.9609375,
+            "bottom": 8916.5234375
+          }
+        }
+      ],
+      "serviceBullets": 0,
+      "serviceDisclosures": 0,
+      "selectionFrames": 0
+    },
+    {
+      "case": "/-560-light-100-on",
+      "route": "/",
+      "requestedViewportWidth": 560,
+      "width": 560,
+      "clientWidth": 541,
+      "scrollWidth": 541,
+      "theme": "light",
+      "rootFont": "16px",
+      "fontLoaded": true,
+      "hero": {
+        "x": 23.984375,
+        "y": 147.2265625,
+        "width": 493.28125,
+        "height": 475.25390625,
+        "bottom": 622.48046875
+      },
+      "copy": {
+        "x": 129.0234375,
+        "y": 289.9609375,
+        "width": 283.203125,
+        "height": 266.54296875,
+        "bottom": 556.50390625
+      },
+      "copyCenterOffset": 0,
+      "heroLines": [
+        {
+          "text": "From first lead",
+          "lines": [
+            "From first lead"
+          ],
+          "rect": {
+            "x": 129.0234375,
+            "y": 301.953125,
+            "width": 283.203125,
+            "height": 25.99609375,
+            "bottom": 327.94921875
+          },
+          "style": {
+            "fontSize": "20px",
+            "fontWeight": "700",
+            "lineHeight": "26px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "left",
+            "textTransform": "uppercase",
+            "color": "rgb(35, 30, 32)",
+            "background": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "border": "0px none rgb(35, 30, 32)",
+            "borderRadius": "0px"
+          }
+        },
+        {
+          "text": "to paid",
+          "lines": [
+            "to paid"
+          ],
+          "rect": {
+            "x": 129.0234375,
+            "y": 332.94921875,
+            "width": 283.203125,
+            "height": 25.99609375,
+            "bottom": 358.9453125
+          },
+          "style": {
+            "fontSize": "20px",
+            "fontWeight": "700",
+            "lineHeight": "26px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "left",
+            "textTransform": "uppercase",
+            "color": "rgb(35, 30, 32)",
+            "background": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "border": "0px none rgb(35, 30, 32)",
+            "borderRadius": "0px"
+          }
+        },
+        {
+          "text": "invoice.",
+          "lines": [
+            "invoice."
+          ],
+          "rect": {
+            "x": 129.0234375,
+            "y": 363.9453125,
+            "width": 283.203125,
+            "height": 74.21875,
+            "bottom": 438.1640625
+          },
+          "style": {
+            "fontSize": "67.2px",
+            "fontWeight": "800",
+            "lineHeight": "71.232px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "left",
+            "textTransform": "uppercase",
+            "color": "rgba(0, 0, 0, 0)",
+            "background": "rgb(102, 37, 79)",
+            "padding": "3px 0px 0px",
+            "border": "0px none rgba(0, 0, 0, 0)",
+            "borderRadius": "0px"
+          }
+        }
+      ],
+      "intro": {
+        "lines": [
+          "I’m Dhiraj. I help software",
+          "companies connect pricing,",
+          "sales quotes and billing."
+        ],
+        "rect": {
+          "x": 129.0234375,
+          "y": 472.1484375,
+          "width": 283.203125,
+          "height": 84.35546875,
+          "bottom": 556.50390625
+        },
+        "style": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "24.8px",
+          "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+          "textAlign": "left",
+          "textTransform": "none",
+          "color": "rgb(87, 79, 83)",
+          "background": "rgba(0, 0, 0, 0)",
+          "padding": "10px 0px 0px",
+          "border": "0px none rgb(87, 79, 83)",
+          "borderRadius": "0px"
+        }
+      },
+      "label": {
+        "rect": {
+          "x": 338.86199951171875,
+          "y": 246.9640350341797,
+          "width": 163.15487670898438,
+          "height": 41.208648681640625,
+          "bottom": 288.1726837158203
+        },
+        "style": {
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "lineHeight": "20.3px",
+          "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+          "textAlign": "center",
+          "textTransform": "none",
+          "color": "rgb(35, 30, 32)",
+          "background": "rgb(252, 248, 243)",
+          "padding": "5px 10px",
+          "border": "1.25px solid rgb(35, 30, 32)",
+          "borderRadius": "0px"
+        }
+      },
+      "actions": [
+        {
+          "text": "Let’s talk",
+          "lines": [
+            "Let’s talk"
+          ],
+          "rect": {
+            "x": 94.62890625,
+            "y": 574.4921875,
+            "width": 170,
+            "height": 47.98828125,
+            "bottom": 622.48046875
+          },
+          "style": {
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "21px",
+            "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+            "textAlign": "center",
+            "textTransform": "none",
+            "color": "rgb(255, 250, 248)",
+            "background": "rgb(102, 37, 79)",
+            "padding": "10px 18px",
+            "border": "1.25px solid rgb(102, 37, 79)",
+            "borderRadius": "6px"
+          },
+          "scrollWidth": 168,
+          "clientWidth": 168
+        },
+        {
+          "text": "Services",
+          "lines": [
+            "Services"
+          ],
+          "rect": {
+            "x": 276.62109375,
+            "y": 574.4921875,
+            "width": 170,
+            "height": 47.98828125,
+            "bottom": 622.48046875
+          },
+          "style": {
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "21px",
+            "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+            "textAlign": "center",
+            "textTransform": "none",
+            "color": "rgb(35, 30, 32)",
+            "background": "rgb(252, 248, 243)",
+            "padding": "10px 18px",
+            "border": "1.25px solid rgba(35, 30, 32, 0.42)",
+            "borderRadius": "6px"
+          },
+          "scrollWidth": 168,
+          "clientWidth": 168
+        }
+      ],
+      "headings": [
+        {
+          "text": "Work experience",
+          "size": "22px",
+          "weight": "600",
+          "lines": [
+            "Work experience"
+          ],
+          "rect": {
+            "x": 180.48828125,
+            "y": 1358.4375,
+            "width": 180.25390625,
+            "height": 34.9609375,
+            "bottom": 1393.3984375
+          }
+        },
+        {
+          "text": "Where revenue gets stuck",
+          "size": "22px",
+          "weight": "600",
+          "lines": [
+            "Where revenue gets stuck"
+          ],
+          "rect": {
+            "x": 135.25390625,
+            "y": 7991.73828125,
+            "width": 270.7421875,
+            "height": 34.9609375,
+            "bottom": 8026.69921875
+          }
+        },
+        {
+          "text": "What colleagues say",
+          "size": "22px",
+          "weight": "600",
+          "lines": [
+            "What colleagues say"
+          ],
+          "rect": {
+            "x": 162.67578125,
+            "y": 9070.25390625,
+            "width": 215.8984375,
+            "height": 34.9609375,
+            "bottom": 9105.21484375
+          }
+        },
+        {
+          "text": "Get in touch",
+          "size": "22px",
+          "weight": "600",
+          "lines": [
+            "Get in touch"
+          ],
+          "rect": {
+            "x": 205.546875,
+            "y": 9880.078125,
+            "width": 130.15625,
+            "height": 34.9609375,
+            "bottom": 9915.0390625
+          }
+        }
+      ],
+      "serviceBullets": 0,
+      "serviceDisclosures": 0,
+      "selectionFrames": 0
+    },
+    {
+      "case": "/-561-light-100-on",
+      "route": "/",
+      "requestedViewportWidth": 561,
+      "width": 561,
+      "clientWidth": 542,
+      "scrollWidth": 542,
+      "theme": "light",
+      "rootFont": "16px",
+      "fontLoaded": true,
+      "hero": {
+        "x": 55.99609375,
+        "y": 183.22265625,
+        "width": 430.48828125,
+        "height": 509.4140625,
+        "bottom": 692.63671875
+      },
+      "copy": {
+        "x": 129.296875,
+        "y": 347.96875,
+        "width": 283.8671875,
+        "height": 276.6796875,
+        "bottom": 624.6484375
+      },
+      "copyCenterOffset": -0.009765625,
+      "heroLines": [
+        {
+          "text": "From first lead",
+          "lines": [
+            "From first lead"
+          ],
+          "rect": {
+            "x": 129.296875,
+            "y": 363.96484375,
+            "width": 283.8671875,
+            "height": 25.99609375,
+            "bottom": 389.9609375
+          },
+          "style": {
+            "fontSize": "20px",
+            "fontWeight": "700",
+            "lineHeight": "26px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "left",
+            "textTransform": "uppercase",
+            "color": "rgb(35, 30, 32)",
+            "background": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "border": "0px none rgb(35, 30, 32)",
+            "borderRadius": "0px"
+          }
+        },
+        {
+          "text": "to paid",
+          "lines": [
+            "to paid"
+          ],
+          "rect": {
+            "x": 129.296875,
+            "y": 395.95703125,
+            "width": 283.8671875,
+            "height": 25.99609375,
+            "bottom": 421.953125
+          },
+          "style": {
+            "fontSize": "20px",
+            "fontWeight": "700",
+            "lineHeight": "26px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "left",
+            "textTransform": "uppercase",
+            "color": "rgb(35, 30, 32)",
+            "background": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "border": "0px none rgb(35, 30, 32)",
+            "borderRadius": "0px"
+          }
+        },
+        {
+          "text": "invoice.",
+          "lines": [
+            "invoice."
+          ],
+          "rect": {
+            "x": 129.296875,
+            "y": 427.94921875,
+            "width": 283.8671875,
+            "height": 74.35546875,
+            "bottom": 502.3046875
+          },
+          "style": {
+            "fontSize": "67.35px",
+            "fontWeight": "800",
+            "lineHeight": "71.391px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "left",
+            "textTransform": "uppercase",
+            "color": "rgba(0, 0, 0, 0)",
+            "background": "rgb(102, 37, 79)",
+            "padding": "3px 0px 0px",
+            "border": "0px none rgba(0, 0, 0, 0)",
+            "borderRadius": "0px"
+          }
+        }
+      ],
+      "intro": {
+        "lines": [
+          "I’m Dhiraj. I help software",
+          "companies connect pricing,",
+          "sales quotes and billing."
+        ],
+        "rect": {
+          "x": 129.296875,
+          "y": 540.29296875,
+          "width": 283.8671875,
+          "height": 84.35546875,
+          "bottom": 624.6484375
+        },
+        "style": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "24.8px",
+          "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+          "textAlign": "left",
+          "textTransform": "none",
+          "color": "rgb(87, 79, 83)",
+          "background": "rgba(0, 0, 0, 0)",
+          "padding": "10px 0px 0px",
+          "border": "0px none rgb(87, 79, 83)",
+          "borderRadius": "0px"
+        }
+      },
+      "label": {
+        "rect": {
+          "x": 292.0548095703125,
+          "y": 302.87677001953125,
+          "width": 167.23802185058594,
+          "height": 43.40665817260742,
+          "bottom": 346.2834281921387
+        },
+        "style": {
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "lineHeight": "20.3px",
+          "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+          "textAlign": "center",
+          "textTransform": "none",
+          "color": "rgb(35, 30, 32)",
+          "background": "rgb(252, 248, 243)",
+          "padding": "6px 12px",
+          "border": "1.25px solid rgb(35, 30, 32)",
+          "borderRadius": "0px"
+        }
+      },
+      "actions": [
+        {
+          "text": "Let’s talk",
+          "lines": [
+            "Let’s talk"
+          ],
+          "rect": {
+            "x": 95.234375,
+            "y": 644.6484375,
+            "width": 170,
+            "height": 47.98828125,
+            "bottom": 692.63671875
+          },
+          "style": {
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "21px",
+            "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+            "textAlign": "center",
+            "textTransform": "none",
+            "color": "rgb(255, 250, 248)",
+            "background": "rgb(102, 37, 79)",
+            "padding": "10px 18px",
+            "border": "1.25px solid rgb(102, 37, 79)",
+            "borderRadius": "6px"
+          },
+          "scrollWidth": 168,
+          "clientWidth": 168
+        },
+        {
+          "text": "Services",
+          "lines": [
+            "Services"
+          ],
+          "rect": {
+            "x": 277.2265625,
+            "y": 644.6484375,
+            "width": 170,
+            "height": 47.98828125,
+            "bottom": 692.63671875
+          },
+          "style": {
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "21px",
+            "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+            "textAlign": "center",
+            "textTransform": "none",
+            "color": "rgb(35, 30, 32)",
+            "background": "rgb(252, 248, 243)",
+            "padding": "10px 18px",
+            "border": "1.25px solid rgba(35, 30, 32, 0.42)",
+            "borderRadius": "6px"
+          },
+          "scrollWidth": 168,
+          "clientWidth": 168
+        }
+      ],
+      "headings": [
+        {
+          "text": "Work experience",
+          "size": "24px",
+          "weight": "600",
+          "lines": [
+            "Work experience"
+          ],
+          "rect": {
+            "x": 172.94921875,
+            "y": 1520.5859375,
+            "width": 196.5625,
+            "height": 38.14453125,
+            "bottom": 1558.73046875
+          }
+        },
+        {
+          "text": "Where revenue gets stuck",
+          "size": "24px",
+          "weight": "600",
+          "lines": [
+            "Where revenue gets stuck"
+          ],
+          "rect": {
+            "x": 123.59375,
+            "y": 7809.43359375,
+            "width": 295.25390625,
+            "height": 38.14453125,
+            "bottom": 7847.578125
+          }
+        },
+        {
+          "text": "What colleagues say",
+          "size": "24px",
+          "weight": "600",
+          "lines": [
+            "What colleagues say"
+          ],
+          "rect": {
+            "x": 153.515625,
+            "y": 8955.13671875,
+            "width": 235.4296875,
+            "height": 38.14453125,
+            "bottom": 8993.28125
+          }
+        },
+        {
+          "text": "Get in touch",
+          "size": "24px",
+          "weight": "600",
+          "lines": [
+            "Get in touch"
+          ],
+          "rect": {
+            "x": 200.2734375,
+            "y": 9863.90625,
+            "width": 141.93359375,
+            "height": 38.14453125,
+            "bottom": 9902.05078125
+          }
+        }
+      ],
+      "serviceBullets": 0,
+      "serviceDisclosures": 0,
+      "selectionFrames": 0
+    },
+    {
+      "case": "/-768-light-100-on",
+      "route": "/",
+      "requestedViewportWidth": 768,
+      "width": 767,
+      "clientWidth": 748,
+      "scrollWidth": 748,
+      "theme": "light",
+      "rootFont": "16px",
+      "fontLoaded": true,
+      "hero": {
+        "x": 74.35546875,
+        "y": 183.22265625,
+        "width": 600,
+        "height": 508.4375,
+        "bottom": 691.66015625
+      },
+      "copy": {
+        "x": 205.7421875,
+        "y": 347.96875,
+        "width": 337.20703125,
+        "height": 275.703125,
+        "bottom": 623.671875
+      },
+      "copyCenterOffset": -0.009765625,
+      "heroLines": [
+        {
+          "text": "From first lead",
+          "lines": [
+            "From first lead"
+          ],
+          "rect": {
+            "x": 205.7421875,
+            "y": 363.96484375,
+            "width": 337.20703125,
+            "height": 31.19140625,
+            "bottom": 395.15625
+          },
+          "style": {
+            "fontSize": "24px",
+            "fontWeight": "700",
+            "lineHeight": "31.2px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "left",
+            "textTransform": "uppercase",
+            "color": "rgb(35, 30, 32)",
+            "background": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "border": "0px none rgb(35, 30, 32)",
+            "borderRadius": "0px"
+          }
+        },
+        {
+          "text": "to paid",
+          "lines": [
+            "to paid"
+          ],
+          "rect": {
+            "x": 205.7421875,
+            "y": 401.15234375,
+            "width": 337.20703125,
+            "height": 31.19140625,
+            "bottom": 432.34375
+          },
+          "style": {
+            "fontSize": "24px",
+            "fontWeight": "700",
+            "lineHeight": "31.2px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "left",
+            "textTransform": "uppercase",
+            "color": "rgb(35, 30, 32)",
+            "background": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "border": "0px none rgb(35, 30, 32)",
+            "borderRadius": "0px"
+          }
+        },
+        {
+          "text": "invoice.",
+          "lines": [
+            "invoice."
+          ],
+          "rect": {
+            "x": 205.7421875,
+            "y": 438.33984375,
+            "width": 337.20703125,
+            "height": 87.7734375,
+            "bottom": 526.11328125
+          },
+          "style": {
+            "fontSize": "80px",
+            "fontWeight": "800",
+            "lineHeight": "84.8px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "left",
+            "textTransform": "uppercase",
+            "color": "rgba(0, 0, 0, 0)",
+            "background": "rgb(102, 37, 79)",
+            "padding": "3px 0px 0px",
+            "border": "0px none rgba(0, 0, 0, 0)",
+            "borderRadius": "0px"
+          }
+        }
+      ],
+      "intro": {
+        "lines": [
+          "I’m Dhiraj. I help software companies",
+          "connect pricing, sales quotes and billing."
+        ],
+        "rect": {
+          "x": 205.7421875,
+          "y": 564.1015625,
+          "width": 337.20703125,
+          "height": 59.5703125,
+          "bottom": 623.671875
+        },
+        "style": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "24.8px",
+          "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+          "textAlign": "left",
+          "textTransform": "none",
+          "color": "rgb(87, 79, 83)",
+          "background": "rgba(0, 0, 0, 0)",
+          "padding": "10px 0px 0px",
+          "border": "0px none rgb(87, 79, 83)",
+          "borderRadius": "0px"
+        }
+      },
+      "label": {
+        "rect": {
+          "x": 443.9102783203125,
+          "y": 302.87677001953125,
+          "width": 167.23800659179688,
+          "height": 43.40665817260742,
+          "bottom": 346.2834281921387
+        },
+        "style": {
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "lineHeight": "20.3px",
+          "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+          "textAlign": "center",
+          "textTransform": "none",
+          "color": "rgb(35, 30, 32)",
+          "background": "rgb(252, 248, 243)",
+          "padding": "6px 12px",
+          "border": "1.25px solid rgb(35, 30, 32)",
+          "borderRadius": "0px"
+        }
+      },
+      "actions": [
+        {
+          "text": "Let’s talk",
+          "lines": [
+            "Let’s talk"
+          ],
+          "rect": {
+            "x": 198.359375,
+            "y": 643.671875,
+            "width": 170,
+            "height": 47.98828125,
+            "bottom": 691.66015625
+          },
+          "style": {
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "21px",
+            "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+            "textAlign": "center",
+            "textTransform": "none",
+            "color": "rgb(255, 250, 248)",
+            "background": "rgb(102, 37, 79)",
+            "padding": "10px 18px",
+            "border": "1.25px solid rgb(102, 37, 79)",
+            "borderRadius": "6px"
+          },
+          "scrollWidth": 168,
+          "clientWidth": 168
+        },
+        {
+          "text": "Services",
+          "lines": [
+            "Services"
+          ],
+          "rect": {
+            "x": 380.3515625,
+            "y": 643.671875,
+            "width": 170,
+            "height": 47.98828125,
+            "bottom": 691.66015625
+          },
+          "style": {
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "21px",
+            "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+            "textAlign": "center",
+            "textTransform": "none",
+            "color": "rgb(35, 30, 32)",
+            "background": "rgb(252, 248, 243)",
+            "padding": "10px 18px",
+            "border": "1.25px solid rgba(35, 30, 32, 0.42)",
+            "borderRadius": "6px"
+          },
+          "scrollWidth": 168,
+          "clientWidth": 168
+        }
+      ],
+      "headings": [
+        {
+          "text": "Work experience",
+          "size": "24px",
+          "weight": "600",
+          "lines": [
+            "Work experience"
+          ],
+          "rect": {
+            "x": 276.07421875,
+            "y": 1519.609375,
+            "width": 196.5625,
+            "height": 38.14453125,
+            "bottom": 1557.75390625
+          }
+        },
+        {
+          "text": "Where revenue gets stuck",
+          "size": "24px",
+          "weight": "600",
+          "lines": [
+            "Where revenue gets stuck"
+          ],
+          "rect": {
+            "x": 226.71875,
+            "y": 4447.05078125,
+            "width": 295.25390625,
+            "height": 38.14453125,
+            "bottom": 4485.1953125
+          }
+        },
+        {
+          "text": "What colleagues say",
+          "size": "24px",
+          "weight": "600",
+          "lines": [
+            "What colleagues say"
+          ],
+          "rect": {
+            "x": 256.640625,
+            "y": 5340.80078125,
+            "width": 235.4296875,
+            "height": 38.14453125,
+            "bottom": 5378.9453125
+          }
+        },
+        {
+          "text": "Get in touch",
+          "size": "24px",
+          "weight": "600",
+          "lines": [
+            "Get in touch"
+          ],
+          "rect": {
+            "x": 303.3984375,
+            "y": 6184.19921875,
+            "width": 141.93359375,
+            "height": 38.14453125,
+            "bottom": 6222.34375
+          }
+        }
+      ],
+      "serviceBullets": 0,
+      "serviceDisclosures": 0,
+      "selectionFrames": 0
+    },
+    {
+      "case": "/-1280-light-100-on",
+      "route": "/",
+      "requestedViewportWidth": 1280,
+      "width": 1280,
+      "clientWidth": 1261,
+      "scrollWidth": 1261,
+      "theme": "light",
+      "rootFont": "16px",
+      "fontLoaded": true,
+      "hero": {
+        "x": 330.625,
+        "y": 137.24609375,
+        "width": 600,
+        "height": 508.4375,
+        "bottom": 645.68359375
+      },
+      "copy": {
+        "x": 462.01171875,
+        "y": 301.9921875,
+        "width": 337.20703125,
+        "height": 275.703125,
+        "bottom": 577.6953125
+      },
+      "copyCenterOffset": -0.009765625,
+      "heroLines": [
+        {
+          "text": "From first lead",
+          "lines": [
+            "From first lead"
+          ],
+          "rect": {
+            "x": 462.01171875,
+            "y": 317.98828125,
+            "width": 337.20703125,
+            "height": 31.19140625,
+            "bottom": 349.1796875
+          },
+          "style": {
+            "fontSize": "24px",
+            "fontWeight": "700",
+            "lineHeight": "31.2px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "left",
+            "textTransform": "uppercase",
+            "color": "rgb(35, 30, 32)",
+            "background": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "border": "0px none rgb(35, 30, 32)",
+            "borderRadius": "0px"
+          }
+        },
+        {
+          "text": "to paid",
+          "lines": [
+            "to paid"
+          ],
+          "rect": {
+            "x": 462.01171875,
+            "y": 355.17578125,
+            "width": 337.20703125,
+            "height": 31.19140625,
+            "bottom": 386.3671875
+          },
+          "style": {
+            "fontSize": "24px",
+            "fontWeight": "700",
+            "lineHeight": "31.2px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "left",
+            "textTransform": "uppercase",
+            "color": "rgb(35, 30, 32)",
+            "background": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "border": "0px none rgb(35, 30, 32)",
+            "borderRadius": "0px"
+          }
+        },
+        {
+          "text": "invoice.",
+          "lines": [
+            "invoice."
+          ],
+          "rect": {
+            "x": 462.01171875,
+            "y": 392.36328125,
+            "width": 337.20703125,
+            "height": 87.7734375,
+            "bottom": 480.13671875
+          },
+          "style": {
+            "fontSize": "80px",
+            "fontWeight": "800",
+            "lineHeight": "84.8px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "left",
+            "textTransform": "uppercase",
+            "color": "rgba(0, 0, 0, 0)",
+            "background": "rgb(102, 37, 79)",
+            "padding": "3px 0px 0px",
+            "border": "0px none rgba(0, 0, 0, 0)",
+            "borderRadius": "0px"
+          }
+        }
+      ],
+      "intro": {
+        "lines": [
+          "I’m Dhiraj. I help software companies",
+          "connect pricing, sales quotes and billing."
+        ],
+        "rect": {
+          "x": 462.01171875,
+          "y": 518.125,
+          "width": 337.20703125,
+          "height": 59.5703125,
+          "bottom": 577.6953125
+        },
+        "style": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "24.8px",
+          "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+          "textAlign": "left",
+          "textTransform": "none",
+          "color": "rgb(87, 79, 83)",
+          "background": "rgba(0, 0, 0, 0)",
+          "padding": "10px 0px 0px",
+          "border": "0px none rgb(87, 79, 83)",
+          "borderRadius": "0px"
+        }
+      },
+      "label": {
+        "rect": {
+          "x": 700.1798095703125,
+          "y": 256.90020751953125,
+          "width": 167.23800659179688,
+          "height": 43.406639099121094,
+          "bottom": 300.30684661865234
+        },
+        "style": {
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "lineHeight": "20.3px",
+          "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+          "textAlign": "center",
+          "textTransform": "none",
+          "color": "rgb(35, 30, 32)",
+          "background": "rgb(252, 248, 243)",
+          "padding": "6px 12px",
+          "border": "1.25px solid rgb(35, 30, 32)",
+          "borderRadius": "0px"
+        }
+      },
+      "actions": [
+        {
+          "text": "Let’s talk",
+          "lines": [
+            "Let’s talk"
+          ],
+          "rect": {
+            "x": 454.62890625,
+            "y": 597.6953125,
+            "width": 170,
+            "height": 47.98828125,
+            "bottom": 645.68359375
+          },
+          "style": {
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "21px",
+            "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+            "textAlign": "center",
+            "textTransform": "none",
+            "color": "rgb(255, 250, 248)",
+            "background": "rgb(102, 37, 79)",
+            "padding": "10px 18px",
+            "border": "1.25px solid rgb(102, 37, 79)",
+            "borderRadius": "6px"
+          },
+          "scrollWidth": 168,
+          "clientWidth": 168
+        },
+        {
+          "text": "Services",
+          "lines": [
+            "Services"
+          ],
+          "rect": {
+            "x": 636.62109375,
+            "y": 597.6953125,
+            "width": 170,
+            "height": 47.98828125,
+            "bottom": 645.68359375
+          },
+          "style": {
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "21px",
+            "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+            "textAlign": "center",
+            "textTransform": "none",
+            "color": "rgb(35, 30, 32)",
+            "background": "rgb(252, 248, 243)",
+            "padding": "10px 18px",
+            "border": "1.25px solid rgba(35, 30, 32, 0.42)",
+            "borderRadius": "6px"
+          },
+          "scrollWidth": 168,
+          "clientWidth": 168
+        }
+      ],
+      "headings": [
+        {
+          "text": "Work experience",
+          "size": "24px",
+          "weight": "600",
+          "lines": [
+            "Work experience"
+          ],
+          "rect": {
+            "x": 532.34375,
+            "y": 1473.6328125,
+            "width": 196.5625,
+            "height": 38.14453125,
+            "bottom": 1511.77734375
+          }
+        },
+        {
+          "text": "Where revenue gets stuck",
+          "size": "24px",
+          "weight": "600",
+          "lines": [
+            "Where revenue gets stuck"
+          ],
+          "rect": {
+            "x": 482.98828125,
+            "y": 3389.39453125,
+            "width": 295.25390625,
+            "height": 38.14453125,
+            "bottom": 3427.5390625
+          }
+        },
+        {
+          "text": "What colleagues say",
+          "size": "24px",
+          "weight": "600",
+          "lines": [
+            "What colleagues say"
+          ],
+          "rect": {
+            "x": 512.91015625,
+            "y": 4063.18359375,
+            "width": 235.4296875,
+            "height": 38.14453125,
+            "bottom": 4101.328125
+          }
+        },
+        {
+          "text": "Get in touch",
+          "size": "24px",
+          "weight": "600",
+          "lines": [
+            "Get in touch"
+          ],
+          "rect": {
+            "x": 559.6484375,
+            "y": 4882.79296875,
+            "width": 141.93359375,
+            "height": 38.14453125,
+            "bottom": 4920.9375
+          }
+        }
+      ],
+      "serviceBullets": 0,
+      "serviceDisclosures": 0,
+      "selectionFrames": 0
+    },
+    {
+      "case": "/-1280-dark-100-on",
+      "route": "/",
+      "requestedViewportWidth": 1280,
+      "width": 1280,
+      "clientWidth": 1261,
+      "scrollWidth": 1261,
+      "theme": "dark",
+      "rootFont": "16px",
+      "fontLoaded": true,
+      "hero": {
+        "x": 330.625,
+        "y": 137.24609375,
+        "width": 600,
+        "height": 508.4375,
+        "bottom": 645.68359375
+      },
+      "copy": {
+        "x": 462.01171875,
+        "y": 301.9921875,
+        "width": 337.20703125,
+        "height": 275.703125,
+        "bottom": 577.6953125
+      },
+      "copyCenterOffset": -0.009765625,
+      "heroLines": [
+        {
+          "text": "From first lead",
+          "lines": [
+            "From first lead"
+          ],
+          "rect": {
+            "x": 462.01171875,
+            "y": 317.98828125,
+            "width": 337.20703125,
+            "height": 31.19140625,
+            "bottom": 349.1796875
+          },
+          "style": {
+            "fontSize": "24px",
+            "fontWeight": "700",
+            "lineHeight": "31.2px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "left",
+            "textTransform": "uppercase",
+            "color": "rgb(255, 248, 245)",
+            "background": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "border": "0px none rgb(255, 248, 245)",
+            "borderRadius": "0px"
+          }
+        },
+        {
+          "text": "to paid",
+          "lines": [
+            "to paid"
+          ],
+          "rect": {
+            "x": 462.01171875,
+            "y": 355.17578125,
+            "width": 337.20703125,
+            "height": 31.19140625,
+            "bottom": 386.3671875
+          },
+          "style": {
+            "fontSize": "24px",
+            "fontWeight": "700",
+            "lineHeight": "31.2px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "left",
+            "textTransform": "uppercase",
+            "color": "rgb(255, 248, 245)",
+            "background": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "border": "0px none rgb(255, 248, 245)",
+            "borderRadius": "0px"
+          }
+        },
+        {
+          "text": "invoice.",
+          "lines": [
+            "invoice."
+          ],
+          "rect": {
+            "x": 462.01171875,
+            "y": 392.36328125,
+            "width": 337.20703125,
+            "height": 87.7734375,
+            "bottom": 480.13671875
+          },
+          "style": {
+            "fontSize": "80px",
+            "fontWeight": "800",
+            "lineHeight": "84.8px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "left",
+            "textTransform": "uppercase",
+            "color": "rgba(0, 0, 0, 0)",
+            "background": "rgb(242, 182, 197)",
+            "padding": "3px 0px 0px",
+            "border": "0px none rgba(0, 0, 0, 0)",
+            "borderRadius": "0px"
+          }
+        }
+      ],
+      "intro": {
+        "lines": [
+          "I’m Dhiraj. I help software companies",
+          "connect pricing, sales quotes and billing."
+        ],
+        "rect": {
+          "x": 462.01171875,
+          "y": 518.125,
+          "width": 337.20703125,
+          "height": 59.5703125,
+          "bottom": 577.6953125
+        },
+        "style": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "24.8px",
+          "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+          "textAlign": "left",
+          "textTransform": "none",
+          "color": "rgb(214, 201, 209)",
+          "background": "rgba(0, 0, 0, 0)",
+          "padding": "10px 0px 0px",
+          "border": "0px none rgb(214, 201, 209)",
+          "borderRadius": "0px"
+        }
+      },
+      "label": {
+        "rect": {
+          "x": 700.1798095703125,
+          "y": 256.90020751953125,
+          "width": 167.23800659179688,
+          "height": 43.406639099121094,
+          "bottom": 300.30684661865234
+        },
+        "style": {
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "lineHeight": "20.3px",
+          "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+          "textAlign": "center",
+          "textTransform": "none",
+          "color": "rgb(255, 248, 245)",
+          "background": "rgb(34, 28, 36)",
+          "padding": "6px 12px",
+          "border": "1.25px solid rgb(255, 248, 245)",
+          "borderRadius": "0px"
+        }
+      },
+      "actions": [
+        {
+          "text": "Let’s talk",
+          "lines": [
+            "Let’s talk"
+          ],
+          "rect": {
+            "x": 454.62890625,
+            "y": 597.6953125,
+            "width": 170,
+            "height": 47.98828125,
+            "bottom": 645.68359375
+          },
+          "style": {
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "21px",
+            "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+            "textAlign": "center",
+            "textTransform": "none",
+            "color": "rgb(35, 30, 32)",
+            "background": "rgb(255, 248, 245)",
+            "padding": "10px 18px",
+            "border": "1.25px solid rgb(255, 248, 245)",
+            "borderRadius": "6px"
+          },
+          "scrollWidth": 168,
+          "clientWidth": 168
+        },
+        {
+          "text": "Services",
+          "lines": [
+            "Services"
+          ],
+          "rect": {
+            "x": 636.62109375,
+            "y": 597.6953125,
+            "width": 170,
+            "height": 47.98828125,
+            "bottom": 645.68359375
+          },
+          "style": {
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "21px",
+            "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+            "textAlign": "center",
+            "textTransform": "none",
+            "color": "rgb(255, 248, 245)",
+            "background": "rgb(34, 28, 36)",
+            "padding": "10px 18px",
+            "border": "1.25px solid rgba(234, 201, 215, 0.35)",
+            "borderRadius": "6px"
+          },
+          "scrollWidth": 168,
+          "clientWidth": 168
+        }
+      ],
+      "headings": [
+        {
+          "text": "Work experience",
+          "size": "24px",
+          "weight": "600",
+          "lines": [
+            "Work experience"
+          ],
+          "rect": {
+            "x": 532.34375,
+            "y": 1473.6328125,
+            "width": 196.5625,
+            "height": 38.14453125,
+            "bottom": 1511.77734375
+          }
+        },
+        {
+          "text": "Where revenue gets stuck",
+          "size": "24px",
+          "weight": "600",
+          "lines": [
+            "Where revenue gets stuck"
+          ],
+          "rect": {
+            "x": 482.98828125,
+            "y": 3389.39453125,
+            "width": 295.25390625,
+            "height": 38.14453125,
+            "bottom": 3427.5390625
+          }
+        },
+        {
+          "text": "What colleagues say",
+          "size": "24px",
+          "weight": "600",
+          "lines": [
+            "What colleagues say"
+          ],
+          "rect": {
+            "x": 512.91015625,
+            "y": 4063.18359375,
+            "width": 235.4296875,
+            "height": 38.14453125,
+            "bottom": 4101.328125
+          }
+        },
+        {
+          "text": "Get in touch",
+          "size": "24px",
+          "weight": "600",
+          "lines": [
+            "Get in touch"
+          ],
+          "rect": {
+            "x": 559.6484375,
+            "y": 4882.79296875,
+            "width": 141.93359375,
+            "height": 38.14453125,
+            "bottom": 4920.9375
+          }
+        }
+      ],
+      "serviceBullets": 0,
+      "serviceDisclosures": 0,
+      "selectionFrames": 0
+    },
+    {
+      "case": "/-390-dark-100-off",
+      "route": "/",
+      "requestedViewportWidth": 390,
+      "width": 390,
+      "clientWidth": 371,
+      "scrollWidth": 371,
+      "theme": "dark",
+      "rootFont": "16px",
+      "fontLoaded": true,
+      "hero": {
+        "x": 23.984375,
+        "y": 214.609375,
+        "width": 323.28125,
+        "height": 479.6875,
+        "bottom": 694.296875
+      },
+      "copy": {
+        "x": 84.4921875,
+        "y": 357.34375,
+        "width": 202.265625,
+        "height": 270.9765625,
+        "bottom": 628.3203125
+      },
+      "copyCenterOffset": 0,
+      "heroLines": [
+        {
+          "text": "From first lead",
+          "lines": [
+            "From first lead"
+          ],
+          "rect": {
+            "x": 84.4921875,
+            "y": 369.3359375,
+            "width": 202.265625,
+            "height": 25.99609375,
+            "bottom": 395.33203125
+          },
+          "style": {
+            "fontSize": "20px",
+            "fontWeight": "700",
+            "lineHeight": "26px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "left",
+            "textTransform": "uppercase",
+            "color": "rgb(255, 248, 245)",
+            "background": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "border": "0px none rgb(255, 248, 245)",
+            "borderRadius": "0px"
+          }
+        },
+        {
+          "text": "to paid",
+          "lines": [
+            "to paid"
+          ],
+          "rect": {
+            "x": 84.4921875,
+            "y": 400.33203125,
+            "width": 202.265625,
+            "height": 25.99609375,
+            "bottom": 426.328125
+          },
+          "style": {
+            "fontSize": "20px",
+            "fontWeight": "700",
+            "lineHeight": "26px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "left",
+            "textTransform": "uppercase",
+            "color": "rgb(255, 248, 245)",
+            "background": "rgba(0, 0, 0, 0)",
+            "padding": "0px",
+            "border": "0px none rgb(255, 248, 245)",
+            "borderRadius": "0px"
+          }
+        },
+        {
+          "text": "invoice.",
+          "lines": [
+            "invoice."
+          ],
+          "rect": {
+            "x": 84.4921875,
+            "y": 431.328125,
+            "width": 202.265625,
+            "height": 53.8671875,
+            "bottom": 485.1953125
+          },
+          "style": {
+            "fontSize": "48px",
+            "fontWeight": "800",
+            "lineHeight": "50.88px",
+            "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+            "textAlign": "left",
+            "textTransform": "uppercase",
+            "color": "rgba(0, 0, 0, 0)",
+            "background": "rgb(242, 182, 197)",
+            "padding": "3px 0px 0px",
+            "border": "0px none rgba(0, 0, 0, 0)",
+            "borderRadius": "0px"
+          }
+        }
+      ],
+      "intro": {
+        "lines": [
+          "I’m Dhiraj. I help",
+          "software companies",
+          "connect pricing, sales",
+          "quotes and billing."
+        ],
+        "rect": {
+          "x": 84.4921875,
+          "y": 519.1796875,
+          "width": 202.265625,
+          "height": 109.140625,
+          "bottom": 628.3203125
+        },
+        "style": {
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "24.8px",
+          "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+          "textAlign": "left",
+          "textTransform": "none",
+          "color": "rgb(214, 201, 209)",
+          "background": "rgba(0, 0, 0, 0)",
+          "padding": "10px 0px 0px",
+          "border": "0px none rgb(214, 201, 209)",
+          "borderRadius": "0px"
+        }
+      },
+      "label": {
+        "rect": {
+          "x": 168.86203002929688,
+          "y": 314.34686279296875,
+          "width": 163.15487670898438,
+          "height": 41.208648681640625,
+          "bottom": 355.5555114746094
+        },
+        "style": {
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "lineHeight": "20.3px",
+          "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+          "textAlign": "center",
+          "textTransform": "none",
+          "color": "rgb(255, 248, 245)",
+          "background": "rgb(34, 28, 36)",
+          "padding": "5px 10px",
+          "border": "1.25px solid rgb(255, 248, 245)",
+          "borderRadius": "0px"
+        }
+      },
+      "actions": [
+        {
+          "text": "Let’s talk",
+          "lines": [
+            "Let’s talk"
+          ],
+          "rect": {
+            "x": 23.984375,
+            "y": 646.30859375,
+            "width": 155.64453125,
+            "height": 47.98828125,
+            "bottom": 694.296875
+          },
+          "style": {
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "21px",
+            "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+            "textAlign": "center",
+            "textTransform": "none",
+            "color": "rgb(255, 250, 248)",
+            "background": "rgb(102, 37, 79)",
+            "padding": "10px 18px",
+            "border": "1.25px solid rgb(102, 37, 79)",
+            "borderRadius": "6px"
+          },
+          "scrollWidth": 153,
+          "clientWidth": 153
+        },
+        {
+          "text": "Services",
+          "lines": [
+            "Services"
+          ],
+          "rect": {
+            "x": 191.62109375,
+            "y": 646.30859375,
+            "width": 155.64453125,
+            "height": 47.98828125,
+            "bottom": 694.296875
+          },
+          "style": {
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "21px",
+            "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+            "textAlign": "center",
+            "textTransform": "none",
+            "color": "rgb(35, 30, 32)",
+            "background": "rgb(252, 248, 243)",
+            "padding": "10px 18px",
+            "border": "1.25px solid rgba(35, 30, 32, 0.42)",
+            "borderRadius": "6px"
+          },
+          "scrollWidth": 153,
+          "clientWidth": 153
+        }
+      ],
+      "headings": [
+        {
+          "text": "Work experience",
+          "size": "22px",
+          "weight": "600",
+          "lines": [
+            "Work experience"
+          ],
+          "rect": {
+            "x": 95.48828125,
+            "y": 1430.25390625,
+            "width": 180.25390625,
+            "height": 34.9609375,
+            "bottom": 1465.21484375
+          }
+        },
+        {
+          "text": "Where revenue gets stuck",
+          "size": "22px",
+          "weight": "600",
+          "lines": [
+            "Where revenue gets stuck"
+          ],
+          "rect": {
+            "x": 50.25390625,
+            "y": 6567.59765625,
+            "width": 270.7421875,
+            "height": 34.9609375,
+            "bottom": 6602.55859375
+          }
+        },
+        {
+          "text": "What colleagues say",
+          "size": "22px",
+          "weight": "600",
+          "lines": [
+            "What colleagues say"
+          ],
+          "rect": {
+            "x": 77.67578125,
+            "y": 8049.98046875,
+            "width": 215.8984375,
+            "height": 34.9609375,
+            "bottom": 8084.94140625
+          }
+        },
+        {
+          "text": "Get in touch",
+          "size": "22px",
+          "weight": "600",
+          "lines": [
+            "Get in touch"
+          ],
+          "rect": {
+            "x": 120.546875,
+            "y": 9887.8515625,
+            "width": 130.15625,
+            "height": 34.9609375,
+            "bottom": 9922.8125
+          }
+        }
+      ],
+      "serviceBullets": 0,
+      "serviceDisclosures": 0,
+      "selectionFrames": 0
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "baselineVersion": 37,
+  "baselineCommit": "eedbd0e8779efe553a7c19d206c592139b028858",
+  "nativeBuild": "passed",
+  "nativeSyntaxCheck": "passed",
+  "reactBuild": "passed",
+  "nativeReactPages": 2,
+  "sharedAssetsAndStyles": 56,
+  "behaviorTests": {
+    "passed": 15,
+    "failed": 0
+  },
+  "scopeVerification": "passed",
+  "browserLayoutCases": 16,
+  "zeroOverflow": true,
+  "allLogoFilesLoaded": true,
+  "menuAbsent": true,
+  "reviewerCount": 2,
+  "screenshotLimitation": "Phone gallery capture obtained; subsequent clipped/full local preview screenshot requests timed out. No physical-device or Safari testing."
+}

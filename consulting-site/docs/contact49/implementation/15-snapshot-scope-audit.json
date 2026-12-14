@@ -1,0 +1,56 @@
+{
+  "status": "passed",
+  "checkedAt": "2026-12-14T04:33:33.033Z",
+  "baselineVersion": 48,
+  "baselineCommit": "ed8411ad8edf7f502e943dada68331693f99800e",
+  "scope": "#contact, contact runtime and one Privacy paragraph",
+  "nativeRoot": null,
+  "verificationBasis": "Bundled native snapshot and built React export; no external checkout inspected",
+  "pinnedBaselineArtifacts": {
+    "contact.js": "5c8684c767fc66f482339ad146a2a27c125394035eabda98fc6409107e1597f8",
+    "build.mjs": "9339e7b1776550325ada28e1125d7072f356f82b7dfdc4617eba95f295aa2554",
+    "content.js": "1847f9267e25f941a60759468169b81cea860968c72a2cf06b41a39347039fa9",
+    "page-chrome.js": "c9e768a94b3bebf6329fcf2f2b2f615a5d0106a9900b20e3ae3703e86a5cb6e3",
+    "index.html": "1e3a7885333b696da6caa4fab7db42b94a81beec18948323b6b31ae5ac048de3",
+    "services-index.html": "55644b60e839d8dee5157fab38f2a49a83ac1b2f41a7599d8cceae7cb15438cb",
+    "app.js": "8089381c9e76a42db01d2b50f786c55ec831391d729be295cbe98810a718da41",
+    "contact-editorial.css": "e22b9def52a4d9719d89d266d83ff2d4845ebf6ee27e21b62ff5dd46d0b7a8e7",
+    "pages.css": "b981b10d0d2df264638cc02099e772824bf9550827c61b1315e9f6347d03a465",
+    "production-manifest.json": "ce35b9af94ed36694286df8107f4c33fe872c04aeb12ba22c3699c9710ef8849",
+    "preservation-manifest.json": "544dd16ecee0bf49556700aadcc80ebd0fb1b55ab1d12cb7bf29b8632a5d95b0",
+    "old-portfolio.js": "460087d44f605c63af6cb33dc0460aea465c0c07ee8b58e4e505d1e72e324bf2",
+    "old-verify-scoped-revision.mjs": "cba8377eaf4df736a06160d78040d78c1ebe2ceccb1bd9b3ba9b633d5b565ca2"
+  },
+  "historyUnchanged": true,
+  "nativePagesOutsideScopeByteIdentical": true,
+  "headingHeaderFooterUnchanged": true,
+  "servicesOnlyPrivacyParagraphChanged": true,
+  "completeNativeReactBodyParity": true,
+  "exactFourFieldsAndRealDestinations": true,
+  "noContactNavigationOrDisclosure": true,
+  "unrelatedRuntimeUnchanged": true,
+  "css": {
+    "sha256": "3cb85e0df590cd580e67a48a6133f1801186dc1cceb5c38b83f1c10503995020",
+    "selectorCount": 63,
+    "everySelectorContactRooted": true
+  },
+  "nativeProductionFiles": 63,
+  "preservedNativeFiles": 57,
+  "unchangedSharedAssets": 55,
+  "currentManifestEntries": 58,
+  "addedModules": [
+    "contact-form.js",
+    "contact-submit.js"
+  ],
+  "strictProductionInventories": true,
+  "checkedTrees": [
+    "reference/current-published",
+    "dist"
+  ],
+  "comparison": "Native HTML/source and preserved assets use exact bytes; React DOM parity ignores comments and formatting-only whitespace.",
+  "limitations": [
+    "Static audit only; scripts and external resources are not executed.",
+    "Layout, focus, submission and clipboard behavior require separate runtime/browser checks.",
+    "No publication, live deployment or physical-device verification is claimed."
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "baselineVersion": 35,
+  "baselineCommit": "e6ad91d6f5174e3b8840c37d4110069020423617",
+  "scope": "Only #hero-title font family, real font width/weight and optical sizing; a local font and Home-only preload. Full body markup retained.",
+  "trees": {
+    "reference/current-published": {
+      "fullBodyIncludingHeroUnchanged": true,
+      "portraitIntroductionActionsAndDestinationsExact": true,
+      "allEightOtherMainTitlesExact": true,
+      "homeOnlyHeadlineFontPreload": true,
+      "services": 9,
+      "serviceBullets": 27,
+      "serviceDisclosures": 0,
+      "anchorsValid": true
+    },
+    "dist": {
+      "fullBodyIncludingHeroUnchanged": true,
+      "portraitIntroductionActionsAndDestinationsExact": true,
+      "allEightOtherMainTitlesExact": true,
+      "homeOnlyHeadlineFontPreload": true,
+      "services": 9,
+      "serviceBullets": 27,
+      "serviceDisclosures": 0,
+      "anchorsValid": true
+    }
+  },
+  "nativeServicesHtmlByteExact": true,
+  "originalUnchangedAssetsAndStyles": 49,
+  "protectedNonHeadlineCssExact": true,
+  "changedStyles": [
+    "hero-editorial.css"
+  ],
+  "newAssets": [
+    "assets/fonts/archivo-latin-variable.woff2",
+    "assets/fonts/archivo-OFL.txt"
+  ],
+  "typeSchema": {
+    "headlineFont": "Locally bundled Archivo variable; original reference family unconfirmed",
+    "setup": "24–40px; weight700; width100; 18cqw ceiling",
+    "focal": "134.4–224px; weight900; width62; 54cqw ceiling",
+    "closing": "43.2–72px; weight700; width110; 18cqw ceiling",
+    "remainingSite": "Existing Plus Jakarta Sans; unchanged"
+  }
+}

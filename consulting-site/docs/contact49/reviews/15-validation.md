@@ -1,0 +1,3 @@
+Evidence: `dist/app.js:85–109` calls `reportValidity()`, trims all four fields, rejects whitespace-only name/message, and preserves input. `dist/index.html` makes name/email/message required, company optional, and email `type="email"`. Existing submission still navigates to mailto.
+
+Required: validate trimmed name/email/message before invoking the adapter; retain native email validation without inventing a corporate-domain restriction. Empty/whitespace company becomes `""`. Send exactly `{name,company,email,message}`. Preserve visible values on validation errors, `not-configured`, exceptions, and unknown statuses; clear only for `{status:'sent'}`. Default valid submission displays “Message not sent. Please use email below.”

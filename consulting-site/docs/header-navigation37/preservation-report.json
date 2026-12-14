@@ -1,0 +1,14 @@
+{
+  "bodyMarkupEquivalent": true,
+  "pagesCompared": [
+    "/",
+    "/services/"
+  ],
+  "comparison": "Same element order, attributes, classes, IDs and text. Only formatting whitespace and framework comments are ignored.",
+  "exactAssetsAndStylesheets": 52,
+  "cssByteForByte": true,
+  "assetsByteForByte": true,
+  "additionalLayoutWrappers": 0,
+  "prerenderedWithoutJavaScript": true,
+  "videoElements": 0
+}

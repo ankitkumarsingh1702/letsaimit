@@ -1,0 +1,328 @@
+{
+  "date": "2026-12-13",
+  "timezone": "Asia/Kolkata",
+  "method": "Actual cloud Chrome browser, production native HTML/CSS in authored iframe viewports. Layout/readability checked with rendered DOM geometry, computed styles and text Range line grouping. These are not physical-device or Safari tests.",
+  "cases": [
+    {
+      "case": "home-390-light",
+      "actualViewportWidth": 390,
+      "clientWidth": 371,
+      "scrollWidth": 371,
+      "theme": "light",
+      "rootTextPercent": 100,
+      "bundledFontLoaded": true,
+      "heroFontPx": 32,
+      "mainTitlePx": 22,
+      "mainTitleWeight": 600,
+      "mainTitlesMeasured": 4,
+      "maxAbsoluteTitleCenterOffsetPx": 0.009765625,
+      "serviceBullets": 0,
+      "serviceDisclosures": 0,
+      "liveSelectionFrames": 0,
+      "horizontalOverflowPx": 0,
+      "scriptsEnabled": true,
+      "heroBandLines": [
+        [
+          "From first lead"
+        ],
+        [
+          "to paid invoice."
+        ]
+      ],
+      "actionTextOverflowPx": 0,
+      "actionsStackAtEnlargedText": false
+    },
+    {
+      "case": "home-1280-light",
+      "actualViewportWidth": 1280,
+      "clientWidth": 1261,
+      "scrollWidth": 1261,
+      "theme": "light",
+      "rootTextPercent": 100,
+      "bundledFontLoaded": true,
+      "heroFontPx": 44,
+      "mainTitlePx": 24,
+      "mainTitleWeight": 600,
+      "mainTitlesMeasured": 4,
+      "maxAbsoluteTitleCenterOffsetPx": 0.009765625,
+      "serviceBullets": 0,
+      "serviceDisclosures": 0,
+      "liveSelectionFrames": 0,
+      "horizontalOverflowPx": 0,
+      "scriptsEnabled": true,
+      "heroBandLines": [
+        [
+          "From first lead"
+        ],
+        [
+          "to paid invoice."
+        ]
+      ],
+      "actionTextOverflowPx": 0,
+      "actionsStackAtEnlargedText": false
+    },
+    {
+      "case": "home-320-light-fixed",
+      "actualViewportWidth": 320,
+      "clientWidth": 301,
+      "scrollWidth": 301,
+      "theme": "light",
+      "rootTextPercent": 100,
+      "bundledFontLoaded": true,
+      "heroFontPx": 32,
+      "mainTitlePx": 22,
+      "mainTitleWeight": 600,
+      "mainTitlesMeasured": 4,
+      "maxAbsoluteTitleCenterOffsetPx": 0.009765625,
+      "serviceBullets": 0,
+      "serviceDisclosures": 0,
+      "liveSelectionFrames": 0,
+      "horizontalOverflowPx": 0,
+      "scriptsEnabled": true,
+      "heroBandLines": [
+        [
+          "From first lead"
+        ],
+        [
+          "to paid invoice."
+        ]
+      ],
+      "actionTextOverflowPx": 0,
+      "actionsStackAtEnlargedText": false
+    },
+    {
+      "case": "home-320-dark-200",
+      "actualViewportWidth": 320,
+      "clientWidth": 301,
+      "scrollWidth": 301,
+      "theme": "dark",
+      "rootTextPercent": 200,
+      "bundledFontLoaded": true,
+      "heroFontPx": 64,
+      "mainTitlePx": 44,
+      "mainTitleWeight": 600,
+      "mainTitlesMeasured": 4,
+      "maxAbsoluteTitleCenterOffsetPx": 0.009765625,
+      "serviceBullets": 0,
+      "serviceDisclosures": 0,
+      "liveSelectionFrames": 0,
+      "horizontalOverflowPx": 0,
+      "scriptsEnabled": true,
+      "heroBandLines": [
+        [
+          "From",
+          "first",
+          "lead"
+        ],
+        [
+          "to paid",
+          "invoice."
+        ]
+      ],
+      "actionTextOverflowPx": 0,
+      "actionsStackAtEnlargedText": true
+    },
+    {
+      "case": "home-768-light",
+      "actualViewportWidth": 767,
+      "clientWidth": 748,
+      "scrollWidth": 748,
+      "theme": "light",
+      "rootTextPercent": 100,
+      "bundledFontLoaded": true,
+      "heroFontPx": 44,
+      "mainTitlePx": 24,
+      "mainTitleWeight": 600,
+      "mainTitlesMeasured": 4,
+      "maxAbsoluteTitleCenterOffsetPx": 0.009765625,
+      "serviceBullets": 0,
+      "serviceDisclosures": 0,
+      "liveSelectionFrames": 0,
+      "horizontalOverflowPx": 0,
+      "scriptsEnabled": true,
+      "heroBandLines": [
+        [
+          "From first lead"
+        ],
+        [
+          "to paid invoice."
+        ]
+      ],
+      "actionTextOverflowPx": 0,
+      "actionsStackAtEnlargedText": false
+    },
+    {
+      "case": "services-1280-light",
+      "actualViewportWidth": 1280,
+      "clientWidth": 1261,
+      "scrollWidth": 1261,
+      "theme": "light",
+      "rootTextPercent": 100,
+      "bundledFontLoaded": true,
+      "heroFontPx": null,
+      "mainTitlePx": 24,
+      "mainTitleWeight": 600,
+      "mainTitlesMeasured": 4,
+      "maxAbsoluteTitleCenterOffsetPx": 0.009765625,
+      "serviceBullets": 27,
+      "serviceDisclosures": 0,
+      "liveSelectionFrames": 0,
+      "horizontalOverflowPx": 0,
+      "scriptsEnabled": true
+    },
+    {
+      "case": "services-320-light",
+      "actualViewportWidth": 320,
+      "clientWidth": 301,
+      "scrollWidth": 301,
+      "theme": "light",
+      "rootTextPercent": 100,
+      "bundledFontLoaded": true,
+      "heroFontPx": null,
+      "mainTitlePx": 22,
+      "mainTitleWeight": 600,
+      "mainTitlesMeasured": 4,
+      "maxAbsoluteTitleCenterOffsetPx": 0.009765625,
+      "serviceBullets": 27,
+      "serviceDisclosures": 0,
+      "liveSelectionFrames": 0,
+      "horizontalOverflowPx": 0,
+      "scriptsEnabled": true
+    },
+    {
+      "case": "services-320-dark-200",
+      "actualViewportWidth": 320,
+      "clientWidth": 301,
+      "scrollWidth": 301,
+      "theme": "dark",
+      "rootTextPercent": 200,
+      "bundledFontLoaded": true,
+      "heroFontPx": null,
+      "mainTitlePx": 44,
+      "mainTitleWeight": 600,
+      "mainTitlesMeasured": 4,
+      "maxAbsoluteTitleCenterOffsetPx": 0.009765625,
+      "serviceBullets": 27,
+      "serviceDisclosures": 0,
+      "liveSelectionFrames": 0,
+      "horizontalOverflowPx": 0,
+      "scriptsEnabled": true
+    },
+    {
+      "case": "services-390-dark-noscript",
+      "actualViewportWidth": 390,
+      "clientWidth": 371,
+      "scrollWidth": 371,
+      "theme": "dark",
+      "rootTextPercent": 100,
+      "bundledFontLoaded": true,
+      "heroFontPx": null,
+      "mainTitlePx": 22,
+      "mainTitleWeight": 600,
+      "mainTitlesMeasured": 4,
+      "maxAbsoluteTitleCenterOffsetPx": 0.009765625,
+      "serviceBullets": 27,
+      "serviceDisclosures": 0,
+      "liveSelectionFrames": 0,
+      "horizontalOverflowPx": 0,
+      "scriptsEnabled": false
+    }
+  ],
+  "passingLayoutCases": 9,
+  "fixes": [
+    {
+      "issue": "At normal320px the second hero band left invoice. alone on its last line.",
+      "resolution": "Reduced side padding to8px at widths360px and below; kept32px font.",
+      "verifiedCase": "home-320-light-fixed"
+    },
+    {
+      "issue": "Equal two-column CTA layout could squeeze enlarged labels.",
+      "resolution": "Content-responsive auto-fit grid stacks actions at200% text; no clipped action text.",
+      "verifiedCase": "home-320-dark-200"
+    },
+    {
+      "issue": "Home header-bottom gaps inherited different52/40,56/38 and40/32px rules.",
+      "resolution": "Shared24px bottom margin and12px heading-introduction top margin.",
+      "verifiedCases": [
+        "home-1280-final-spacing",
+        "home-320-final-spacing",
+        "services-1280-final-spacing",
+        "services-320-final-spacing"
+      ]
+    }
+  ],
+  "finalSpacingChecks": [
+    {
+      "route": "/",
+      "actualViewportWidth": 1280,
+      "allFourHeadingBottomMarginsPx": 24,
+      "existingIntroTopMarginsPx": 12,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/",
+      "actualViewportWidth": 320,
+      "allFourHeadingBottomMarginsPx": 24,
+      "existingIntroTopMarginsPx": 12,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/services/",
+      "actualViewportWidth": 1280,
+      "allFourHeadingBottomMarginsPx": 24,
+      "existingIntroTopMarginsPx": 12,
+      "horizontalOverflowPx": 0
+    },
+    {
+      "route": "/services/",
+      "actualViewportWidth": 320,
+      "allFourHeadingBottomMarginsPx": 24,
+      "existingIntroTopMarginsPx": 12,
+      "horizontalOverflowPx": 0
+    }
+  ],
+  "normal320HeroIntroLines": [
+    "I’m Dhiraj. I help software",
+    "companies connect pricing,",
+    "sales quotes and billing."
+  ],
+  "normal320PersonioTitleLines": [
+    "Recent work",
+    "with Personio"
+  ],
+  "limitations": {
+    "revisedScreenshotAccepted": false,
+    "screenshotFailure": "Page.captureScreenshot repeatedly timed out on local preview and once on the published page. No accepted revised screenshot was used for visual sign-off.",
+    "physicalDeviceTested": false,
+    "safariTested": false,
+    "forcedColorsRendered": false,
+    "printRendered": false,
+    "reducedMotionRendered": false,
+    "enlargementMethod": "Root font increased from16px to32px through the authored harness, not browser zoom."
+  },
+  "publishedSite": {
+    "actualViewportWidth": 1363,
+    "routes": [
+      "/",
+      "/services/"
+    ],
+    "bundledFontLoaded": true,
+    "heroFontPx": 44,
+    "heroBandColors": [
+      "#BAA0D3",
+      "#F7C66A"
+    ],
+    "heroInk": "#231E20",
+    "allEightMainTitlesPx": 24,
+    "allEightMainTitlesWeight": 600,
+    "allHeadingBottomGapsPx": 24,
+    "horizontalOverflowPx": 0,
+    "liveSelectionFrames": 0,
+    "services": 9,
+    "serviceBullets": 27,
+    "serviceDisclosures": 0,
+    "letUsTalkClick": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#contact",
+    "servicesClick": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/services/",
+    "homeReturnClick": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/"
+  }
+}

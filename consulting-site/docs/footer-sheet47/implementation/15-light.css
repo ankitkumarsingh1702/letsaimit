@@ -1,0 +1,14 @@
+/* Footer-local defaults from the existing editorial palette. */
+#top > .site-footer {
+  --footer-stage: #221c24;
+  --footer-sheet: #fffaf4;
+  --footer-ink: #231e20;
+  --footer-muted: #574f53;
+  --footer-accent: #66254f;
+  --footer-border: rgb(102 37 79 / .16);
+  --footer-rule: rgb(102 37 79 / .18);
+  --footer-action-bg: #66254f;
+  --footer-action-ink: #fffaf8;
+  --footer-action-hover: #501a3d;
+  --footer-watermark: rgb(242 182 197 / .18);
+}

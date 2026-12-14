@@ -1,0 +1,30 @@
+/* Medium breathing room; narrower layouts retain contributor 17's reflow. */
+@container footer (min-width: 32rem) and (width < 54rem) {
+  #top > .site-footer .footer-sheet {
+    width: 88%;
+    padding-inline: min(1.5rem, 24px);
+    padding-block-end: min(1.25rem, 20px);
+  }
+
+  #top > .site-footer .footer-columns {
+    --footer-column-gap: min(1.25rem, 20px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: min(1.25rem, 20px);
+  }
+}
+
+/* Match the wide sheet, four-column grid and gutter-rule threshold. */
+@container footer (min-width: 54rem) {
+  #top > .site-footer .footer-sheet {
+    --footer-notch: 8px;
+    width: 84%;
+    max-width: 960px;
+    padding: min(1.5rem, 24px) min(1.5rem, 24px) min(1.25rem, 20px);
+  }
+
+  #top > .site-footer .footer-columns {
+    --footer-column-gap: min(1.5rem, 24px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
+    row-gap: min(1rem, 16px);
+  }
+}

@@ -1,0 +1,104 @@
+/* Pinned evidence notes: one warm board, six complete company cards. */
+[data-page="services"] #main > #proof.results-editorial {
+  --result-type-value: 1.5rem;
+  --result-type-title: 1rem;
+  --result-type-copy: .875rem;
+  position: relative;
+  left: 50%;
+  width: min(1152px, calc(100vw - 40px));
+  max-width: none;
+  margin-inline: 0;
+  transform: translateX(-50%);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: var(--result-type-copy);
+}
+#proof.results-editorial > .section-heading { margin-bottom: 24px; }
+#proof .result-board { position: relative; isolation: isolate; padding: 18px 0 24px; }
+#proof .result-board-background {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(to right, color-mix(in srgb, var(--editorial-accent) 8%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--editorial-accent) 8%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(to bottom, transparent, #000 48px, #000 calc(100% - 48px), transparent), linear-gradient(to right, transparent, #000 20px, #000 calc(100% - 20px), transparent);
+  mask-composite: intersect;
+}
+#proof .result-board-background svg { width: 100%; height: 100%; fill: none; stroke: var(--editorial-rule); stroke-width: 1.5; stroke-dasharray: 7 7; opacity: .36; }
+#proof .result-companies { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 36px; }
+#proof .result-company {
+  --result-frame: var(--editorial-orchid-soft);
+  --result-pin: var(--editorial-poster-violet);
+  --result-value-ink: var(--editorial-accent);
+  position: relative;
+  min-width: 0;
+  padding: 40px 8px 8px;
+  border: 1px solid color-mix(in srgb, var(--result-pin) 26%, var(--editorial-card));
+  border-radius: 24px;
+  background: var(--result-frame);
+  box-shadow: 0 3px 5px rgb(35 30 32 / .07), 0 12px 24px rgb(35 30 32 / .10), inset 0 1px 0 rgb(255 250 244 / .5);
+  text-align: left;
+  scroll-margin-top: 40px;
+}
+#proof .result-company[data-result-tone="blush"] { --result-frame: var(--editorial-accent-soft); --result-pin: var(--editorial-accent); }
+#proof .result-company[data-result-tone="honey"] { --result-frame: var(--editorial-honey-soft); --result-pin: var(--editorial-honey); --result-value-ink: var(--editorial-amber-text); }
+#proof .result-company[data-result-tone="coral"] { --result-frame: color-mix(in srgb, var(--editorial-poster-coral) 26%, var(--editorial-paper)); --result-pin: var(--editorial-poster-coral); }
+:root[data-theme="dark"] #proof .result-company { box-shadow: 0 3px 5px var(--editorial-shadow), 0 12px 24px var(--editorial-shadow), inset 0 1px 0 var(--editorial-highlight); }
+#proof .result-note-sheet { position: relative; min-width: 0; padding: 18px; border: 1px solid color-mix(in srgb, var(--editorial-card) 80%, var(--editorial-border)); border-radius: 16px; background: var(--editorial-card); }
+#proof .result-company-heading { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 8px 12px; margin: 0; }
+#proof .result-company-heading h3 { grid-column: 1 / -1; grid-row: 2; margin: 0; color: var(--editorial-ink); font: 600 var(--result-type-title)/1.5 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -.015em; text-wrap: balance; }
+#proof .result-card-subtitle { display: block; margin-top: 2px; color: var(--editorial-muted); font-size: var(--result-type-copy); font-weight: 400; line-height: 1.55; letter-spacing: 0; }
+#proof .result-logo-tile { display: grid; position: absolute; top: -27px; right: 16px; place-items: center; width: 80px; height: 44px; margin: 0; padding: 6px; border: 1px solid rgb(102 37 79 / .10); border-radius: 9px; background: #FFFAF4; box-shadow: 0 2px 4px rgb(35 30 32 / .08); }
+#proof .result-logo-tile img { display: block; width: 100%; height: 30px; object-fit: contain; object-position: center; filter: none; opacity: 1; }
+#proof .result-logo-tile[data-brand="Salesforce"] img { max-width: 48px; }
+#proof .result-logo-tile[data-brand="Pebl"] img { max-width: 50px; }
+#proof .result-lead-metric, #proof .result-lead-metric > .result-metric { display: contents; }
+#proof .result-lead-metric dt { grid-column: 1; grid-row: 1; }
+#proof .result-lead-metric dd { grid-column: 1 / -1; grid-row: 3; }
+#proof .result-metric { min-width: 0; scroll-margin-top: 40px; }
+#proof .result-metric dt { margin: 0; padding: 0; color: var(--result-value-ink); font-family: inherit; font-size: var(--result-type-value); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.25; letter-spacing: -.035em; text-wrap: balance; overflow-wrap: break-word; }
+#proof .result-metric dt > span { display: inline-block; max-width: 100%; white-space: normal; }
+#proof .result-phrase { display: inline-block; max-width: 100%; white-space: normal; }
+#proof .result-metric dd { margin: 0; color: var(--editorial-ink); font: 400 var(--result-type-copy)/1.55 'Plus Jakarta Sans', system-ui, sans-serif; text-wrap: pretty; overflow-wrap: break-word; }
+#proof .result-metrics { display: grid; gap: 6px; margin: 0; }
+#proof .result-metrics .result-metric dd { margin-top: 6px; }
+#proof .result-detail-copy { margin-top: 12px; color: var(--editorial-muted); font: 400 var(--result-type-copy)/1.55 'Plus Jakarta Sans', system-ui, sans-serif; }
+#proof .result-detail-copy p, #proof .result-work-notes li { margin: 0; color: var(--editorial-muted); font: inherit; letter-spacing: 0; text-wrap: pretty; overflow-wrap: break-word; }
+#proof .result-detail-copy p + p { margin-top: 12px; }
+#proof .result-detail-copy strong { color: var(--editorial-ink); font-weight: 600; }
+#proof .result-detail-copy .result-engagement { color: var(--editorial-accent); font-weight: 600; }
+#proof .result-evidence-block { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--editorial-border); }
+#proof .result-evidence-block > p { margin-top: 12px; }
+#proof .result-work-notes { margin: 16px 0 0; padding: 0; list-style: none; }
+#proof .result-work-notes li + li { margin-top: 12px; }
+#proof .result-pin { position: absolute; z-index: 2; top: -16px; left: 50%; width: 30px; height: 36px; transform: translateX(-50%) rotate(-12deg); pointer-events: none; filter: drop-shadow(2px 4px 3px rgb(35 30 32 / .18)); }
+#proof .result-pin i { position: absolute; display: block; }
+#proof .result-pin-foot { left: 1px; bottom: 0; width: 28px; height: 17px; border-radius: 50%; background: radial-gradient(ellipse at 35% 28%, color-mix(in srgb, var(--result-pin) 60%, #FFFAF4), var(--result-pin) 52%, color-mix(in srgb, var(--result-pin) 70%, #231E20) 90%); box-shadow: inset 0 -2px 1px rgb(35 30 32 / .20), 0 2px 2px rgb(35 30 32 / .15); }
+#proof .result-pin-neck { left: 10px; top: 13px; width: 11px; height: 15px; border-radius: 3px; background: linear-gradient(90deg, color-mix(in srgb, var(--result-pin) 65%, #FFFAF4), var(--result-pin) 42%, color-mix(in srgb, var(--result-pin) 60%, #231E20)); }
+#proof .result-pin-cap { left: 5px; top: 0; width: 22px; height: 24px; border-radius: 50%; background: radial-gradient(ellipse at 30% 24%, color-mix(in srgb, var(--result-pin) 54%, #FFFAF4), var(--result-pin) 52%, color-mix(in srgb, var(--result-pin) 62%, #231E20)); box-shadow: inset 1px 1px 1px rgb(255 250 244 / .4), inset -1px -2px 2px rgb(35 30 32 / .2); }
+@media (min-width: 768px) { #proof .result-companies { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 28px; } }
+@media (min-width: 1200px) { #proof .result-companies { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 32px; } #proof .result-company:nth-child(3n + 2) { margin-top: 48px; } }
+@media (max-width: 767px) {
+  #proof .result-board-background svg { display: none; }
+  #proof .result-logo-tile { top: -25px; right: 14px; width: 72px; height: 40px; margin: 0; }
+  #proof .result-logo-tile img { height: 26px; }
+}
+@media (max-width: 560px) {
+  [data-page="services"] #main > #proof.results-editorial { left: auto; width: auto; max-width: none; margin-inline: 16px; transform: none; }
+  #proof .result-board-background { inset-inline: 0; }
+  #proof .result-note-sheet { padding: 16px 14px; }
+  #proof .result-company-heading { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
+@media (forced-colors: active) {
+  #proof .result-board-background, #proof .result-pin { display: none; }
+  #proof .result-company, #proof .result-note-sheet { background: Canvas; border: 1px solid CanvasText; box-shadow: none; }
+  #proof .result-metric dt, #proof .result-metric dd, #proof .result-company-heading h3, #proof .result-detail-copy, #proof .result-detail-copy p, #proof .result-work-notes li, #proof .result-card-subtitle { color: CanvasText; }
+}
+@media print {
+  [data-page="services"] #main > #proof.results-editorial { left: auto; width: 100%; max-width: none; margin-inline: 0; transform: none; }
+  #proof .result-board-background, #proof .result-pin { display: none; }
+  #proof .result-companies { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  #proof .result-company { margin-top: 0 !important; padding: 0; border: 0; box-shadow: none; break-inside: avoid; }
+  #proof .result-note-sheet { border: 1px solid #938B8A; background: white; color: black; }
+}

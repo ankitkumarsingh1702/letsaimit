@@ -1,0 +1,163 @@
+{
+  "projectId": "appgprj_6b19481175a081919ddf0e10f46ce43d",
+  "publicationStatus": "succeeded",
+  "baselineVersion": 40,
+  "baselineCommit": "4c7b1c6b444111b10ac944ac3ba728035080c2fc",
+  "scope": "#services only: three distinct editorial compositions, wider stage and reading measure, category headings above, matching highlighted service names and workflow annotations, dashed leaders",
+  "nativeBuild": "passed",
+  "nativeSyntaxCheck": "passed",
+  "reactBuild": "passed",
+  "behaviorTests": {
+    "passed": 15,
+    "failed": 0,
+    "log": "behavior-and-scope.log"
+  },
+  "parity": {
+    "routes": 2,
+    "sharedFiles": 56,
+    "markupComparison": "normalized DOM equivalence",
+    "sharedFilesByteIdentical": true
+  },
+  "preservation": {
+    "homeBodyUnchanged": true,
+    "servicesOutsideTargetUnchanged": true,
+    "mainServicesTitleUnchanged": true,
+    "unaffectedAssetsAndStylesByteIdentical": 55,
+    "originalBulletStringsRetained": 27,
+    "serviceNamesRetained": 9,
+    "approvedParagraphsUnchanged": 9,
+    "categoryAnchorsRetained": 6
+  },
+  "responsive": {
+    "browser": "Cloud Chrome",
+    "data": "browser-layout.json",
+    "summary": "browser-summary.json",
+    "cases": 14,
+    "normalTextCases": 8,
+    "enlargedTextCases": 6,
+    "requestedWidths": [
+      320,
+      390,
+      768,
+      1280
+    ],
+    "actualWidths": [
+      320,
+      390,
+      767,
+      1280
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "normalRootPx": 16,
+    "normalParagraphPx": {
+      "phone": 12,
+      "desktop": 14
+    },
+    "normalLeadingPx": {
+      "phone": 20.4,
+      "desktop": 23.8
+    },
+    "enlargedRootPx": 32,
+    "enlargementMethod": "root font-size doubled; not browser zoom",
+    "horizontalOverflowCases": 0,
+    "detectedOverlapCases": 0,
+    "allMeasuredTextInsideRail": true,
+    "allNotesInsideStage": true,
+    "categoryHeadingsAboveInAllCases": true,
+    "groupAndProseCenterOffsetPx": 0,
+    "normalSingleWordFinalLines": 0,
+    "enlargedSingleWordFinalLinesPerTheme": {
+      "320": 4,
+      "390": 5,
+      "1280": 0
+    }
+  },
+  "visualReview": {
+    "screenshotObtained": false,
+    "limitation": "Cloud Chrome Page.captureScreenshot timed out for ordinary and isolated-component capture. No successful screenshot or pixel-level visual inspection is claimed for this revision. Actual DOM bounds, computed type/colors and text wrapping were measured. Decorative glyph ink bounds were not recorded."
+  },
+  "physicalDeviceOrSafariTesting": false,
+  "testHarnessIncludedInDeployment": false,
+  "reviewers": {
+    "design": 24,
+    "spacing": 4,
+    "uniqueTotal": 28,
+    "roster": "review-roster.json",
+    "sameAgentFollowupsCountedAgain": false
+  },
+  "verifiedAt": "2026-12-14T01:25:31.973064+05:30",
+  "siteVersion": 41,
+  "sourceCommit": "bf03834fcd49416e64d444388ebc2fb2462bf56d",
+  "savedVersionId": "appgprj_6b19481175a081919ddf0e10f46ce43d~appgver_28f904303e388191a84516c29c4ffe06",
+  "deploymentId": "appgdep_6b1ef8e567b481918ee15568df955c61",
+  "status": "succeeded",
+  "audience": "public",
+  "publicUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site",
+  "publishedAt": "2026-12-13T19:58:45.743122+00:00",
+  "archive": {
+    "archive_format": "tar",
+    "sediment_file_id": "file_00000000282c8211ad755a1bd07c1627",
+    "content_hash": "sha256:4a15b2d19de21f38839cb693ed8345feb11098ae65dd4bc7b92bd0df489abfe7",
+    "size_bytes": 3481600,
+    "file_count": 62
+  },
+  "publicVerification": {
+    "light": {
+      "connectors": 9,
+      "font": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+      "fontSize": "14px",
+      "groups": [
+        {
+          "categoryFirst": true,
+          "title": "Strategy"
+        },
+        {
+          "categoryFirst": true,
+          "title": "Systems"
+        },
+        {
+          "categoryFirst": true,
+          "title": "Transformation"
+        }
+      ],
+      "highlights": [
+        "rgb(252, 231, 195)",
+        "rgb(239, 230, 242)",
+        "rgb(244, 220, 226)"
+      ],
+      "lineHeight": "23.8px",
+      "menuAbsent": true,
+      "navigation": [
+        "Home",
+        "Services"
+      ],
+      "notes": 9,
+      "overflow": 0,
+      "paragraphs": 9,
+      "proseWidth": 840,
+      "schematics": 9,
+      "stageWidth": 1120,
+      "textColor": "rgb(35, 30, 32)",
+      "theme": "light",
+      "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/services/"
+    },
+    "dark": {
+      "fontSize": "14px",
+      "highlights": [
+        "rgb(73, 56, 43)",
+        "rgb(53, 41, 61)",
+        "rgb(80, 53, 72)"
+      ],
+      "menuAbsent": true,
+      "overflow": 0,
+      "textColor": "rgb(255, 248, 245)",
+      "theme": "dark"
+    },
+    "originalLightRestored": true,
+    "screenshotObtained": false
+  },
+  "exportedAt": "2026-12-14T01:29:36.261217+05:30"
+}

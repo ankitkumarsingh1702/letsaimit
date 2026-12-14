@@ -1,0 +1,78 @@
+/* Form fields: explicit spacing and type override the shared form defaults. */
+#contact form,
+#contact fieldset,
+#contact .contact-field,
+#contact .form-two,
+#contact label,
+#contact input,
+#contact textarea {
+  min-width: 0;
+  margin: 0;
+}
+
+#contact form {
+  padding: 0;
+  text-align: left;
+}
+
+#contact fieldset {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: 0;
+  border: 0;
+}
+
+#contact .form-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+#contact .contact-field {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+#contact label {
+  color: var(--editorial-ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-align: left;
+}
+
+#contact input,
+#contact textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 11px 12px;
+  color: var(--editorial-ink);
+  background: var(--editorial-paper);
+  border: 1px solid color-mix(in srgb, var(--editorial-accent) 62%, var(--editorial-paper));
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-align: left;
+}
+
+#contact textarea {
+  min-height: 136px;
+  resize: vertical;
+}
+
+#contact input::placeholder,
+#contact textarea::placeholder {
+  color: var(--editorial-muted);
+  opacity: 1;
+}

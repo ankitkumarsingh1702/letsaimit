@@ -1,36 +1,56 @@
-/* The existing #experience-title is the visual and type reference. */
-#main { --section-intro: .875rem; }
-#main > section.section > .section-heading > h2 {
-  font-family: inherit;
-  font-size: var(--heading);
-  font-weight: var(--weight-heading);
-  line-height: var(--leading-heading);
+/* Current title system: compact paper bands, without selection frames or handles.
+ * Main titles only. Item titles and reading copy retain their scoped roles. */
+#main {
+  --portfolio-title-size: 1.5rem;
+  --portfolio-title-weight: 600;
+  --portfolio-title-leading: 1.35;
+  --portfolio-support-size: .875rem;
+  --section-intro: var(--portfolio-support-size);
+}
+#main > section.section > .section-heading { margin-bottom: 24px; }
+#main > section.section > .section-heading > :is(h1, h2) {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: var(--portfolio-title-size);
+  font-weight: var(--portfolio-title-weight);
+  line-height: var(--portfolio-title-leading);
   letter-spacing: -.02em;
   color: var(--editorial-ink);
   text-align: center;
   text-wrap: balance;
+  margin-inline: auto;
+  max-width: 100%;
 }
-#main > section.section > .section-heading .editorial-title-highlight {
+[data-page="services"] #main > #services > .section-heading > h1 { max-width: min(100%, 560px); }
+.editorial-title-band {
+  --title-paper: var(--editorial-orchid-soft);
   position: relative;
+  isolation: isolate;
   display: inline-block;
-  margin-inline: 4px;
-  color: var(--selection-ink);
-  background: var(--selection-fill);
-  outline: 1px solid var(--selection-frame);
-  outline-offset: 3px;
+  max-width: 100%;
+  padding: .08em .16em .16em;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--editorial-ink);
+  box-shadow: none;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  vertical-align: baseline;
 }
-#main > section.section > .section-heading .editorial-title-highlight::after {
+.editorial-title-band::before {
   content: '';
   position: absolute;
-  inset: -4px;
+  z-index: -1;
+  inset: 66% 0 .05em;
+  border-radius: 999px;
+  background: var(--title-paper);
+  transform: rotate(-.7deg);
   pointer-events: none;
-  background:
-    linear-gradient(var(--selection-handle), var(--selection-handle)) left top / 5px 5px no-repeat,
-    linear-gradient(var(--selection-handle), var(--selection-handle)) right top / 5px 5px no-repeat,
-    linear-gradient(var(--selection-handle), var(--selection-handle)) left bottom / 5px 5px no-repeat,
-    linear-gradient(var(--selection-handle), var(--selection-handle)) right bottom / 5px 5px no-repeat;
 }
+.editorial-title-band[data-title-tone="honey"] { --title-paper: var(--editorial-honey-soft); }
+.editorial-title-band[data-title-tone="rose"] { --title-paper: var(--editorial-accent-soft); }
 #main > section.section > .section-heading > p {
+  margin-top: 12px;
   font-family: inherit;
   font-size: var(--section-intro);
   font-weight: var(--weight-body);
@@ -40,11 +60,14 @@
   text-align: center;
   text-wrap: balance;
 }
+@media (max-width: 560px) {
+  #main { --portfolio-title-size: 1.375rem; }
+}
 @media (forced-colors: active) {
-  #main > section.section > .section-heading .editorial-title-highlight {
-    color: CanvasText;
-    background: Canvas;
-    outline-color: CanvasText;
-  }
-  #main > section.section > .section-heading .editorial-title-highlight::after { display: none; }
+  .editorial-title-band { color: CanvasText; background: Canvas; }
+  .editorial-title-band::before { display: none; }
+}
+@media print {
+  .editorial-title-band { background: transparent; color: #000; }
+  .editorial-title-band::before { display: none; }
 }

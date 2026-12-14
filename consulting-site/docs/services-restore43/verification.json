@@ -1,0 +1,23 @@
+{
+  "baselineVersion": 42,
+  "baselineCommit": "18dccf937bedc69ef8b60c488972a3aa371d14a1",
+  "restoredFromVersion": 40,
+  "restoredFromCommit": "4c7b1c6b444111b10ac944ac3ba728035080c2fc",
+  "exactRestoredServicesMarkup": true,
+  "exactRestoredServicesCSS": true,
+  "unaffectedAssetsAndStyles": 55,
+  "homeAndOutsideServicesPreserved": true,
+  "restoredParagraphs": 9,
+  "servicesSVGs": 0,
+  "candidateVersion": 43,
+  "publicationStatus": "pending",
+  "nativeBuild": "passed",
+  "reactBuild": "passed",
+  "bodyMarkupEquivalentOnBothRoutes": true,
+  "sharedAssetsByteIdentical": 56,
+  "behaviorTestsPassed": 15,
+  "behaviorTestsFailed": 0,
+  "scope": "Restore only #services to exactv40 markup andstyles. CurrentHome,logos,header,Results,Personio andcontacts preserved.",
+  "reason": "User rejectedthev41/v42 illustrations and explicitlypreferredthepre-SVGv40 paragraph-only design.",
+  "currentResponsiveClaim": "Exactv40 source restored; no newphone screenshot claim for this rollback."
+}

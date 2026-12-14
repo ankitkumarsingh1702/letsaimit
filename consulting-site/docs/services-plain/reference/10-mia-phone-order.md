@@ -1,0 +1,3 @@
+**Observed:** The desktop reference leads with a heading and supporting copy, followed by vertically ordered sections. Left-aligned text and generous spacing make the sequence clear. It provides no evidence of phone behavior.
+
+**Proposed translation:** Stack Strategy, Systems, Transformation in that order on phones; keep all nine service titles and 27 bullets open. Use a 24px desktop/22px phone main title, 16px category/item titles, and 14px body in Plus Jakarta Sans. Retain warm paper/grain and the Hushh palette. Separate groups with whitespace, removing cards, diagrams, panels, boxes, oversized art, empty columns, and right-side UI.

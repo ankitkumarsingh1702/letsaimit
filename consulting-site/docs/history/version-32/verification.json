@@ -1,0 +1,550 @@
+{
+  "release": {
+    "projectId": "appgprj_6b19481175a081919ddf0e10f46ce43d",
+    "publishedUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site",
+    "revisionBaselineVersion": 31,
+    "revisionBaselineCommit": "708d39b57c2f59d51d05edbdc10cf9221d648254",
+    "releaseState": "published",
+    "sourceCommit": "a206c8dd6e0fcc932d0f0a6ab5cebfd8747e6caf",
+    "savedSiteVersion": 32,
+    "savedVersionId": "appgprj_6b19481175a081919ddf0e10f46ce43d~appgver_585fc0023cd4819199c45432f4689650",
+    "deploymentId": "appgdep_6b1e89e15f7c8191a91063ace4a8a414",
+    "siteVersion": 32,
+    "publishedAt": "2026-12-13T12:05:04.003511+00:00",
+    "audience": "public",
+    "archive": {
+      "archive_format": "tar",
+      "sediment_file_id": "file_000000006bb48211abdccad4028f8978",
+      "content_hash": "sha256:4fe9e97977122cff493e288beeec885bf67615ddd499785cadeb1d805346c462",
+      "size_bytes": 3235840,
+      "file_count": 55
+    }
+  },
+  "scope": {
+    "baselineVersion": 31,
+    "baselineCommit": "708d39b57c2f59d51d05edbdc10cf9221d648254",
+    "scope": "Whole hero component and eight main section titles",
+    "trees": {
+      "reference/current-published": {
+        "outsideScopeUnchanged": true,
+        "titleWordsPreserved": 8,
+        "heroWordsAndPortraitPreserved": true,
+        "services": 9,
+        "serviceBullets": 27,
+        "serviceDisclosures": 0,
+        "selectionFrames": 0,
+        "anchorsValid": true
+      },
+      "dist": {
+        "outsideScopeUnchanged": true,
+        "titleWordsPreserved": 8,
+        "heroWordsAndPortraitPreserved": true,
+        "services": 9,
+        "serviceBullets": 27,
+        "serviceDisclosures": 0,
+        "selectionFrames": 0,
+        "anchorsValid": true
+      }
+    },
+    "contentPreserved": true,
+    "originalUnchangedAssetsAndStyles": 47,
+    "changedStyles": [
+      "section-headings.css"
+    ],
+    "addedStyles": [
+      "hero-editorial.css"
+    ],
+    "typeSchema": {
+      "hero": {
+        "desktop": 44,
+        "phone": 32,
+        "weight": 800
+      },
+      "mainTitle": {
+        "desktop": 24,
+        "phone": 22,
+        "weight": 600
+      },
+      "heroIntro": {
+        "size": 16,
+        "weight": 400
+      },
+      "heroActionsAndLabel": {
+        "size": 14
+      },
+      "otherSectionRoles": "unchanged"
+    }
+  },
+  "checks": {
+    "date": "2026-12-13",
+    "baselineVersion": 31,
+    "baselineCommit": "708d39b57c2f59d51d05edbdc10cf9221d648254",
+    "requestedScope": "Whole Home hero and all eight main titles across Home and Services",
+    "state": "validated candidate; publication identity recorded in the matching React export after deployment",
+    "nativeBuild": "passed",
+    "nativeCheck": "passed",
+    "reactBuild": "passed",
+    "reactPreservation": {
+      "passed": true,
+      "routes": [
+        "/",
+        "/services/"
+      ],
+      "exactAssetsAndStylesheets": 49,
+      "additionalLayoutWrappers": 0,
+      "prerenderedWithoutJavaScript": true
+    },
+    "scopedPreservation": {
+      "passed": true,
+      "outsideHeroAndTitleMarkupUnchanged": true,
+      "heroAndTitleWordsUnchanged": true,
+      "originalUnchangedAssetsAndStyles": 47,
+      "serviceNames": 9,
+      "serviceBullets": 27,
+      "servicesDisclosures": 0,
+      "internalAnchorsValid": true
+    },
+    "behaviorTests": {
+      "passed": 15,
+      "failed": 0,
+      "note": "Existing behavior suite run during this task; final CSS/proximity and formatting-whitespace adjustments do not change runtime behavior."
+    },
+    "browser": "browser-layout.json",
+    "screenshots": "Capture timed out; no accepted revised screenshot or physical-device claim."
+  },
+  "browser": {
+    "date": "2026-12-13",
+    "timezone": "Asia/Kolkata",
+    "method": "Actual cloud Chrome browser, production native HTML/CSS in authored iframe viewports. Layout/readability checked with rendered DOM geometry, computed styles and text Range line grouping. These are not physical-device or Safari tests.",
+    "cases": [
+      {
+        "case": "home-390-light",
+        "actualViewportWidth": 390,
+        "clientWidth": 371,
+        "scrollWidth": 371,
+        "theme": "light",
+        "rootTextPercent": 100,
+        "bundledFontLoaded": true,
+        "heroFontPx": 32,
+        "mainTitlePx": 22,
+        "mainTitleWeight": 600,
+        "mainTitlesMeasured": 4,
+        "maxAbsoluteTitleCenterOffsetPx": 0.009765625,
+        "serviceBullets": 0,
+        "serviceDisclosures": 0,
+        "liveSelectionFrames": 0,
+        "horizontalOverflowPx": 0,
+        "scriptsEnabled": true,
+        "heroBandLines": [
+          [
+            "From first lead"
+          ],
+          [
+            "to paid invoice."
+          ]
+        ],
+        "actionTextOverflowPx": 0,
+        "actionsStackAtEnlargedText": false
+      },
+      {
+        "case": "home-1280-light",
+        "actualViewportWidth": 1280,
+        "clientWidth": 1261,
+        "scrollWidth": 1261,
+        "theme": "light",
+        "rootTextPercent": 100,
+        "bundledFontLoaded": true,
+        "heroFontPx": 44,
+        "mainTitlePx": 24,
+        "mainTitleWeight": 600,
+        "mainTitlesMeasured": 4,
+        "maxAbsoluteTitleCenterOffsetPx": 0.009765625,
+        "serviceBullets": 0,
+        "serviceDisclosures": 0,
+        "liveSelectionFrames": 0,
+        "horizontalOverflowPx": 0,
+        "scriptsEnabled": true,
+        "heroBandLines": [
+          [
+            "From first lead"
+          ],
+          [
+            "to paid invoice."
+          ]
+        ],
+        "actionTextOverflowPx": 0,
+        "actionsStackAtEnlargedText": false
+      },
+      {
+        "case": "home-320-light-fixed",
+        "actualViewportWidth": 320,
+        "clientWidth": 301,
+        "scrollWidth": 301,
+        "theme": "light",
+        "rootTextPercent": 100,
+        "bundledFontLoaded": true,
+        "heroFontPx": 32,
+        "mainTitlePx": 22,
+        "mainTitleWeight": 600,
+        "mainTitlesMeasured": 4,
+        "maxAbsoluteTitleCenterOffsetPx": 0.009765625,
+        "serviceBullets": 0,
+        "serviceDisclosures": 0,
+        "liveSelectionFrames": 0,
+        "horizontalOverflowPx": 0,
+        "scriptsEnabled": true,
+        "heroBandLines": [
+          [
+            "From first lead"
+          ],
+          [
+            "to paid invoice."
+          ]
+        ],
+        "actionTextOverflowPx": 0,
+        "actionsStackAtEnlargedText": false
+      },
+      {
+        "case": "home-320-dark-200",
+        "actualViewportWidth": 320,
+        "clientWidth": 301,
+        "scrollWidth": 301,
+        "theme": "dark",
+        "rootTextPercent": 200,
+        "bundledFontLoaded": true,
+        "heroFontPx": 64,
+        "mainTitlePx": 44,
+        "mainTitleWeight": 600,
+        "mainTitlesMeasured": 4,
+        "maxAbsoluteTitleCenterOffsetPx": 0.009765625,
+        "serviceBullets": 0,
+        "serviceDisclosures": 0,
+        "liveSelectionFrames": 0,
+        "horizontalOverflowPx": 0,
+        "scriptsEnabled": true,
+        "heroBandLines": [
+          [
+            "From",
+            "first",
+            "lead"
+          ],
+          [
+            "to paid",
+            "invoice."
+          ]
+        ],
+        "actionTextOverflowPx": 0,
+        "actionsStackAtEnlargedText": true
+      },
+      {
+        "case": "home-768-light",
+        "actualViewportWidth": 767,
+        "clientWidth": 748,
+        "scrollWidth": 748,
+        "theme": "light",
+        "rootTextPercent": 100,
+        "bundledFontLoaded": true,
+        "heroFontPx": 44,
+        "mainTitlePx": 24,
+        "mainTitleWeight": 600,
+        "mainTitlesMeasured": 4,
+        "maxAbsoluteTitleCenterOffsetPx": 0.009765625,
+        "serviceBullets": 0,
+        "serviceDisclosures": 0,
+        "liveSelectionFrames": 0,
+        "horizontalOverflowPx": 0,
+        "scriptsEnabled": true,
+        "heroBandLines": [
+          [
+            "From first lead"
+          ],
+          [
+            "to paid invoice."
+          ]
+        ],
+        "actionTextOverflowPx": 0,
+        "actionsStackAtEnlargedText": false
+      },
+      {
+        "case": "services-1280-light",
+        "actualViewportWidth": 1280,
+        "clientWidth": 1261,
+        "scrollWidth": 1261,
+        "theme": "light",
+        "rootTextPercent": 100,
+        "bundledFontLoaded": true,
+        "heroFontPx": null,
+        "mainTitlePx": 24,
+        "mainTitleWeight": 600,
+        "mainTitlesMeasured": 4,
+        "maxAbsoluteTitleCenterOffsetPx": 0.009765625,
+        "serviceBullets": 27,
+        "serviceDisclosures": 0,
+        "liveSelectionFrames": 0,
+        "horizontalOverflowPx": 0,
+        "scriptsEnabled": true
+      },
+      {
+        "case": "services-320-light",
+        "actualViewportWidth": 320,
+        "clientWidth": 301,
+        "scrollWidth": 301,
+        "theme": "light",
+        "rootTextPercent": 100,
+        "bundledFontLoaded": true,
+        "heroFontPx": null,
+        "mainTitlePx": 22,
+        "mainTitleWeight": 600,
+        "mainTitlesMeasured": 4,
+        "maxAbsoluteTitleCenterOffsetPx": 0.009765625,
+        "serviceBullets": 27,
+        "serviceDisclosures": 0,
+        "liveSelectionFrames": 0,
+        "horizontalOverflowPx": 0,
+        "scriptsEnabled": true
+      },
+      {
+        "case": "services-320-dark-200",
+        "actualViewportWidth": 320,
+        "clientWidth": 301,
+        "scrollWidth": 301,
+        "theme": "dark",
+        "rootTextPercent": 200,
+        "bundledFontLoaded": true,
+        "heroFontPx": null,
+        "mainTitlePx": 44,
+        "mainTitleWeight": 600,
+        "mainTitlesMeasured": 4,
+        "maxAbsoluteTitleCenterOffsetPx": 0.009765625,
+        "serviceBullets": 27,
+        "serviceDisclosures": 0,
+        "liveSelectionFrames": 0,
+        "horizontalOverflowPx": 0,
+        "scriptsEnabled": true
+      },
+      {
+        "case": "services-390-dark-noscript",
+        "actualViewportWidth": 390,
+        "clientWidth": 371,
+        "scrollWidth": 371,
+        "theme": "dark",
+        "rootTextPercent": 100,
+        "bundledFontLoaded": true,
+        "heroFontPx": null,
+        "mainTitlePx": 22,
+        "mainTitleWeight": 600,
+        "mainTitlesMeasured": 4,
+        "maxAbsoluteTitleCenterOffsetPx": 0.009765625,
+        "serviceBullets": 27,
+        "serviceDisclosures": 0,
+        "liveSelectionFrames": 0,
+        "horizontalOverflowPx": 0,
+        "scriptsEnabled": false
+      }
+    ],
+    "passingLayoutCases": 9,
+    "fixes": [
+      {
+        "issue": "At normal320px the second hero band left invoice. alone on its last line.",
+        "resolution": "Reduced side padding to8px at widths360px and below; kept32px font.",
+        "verifiedCase": "home-320-light-fixed"
+      },
+      {
+        "issue": "Equal two-column CTA layout could squeeze enlarged labels.",
+        "resolution": "Content-responsive auto-fit grid stacks actions at200% text; no clipped action text.",
+        "verifiedCase": "home-320-dark-200"
+      },
+      {
+        "issue": "Home header-bottom gaps inherited different52/40,56/38 and40/32px rules.",
+        "resolution": "Shared24px bottom margin and12px heading-introduction top margin.",
+        "verifiedCases": [
+          "home-1280-final-spacing",
+          "home-320-final-spacing",
+          "services-1280-final-spacing",
+          "services-320-final-spacing"
+        ]
+      }
+    ],
+    "finalSpacingChecks": [
+      {
+        "route": "/",
+        "actualViewportWidth": 1280,
+        "allFourHeadingBottomMarginsPx": 24,
+        "existingIntroTopMarginsPx": 12,
+        "horizontalOverflowPx": 0
+      },
+      {
+        "route": "/",
+        "actualViewportWidth": 320,
+        "allFourHeadingBottomMarginsPx": 24,
+        "existingIntroTopMarginsPx": 12,
+        "horizontalOverflowPx": 0
+      },
+      {
+        "route": "/services/",
+        "actualViewportWidth": 1280,
+        "allFourHeadingBottomMarginsPx": 24,
+        "existingIntroTopMarginsPx": 12,
+        "horizontalOverflowPx": 0
+      },
+      {
+        "route": "/services/",
+        "actualViewportWidth": 320,
+        "allFourHeadingBottomMarginsPx": 24,
+        "existingIntroTopMarginsPx": 12,
+        "horizontalOverflowPx": 0
+      }
+    ],
+    "normal320HeroIntroLines": [
+      "I’m Dhiraj. I help software",
+      "companies connect pricing,",
+      "sales quotes and billing."
+    ],
+    "normal320PersonioTitleLines": [
+      "Recent work",
+      "with Personio"
+    ],
+    "limitations": {
+      "revisedScreenshotAccepted": false,
+      "screenshotFailure": "Page.captureScreenshot repeatedly timed out on the local preview, including a focused fixture. No accepted revised screenshot was used for visual sign-off.",
+      "physicalDeviceTested": false,
+      "safariTested": false,
+      "forcedColorsRendered": false,
+      "printRendered": false,
+      "reducedMotionRendered": false,
+      "enlargementMethod": "Root font increased from16px to32px through the authored harness, not browser zoom."
+    }
+  },
+  "reviews": {
+    "date": "2026-12-13",
+    "reviewers": 48,
+    "orchestrators": 4,
+    "totalAgentsExcludingRoot": 52,
+    "maxActiveChildReviewersPerTrack": 2,
+    "tracks": [
+      {
+        "track": "reference",
+        "orchestrator": "/root/reference_orchestrator",
+        "reviewerCount": 24,
+        "reviewers": [
+          "/root/reference_orchestrator/image01_composition",
+          "/root/reference_orchestrator/image02_bands",
+          "/root/reference_orchestrator/image03_type_rhythm",
+          "/root/reference_orchestrator/image04_hierarchy",
+          "/root/reference_orchestrator/image05_labels",
+          "/root/reference_orchestrator/image06_space",
+          "/root/reference_orchestrator/image07_palette",
+          "/root/reference_orchestrator/image08_dark",
+          "/root/reference_orchestrator/image09_phone320",
+          "/root/reference_orchestrator/image10_phone390",
+          "/root/reference_orchestrator/image11_tablet",
+          "/root/reference_orchestrator/image12_desktop",
+          "/root/reference_orchestrator/image13_center",
+          "/root/reference_orchestrator/image14_semantics",
+          "/root/reference_orchestrator/image15_grain",
+          "/root/reference_orchestrator/image16_grid",
+          "/root/reference_orchestrator/image17_borders",
+          "/root/reference_orchestrator/image18_contrast",
+          "/root/reference_orchestrator/image19_restraint",
+          "/root/reference_orchestrator/image20_accessibility",
+          "/root/reference_orchestrator/image21_content",
+          "/root/reference_orchestrator/image22_differentiation",
+          "/root/reference_orchestrator/image23_identity",
+          "/root/reference_orchestrator/image24_synthesis"
+        ],
+        "status": "completed",
+        "evidence": "reference and/or source review; browser execution belongs to root",
+        "report": "reviews/reference-audit.md"
+      },
+      {
+        "track": "type_alignment",
+        "orchestrator": "/root/type_alignment_orchestrator",
+        "reviewerCount": 8,
+        "reviewers": [
+          "/root/type_alignment_orchestrator/desktop_size_review",
+          "/root/type_alignment_orchestrator/hero_gravity_review",
+          "/root/type_alignment_orchestrator/home_title_gravity_review",
+          "/root/type_alignment_orchestrator/mobile_wrap_gravity_review",
+          "/root/type_alignment_orchestrator/native_cascade_review",
+          "/root/type_alignment_orchestrator/phone_size_review",
+          "/root/type_alignment_orchestrator/react_role_parity_review",
+          "/root/type_alignment_orchestrator/services_title_gravity_review"
+        ],
+        "status": "completed",
+        "evidence": "reference and/or source review; browser execution belongs to root",
+        "report": "reviews/type-alignment-audit.md"
+      },
+      {
+        "track": "clarity_spacing",
+        "orchestrator": "/root/clarity_spacing_orchestrator",
+        "reviewerCount": 10,
+        "reviewers": [
+          "/root/clarity_spacing_orchestrator/audience_value",
+          "/root/clarity_spacing_orchestrator/essential_visibility",
+          "/root/clarity_spacing_orchestrator/first_visit_offer",
+          "/root/clarity_spacing_orchestrator/hero_vertical_rhythm",
+          "/root/clarity_spacing_orchestrator/labels_navigation",
+          "/root/clarity_spacing_orchestrator/optional_disclosures",
+          "/root/clarity_spacing_orchestrator/phone_whitespace",
+          "/root/clarity_spacing_orchestrator/services_completeness",
+          "/root/clarity_spacing_orchestrator/title_proximity",
+          "/root/clarity_spacing_orchestrator/word_economy"
+        ],
+        "status": "completed",
+        "evidence": "reference and/or source review; browser execution belongs to root",
+        "report": "reviews/clarity-spacing-audit.md"
+      },
+      {
+        "track": "texture_creative",
+        "orchestrator": "/root/texture_creative_orchestrator",
+        "reviewerCount": 6,
+        "reviewers": [
+          "/root/texture_creative_orchestrator/creative_consulting_cohesion",
+          "/root/texture_creative_orchestrator/creative_identity_actions",
+          "/root/texture_creative_orchestrator/creative_reference_composition",
+          "/root/texture_creative_orchestrator/creative_shared_titles",
+          "/root/texture_creative_orchestrator/texture_dark_readability",
+          "/root/texture_creative_orchestrator/texture_light_paper"
+        ],
+        "status": "completed",
+        "evidence": "reference and/or source review; browser execution belongs to root",
+        "report": "reviews/texture-creative-audit.md"
+      }
+    ],
+    "additionalImageGenerationAgents": 0,
+    "note": "No image-generation track was needed. Counts exclude prior continuation-loading agents and historical release reviews."
+  },
+  "publication": {
+    "terminalStatus": "succeeded",
+    "verifiedSourceCommit": "a206c8dd6e0fcc932d0f0a6ab5cebfd8747e6caf",
+    "publicAudiencePreserved": true,
+    "repositoryCleanAfterPublication": true,
+    "liveBrowser": {
+      "actualViewportWidth": 1363,
+      "routes": [
+        "/",
+        "/services/"
+      ],
+      "bundledFontLoaded": true,
+      "heroFontPx": 44,
+      "heroBandColors": [
+        "#BAA0D3",
+        "#F7C66A"
+      ],
+      "heroInk": "#231E20",
+      "allEightMainTitlesPx": 24,
+      "allEightMainTitlesWeight": 600,
+      "allHeadingBottomGapsPx": 24,
+      "horizontalOverflowPx": 0,
+      "liveSelectionFrames": 0,
+      "services": 9,
+      "serviceBullets": 27,
+      "serviceDisclosures": 0,
+      "letUsTalkClick": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#contact",
+      "servicesClick": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/services/",
+      "homeReturnClick": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/"
+    },
+    "screenshotAccepted": false,
+    "screenshotLimitation": "A further capture on the published site also timed out. No revised screenshot or pixel-perfect visual acceptance is claimed."
+  }
+}

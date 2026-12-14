@@ -1,0 +1,92 @@
+{
+  "projectId": "appgprj_6b19481175a081919ddf0e10f46ce43d",
+  "siteVersion": 49,
+  "commit": "11ac1f9c82e1ad0a5da68d01fcab610bebb6b178",
+  "versionId": "appgprj_6b19481175a081919ddf0e10f46ce43d~appgver_f58b0d7571c48191b31d7708512bc3d4",
+  "deploymentId": "appgdep_6b1f72acb47c819197dd71a091e9d8ea",
+  "status": "succeeded",
+  "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site",
+  "audience": "public",
+  "publishedAt": "2026-12-14T04:38:14.419741+00:00",
+  "baselineVersion": 48,
+  "baselineCommit": "ed8411ad8edf7f502e943dada68331693f99800e",
+  "verifiedAt": "2026-12-14T10:11:02.135225+05:30",
+  "nativeBuild": true,
+  "reactBuild": true,
+  "nativeReactBodyParity": [
+    "/",
+    "/services/"
+  ],
+  "exactSharedAssetsAndStylesheets": 58,
+  "scopeAudit": "passed",
+  "protectedHeadingHeaderFooterUnchanged": true,
+  "tests": {
+    "passed": 25,
+    "failed": 0,
+    "skipped": 0
+  },
+  "semantics": {
+    "passed": 28,
+    "failed": 0
+  },
+  "browser": {
+    "environment": "Cloud Chrome",
+    "layoutCases": 10,
+    "casesWithIssues": 0,
+    "widths": [
+      320,
+      390,
+      800,
+      1440
+    ],
+    "appearances": [
+      "light",
+      "dark"
+    ],
+    "enlargedRoot": {
+      "width": 390,
+      "rootPx": 32,
+      "appearances": [
+        "light",
+        "dark"
+      ]
+    },
+    "formDraftRetention": true,
+    "copyEmail": true,
+    "publicDOMVerified": true,
+    "publicScreenshotCapturedAndVisuallyReviewed": true,
+    "publishedKeyboardSequence": [
+      "company",
+      "email",
+      "message",
+      "Send message",
+      "LinkedIn",
+      "Email",
+      "Copy email address"
+    ],
+    "visibleFocusOutlinePx": 3
+  },
+  "contributors": {
+    "designReview": 24,
+    "implementationAndVerification": 24,
+    "coordinators": 4
+  },
+  "backend": {
+    "connected": false,
+    "deliveryClaimed": false,
+    "adapter": "src/behavior/contact-submit.js",
+    "payload": [
+      "name",
+      "company",
+      "email",
+      "message"
+    ]
+  },
+  "limitations": [
+    "Controlled Chrome viewports, not physical phones or Safari.",
+    "32px root tests text enlargement, not browser or OS zoom.",
+    "Local preview screenshot attempts timed out; final visual review used the successful published-page screenshot.",
+    "No Google Sheet backend or actual message delivery was implemented or tested.",
+    "Forced-colors, reduced-motion and print styles were checked in source; no rendered-mode claim is made."
+  ]
+}

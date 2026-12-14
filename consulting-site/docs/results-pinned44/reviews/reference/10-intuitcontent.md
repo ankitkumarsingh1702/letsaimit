@@ -1,0 +1,5 @@
+Actual reads completed: reference image, full guideline, and Intuit content in content.js/results.js.
+
+Keep the Intuit card self-contained: upper-left “240 hrs / qtr” (24px), label “Finance time saved”, 16px “Intuit”, and the full 14px narrative “of finance time saved by redesigning cash reconciliation across 4M+ gateway and billing transactions.” Do not infer cash recovered, accuracy gains, or revenue impact. Preserve attribution “Intuit · Billing, Middleware” inside this card.
+
+Use a colored paper shell, warm inset, authentic upper-right Intuit logo, and centered realistic tack. In the six-card, three-column/two-row composition, retain Salesforce, DocuSign, Pebl, Intuit, and two Personio cards; lower the center column. Put grid and dashed curves behind cards. Apply Plus Jakarta Sans, unchanged 24px section heading, warm ivory/deep plum, and plum/honey/coral/violet. Dhiraj identity wins over Agent One. On phones, remove offsets and let cards grow intrinsically without clipping or horizontal overflow.

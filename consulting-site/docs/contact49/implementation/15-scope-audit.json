@@ -1,0 +1,11 @@
+{
+  "status": "failed",
+  "checkedAt": "2026-12-14T04:32:52.896Z",
+  "baselineVersion": 48,
+  "baselineCommit": "ed8411ad8edf7f502e943dada68331693f99800e",
+  "failure": {
+    "name": "AssertionError",
+    "message": "/workspace/scratch/ebccf2f20296/dhiraj-portfolio/.sites-checkout/dist: exact production inventory; remove QA files\n+ actual - expected\n\n  [\n+   '16-contact-measure.js',\n+   '17-contact-check.html',\n    'app.js',\n    'assets/Plus-Jakarta-Sans-OFL.txt',\n    'assets/brands/bristlecone.png',\n    'assets/brands/cisco-original.svg',\n    'assets/brands/docusign-white.svg',\n"
+  },
+  "note": "No passing scope audit, browser verification or publication is claimed."
+}

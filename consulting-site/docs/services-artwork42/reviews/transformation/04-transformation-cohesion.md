@@ -1,0 +1,8 @@
+# Transformation cohesion — conditional approval
+
+Reviewed the reference, native draft, and proposals 01–03. Their broad opaque masses belong together; retain the reference’s generous surrounding paper.
+
+- **Migration:** adopt 01’s horizontal sheets and foreground gate. Keep its lintel square: replace the rounded outer roof with `M118 88V12H188V88H172V30H134V88Z`. The compact orthogonal portal must differ from M&A’s sweeping arch. Preserve the 38-unit aperture, ten-unit sheet separation, and coral exit beyond the right post. The current foreground honey rectangle hides a gate leg and weakens the transfer.
+- **M&A:** adopt 02’s single continuous opening and unequal feet. The current pair of small doorways and eight-unit central slit reads as adjacent buildings. The proposed 64-unit shared opening becomes approximately 33px at 125px width; its broad curve and tilted keystone give this piece a distinct architectural silhouette.
+- **Middleware:** adopt 03’s explicit alternating overlaps and eight-unit clearances. Its top connector with two upright turns risks becoming a third portal. Make that connector strongly diagonal, kick one turn outward, and extend unequal ribbon tails beyond the crossings. Keep the long horizontal band visually dominant. The native violet patch covers its paper cut; that overlap must be rebuilt, not recolored.
+- **Palette:** use existing tone classes, not the review snippets’ literal fills. Dark mode maps plum to pale pink; honey, coral, and pink can visually merge where they touch. Preserve genuine background gaps at every crossing. Eight–ten units gives 4.2–5.2px at 125px; avoid thinner separators.

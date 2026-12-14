@@ -1,0 +1,223 @@
+{
+  "checkedAt": "2026-12-14T04:33:54.960Z",
+  "input": "/workspace/scratch/ebccf2f20296/dhiraj-portfolio/.sites-checkout/dist/index.html",
+  "htmlSha256": "550605bf6107cba8ac1f81ec51c8809922f5523fa568ed76066490a09ad95e20",
+  "cssSha256": "3cb85e0df590cd580e67a48a6133f1801186dc1cceb5c38b83f1c10503995020",
+  "scope": "Static built HTML and first matching CSS declarations; no rendered-layout, clipboard, runtime-submission, delivery, network or search-ranking claims.",
+  "passed": 27,
+  "failed": 1,
+  "checks": [
+    {
+      "name": "Named contact section and form",
+      "pass": true,
+      "evidence": "Get in touch / contact-title"
+    },
+    {
+      "name": "Exactly four fields and labels",
+      "pass": true,
+      "evidence": [
+        "name",
+        "company",
+        "email",
+        "message"
+      ]
+    },
+    {
+      "name": "name: label, for, id and name",
+      "pass": true,
+      "evidence": {
+        "label": "Name",
+        "for": "contact-name",
+        "id": "contact-name",
+        "name": "name"
+      }
+    },
+    {
+      "name": "name: type, required and autocomplete",
+      "pass": true,
+      "evidence": {
+        "type": "text",
+        "required": true,
+        "autocomplete": "name"
+      }
+    },
+    {
+      "name": "company: label, for, id and name",
+      "pass": true,
+      "evidence": {
+        "label": "Company",
+        "for": "contact-company",
+        "id": "contact-company",
+        "name": "company"
+      }
+    },
+    {
+      "name": "company: type, required and autocomplete",
+      "pass": true,
+      "evidence": {
+        "type": "text",
+        "required": false,
+        "autocomplete": "organization"
+      }
+    },
+    {
+      "name": "email: label, for, id and name",
+      "pass": true,
+      "evidence": {
+        "label": "Work email",
+        "for": "contact-email",
+        "id": "contact-email",
+        "name": "email"
+      }
+    },
+    {
+      "name": "email: type, required and autocomplete",
+      "pass": true,
+      "evidence": {
+        "type": "email",
+        "required": true,
+        "autocomplete": "email"
+      }
+    },
+    {
+      "name": "message: label, for, id and name",
+      "pass": true,
+      "evidence": {
+        "label": "How can I help?",
+        "for": "contact-message",
+        "id": "contact-message",
+        "name": "message"
+      }
+    },
+    {
+      "name": "message: type, required and autocomplete",
+      "pass": true,
+      "evidence": {
+        "type": null,
+        "required": true,
+        "autocomplete": null
+      }
+    },
+    {
+      "name": "Fields directly present without disclosure or hidden markup",
+      "pass": true,
+      "evidence": "No hidden or disclosure ancestors"
+    },
+    {
+      "name": "Name and Company share the desktop row",
+      "pass": true,
+      "evidence": "name,company"
+    },
+    {
+      "name": "One surface and initially disabled fieldset",
+      "pass": true,
+      "evidence": "Disabled in static HTML; handler enablement is outside scope"
+    },
+    {
+      "name": "Single standard submit action",
+      "pass": true,
+      "evidence": "Send message"
+    },
+    {
+      "name": "Empty polite, atomic status",
+      "pass": true,
+      "evidence": "<p class=\"form-status\" id=\"form-status\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></p>"
+    },
+    {
+      "name": "No placeholders or delivery promise in initial content",
+      "pass": true,
+      "evidence": "Get in touch Name Company Work email How can I help? Send message LinkedIn Email"
+    },
+    {
+      "name": "Only two links and one copy button below the form",
+      "pass": true,
+      "evidence": [
+        {
+          "label": "LinkedIn",
+          "href": "https://www.linkedin.com/in/dhiraj-mishra-20274717"
+        },
+        {
+          "label": "Email",
+          "href": "mailto:dhirajkmishra184@gmail.com"
+        }
+      ]
+    },
+    {
+      "name": "Exact LinkedIn profile with rel me",
+      "pass": true,
+      "evidence": "<a class=\"contact-direct-link\" href=\"https://www.linkedin.com/in/dhiraj-mishra-20274717\" rel=\"me\" aria-label=\"Dhiraj Mishra on LinkedIn\"><img class=\"brand-variant-light\" src=\"/assets/brands/linkedin.svg\" alt=\"\" width=\"18\" height=\"18\"><img class=\"brand-variant-dark\" src=\"/assets/brands/linkedin-white.png\" alt=\"\" width=\"18\" height=\"18\"><span>LinkedIn</span></a>"
+    },
+    {
+      "name": "Exact mailto with accessible address",
+      "pass": true,
+      "evidence": "mailto:dhirajkmishra184@gmail.com"
+    },
+    {
+      "name": "Copy button has real address and accessible name",
+      "pass": true,
+      "evidence": "Copy email address"
+    },
+    {
+      "name": "Bundled LinkedIn variants are decorative and 18px",
+      "pass": true,
+      "evidence": [
+        "/assets/brands/linkedin.svg",
+        "/assets/brands/linkedin-white.png"
+      ]
+    },
+    {
+      "name": "LinkedIn assets match existing v48 bundle",
+      "pass": false,
+      "evidence": [
+        "/assets/brands/linkedin.svg",
+        "/assets/brands/linkedin-white.png"
+      ]
+    },
+    {
+      "name": "Mail and copy icons are decorative and nonfocusable",
+      "pass": true,
+      "evidence": [
+        {
+          "hidden": "true",
+          "focusable": "false"
+        },
+        {
+          "hidden": "true",
+          "focusable": "false"
+        }
+      ]
+    },
+    {
+      "name": "Centered social-row CSS declarations",
+      "pass": true,
+      "evidence": {
+        "display": "flex",
+        "flex-wrap": "wrap",
+        "align-items": "center",
+        "justify-content": "center",
+        "gap": "4px 8px",
+        "margin-top": "16px"
+      }
+    },
+    {
+      "name": "Link and copy icon alignment declarations",
+      "pass": true,
+      "evidence": "inline-flex / align-items:center / justify-content:center"
+    },
+    {
+      "name": "18px icon sizing declarations",
+      "pass": true,
+      "evidence": "18×18px"
+    },
+    {
+      "name": "44px copy target declarations",
+      "pass": true,
+      "evidence": "44×44px"
+    },
+    {
+      "name": "Paper decoration has no textual or pointer semantics",
+      "pass": true,
+      "evidence": "Empty pseudo-elements; pointer-events:none"
+    }
+  ]
+}

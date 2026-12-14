@@ -1,0 +1,21 @@
+{
+  "projectId": "appgprj_6b19481175a081919ddf0e10f46ce43d",
+  "siteVersion": 40,
+  "sourceCommit": "4c7b1c6b444111b10ac944ac3ba728035080c2fc",
+  "savedVersionId": "appgprj_6b19481175a081919ddf0e10f46ce43d~appgver_ae02defaf590819197234a603fa172d9",
+  "deploymentId": "appgdep_6b1eef55d7a08191908583b6b33948a0",
+  "status": "succeeded",
+  "audience": "public",
+  "publicUrl": "https://dhiraj-mishra-advisory.one92843.chatgpt.site",
+  "publishedAt": "2026-12-13T19:17:54.229939+00:00",
+  "archive": {
+    "archive_format": "tar",
+    "sediment_file_id": "file_00000000afe881fa8bf54083083555ee",
+    "content_hash": "sha256:ecbbcc4a0c893b3654be5c00b56d7163e0da4221fdd57e0c17a14102e6c104f3",
+    "size_bytes": 3471360,
+    "file_count": 62
+  },
+  "baselineVersion": 39,
+  "baselineCommit": "802ed6545a71259ea00695dd75e47ee3253640c6",
+  "scope": "Services I offer only: nine centered paragraphs with inline categories and flat highlights"
+}

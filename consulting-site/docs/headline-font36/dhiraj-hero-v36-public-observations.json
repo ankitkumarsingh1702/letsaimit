@@ -1,0 +1,115 @@
+{
+  "light": {
+    "actions": [
+      {
+        "href": "#contact",
+        "text": "Let’s talk"
+      },
+      {
+        "href": "/services/",
+        "text": "Services"
+      }
+    ],
+    "fontLoaded": true,
+    "h1Font": "Archivo, \"Arial Narrow\", system-ui, sans-serif",
+    "headline": "From first lead to paid invoice.",
+    "overflow": 0,
+    "theme": "light",
+    "tiers": [
+      {
+        "box": {
+          "bottom": 295,
+          "height": 46,
+          "left": 483.921875,
+          "right": 864.0625,
+          "top": 249,
+          "width": 380.140625,
+          "x": 483.921875,
+          "y": 249
+        },
+        "font": "Archivo, \"Arial Narrow\", system-ui, sans-serif",
+        "size": "40px",
+        "text": "From",
+        "weight": "700",
+        "width": "100%"
+      },
+      {
+        "box": {
+          "bottom": 351,
+          "height": 46,
+          "left": 483.921875,
+          "right": 864.0625,
+          "top": 305,
+          "width": 380.140625,
+          "x": 483.921875,
+          "y": 305
+        },
+        "font": "Archivo, \"Arial Narrow\", system-ui, sans-serif",
+        "size": "40px",
+        "text": "first lead to",
+        "weight": "700",
+        "width": "100%"
+      },
+      {
+        "box": {
+          "bottom": 527.234375,
+          "height": 170.234375,
+          "left": 483.921875,
+          "right": 864.0625,
+          "top": 357,
+          "width": 380.140625,
+          "x": 483.921875,
+          "y": 357
+        },
+        "font": "Archivo, \"Arial Narrow\", system-ui, sans-serif",
+        "size": "224px",
+        "text": "paid",
+        "weight": "900",
+        "width": "62%"
+      },
+      {
+        "box": {
+          "bottom": 610.984375,
+          "height": 77.75,
+          "left": 483.921875,
+          "right": 864.0625,
+          "top": 533.234375,
+          "width": 380.140625,
+          "x": 483.921875,
+          "y": 533.234375
+        },
+        "font": "Archivo, \"Arial Narrow\", system-ui, sans-serif",
+        "size": "72px",
+        "text": "invoice.",
+        "weight": "700",
+        "width": "110%"
+      }
+    ],
+    "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/",
+    "viewport": [
+      1363,
+      936
+    ],
+    "rawScrollMinusInnerWidth": -15
+  },
+  "dark": {
+    "focusColor": "rgb(242, 182, 197)",
+    "fontLoaded": true,
+    "headline": "From first lead to paid invoice.",
+    "overflow": 0,
+    "sceneLoaded": true,
+    "theme": "dark",
+    "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/",
+    "viewport": [
+      1363,
+      936
+    ]
+  },
+  "originalAppearanceRestored": {
+    "clientWidth": 1348,
+    "fontLoaded": true,
+    "overflow": 0,
+    "scrollWidth": 1348,
+    "theme": "light"
+  }
+}

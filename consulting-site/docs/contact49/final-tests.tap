@@ -1,0 +1,33 @@
+✔ photo motion follows scroll, reverses, settles, respects a changed preference, and cleans up (1290.876316ms)
+✔ contact validates required fields and passes exactly four trimmed values (1001.057909ms)
+✔ default adapter is not configured and leaves the draft without sending or resetting (101.845351ms)
+✔ thrown, missing and unknown results preserve values and report unconfirmed delivery (274.38513ms)
+✔ confirmed sent response resets an unchanged draft and restores the submit action (94.729408ms)
+✔ pending submission ignores duplicates and accepts a retry after completion (169.195199ms)
+✔ edits made while pending survive a confirmed sent response (79.256342ms)
+✔ cleanup removes listeners and prevents a late response from changing the draft (93.548663ms)
+✔ reinitializing the same form leaves one active controller (201.848913ms)
+✔ initialization without a contact form is a safe no-op (166.01973ms)
+✔ old bookmarks keep their query and exact target on the new Services route (50.991279ms)
+✔ Home career links reach visible metrics on the Services page and preserve independent details (2098.367158ms)
+✔ first visit follows the OS, while a manual appearance choice survives OS changes (438.239977ms)
+✔ appearance, disclosures, copy and cleanup retain the original behavior (519.980532ms)
+✔ contact form exposes four fields and preserves unsent values without navigation (228.572699ms)
+✔ clipboard fallback and privacy dialog handlers remain available (575.289624ms)
+✔ prerendered React hydrates without mismatches or additional layout wrappers (508.795643ms)
+✔ header has direct Home and Services links; appearance changes never open navigation (350.692727ms)
+✔ Services has three readable sections and theme, navigation and privacy work without a contact form (99.882324ms)
+✔ Services prerender hydrates on its direct route without changing content or wrappers (101.815022ms)
+✔ Back restoration applies the appearance chosen on the other page (36.47573ms)
+✔ clipboard failure reports the Email alternative and restores focus without leaving a textarea (125.431437ms)
+✔ recommendations are complete without scripting, with the exact existing external destination (1410.255706ms)
+✔ readers can reach all six authentic recommendations and wrap in both directions (431.493356ms)
+✔ keyboard group changes retain visible focus, and cleanup/remount restores usable fallback (549.950936ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8089.047157

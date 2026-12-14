@@ -1,0 +1,28 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> dhiraj-portfolio-react@1.0.0 test
+> node --test tests/*.test.mjs
+
+✔ photo motion follows scroll, reverses, settles, respects a changed preference, and cleans up (84.276462ms)
+✔ old bookmarks keep their query and exact target on the new Services route (3.576803ms)
+✔ Home career links reach visible metrics on the Services page and preserve independent details (165.985308ms)
+✔ first visit follows the OS, while a manual appearance choice survives OS changes (60.519719ms)
+✔ appearance, disclosures, copy and cleanup retain the original behavior (74.0463ms)
+✔ contact form validates, composes the exact email draft, and resets copy state (55.833457ms)
+✔ clipboard fallback and privacy dialog handlers remain available (111.027536ms)
+✔ prerendered React hydrates without mismatches or additional layout wrappers (130.462763ms)
+✔ header has direct Home and Services links; appearance changes never open navigation (77.832099ms)
+✔ Services has three readable sections and theme, navigation and privacy work without a contact form (15.861434ms)
+✔ Services prerender hydrates on its direct route without changing content or wrappers (20.981923ms)
+✔ Back restoration applies the appearance chosen on the other page (11.161572ms)
+✔ recommendations are complete without scripting, with the exact existing external destination (122.226314ms)
+✔ readers can reach all six authentic recommendations and wrap in both directions (48.640911ms)
+✔ keyboard group changes retain visible focus, and cleanup/remount restores usable fallback (85.439071ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1221.39054

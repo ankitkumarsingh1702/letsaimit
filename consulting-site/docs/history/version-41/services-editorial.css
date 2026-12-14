@@ -1,0 +1,280 @@
+/* Three open editorial compositions, each with its own heading and annotations. */
+[data-page="services"] #main > #services.service-editorial {
+  --service-type-copy: .875rem;
+  --service-leading: 1.7;
+  --service-graphic-row: 44px;
+  position: relative;
+  left: 50%;
+  width: min(1120px, calc(100vw - 64px));
+  max-width: none;
+  margin-inline: 0;
+  transform: translateX(-50%);
+}
+[data-page="services"] #main > #services.service-editorial > .section-heading {
+  margin-bottom: 24px;
+}
+[data-page="services"] #services.service-editorial .service-categories {
+  display: block;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: var(--service-type-copy);
+  font-weight: 400;
+  line-height: var(--service-leading);
+  letter-spacing: 0;
+  color: var(--editorial-ink);
+  text-align: center;
+}
+[data-page="services"] #services.service-editorial :is(
+  .service-categories, .service-story, .service-composition, .service-prose,
+  .service-notes-top, .service-notes-bottom, .service-note
+) {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+[data-page="services"] #services.service-editorial .service-story {
+  display: block;
+  margin: 0;
+}
+[data-page="services"] #services.service-editorial .service-story + .service-story {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--editorial-border);
+}
+[data-page="services"] #services.service-editorial .category-title {
+  display: block;
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--editorial-ink);
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+[data-page="services"] #services.service-editorial .service-composition {
+  width: 100%;
+}
+
+/* The three service positions keep the same matching color in every category. */
+[data-page="services"] #services.service-editorial [data-service-tone="honey"] {
+  --service-tone: var(--editorial-honey-soft);
+  --service-line-ink: var(--editorial-amber-text);
+}
+[data-page="services"] #services.service-editorial [data-service-tone="orchid"] {
+  --service-tone: var(--editorial-orchid-soft);
+  --service-line-ink: var(--editorial-poster-violet);
+}
+[data-page="services"] #services.service-editorial [data-service-tone="blush"] {
+  --service-tone: var(--editorial-accent-soft);
+  --service-line-ink: var(--editorial-accent);
+}
+[data-page="services"] #services.service-editorial :is(.service-notes-top, .service-notes-bottom) {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  margin: 0;
+}
+[data-page="services"] #services.service-editorial .service-notes-top {
+  justify-content: space-between;
+}
+[data-page="services"] #services.service-editorial .service-notes-bottom {
+  justify-content: flex-end;
+}
+[data-page="services"] #services.service-editorial .service-note {
+  flex: 0 0 auto;
+  width: min(24%, 220px);
+  margin: 0;
+  color: var(--service-line-ink);
+  text-align: left;
+}
+[data-page="services"] #services.service-editorial .service-schematic {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--service-line-ink);
+}
+[data-page="services"] #services.service-editorial .service-schematic-fill {
+  fill: var(--service-tone);
+  stroke: none;
+}
+[data-page="services"] #services.service-editorial .service-schematic-line {
+  stroke: var(--service-line-ink);
+  vector-effect: non-scaling-stroke;
+}
+[data-page="services"] #services.service-editorial .service-schematic-baseline {
+  stroke: var(--editorial-rule);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+[data-page="services"] #services.service-editorial .service-note-label {
+  display: block;
+  margin: 5px 0 0;
+  font-family: inherit;
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--editorial-muted);
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+/* Graphic rows reserve all leader space; paragraphs remain normal-flow text. */
+[data-page="services"] #services.service-editorial :is(.service-quote-opening, .service-quote-ending) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: var(--service-graphic-row);
+  align-items: center;
+  justify-items: center;
+  width: 100%;
+  margin: 0;
+  pointer-events: none;
+}
+[data-page="services"] #services.service-editorial :is(.service-connectors, .service-quote) {
+  grid-area: 1 / 1;
+}
+[data-page="services"] #services.service-editorial .service-connectors {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--editorial-rule);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+  stroke-linecap: butt;
+}
+[data-page="services"] #services.service-editorial .service-connectors path {
+  vector-effect: non-scaling-stroke;
+}
+[data-page="services"] #services.service-editorial .service-quote {
+  display: block;
+  font-family: inherit;
+  font-size: 48px;
+  font-weight: 600;
+  line-height: .75;
+  color: var(--editorial-muted);
+  text-align: center;
+}
+[data-page="services"] #services.service-editorial .service-prose {
+  width: min(84%, 840px);
+  margin-inline: auto;
+}
+[data-page="services"] #services.service-editorial :is(.service-paragraph, .service-name) {
+  font-family: inherit;
+  font-size: var(--service-type-copy);
+  font-weight: 400;
+  line-height: var(--service-leading);
+  letter-spacing: 0;
+  color: var(--editorial-ink);
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+[data-page="services"] #services.service-editorial .service-paragraph {
+  display: block;
+  margin: 0;
+  text-wrap: pretty;
+  text-wrap: balance;
+}
+[data-page="services"] #services.service-editorial .service-paragraph + .service-paragraph {
+  margin-top: 12px;
+}
+[data-page="services"] #services.service-editorial .service-name {
+  display: inline;
+  min-height: 0;
+  padding: 0 .16em;
+  border: 0;
+  border-radius: 0;
+  background: var(--service-tone);
+  box-shadow: none;
+  font-weight: 600;
+  text-decoration: none;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@media (max-width: 560px) {
+  [data-page="services"] #main > #services.service-editorial {
+    --service-type-copy: .75rem;
+    --service-graphic-row: 32px;
+    left: auto;
+    width: auto;
+    max-width: none;
+    margin-inline: 16px;
+    transform: none;
+  }
+  [data-page="services"] #services.service-editorial .service-prose {
+    width: 100%;
+    margin-inline: 0;
+  }
+  [data-page="services"] #services.service-editorial .category-title {
+    margin-bottom: 14px;
+  }
+  [data-page="services"] #services.service-editorial .service-note {
+    width: min(44%, 220px);
+  }
+  [data-page="services"] #services.service-editorial .service-quote {
+    font-size: 40px;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-page="services"] #services.service-editorial :is(
+    .service-categories, .category-title, .service-paragraph, .service-name
+  ) {
+    color: CanvasText;
+  }
+  [data-page="services"] #services.service-editorial .service-name {
+    background: Canvas;
+  }
+  [data-page="services"] #services.service-editorial .service-story + .service-story {
+    border-color: CanvasText;
+  }
+  [data-page="services"] #services.service-editorial :is(
+    .service-notes-top, .service-notes-bottom, .service-quote-opening, .service-quote-ending
+  ) {
+    display: none;
+  }
+}
+
+@media print {
+  [data-page="services"] #main > #services.service-editorial {
+    left: auto;
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+    transform: none;
+  }
+  [data-page="services"] #services.service-editorial .service-prose {
+    width: 100%;
+  }
+  [data-page="services"] #services.service-editorial :is(
+    .service-categories, .category-title, .service-paragraph, .service-name
+  ) {
+    color: #000;
+  }
+  [data-page="services"] #services.service-editorial .service-name {
+    background: transparent;
+  }
+  [data-page="services"] #services.service-editorial :is(
+    .service-notes-top, .service-notes-bottom, .service-quote-opening, .service-quote-ending
+  ) {
+    display: none;
+  }
+  [data-page="services"] #services.service-editorial .category-title {
+    break-after: avoid;
+  }
+  [data-page="services"] #services.service-editorial .service-paragraph {
+    break-inside: avoid;
+    orphans: 3;
+    widows: 3;
+  }
+}

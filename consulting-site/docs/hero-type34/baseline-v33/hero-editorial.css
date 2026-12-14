@@ -1,0 +1,156 @@
+/* Live blueprint typography for the hero promise and explanation.
+ * One focal word: optical48–80px. Kicker:20–24px; explanation:16px.
+ * Portrait, advisor label and CTA rules retain the approved v32 design. */
+#main > .hero {
+  --hero-display-size: clamp(3rem, 12vw, 5rem);
+  --hero-kicker-size: clamp(1.25rem, 3.5vw, 1.5rem);
+  --hero-reading-size: 1rem;
+  --hero-label-size: .875rem;
+  --hero-draft-rule: color-mix(in srgb, var(--editorial-accent) 30%, transparent);
+  --hero-letter-rule: color-mix(in srgb, var(--editorial-accent) 82%, var(--editorial-paper));
+  width: 600px;
+  max-width: calc(100% - 80px);
+  padding-top: 40px;
+  text-align: center;
+}
+#main > .hero > .hero-portrait {
+  width: 64px; height: 64px; margin: 0 auto 16px;
+  object-fit: cover; object-position: 50% 12%;
+  filter: none; border-radius: 50%; box-shadow: none;
+}
+.hero-poster {
+  position: relative; isolation: isolate;
+  width: min(100%, 33rem); margin-inline: auto; padding-top: 4px;
+}
+.hero-poster::before {
+  content: ''; position: absolute; z-index: -1;
+  inset: -18px -24px -20px;
+  background-image: linear-gradient(90deg, var(--editorial-grid) 1px, transparent 1px), linear-gradient(var(--editorial-grid) 1px, transparent 1px);
+  background-size: 28px 28px; background-position: center;
+  mask-image: radial-gradient(ellipse at center, #000 18%, transparent 73%);
+  pointer-events: none;
+}
+#main .hero .hero-role-label {
+  position: relative; z-index: 2; display: table;
+  max-width: calc(100% - 32px);
+  margin: 0 28px -6px auto; padding: 6px 12px;
+  border: 1px solid var(--editorial-ink);
+  background: var(--editorial-paper-alt); color: var(--editorial-ink);
+  font-size: var(--hero-label-size); font-weight: 500;
+  line-height: 1.45; letter-spacing: 0; text-wrap: balance;
+  transform: rotate(-3deg); transform-origin: center;
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--editorial-ink) 10%, transparent);
+}
+.hero-blueprint-copy {
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  width: max-content; max-width: calc(100% - 16px);
+  margin: 12px auto 0;
+}
+#main .hero #hero-title {
+  position: relative; isolation: isolate; display: grid;
+  grid-template-columns: minmax(0, 1fr); gap: 6px;
+  max-width: 100%; min-width: 0;
+  margin: 0; padding: 16px 0 18px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: var(--hero-display-size); font-weight: 800;
+  line-height: 1.06; letter-spacing: -.055em;
+  color: var(--editorial-accent); text-align: left;
+}
+#main .hero #hero-title::before, #main .hero #hero-title::after {
+  content: ''; position: absolute; z-index: -1; width: 1px; height: auto;
+  border: 0; border-radius: 0; background: var(--hero-draft-rule);
+  box-shadow: none; transform: none; mask-image: none; filter: none;
+  opacity: 1; pointer-events: none;
+}
+#main .hero #hero-title::before { inset: 0 auto -8px -14px; }
+#main .hero #hero-title::after { inset: 12px -14px -18px auto; }
+#main .hero #hero-title .hero-draft-line {
+  position: relative; display: block; min-width: 0; max-width: 100%;
+  margin: 0; padding: 0; border: 0; border-radius: 0;
+  outline: 0; box-shadow: none;
+  text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere;
+}
+#main .hero #hero-title :is(.hero-draft-line--lead, .hero-draft-line--bridge) {
+  font-size: var(--hero-kicker-size); font-weight: 700;
+  line-height: 1.3; letter-spacing: .025em; color: var(--editorial-ink);
+}
+#main .hero #hero-title .hero-draft-line::after {
+  content: ''; position: absolute; z-index: -1;
+  left: -24px; right: -24px; bottom: -3px; height: 1px;
+  background: var(--hero-draft-rule); pointer-events: none;
+}
+#main .hero #hero-title .hero-draft-line--focus { padding-top: 3px; }
+#main .hero #hero-title .hero-draft-line--focus::after {
+  left: -32px; right: -32px; bottom: -9px;
+}
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  #main .hero #hero-title .hero-draft-line--focus {
+    background-color: var(--editorial-accent);
+    background-image: linear-gradient(var(--hero-letter-rule) 1px, transparent 1px), linear-gradient(90deg, var(--hero-letter-rule) 1px, transparent 1px);
+    background-size: 17px 13px; background-position: 0 3px;
+    background-clip: text; -webkit-background-clip: text;
+    color: transparent; -webkit-text-fill-color: transparent;
+  }
+}
+#main .hero .hero-description {
+  position: relative; width: 0; min-width: 100%; max-width: 100%;
+  margin: 20px 0 0; padding-top: 10px;
+  color: var(--editorial-muted);
+  font-size: var(--hero-reading-size); font-weight: 400;
+  line-height: 1.55; letter-spacing: 0; text-align: left;
+  text-wrap: balance; overflow-wrap: break-word;
+}
+#main .hero .hero-description::before {
+  content: ''; position: absolute; top: 0; left: 0;
+  width: 64px; height: 1px;
+  background: var(--hero-draft-rule); pointer-events: none;
+}
+#main > .hero .hero-copy-ending { white-space: normal; }
+#main > .hero > .hero-actions { margin-top: 20px; }
+#main .hero-actions > .hero-action-links {
+  width: min(100%, 22rem); gap: 12px; align-items: stretch;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+}
+.hero .poster-action {
+  display: flex; align-items: center; justify-content: center;
+  min-width: 0; min-height: 48px; padding: 10px 18px;
+  border: 1px solid var(--editorial-secondary-border); border-radius: 6px;
+  background: var(--editorial-paper-alt); color: var(--editorial-ink);
+  font-family: inherit; font-size: var(--hero-label-size); font-weight: 600;
+  line-height: 1.5; letter-spacing: 0; text-align: center; text-wrap: balance;
+  transition: background-color .18s, border-color .18s, color .18s;
+}
+.hero .poster-action--primary {
+  background: var(--editorial-primary-bg); border-color: var(--editorial-primary-bg); color: var(--editorial-primary-ink);
+}
+.hero .poster-action:focus-visible { outline: 3px solid var(--editorial-accent); outline-offset: 4px; }
+@media (hover: hover) {
+  .hero .poster-action--primary:hover { background: var(--editorial-primary-hover); border-color: var(--editorial-primary-hover); }
+  .hero .poster-action--secondary:hover { border-color: var(--editorial-accent); color: var(--editorial-accent); }
+}
+@media (max-width: 560px) {
+  #main > .hero { width: auto; max-width: none; margin-inline: 24px; padding-top: 24px; }
+  #main > .hero > .hero-portrait { margin-bottom: 12px; }
+  .hero-poster::before { inset: -16px -18px -20px; background-size: 28px 28px; }
+  #main .hero .hero-role-label { margin-right: 16px; padding: 5px 10px; }
+  #main .hero #hero-title { gap: 5px; padding-block: 12px 16px; }
+  #main .hero .hero-description { margin-top: 18px; }
+  #main > .hero > .hero-actions { margin-top: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .hero .poster-action { transition: none; } }
+@media (max-width: 360px) {
+  #main .hero #hero-title .hero-draft-line--focus::after { left: -16px; right: -16px; }
+}
+@media (forced-colors: active) {
+  .hero-poster::before, #main .hero #hero-title::before, #main .hero #hero-title::after, #main .hero #hero-title .hero-draft-line::after, #main .hero .hero-description::before { display: none; }
+  #main .hero #hero-title .hero-draft-line { background: Canvas; color: CanvasText; -webkit-text-fill-color: CanvasText; box-shadow: none; }
+  #main .hero .hero-role-label { background: Canvas; color: CanvasText; box-shadow: none; }
+  #main .hero .hero-description { background: Canvas; color: CanvasText; }
+  .hero .poster-action { background: ButtonFace; border-color: ButtonText; color: ButtonText; }
+  .hero .poster-action:focus-visible { outline-color: Highlight; }
+}
+@media print {
+  .hero-poster::before, #main .hero #hero-title::before, #main .hero #hero-title::after, #main .hero #hero-title .hero-draft-line::after, #main .hero .hero-description::before { display: none; }
+  #main .hero #hero-title .hero-draft-line { background: transparent; color: #000; -webkit-text-fill-color: #000; }
+  #main .hero .hero-role-label { color: #000; background: transparent; box-shadow: none; transform: none; }
+}

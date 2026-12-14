@@ -1,0 +1,27 @@
+/* Shared intrinsic lanes; responsive tracks and ribbon offsets are owned later. */
+[data-page="services"] #main > #engage.engagement-section .engagement-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: auto;
+  align-content: start;
+  gap: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+[data-page="services"] #main > #engage.engagement-section .engagement-option {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: .5rem;
+  min-width: 0;
+  margin: 0;
+  padding: min(.875rem, 14px) min(1rem, 16px);
+  border-bottom: 1px dotted var(--editorial-border);
+}
+
+/* Keep the last lane's padding while removing only its divider. */
+[data-page="services"] #main > #engage.engagement-section .engagement-option:last-child {
+  border-bottom: 0;
+}

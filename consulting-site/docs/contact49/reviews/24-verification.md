@@ -1,0 +1,3 @@
+Evidence: `tests/portfolio.test.mjs` tests obsolete mailto/copy-message behavior; clipboard success/fallback and hydration are already covered.
+
+Proposal: replace only that test with required/whitespace/invalid-email rejection, optional-company acceptance, exact trimmed payload, pending duplicate prevention, preserved values for not-configured/unknown/rejection, and reset only after `sent`. Verify the default adapter has no network/storage/navigation effects. Retain clipboard cases; add total-failure wording and focus restoration. Responsive gates, unrun here: 320/768/1440px, 200% text, both themes; four visible fields, constrained stacking, no overflow, matching footer rails, 16px inputs, 48px fields/submit, 44px copy target. Run existing build/test/verify once.

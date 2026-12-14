@@ -1,0 +1,92 @@
+/* Static controls keep their full target and an unobstructed keyboard outline. */
+#top > .site-footer :is(a[href], button) {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+#top > .site-footer :is(a[href], button):focus-visible {
+  outline: 4px solid var(--footer-accent);
+  outline-offset: 2px;
+}
+
+#top > .site-footer,
+#top > .site-footer *,
+#top > .site-footer *::before,
+#top > .site-footer *::after {
+  animation: none;
+  transition: none;
+}
+
+/* Simplify only decoration; readable copy, controls and genuine assets remain. */
+@media (forced-colors: active), print {
+  #top > .site-footer,
+  :root[data-theme="dark"] #top > .site-footer {
+    --footer-stage: Canvas;
+    --footer-sheet: Canvas;
+    --footer-ink: CanvasText;
+    --footer-muted: CanvasText;
+    --footer-accent: LinkText;
+    --footer-border: CanvasText;
+    --footer-rule: CanvasText;
+    --footer-action-bg: Canvas;
+    --footer-action-ink: LinkText;
+    --footer-action-hover: Canvas;
+    forced-color-adjust: auto;
+  }
+
+  #top > .site-footer .footer-atmosphere,
+  #top > .site-footer .footer-stage::before,
+  #top > .site-footer .footer-columns > .footer-column::before,
+  #top > .site-footer .footer-columns > .footer-column::after {
+    display: none;
+  }
+
+  #top > .site-footer .footer-sheet {
+    margin-block-start: 0;
+    background: var(--footer-sheet);
+    box-shadow: none;
+  }
+
+  #top > .site-footer .footer-sheet::before,
+  #top > .site-footer .footer-sheet::after {
+    clip-path: none;
+  }
+
+  #top > .site-footer a[href] {
+    color: LinkText;
+  }
+
+  #top > .site-footer .footer-action-link,
+  #top > .site-footer .footer-action-link:hover {
+    border-color: LinkText;
+    background: Canvas;
+    color: LinkText;
+  }
+
+  #top > .site-footer :is(a[href], button):focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+/* The printed footer uses the page's available width without the screen breakout. */
+@media print {
+  #top > .site-footer {
+    position: static;
+    left: auto;
+    width: 100%;
+    max-width: none;
+    margin-block: 24px 0;
+    transform: none;
+    break-inside: auto;
+  }
+
+  #top > .site-footer .footer-stage {
+    padding-block-end: 0;
+  }
+
+  #top > .site-footer .footer-sheet {
+    width: 100%;
+    max-width: none;
+    padding: 16px;
+  }
+}

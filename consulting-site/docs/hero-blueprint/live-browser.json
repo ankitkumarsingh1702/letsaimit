@@ -1,0 +1,182 @@
+{
+  "home": {
+    "actions": [
+      {
+        "color": "rgb(255, 250, 248)",
+        "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "600",
+        "href": "#contact",
+        "rect": {
+          "height": 48,
+          "width": 170,
+          "x": 498,
+          "y": 597.0625
+        },
+        "text": "Let’s talk",
+        "textAlign": "center"
+      },
+      {
+        "color": "rgb(35, 30, 32)",
+        "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "600",
+        "href": "/services/",
+        "rect": {
+          "height": 48,
+          "width": 170,
+          "x": 680,
+          "y": 597.0625
+        },
+        "text": "Services",
+        "textAlign": "center"
+      }
+    ],
+    "clientWidth": 1348,
+    "copyCenterOffset": -0.0078125,
+    "copyRect": {
+      "height": 275.765625,
+      "width": 337.203125,
+      "x": 505.390625,
+      "y": 301.296875
+    },
+    "fontLoaded": true,
+    "headings": [
+      {
+        "color": "rgb(35, 30, 32)",
+        "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+        "fontSize": "24px",
+        "fontWeight": "600",
+        "text": "Work experience",
+        "textAlign": "center"
+      },
+      {
+        "color": "rgb(35, 30, 32)",
+        "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+        "fontSize": "24px",
+        "fontWeight": "600",
+        "text": "Where revenue gets stuck",
+        "textAlign": "center"
+      },
+      {
+        "color": "rgb(35, 30, 32)",
+        "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+        "fontSize": "24px",
+        "fontWeight": "600",
+        "text": "What colleagues say",
+        "textAlign": "center"
+      },
+      {
+        "color": "rgb(35, 30, 32)",
+        "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+        "fontSize": "24px",
+        "fontWeight": "600",
+        "text": "Get in touch",
+        "textAlign": "center"
+      }
+    ],
+    "heroClass": "hero-blueprint-title",
+    "heroLines": [
+      {
+        "color": "rgb(35, 30, 32)",
+        "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+        "fontSize": "24px",
+        "fontWeight": "700",
+        "rect": {
+          "height": 31.1875,
+          "width": 337.203125,
+          "x": 505.390625,
+          "y": 317.296875
+        },
+        "text": "From first lead",
+        "textAlign": "left"
+      },
+      {
+        "color": "rgb(35, 30, 32)",
+        "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+        "fontSize": "24px",
+        "fontWeight": "700",
+        "rect": {
+          "height": 31.1875,
+          "width": 337.203125,
+          "x": 505.390625,
+          "y": 354.484375
+        },
+        "text": "to paid",
+        "textAlign": "left"
+      },
+      {
+        "color": "rgba(0, 0, 0, 0)",
+        "fontFamily": "\"Plus Jakarta Sans\", system-ui, sans-serif",
+        "fontSize": "80px",
+        "fontWeight": "800",
+        "rect": {
+          "height": 87.796875,
+          "width": 337.203125,
+          "x": 505.390625,
+          "y": 391.671875
+        },
+        "text": "invoice.",
+        "textAlign": "left"
+      }
+    ],
+    "intro": {
+      "color": "rgb(87, 79, 83)",
+      "fontFamily": "\"Plus Jakarta Sans\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "rect": {
+        "height": 59.59375,
+        "width": 337.203125,
+        "x": 505.390625,
+        "y": 517.46875
+      },
+      "text": "I’m Dhiraj. I help software companies connect pricing, sales quotes and billing.",
+      "textAlign": "left"
+    },
+    "scrollWidth": 1348,
+    "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/",
+    "width": 1363
+  },
+  "services": {
+    "clientWidth": 1348,
+    "headings": [
+      {
+        "fontSize": "24px",
+        "fontWeight": "600",
+        "text": "Services I offer",
+        "textAlign": "center"
+      },
+      {
+        "fontSize": "24px",
+        "fontWeight": "600",
+        "text": "Results",
+        "textAlign": "center"
+      },
+      {
+        "fontSize": "24px",
+        "fontWeight": "600",
+        "text": "Recent work with Personio",
+        "textAlign": "center"
+      },
+      {
+        "fontSize": "24px",
+        "fontWeight": "600",
+        "text": "How I work",
+        "textAlign": "center"
+      }
+    ],
+    "scrollWidth": 1348,
+    "serviceBullets": 27,
+    "serviceDisclosures": 0,
+    "serviceNames": 9,
+    "url": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/services/",
+    "width": 1363
+  },
+  "clicks": {
+    "services": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/services/",
+    "contact": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/#contact",
+    "homeReturn": "https://dhiraj-mishra-advisory.one92843.chatgpt.site/"
+  },
+  "desktopScreenshot": "/workspace/shared/dhiraj-hero-v33-desktop.jpg"
+}

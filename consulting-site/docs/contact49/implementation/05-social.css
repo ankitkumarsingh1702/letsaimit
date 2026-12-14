@@ -1,0 +1,75 @@
+#contact .contact-direct {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 8px;
+  margin-top: 16px;
+}
+
+#contact .contact-direct-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 4px;
+  color: var(--editorial-ink);
+  font-size: .875rem;
+  line-height: 1.5;
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+
+#contact .contact-direct-link:hover {
+  color: var(--editorial-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+/* Leave brand visibility to the existing light/dark variant rules. */
+#contact .contact-direct-link img {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  filter: none;
+}
+
+#contact .contact-icon {
+  display: block;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  color: inherit;
+}
+
+#contact .copy-email {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--editorial-accent) 28%, var(--editorial-paper));
+  border-radius: 8px;
+  background: transparent;
+  color: var(--editorial-accent);
+  font: inherit;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#contact .copy-email:hover {
+  border-color: var(--editorial-accent);
+  background: var(--editorial-accent-soft);
+  color: var(--editorial-accent-hover);
+}

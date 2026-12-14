@@ -1,0 +1,42 @@
+/* Narrow containers retain one shared board; fixed modest insets leave room for enlarged text. */
+@container engage (width < 44rem) {
+  [data-page="services"] #main > #engage.engagement-section .engagement-board {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  [data-page="services"] #main > #engage.engagement-section .engagement-brief {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 12px;
+    border-inline-end: 0;
+    border-block-end: 1px solid var(--editorial-border);
+  }
+
+  [data-page="services"] #main > #engage.engagement-section .engagement-brief > .engagement-contact {
+    margin-block-start: 0;
+  }
+
+  [data-page="services"] #main > #engage.engagement-section .engagement-toolbar {
+    gap: 8px 12px;
+    padding: 10px 12px;
+  }
+
+  [data-page="services"] #main > #engage.engagement-section .engagement-option {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 8px;
+    padding: 14px 12px;
+  }
+
+  [data-page="services"] #main > #engage.engagement-section .engagement-option > h3 {
+    align-self: start;
+  }
+
+  /* Preserve 10-ribbons.css's 14px tail plus 10px reading clearance for 14-grid-texture.css. */
+  [data-page="services"] #main > #engage.engagement-section .engagement-option > .engagement-ribbon {
+    margin-inline: 0;
+  }
+}

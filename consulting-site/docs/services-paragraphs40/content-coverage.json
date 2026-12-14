@@ -1,0 +1,822 @@
+{
+  "audit_type": "Current canonical source compared directly with archived baseline; semantic mapping is manually reviewed and each evidence span is verified against the actual paragraph.",
+  "reviewed_at_utc": "2026-12-13T19:04:13.169395+00:00",
+  "sources": {
+    "baseline_content": {
+      "path": "/workspace/scratch/ebccf2f20296/services40/baseline/content.js",
+      "sha256": "6f0752870c777f6502d8fa6b9fc068f80ca1c8c2ed9f5fdfb7b36e568c0c1fc6"
+    },
+    "current_native_content": {
+      "path": "/workspace/scratch/ebccf2f20296/dhiraj-portfolio/.sites-checkout/content.js",
+      "sha256": "1847f9267e25f941a60759468169b81cea860968c72a2cf06b41a39347039fa9"
+    },
+    "current_native_renderer": {
+      "path": "/workspace/scratch/ebccf2f20296/dhiraj-portfolio/.sites-checkout/services.js",
+      "sha256": "b1a72421b6a5f6e34cf430c04e52bc8d8026bac5b2d4714828ccbfa4d87ca813"
+    }
+  },
+  "summary": {
+    "baseline_capabilities": 27,
+    "current_paragraphs": 9,
+    "covered_capabilities": 27,
+    "omitted_capabilities": 0,
+    "original_bullets_retained_exactly": true,
+    "all_nine_service_titles_retained_exactly": true,
+    "content_identical_after_removing_added_paragraph_fields": true,
+    "new_metrics_or_unsupported_outcome_claims": 0,
+    "claim_strength_verdict": "Appropriate first-person service-capability statements; original strong qualifiers are retained rather than newly introduced.",
+    "verdict": "PASS"
+  },
+  "capability_mapping": [
+    {
+      "capability_id": "01.1",
+      "category": "Strategy",
+      "service_title": "GTM Strategy",
+      "baseline_bullet": "Segment-to-motion design: sales-led, self-serve, partner",
+      "current_bullet_retained_exactly": true,
+      "paragraph_number": 1,
+      "evidence": {
+        "text": "match customer segments to sales-led, self-serve and partner approaches",
+        "start_character": 2,
+        "end_character_exclusive": 73
+      },
+      "assessment": "covered",
+      "qualifiers_and_semantic_review": "All three selling motions and segment alignment retained."
+    },
+    {
+      "capability_id": "01.2",
+      "category": "Strategy",
+      "service_title": "GTM Strategy",
+      "baseline_bullet": "Quote-to-signature funnel and conversion",
+      "current_bullet_retained_exactly": true,
+      "paragraph_number": 1,
+      "evidence": {
+        "text": "work on the quote-to-signature funnel and conversion",
+        "start_character": 75,
+        "end_character_exclusive": 127
+      },
+      "assessment": "covered",
+      "qualifiers_and_semantic_review": "The scoped verb work on preserves funnel/conversion capability without promising improvement."
+    },
+    {
+      "capability_id": "01.3",
+      "category": "Strategy",
+      "service_title": "GTM Strategy",
+      "baseline_bullet": "Unified growth metrics across RevOps, Finance and FP&A",
+      "current_bullet_retained_exactly": true,
+      "paragraph_number": 1,
+      "evidence": {
+        "text": "align revenue operations (RevOps), Finance and financial planning and analysis (FP&A) around shared growth metrics",
+        "start_character": 133,
+        "end_character_exclusive": 247
+      },
+      "assessment": "covered",
+      "qualifiers_and_semantic_review": "RevOps and FP&A are accurately expanded; Finance and shared growth metrics remain."
+    },
+    {
+      "capability_id": "02.1",
+      "category": "Strategy",
+      "service_title": "Product & Pricing Strategy",
+      "baseline_bullet": "Packaging and price-book design",
+      "current_bullet_retained_exactly": true,
+      "paragraph_number": 2,
+      "evidence": {
+        "text": "design packaging and price books",
+        "start_character": 2,
+        "end_character_exclusive": 34
+      },
+      "assessment": "covered",
+      "qualifiers_and_semantic_review": "Packaging and price-book design remain explicit."
+    },
+    {
+      "capability_id": "02.2",
+      "category": "Strategy",
+      "service_title": "Product & Pricing Strategy",
+      "baseline_bullet": "One-time, subscription and usage-based models",
+      "current_bullet_retained_exactly": true,
+      "paragraph_number": 2,
+      "evidence": {
+        "text": "one-time, subscription and usage-based models",
+        "start_character": 39,
+        "end_character_exclusive": 84
+      },
+      "assessment": "covered",
+      "qualifiers_and_semantic_review": "All three commercial models remain explicit."
+    },
+    {
+      "capability_id": "02.3",
+      "category": "Strategy",
+      "service_title": "Product & Pricing Strategy",
+      "baseline_bullet": "Pricing experimentation without engineering queues",
+      "current_bullet_retained_exactly": true,
+      "paragraph_number": 2,
+      "evidence": {
+        "text": "enable pricing experiments without waiting in engineering queues",
+        "start_character": 90,
+        "end_character_exclusive": 154
+      },
+      "assessment": "covered",
+      "qualifiers_and_semantic_review": "The engineering-queue limitation is retained; no delivery metric is added."
+    },
+    {
+      "capability_id": "03.1",
+      "category": "Strategy",
+      "service_title": "Partner Ecosystem",
+      "baseline_bullet": "Tiered partner programs for SIs, ISVs and resellers",
+      "current_bullet_retained_exactly": true,
+      "paragraph_number": 3,
+      "evidence": {
+        "text": "build tiered programs for systems integrators (SIs), independent software vendors (ISVs) and resellers",
+        "start_character": 2,
+        "end_character_exclusive": 104
+      },
+      "assessment": "covered",
+      "qualifiers_and_semantic_review": "Tiering and all three partner types remain; SIs and ISVs are accurately expanded."
+    },
+    {
+      "capability_id": "03.2",
+      "category": "Strategy",
+      "service_title": "Partner Ecosystem",
+      "baseline_bullet": "Partner price books, rules and discount matrices",
+      "current_bullet_retained_exactly": true,
+      "paragraph_number": 3,
+      "evidence": {
+        "text": "partner price books, rules and discount matrices",
+        "start_character": 111,
+        "end_character_exclusive": 159
+      },
+      "assessment": "covered",
+      "qualifiers_and_semantic_review": "Partner-specific price books, rules and discount matrices remain."
+    },
+    {
+      "capability_id": "03.3",
+      "category": "Strategy",
+      "service_title": "Partner Ecosystem",
+      "baseline_bullet": "Marketplace, commissions and payout automation",
+      "current_bullet_retained_exactly": true,
+      "paragraph_number": 3,
+      "evidence": {
+        "text": "marketplace, commission and payout automation",
+        "start_character": 166,
+        "end_character_exclusive": 211
+      },
+      "assessment": "covered",
+      "qualifiers_and_semantic_review": "Marketplace, commission and payout automation remain; singular commission does not change scope."
+    },
+    {
+      "capability_id": "04.1",
+      "category": "Systems",
+      "service_title": "Salesforce CRM",
+      "baseline_bullet": "Opportunity-to-order design and approvals",
+      "current_bullet_retained_exactly": true,
+      "paragraph_number": 4,
+      "evidence": {
+        "text": "design opportunity-to-order processes and approvals",
+        "start_character": 2,
+        "end_character_exclusive": 53
+      },
+      "assessment": "covered",
+      "qualifiers_and_semantic_review": "Opportunity-to-order scope and approvals remain."
+    },
+    {
+      "capability_id": "04.2",
+      "category": "Systems",
+      "service_title": "Salesforce CRM",
+      "baseline_bullet": "Data foundations for forecasting and health scoring",
+      "current_bullet_retained_exactly": true,
+      "paragraph_number": 4,
+      "evidence": {
+        "text": "build data foundations for forecasting and health scoring",
+        "start_character": 55,
+        "end_character_exclusive": 112
+      },
+      "assessment": "covered",
+      "qualifiers_and_semantic_review": "Both forecasting and health scoring retain the data-foundations qualifier."
+    },
+    {
+      "capability_id": "04.3",
+      "category": "Systems",
+      "service_title": "Salesforce CRM",
+      "baseline_bullet": "AI on CRM data, including Claude via Salesforce MCP",
+      "current_bullet_retained_exactly": true,
+      "paragraph_number": 4,
+      "evidence": {
+        "text": "apply AI to CRM data, including Claude via Salesforce MCP",
+        "start_character": 118,
+        "end_character_exclusive": 175
+      },
+      "assessment": "covered",
+      "qualifiers_and_semantic_review": "AI remains scoped to CRM data and the including Claude via Salesforce MCP qualifier is exact."
+    },
+    {
+      "capability_id": "05.1",
+      "category": "Systems",
+      "service_title": "CPQ & Revenue Cloud",
+      "baseline_bullet": "Salesforce CPQ, Revenue Cloud, Apttus",
+      "current_bullet_retained_exactly": true,
+      "paragraph_number": 5,
+      "evidence": {
+        "text": "Salesforce CPQ, Revenue Cloud and Apttus",
+        "start_character": 12,
+        "end_character_exclusive": 52
+      },
+      "assessment": "covered",
+      "qualifiers_and_semantic_review": "All three named products are preserved exactly."
+    },
+    {
+      "capability_id": "05.2",
+      "category": "Systems",
+      "service_title": "CPQ & Revenue Cloud",
+      "baseline_bullet": "Ramp deals, renewal uplift, amendments",
+      "current_bullet_retained_exactly": true,
+      "paragraph_number": 5,
+      "evidence": {
+        "text": "ramp deals, renewal price uplifts and contract amendments",
+        "start_character": 56,
+        "end_character_exclusive": 113
+      },
+      "assessment": "covered",
+      "qualifiers_and_semantic_review": "Ramp deals, renewal uplift and amendments remain; price and contract clarify their objects."
+    },
+    {
+      "capability_id": "05.3",
+      "category": "Systems",
+      "service_title": "CPQ & Revenue Cloud",
+      "baseline_bullet": "Instant quoting and approval workflows",
+      "current_bullet_retained_exactly": true,
+      "paragraph_number": 5,
+      "evidence": {
+        "text": "instant quoting and approval workflows",
+        "start_character": 120,
+        "end_character_exclusive": 158
+      },
+      "assessment": "covered",
+      "qualifiers_and_semantic_review": "Instant quoting and approval workflows are preserved without a new performance figure."
+    },
+    {
+      "capability_id": "06.1",
+      "category": "Systems",
+      "service_title": "Billing Systems",
+      "baseline_bullet": "Salesforce Billing, Chargebee, Zuora, GoTransverse",
+      "current_bullet_retained_exactly": true,
+      "paragraph_number": 6,
+      "evidence": {
+        "text": "Salesforce Billing, Chargebee, Zuora and GoTransverse",
+        "start_character": 12,
+        "end_character_exclusive": 65
+      },
+      "assessment": "covered",
+      "qualifiers_and_semantic_review": "All four billing product names are preserved exactly, under work with rather than an added integration claim."
+    },
+    {
+      "capability_id": "06.2",
+      "category": "Systems",
+      "service_title": "Billing Systems",
+      "baseline_bullet": "Global indirect tax and invoice compliance",
+      "current_bullet_retained_exactly": true,
+      "paragraph_number": 6,
+      "evidence": {
+        "text": "global indirect tax and invoice compliance",
+        "start_character": 69,
+        "end_character_exclusive": 111
+      },
+      "assessment": "covered",
+      "qualifiers_and_semantic_review": "Global, indirect, tax and invoice-compliance scope all remain."
+    },
+    {
+      "capability_id": "06.3",
+      "category": "Systems",
+      "service_title": "Billing Systems",
+      "baseline_bullet": "Revenue recognition and cash reconciliation",
+      "current_bullet_retained_exactly": true,
+      "paragraph_number": 6,
+      "evidence": {
+        "text": "revenue recognition and cash reconciliation",
+        "start_character": 113,
+        "end_character_exclusive": 156
+      },
+      "assessment": "covered",
+      "qualifiers_and_semantic_review": "Both revenue recognition and cash reconciliation remain explicit."
+    },
+    {
+      "capability_id": "07.1",
+      "category": "Transformation",
+      "service_title": "Data Migration",
+      "baseline_bullet": "Contract, invoice and subscription migrations",
+      "current_bullet_retained_exactly": true,
+      "paragraph_number": 7,
+      "evidence": {
+        "text": "migrate contracts, invoices and subscriptions",
+        "start_character": 2,
+        "end_character_exclusive": 47
+      },
+      "assessment": "covered",
+      "qualifiers_and_semantic_review": "All three record types remain in migration scope."
+    },
+    {
+      "capability_id": "07.2",
+      "category": "Transformation",
+      "service_title": "Data Migration",
+      "baseline_bullet": "LTV and financial-accuracy reconciliation",
+      "current_bullet_retained_exactly": true,
+      "paragraph_number": 7,
+      "evidence": {
+        "text": "reconcile lifetime value (LTV) and verify financial accuracy",
+        "start_character": 49,
+        "end_character_exclusive": 109
+      },
+      "assessment": "covered",
+      "qualifiers_and_semantic_review": "LTV is accurately expanded; reconciliation and financial-accuracy verification preserve the original checking function without an accuracy guarantee."
+    },
+    {
+      "capability_id": "07.3",
+      "category": "Transformation",
+      "service_title": "Data Migration",
+      "baseline_bullet": "Data-quality rules that hold after go-live",
+      "current_bullet_retained_exactly": true,
+      "paragraph_number": 7,
+      "evidence": {
+        "text": "establish data-quality rules that hold after go-live",
+        "start_character": 115,
+        "end_character_exclusive": 167
+      },
+      "assessment": "covered",
+      "qualifiers_and_semantic_review": "Data-quality rules and the after-go-live durability qualifier are preserved."
+    },
+    {
+      "capability_id": "08.1",
+      "category": "Transformation",
+      "service_title": "M&A Integration",
+      "baseline_bullet": "Moving an acquired company's L2C onto the parent stack",
+      "current_bullet_retained_exactly": true,
+      "paragraph_number": 8,
+      "evidence": {
+        "text": "move an acquired company's lead-to-cash onto the parent company's systems",
+        "start_character": 2,
+        "end_character_exclusive": 75
+      },
+      "assessment": "covered",
+      "qualifiers_and_semantic_review": "Acquired-company to parent-stack direction remains; L2C is accurately expanded."
+    },
+    {
+      "capability_id": "08.2",
+      "category": "Transformation",
+      "service_title": "M&A Integration",
+      "baseline_bullet": "New legal entities: O2C, P2P and GL setup",
+      "current_bullet_retained_exactly": true,
+      "paragraph_number": 8,
+      "evidence": {
+        "text": "set up order-to-cash, procure-to-pay and general ledger for new legal entities",
+        "start_character": 77,
+        "end_character_exclusive": 155
+      },
+      "assessment": "covered",
+      "qualifiers_and_semantic_review": "New legal entities remain the scope; O2C, P2P and GL are accurately expanded."
+    },
+    {
+      "capability_id": "08.3",
+      "category": "Transformation",
+      "service_title": "M&A Integration",
+      "baseline_bullet": "Tool consolidation and SOX-ready controls",
+      "current_bullet_retained_exactly": true,
+      "paragraph_number": 8,
+      "evidence": {
+        "text": "consolidate tools with SOX-ready controls",
+        "start_character": 161,
+        "end_character_exclusive": 202
+      },
+      "assessment": "covered",
+      "qualifiers_and_semantic_review": "Tool consolidation and SOX-ready controls remain; no certification claim is introduced."
+    },
+    {
+      "capability_id": "09.1",
+      "category": "Transformation",
+      "service_title": "Middleware & Integration",
+      "baseline_bullet": "CRM ↔ CPQ ↔ Billing ↔ ERP (NetSuite, Oracle, SAP)",
+      "current_bullet_retained_exactly": true,
+      "paragraph_number": 9,
+      "evidence": {
+        "text": "connect CRM, CPQ, Billing and ERP (NetSuite, Oracle, SAP) in both directions",
+        "start_character": 2,
+        "end_character_exclusive": 78
+      },
+      "assessment": "covered",
+      "qualifiers_and_semantic_review": "CRM, CPQ, Billing and ERP remain; all three ERP names remain; in both directions explicitly preserves the bidirectional arrows."
+    },
+    {
+      "capability_id": "09.2",
+      "category": "Transformation",
+      "service_title": "Middleware & Integration",
+      "baseline_bullet": "Workato, Oracle SOA, SAP PI, API-led architecture",
+      "current_bullet_retained_exactly": true,
+      "paragraph_number": 9,
+      "evidence": {
+        "text": "using Workato, Oracle SOA, SAP PI and API-led architecture",
+        "start_character": 79,
+        "end_character_exclusive": 137
+      },
+      "assessment": "covered",
+      "qualifiers_and_semantic_review": "Both middleware names, SAP PI and API-led architecture remain exact."
+    },
+    {
+      "capability_id": "09.3",
+      "category": "Transformation",
+      "service_title": "Middleware & Integration",
+      "baseline_bullet": "Snowflake and Fivetran data pipelines",
+      "current_bullet_retained_exactly": true,
+      "paragraph_number": 9,
+      "evidence": {
+        "text": "build Snowflake and Fivetran data pipelines",
+        "start_character": 143,
+        "end_character_exclusive": 186
+      },
+      "assessment": "covered",
+      "qualifiers_and_semantic_review": "Both data-platform names and data-pipeline scope remain exact."
+    }
+  ],
+  "paragraph_audits": [
+    {
+      "paragraph_number": 1,
+      "category": "Strategy",
+      "service_title": "GTM Strategy",
+      "current_paragraph": "I match customer segments to sales-led, self-serve and partner approaches, work on the quote-to-signature funnel and conversion, and align revenue operations (RevOps), Finance and financial planning and analysis (FP&A) around shared growth metrics.",
+      "baseline_capability_ids": [
+        "01.1",
+        "01.2",
+        "01.3"
+      ],
+      "first_person_verbs": "I match; work on; align",
+      "claim_strength_assessment": "Capability restatement; no claim that conversion or revenue increased.",
+      "unsupported_new_fact_or_metric": false
+    },
+    {
+      "paragraph_number": 2,
+      "category": "Strategy",
+      "service_title": "Product & Pricing Strategy",
+      "current_paragraph": "I design packaging and price books for one-time, subscription and usage-based models, and enable pricing experiments without waiting in engineering queues.",
+      "baseline_capability_ids": [
+        "02.1",
+        "02.2",
+        "02.3"
+      ],
+      "first_person_verbs": "I design; enable",
+      "claim_strength_assessment": "Restates design and experimentation services, including the original engineering-queue qualifier.",
+      "unsupported_new_fact_or_metric": false
+    },
+    {
+      "paragraph_number": 3,
+      "category": "Strategy",
+      "service_title": "Partner Ecosystem",
+      "current_paragraph": "I build tiered programs for systems integrators (SIs), independent software vendors (ISVs) and resellers, with partner price books, rules and discount matrices, plus marketplace, commission and payout automation.",
+      "baseline_capability_ids": [
+        "03.1",
+        "03.2",
+        "03.3"
+      ],
+      "first_person_verbs": "I build",
+      "claim_strength_assessment": "Restates program-building and automation capabilities; no partnership or certification is asserted.",
+      "unsupported_new_fact_or_metric": false
+    },
+    {
+      "paragraph_number": 4,
+      "category": "Systems",
+      "service_title": "Salesforce CRM",
+      "current_paragraph": "I design opportunity-to-order processes and approvals, build data foundations for forecasting and health scoring, and apply AI to CRM data, including Claude via Salesforce MCP.",
+      "baseline_capability_ids": [
+        "04.1",
+        "04.2",
+        "04.3"
+      ],
+      "first_person_verbs": "I design; build; apply",
+      "claim_strength_assessment": "Restates the three CRM capabilities; AI remains on CRM data with the original example.",
+      "unsupported_new_fact_or_metric": false
+    },
+    {
+      "paragraph_number": 5,
+      "category": "Systems",
+      "service_title": "CPQ & Revenue Cloud",
+      "current_paragraph": "I work with Salesforce CPQ, Revenue Cloud and Apttus on ramp deals, renewal price uplifts and contract amendments, with instant quoting and approval workflows.",
+      "baseline_capability_ids": [
+        "05.1",
+        "05.2",
+        "05.3"
+      ],
+      "first_person_verbs": "I work with",
+      "claim_strength_assessment": "A deliberately scoped product/capability claim; instant is inherited from the source bullet.",
+      "unsupported_new_fact_or_metric": false
+    },
+    {
+      "paragraph_number": 6,
+      "category": "Systems",
+      "service_title": "Billing Systems",
+      "current_paragraph": "I work with Salesforce Billing, Chargebee, Zuora and GoTransverse on global indirect tax and invoice compliance, revenue recognition and cash reconciliation.",
+      "baseline_capability_ids": [
+        "06.1",
+        "06.2",
+        "06.3"
+      ],
+      "first_person_verbs": "I work with",
+      "claim_strength_assessment": "Does not add an assertion that all billing products are integrated together or guarantee compliance.",
+      "unsupported_new_fact_or_metric": false
+    },
+    {
+      "paragraph_number": 7,
+      "category": "Transformation",
+      "service_title": "Data Migration",
+      "current_paragraph": "I migrate contracts, invoices and subscriptions, reconcile lifetime value (LTV) and verify financial accuracy, and establish data-quality rules that hold after go-live.",
+      "baseline_capability_ids": [
+        "07.1",
+        "07.2",
+        "07.3"
+      ],
+      "first_person_verbs": "I migrate; reconcile; verify; establish",
+      "claim_strength_assessment": "Restates migration and quality services; no new accuracy percentage, zero-defect claim, or guaranteed outcome.",
+      "unsupported_new_fact_or_metric": false
+    },
+    {
+      "paragraph_number": 8,
+      "category": "Transformation",
+      "service_title": "M&A Integration",
+      "current_paragraph": "I move an acquired company's lead-to-cash onto the parent company's systems, set up order-to-cash, procure-to-pay and general ledger for new legal entities, and consolidate tools with SOX-ready controls.",
+      "baseline_capability_ids": [
+        "08.1",
+        "08.2",
+        "08.3"
+      ],
+      "first_person_verbs": "I move; set up; consolidate",
+      "claim_strength_assessment": "Restates M&A services; SOX-ready is retained without upgrading to compliance certification.",
+      "unsupported_new_fact_or_metric": false
+    },
+    {
+      "paragraph_number": 9,
+      "category": "Transformation",
+      "service_title": "Middleware & Integration",
+      "current_paragraph": "I connect CRM, CPQ, Billing and ERP (NetSuite, Oracle, SAP) in both directions using Workato, Oracle SOA, SAP PI and API-led architecture, and build Snowflake and Fivetran data pipelines.",
+      "baseline_capability_ids": [
+        "09.1",
+        "09.2",
+        "09.3"
+      ],
+      "first_person_verbs": "I connect; build",
+      "claim_strength_assessment": "Restates integration and pipeline capabilities; bidirectionality is inherited from the source arrows.",
+      "unsupported_new_fact_or_metric": false
+    }
+  ],
+  "product_name_checks": [
+    {
+      "name": "Salesforce CRM",
+      "preserved_exactly": true,
+      "occurrences": [
+        {
+          "paragraph_number": 4,
+          "field": "title"
+        }
+      ]
+    },
+    {
+      "name": "Claude",
+      "preserved_exactly": true,
+      "occurrences": [
+        {
+          "paragraph_number": 4,
+          "field": "paragraph"
+        }
+      ]
+    },
+    {
+      "name": "Salesforce MCP",
+      "preserved_exactly": true,
+      "occurrences": [
+        {
+          "paragraph_number": 4,
+          "field": "paragraph"
+        }
+      ]
+    },
+    {
+      "name": "Salesforce CPQ",
+      "preserved_exactly": true,
+      "occurrences": [
+        {
+          "paragraph_number": 5,
+          "field": "paragraph"
+        }
+      ]
+    },
+    {
+      "name": "Revenue Cloud",
+      "preserved_exactly": true,
+      "occurrences": [
+        {
+          "paragraph_number": 5,
+          "field": "title"
+        },
+        {
+          "paragraph_number": 5,
+          "field": "paragraph"
+        }
+      ]
+    },
+    {
+      "name": "Apttus",
+      "preserved_exactly": true,
+      "occurrences": [
+        {
+          "paragraph_number": 5,
+          "field": "paragraph"
+        }
+      ]
+    },
+    {
+      "name": "Salesforce Billing",
+      "preserved_exactly": true,
+      "occurrences": [
+        {
+          "paragraph_number": 6,
+          "field": "paragraph"
+        }
+      ]
+    },
+    {
+      "name": "Chargebee",
+      "preserved_exactly": true,
+      "occurrences": [
+        {
+          "paragraph_number": 6,
+          "field": "paragraph"
+        }
+      ]
+    },
+    {
+      "name": "Zuora",
+      "preserved_exactly": true,
+      "occurrences": [
+        {
+          "paragraph_number": 6,
+          "field": "paragraph"
+        }
+      ]
+    },
+    {
+      "name": "GoTransverse",
+      "preserved_exactly": true,
+      "occurrences": [
+        {
+          "paragraph_number": 6,
+          "field": "paragraph"
+        }
+      ]
+    },
+    {
+      "name": "NetSuite",
+      "preserved_exactly": true,
+      "occurrences": [
+        {
+          "paragraph_number": 9,
+          "field": "paragraph"
+        }
+      ]
+    },
+    {
+      "name": "Oracle",
+      "preserved_exactly": true,
+      "occurrences": [
+        {
+          "paragraph_number": 9,
+          "field": "paragraph"
+        }
+      ]
+    },
+    {
+      "name": "SAP",
+      "preserved_exactly": true,
+      "occurrences": [
+        {
+          "paragraph_number": 9,
+          "field": "paragraph"
+        }
+      ]
+    },
+    {
+      "name": "Workato",
+      "preserved_exactly": true,
+      "occurrences": [
+        {
+          "paragraph_number": 9,
+          "field": "paragraph"
+        }
+      ]
+    },
+    {
+      "name": "Oracle SOA",
+      "preserved_exactly": true,
+      "occurrences": [
+        {
+          "paragraph_number": 9,
+          "field": "paragraph"
+        }
+      ]
+    },
+    {
+      "name": "SAP PI",
+      "preserved_exactly": true,
+      "occurrences": [
+        {
+          "paragraph_number": 9,
+          "field": "paragraph"
+        }
+      ]
+    },
+    {
+      "name": "Snowflake",
+      "preserved_exactly": true,
+      "occurrences": [
+        {
+          "paragraph_number": 9,
+          "field": "paragraph"
+        }
+      ]
+    },
+    {
+      "name": "Fivetran",
+      "preserved_exactly": true,
+      "occurrences": [
+        {
+          "paragraph_number": 9,
+          "field": "paragraph"
+        }
+      ]
+    }
+  ],
+  "acronym_expansions": [
+    {
+      "original": "RevOps",
+      "current": "revenue operations (RevOps)",
+      "paragraph_number": 1,
+      "assessment": "accurate"
+    },
+    {
+      "original": "FP&A",
+      "current": "financial planning and analysis (FP&A)",
+      "paragraph_number": 1,
+      "assessment": "accurate"
+    },
+    {
+      "original": "SIs",
+      "current": "systems integrators (SIs)",
+      "paragraph_number": 3,
+      "assessment": "accurate"
+    },
+    {
+      "original": "ISVs",
+      "current": "independent software vendors (ISVs)",
+      "paragraph_number": 3,
+      "assessment": "accurate"
+    },
+    {
+      "original": "LTV",
+      "current": "lifetime value (LTV)",
+      "paragraph_number": 7,
+      "assessment": "accurate"
+    },
+    {
+      "original": "L2C",
+      "current": "lead-to-cash",
+      "paragraph_number": 8,
+      "assessment": "accurate"
+    },
+    {
+      "original": "O2C",
+      "current": "order-to-cash",
+      "paragraph_number": 8,
+      "assessment": "accurate"
+    },
+    {
+      "original": "P2P",
+      "current": "procure-to-pay",
+      "paragraph_number": 8,
+      "assessment": "accurate"
+    },
+    {
+      "original": "GL",
+      "current": "general ledger",
+      "paragraph_number": 8,
+      "assessment": "accurate"
+    }
+  ],
+  "renderer_source_checks": {
+    "canonical_paragraph_is_html_escaped": true,
+    "canonical_title_is_html_escaped": true,
+    "paragraphs_rendered_from_group_services": true,
+    "all_created_paragraphs_inserted": true,
+    "no_bullet_rendering": true,
+    "no_hardcoded_paragraph_copy": true,
+    "highlight_punctuation_outside_span": true
+  },
+  "not_performed": [
+    "Production build",
+    "Browser rendering or accessibility inspection",
+    "React/native production output parity"
+  ],
+  "scope_note": "This audit validates current native data and renderer source only. React output parity and browser presentation require their separately assigned checks."
+}

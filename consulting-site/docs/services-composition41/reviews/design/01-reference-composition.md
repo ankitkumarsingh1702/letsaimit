@@ -1,0 +1,5 @@
+# Reference composition
+
+Viewed the supplied reference and read native services.js plus dist/services-editorial.css. The central statement spans roughly 78% of the image width; it is not a narrow reading column. Two compact annotations occupy the upper outer corners, while the third sits below the statement at right. Dashed elbow leaders turn inward from these graphics and terminate beside corresponding highlights. A small centered label sits above the statement, between the upper annotations. The visual hierarchy comes from this surrounding geometry as much as colored words.
+
+Build three independently spaced compositions, each with its category above its three paragraphs. Use approximately 1,080px overall width, 78–82% prose width, and 140–180px non-data capability schematics in the three reference positions. Keep Jakarta, ivory, plum, and existing soft accents. Replace the current 480px prose cap and inline category. Separate groups by 64–80px. On phones, place two small schematics above full-width prose and one below-right; shorten leaders without hiding content.

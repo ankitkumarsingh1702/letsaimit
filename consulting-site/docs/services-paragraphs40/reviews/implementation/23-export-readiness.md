@@ -1,0 +1,6 @@
+# Implementation review 23 — Export readiness
+
+PASS for source readiness; publication metadata remains a known finalization item. Native `services.js`, React `src/gallery/services.js`, canonical service data, and Services CSS agree. All 56 shared assets/styles match; all 61 files in `reference/current-published/` match native `dist/`. Package/lockfile, build/prerender scripts, verification scripts, behavior tests, local fonts and licenses are present. `__services40.html` is absent from both deployment trees and React public/reference output; the harness survives under `docs/services-paragraphs40/viewport-harness.html`.
+
+After publication, refresh `README.md` release/commit/design/checks, stale-v31 `DOWNLOAD-NOTES.txt`, `docs/verification.json` (`siteVersion`, `sourceCommit`, `savedVersionId`, `deploymentId`, `publishedAt`, `archive`, scope/evidence/public fields), and `EXPORT-MANIFEST.json` (`siteVersion`, `sourceCommit`, file sizes/hashes). Finalize `reference/preservation-manifest.json` (`releaseState`, `sourceCommit`, `candidateVersion`) and `docs/services-paragraphs40/verification.json.publication`. Retain v39 baseline identifiers. No design blocker found; this review performed no builds or browser checks.
+

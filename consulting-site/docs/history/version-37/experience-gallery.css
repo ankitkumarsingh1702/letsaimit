@@ -1,0 +1,357 @@
+/*
+ * The supplied Everyday Essentials gallery, translated to career history.
+ * Color belongs to the notched media; the record itself stays on shared paper.
+ * Load after experience-editorial.css. The existing section-heading role stays.
+ */
+#experience {
+  --career-type-company: 1rem;
+  --career-type-copy: .875rem;
+  container-name: career-gallery;
+  container-type: inline-size;
+  width: 880px;
+  max-width: calc(100% - 80px);
+}
+#experience .career-gallery-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+#experience .career-gallery-grid {
+  --gallery-ink: #231e20;
+  --gallery-muted: #574f53;
+  --gallery-rule: rgb(102 37 79 / .14);
+  --gallery-circle-ink: #fff;
+  --gallery-focus: #66254f;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  column-gap: clamp(.85rem, 1.6cqi, 1.35rem);
+  row-gap: clamp(2.25rem, 4cqi, 3rem);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+:root[data-theme="dark"] #experience .career-gallery-grid {
+  --gallery-ink: #fff8f5;
+  --gallery-muted: #d6c9d1;
+  --gallery-rule: rgb(234 201 215 / .18);
+  --gallery-circle-ink: #231e20;
+  --gallery-focus: #f2b6c5;
+}
+#experience .career-gallery-item {
+  --accent: #186e69;
+  --tint: #d2ece0;
+  --gallery-backdrop: #d2ece0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  list-style: none;
+}
+#experience .career-gallery-item[data-accent="calendar"] {
+  --accent: #a73c24;
+  --tint: #ffe2b7;
+  --gallery-backdrop: radial-gradient(ellipse at 30% 22%, #ffe5a4, #ffba64 82%);
+}
+#experience .career-gallery-item[data-accent="wallet"] {
+  --accent: #613bb2;
+  --tint: #e7dcfa;
+  --gallery-backdrop: linear-gradient(135deg, #e1c9f7, #b099dc);
+}
+#experience .career-gallery-item[data-accent="memory"] {
+  --accent: #176460;
+  --tint: #cbe8de;
+  --gallery-backdrop: radial-gradient(at 38% 28%, #b7ead9, #61a99c);
+}
+#experience .career-gallery-item[data-accent="consent"] {
+  --accent: #236442;
+  --tint: #d6e9cb;
+  --gallery-backdrop: #c2dcc5;
+}
+#experience .career-gallery-item[data-accent="advisor"] {
+  --accent: #895024;
+  --tint: #f0dfc5;
+  --gallery-backdrop: linear-gradient(135deg, #a85657, #793946);
+}
+#experience .career-gallery-item[data-accent="career"] {
+  --accent: #924438;
+  --tint: #f7dacc;
+  --gallery-backdrop: linear-gradient(135deg, #ffb49a, #e77663);
+}
+#experience .career-gallery-item[data-accent="messages"] {
+  --accent: #99505b;
+  --tint: #f7d8de;
+  --gallery-backdrop: #f3aaa5;
+}
+#experience .career-gallery-item[data-accent="puppy"] {
+  --accent: #27528e;
+  --tint: #d7e7ff;
+  --gallery-backdrop: radial-gradient(at 42% 26%, #c9e6ff, #6da1db);
+}
+#experience .career-gallery-item[data-accent="todos"] {
+  --accent: #70530c;
+  --tint: #f3e5ab;
+  --gallery-backdrop: #edc466;
+}
+:root[data-theme="dark"] #experience .career-gallery-item {
+  --accent: #7ed6c8;
+  --tint: #233a37;
+}
+:root[data-theme="dark"] #experience .career-gallery-item[data-accent="calendar"] { --accent: #f7b58b; --tint: #452d23; }
+:root[data-theme="dark"] #experience .career-gallery-item[data-accent="wallet"] { --accent: #d4bef7; --tint: #35294a; }
+:root[data-theme="dark"] #experience .career-gallery-item[data-accent="memory"] { --accent: #82d6cc; --tint: #213a38; }
+:root[data-theme="dark"] #experience .career-gallery-item[data-accent="consent"] { --accent: #93d9a8; --tint: #233a2c; }
+:root[data-theme="dark"] #experience .career-gallery-item[data-accent="advisor"] { --accent: #f2c48d; --tint: #423122; }
+:root[data-theme="dark"] #experience .career-gallery-item[data-accent="career"] { --accent: #f5b2a3; --tint: #452b29; }
+:root[data-theme="dark"] #experience .career-gallery-item[data-accent="messages"] { --accent: #f2b6c5; --tint: #452935; }
+:root[data-theme="dark"] #experience .career-gallery-item[data-accent="puppy"] { --accent: #a8ccf7; --tint: #23344a; }
+:root[data-theme="dark"] #experience .career-gallery-item[data-accent="todos"] { --accent: #f5d580; --tint: #40351f; }
+#experience .career-gallery-card {
+  position: relative;
+  container-name: career-card;
+  container-type: inline-size;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--gallery-ink);
+  font-size: var(--career-type-copy);
+  text-align: left;
+}
+#experience .career-gallery-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  margin: 0 0 20px;
+  overflow: hidden;
+  background: var(--gallery-backdrop);
+  clip-path: url(#career-gallery-notch);
+}
+:root[data-theme="dark"] #experience .career-gallery-media { filter: brightness(.88) saturate(.9); }
+#experience .career-gallery-art {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#experience .career-gallery-logo {
+  position: absolute;
+  inset: 8% auto auto 8%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 72%;
+  height: 16%;
+  pointer-events: none;
+}
+#experience .career-gallery-logo img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(42cqi, 140px);
+  max-height: min(15cqi, 44px);
+  object-fit: contain;
+}
+/* These SVGs declare percentage dimensions; explicit boxes avoid a shrink-to-fit cycle. */
+#experience .career-gallery-logo .career-logo--salesforce { width: 48px; height: 36px; }
+#experience .career-gallery-logo .career-logo--wipro { width: 96px; height: 39px; }
+#experience .career-gallery-logo .career-logo--cisco { width: 82px; height: 44px; }
+#experience .career-gallery-logo:has(.career-logo--rackspace),
+#experience .career-gallery-logo:has(.career-logo--letsaimit) { mix-blend-mode: multiply; }
+#experience .career-gallery-period {
+  margin: 0 0 8px;
+  color: var(--gallery-muted);
+  font-family: inherit;
+  font-size: var(--career-type-copy);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+#experience .career-gallery-title {
+  margin: 0;
+  color: var(--gallery-ink);
+  font-family: inherit;
+  font-size: var(--career-type-company);
+  font-weight: 700;
+  line-height: 1.375;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+#experience .career-gallery-summary {
+  margin: 10px 0 0;
+  color: var(--gallery-muted);
+  font-family: inherit;
+  font-size: var(--career-type-copy);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-wrap: pretty;
+}
+#experience .career-gallery-actions { margin-top: 12px; }
+#experience .career-gallery-launch {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--accent);
+  font-family: inherit;
+  font-size: var(--career-type-copy);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-decoration: none;
+}
+#experience .career-gallery-launch::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  height: 80cqi;
+}
+#experience .career-gallery-circle {
+  --disc: clamp(44px, 17cqi, 61px);
+  position: absolute;
+  top: calc(80cqi - var(--disc));
+  right: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: var(--disc);
+  height: var(--disc);
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--gallery-circle-ink);
+}
+#experience .career-gallery-circle svg {
+  display: block;
+  width: 43%;
+  height: 43%;
+  transition: transform .18s ease;
+}
+#experience .career-gallery-label {
+  display: inline-block;
+  max-width: 100%;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--accent);
+  text-wrap: balance;
+}
+/* The exact rose accent/tint pair is 4.33:1; use the supplied ink for 14px copy. */
+:root:not([data-theme="dark"]) #experience [data-accent="messages"] .career-gallery-label { color: var(--gallery-ink); }
+#experience .career-gallery-disclosure { margin-top: -44px; }
+#experience .career-gallery-more {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  width: max-content;
+  max-width: 100%;
+  min-height: 44px;
+  margin-left: auto;
+  padding: 0 4px 0 8px;
+  color: var(--gallery-muted);
+  font-family: inherit;
+  font-size: var(--career-type-copy);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0;
+  list-style: none;
+  cursor: pointer;
+}
+#experience .career-gallery-more::-webkit-details-marker { display: none; }
+#experience .career-gallery-more::marker { content: ''; }
+#experience .career-gallery-more .icon { width: 14px; height: 14px; flex: 0 0 auto; transition: transform .18s ease; }
+#experience .career-gallery-disclosure[open] > .career-gallery-more .icon { transform: rotate(45deg); }
+#experience .career-gallery-detail {
+  padding-top: 16px;
+  margin-top: 12px;
+  border-top: 1px solid var(--gallery-rule);
+  color: var(--gallery-muted);
+  font-family: inherit;
+  font-size: var(--career-type-copy);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+#experience .career-gallery-detail p { margin: 0; font-size: inherit; line-height: inherit; }
+#experience .career-gallery-detail p + p { margin-top: 12px; }
+#experience .career-gallery-detail h4 {
+  margin: 0 0 8px;
+  color: var(--gallery-ink);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-wrap: pretty;
+}
+#experience .career-gallery-detail-group,
+#experience .career-gallery-position { margin-top: 20px; }
+#experience .career-gallery-detail .career-gallery-meta + .career-gallery-meta { margin-top: 4px; }
+#experience .career-gallery-detail .career-gallery-skills { margin-top: 16px; }
+#experience .career-gallery-position-period { color: var(--gallery-muted); }
+#experience .career-gallery-grid:has(.career-gallery-disclosure[open]) { align-items: start; }
+#experience .career-gallery-launch:focus-visible,
+#experience .career-gallery-more:focus-visible {
+  outline: 3px solid var(--gallery-focus);
+  outline-offset: 3px;
+}
+#experience .career-gallery-launch:focus-visible .career-gallery-circle {
+  outline: 3px solid var(--gallery-focus);
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  #experience .career-gallery-launch:hover .career-gallery-circle svg { transform: translate(1.5px, -1.5px); }
+  #experience .career-gallery-more:hover { color: var(--accent); }
+}
+@container career-gallery (max-width: 54rem) {
+  #experience .career-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container career-gallery (max-width: 36rem) {
+  #experience .career-gallery-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@container career-card (max-width: 15rem) {
+  #experience .career-gallery-disclosure { margin-top: 4px; }
+  #experience .career-gallery-more { margin-left: 0; padding-left: 0; justify-content: flex-start; }
+}
+@media (max-width: 800px) {
+  #experience { max-width: calc(100% - 64px); }
+}
+@media (max-width: 560px) {
+  #experience { width: auto; max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #experience .career-gallery-circle svg,
+  #experience .career-gallery-more .icon { transition: none; }
+}
+@media (forced-colors: active) {
+  #experience .career-gallery-card { color: CanvasText; }
+  #experience .career-gallery-title,
+  #experience .career-gallery-period,
+  #experience .career-gallery-summary,
+  #experience .career-gallery-more,
+  #experience .career-gallery-detail { color: CanvasText; }
+  #experience .career-gallery-label,
+  #experience .career-gallery-circle { background: ButtonFace; color: ButtonText; border: 1px solid ButtonText; }
+  #experience .career-gallery-media { filter: none; }
+  #experience .career-gallery-launch:focus-visible,
+  #experience .career-gallery-more:focus-visible,
+  #experience .career-gallery-launch:focus-visible .career-gallery-circle { outline-color: Highlight; }
+}
+@media print {
+  #experience .career-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #experience .career-gallery-item { break-inside: avoid; }
+  #experience .career-gallery-actions { display: none; }
+}
