@@ -10,14 +10,24 @@ React equivalent of Dhiraj Mishra’s lead-to-cash advisory portfolio, matching 
 
 ## Current revision
 
-The 14 December Services layout amendment supersedes the imported 12px centered
-paragraph treatment. Strategy, Systems and Transformation form three equal,
-left-aligned desktop columns on the existing 1152px editorial rail. They stack
-at 960px and below. Category headings are 24px, service names 16px and descriptions
-14px at every viewport. All nine descriptions and existing anchors remain intact.
-Only `public/services-editorial.css` changes presentation; the preservation gate
-pins its exact approved hash and retains the other 57 original asset hashes and
-the complete body comparison. Native reference snapshots remain historical.
+The supplied v51 Services carousel supersedes the earlier three-column layout.
+Strategy, Systems and Transformation retain all nine complete descriptions,
+16px service titles, 14px copy, category links and previous/next controls. The
+locally bundled material artwork and card composition come from the supplied ZIP
+(source `a91884ff1b448adfd3da56506c690fb9e12b9da2`).
+
+The carousel advances every six seconds and loops after its final card. Pointer
+hover, keyboard focus anywhere inside, touch interaction, an offscreen section,
+a hidden page or reduced-motion preference pause rotation. Leaving the component
+resumes it when eligible. Pause/Resume autoplay provides a persistent manual
+choice. Cleanup removes timers, observers and event listeners on remount.
+
+The preservation gate compares the exact hash-pinned v51 Services reference plus
+the requested autoplay control, preserves the original heading and all markup
+outside Services, pins the adapted stylesheet/new artwork, and checks the other
+57 original asset hashes. The existing enquiry backend, privacy explanation,
+Personio count removal and LinkedIn wording remain intact; the ZIP's unconnected
+contact adapter is not imported. Original native snapshots remain historical.
 
 ### Imported Contact revision
 

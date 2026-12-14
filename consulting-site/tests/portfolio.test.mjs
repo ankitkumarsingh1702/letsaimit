@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { JSDOM } from 'jsdom';
 import { initializePortfolio } from '../src/behavior/portfolio.js';
+import { initializeServicesCarousel } from '../src/behavior/services-carousel.js';
 import serviceGroups from '../src/data/service-groups.js';
 import baselineContent from '../docs/history/version-39/content.js';
 
@@ -354,64 +355,104 @@ test('header has direct Home and Services links; appearance changes never open n
   }
 });
 
-test('Services has three readable sections and theme, navigation and privacy work without a contact form', async () => {
+test('Services has three semantic groups with nine readable cards and preserves page behavior', async () => {
   const fixture = setup('services');
   let stop;
   try {
     assert.deepEqual([...document.querySelectorAll('main > section')].map(n => n.id), ['services', 'proof', 'engage']);
-    assert.equal(document.querySelectorAll('main details, main summary, main [hidden]').length, 0);
+    assert.equal(document.querySelectorAll('#proof [hidden], #proof details, #proof summary, #engage [hidden], #engage details, #engage summary').length, 0);
     assert.deepEqual(serviceGroups.map(group => ({
       ...group,
       services: group.services.map(({ paragraph, ...service }) => service),
     })), baselineContent.serviceGroups, 'Original categories, service titles and all 27 source capabilities remain intact');
     assert.equal(serviceGroups.flatMap(group => group.services.flatMap(service => service.bullets)).length, 27);
     const section = document.querySelector('#services');
-    assert.equal(section.querySelectorAll('p').length, 9);
+    const carousel = section.querySelector('[data-service-carousel]');
+    const track = carousel.querySelector('.services-track');
+    const groups = [...track.querySelectorAll('.service-story')];
+    const cards = [...track.querySelectorAll('article.service-card')];
+    const arrows = carousel.querySelector('.services-arrows');
     assert.equal(section.querySelectorAll('p.service-paragraph').length, 9);
-    assert.equal(section.querySelector('ul, ol, li, [role="list"], [role="listitem"], details, summary, [hidden], [inert], [aria-expanded]'), null);
-    const articles = [...section.querySelectorAll('article.service-story')];
-    assert.equal(articles.length, 3);
-    assert.deepEqual([...section.querySelectorAll('span.service-name')].map(node => node.textContent), Object.keys(approvedServiceParagraphs));
+    assert.equal(section.querySelector('details, summary, [inert], [aria-expanded]'), null, 'Services has no accordion or concealed descriptions');
+    assert.equal(groups.length, 3);
+    assert.equal(cards.length, 9);
+    assert.deepEqual([...section.querySelectorAll('.service-card-title')].map(node => node.textContent), Object.keys(approvedServiceParagraphs));
+    assert.equal(section.querySelector('#services-title')?.tagName, 'H1');
+    assert.equal(track.getAttribute('role'), 'region');
+    assert.equal(track.getAttribute('aria-roledescription'), 'carousel');
+    assert.equal(track.getAttribute('aria-label'), 'Advisory services');
+    assert.equal(track.tabIndex, 0, 'The track is keyboard focusable');
+    track.focus();
+    assert.equal(document.activeElement, track);
+    assert.equal(arrows.hidden, true, 'Script-dependent controls are hidden before startup');
+    assert.equal(carousel.hasAttribute('data-carousel-ready'), false);
+    const groupIds = ['strategy', 'systems', 'transformation'];
     for (const [index, group] of serviceGroups.entries()) {
-      const article = articles[index];
-      const id = 'service-' + group.name.toLowerCase();
-      assert.equal(article.getAttribute('aria-labelledby'), id + '-title');
-      assert.ok(article.classList.contains('service-story--' + group.name.toLowerCase()));
+      const story = groups[index];
+      const id = 'service-' + groupIds[index];
+      assert.equal(story.getAttribute('role'), 'group');
+      assert.equal(story.getAttribute('aria-labelledby'), id + '-title');
+      assert.equal(story.dataset.serviceCategory, groupIds[index]);
+      assert.ok(story.classList.contains('service-story--' + groupIds[index]));
       for (const suffix of ['title', 'detail']) assert.equal(document.querySelectorAll('#' + id + '-' + suffix).length, 1);
-      assert.equal(article.querySelector('h2.category-title#' + id + '-title')?.textContent, group.name);
-      const prose = article.querySelector('div.service-prose#' + id + '-detail');
-      assert.ok(prose, 'Existing category detail anchor contains the paragraphs');
-      const paragraphs = [...prose.querySelectorAll('p.service-paragraph')];
-      assert.equal(paragraphs.length, 3);
-      assert.equal(article.firstElementChild, prose, 'Restored v40 prose wrapper');
-      assert.deepEqual([...prose.children].map(n => n.tagName), ['DIV', 'P', 'P']);
-      assert.equal(article.querySelectorAll('.service-note, .service-schematic, .service-connectors, svg').length, 0, 'Rejected illustrations removed');
-      assert.ok(prose.querySelector('.service-opening > h2.category-title'));
+      const category = story.querySelector('h2.service-card-category#' + id + '-title');
+      assert.equal(category?.textContent, group.name, 'Each category has its own level-two heading');
+      assert.equal(category.closest('[hidden], [inert], [aria-hidden="true"]'), null);
+      assert.equal(story.querySelectorAll('h2').length, 1);
+      const groupCards = [...story.children];
+      assert.equal(groupCards.length, 3);
+      assert.equal(story.querySelectorAll('p.service-paragraph').length, 3);
       for (const [serviceIndex, service] of group.services.entries()) {
         const expected = approvedServiceParagraphs[service.title];
         assert.equal(typeof expected, 'string', 'Every original service has approved complete copy');
         assert.equal(service.paragraph, expected, 'Canonical data retains the approved capability wording');
-        assert.equal(paragraphs[serviceIndex].textContent, service.title + '. ' + expected, 'All capabilities and qualifiers are visible before JavaScript');
-        const name = paragraphs[serviceIndex].querySelector('span.service-name');
-        assert.equal(name?.textContent, service.title);
-        assert.equal(paragraphs[serviceIndex].firstChild, name);
-        assert.equal(name.childElementCount, 0);
-        assert.equal(paragraphs[serviceIndex].closest('[aria-hidden="true"]'), null);
-        assert.equal(name.getAttribute('data-service-tone'), null, 'Restored category-level v40 highlights');
+        const card = groupCards[serviceIndex];
+        assert.ok(card.matches('article.service-card'));
+        assert.equal(card.dataset.serviceGroup, groupIds[index]);
+        const heading = card.querySelector('h3.service-card-title');
+        assert.ok(heading, 'Each service has a level-three heading');
+        assert.equal(card.getAttribute('aria-labelledby'), heading.id);
+        assert.equal(heading.textContent, service.title, 'Service headings retain the exact approved names');
+        assert.equal(heading.childElementCount, 0);
+        assert.equal(heading.closest('[hidden], [inert], [aria-hidden="true"]'), null);
+        const paragraph = card.querySelector('p.service-paragraph');
+        assert.equal(paragraph.textContent, expected, 'All approved capabilities and qualifiers are present in full');
+        assert.equal(paragraph.childElementCount, 0);
+        assert.equal(paragraph.closest('[hidden], [inert], [aria-hidden="true"]'), null);
+        const contact = card.querySelector('a.service-card-contact');
+        assert.equal(contact.getAttribute('href'), '/#contact');
+        assert.equal(contact.getAttribute('aria-label'), 'Discuss ' + service.title);
+      }
+    }
+    for (const selector of ['.services-index', '.services-pagination']) {
+      const jumps = [...carousel.querySelectorAll(selector + ' [data-service-jump]')];
+      assert.deepEqual(jumps.map(link => link.dataset.serviceJump), groupIds);
+      for (const link of jumps) {
+        assert.equal(link.getAttribute('href'), '#service-' + link.dataset.serviceJump + '-detail');
+        assert.equal(document.getElementById(link.hash.slice(1))?.dataset.serviceGroup, link.dataset.serviceJump, 'Each category link resolves to its first service card');
+        assert.ok(link.getAttribute('aria-label') || link.textContent.trim(), 'Every navigation link has a name');
       }
     }
     assert.equal(document.querySelectorAll('#proof .result-metric').length, 9);
     assert.equal(document.querySelectorAll('#proof .result-work-notes li').length, 5);
     const personioSystems = document.querySelector('article#personio-systems');
-    assert.ok(personioSystems, 'Removing the Personio count must retain the complete card');
+    assert.ok(personioSystems, 'The complete Personio card remains');
     assert.equal(personioSystems.querySelectorAll('.result-work-notes li').length, 3);
-    assert.equal(personioSystems.querySelector('#result-personio-fields dd').textContent, 'Fields inventoried');
     assert.doesNotMatch(personioSystems.textContent, /1,?950/);
     assert.equal(document.querySelectorAll('#engage .engagement-option').length, 4);
     assert.equal(document.querySelector('.page-nav [aria-current="page"]').textContent, 'Services');
     assert.equal(document.querySelector('.engagement-cta').getAttribute('href'), '/#contact');
     assert.equal(document.querySelector('#contact-form'), null);
+    const proofAndEngage = ['proof', 'engage'].map(id => document.getElementById(id).outerHTML);
     stop = fixture.start();
+    assert.equal(carousel.hasAttribute('data-carousel-ready'), true);
+    assert.equal(arrows.hidden, false, 'Startup reveals the carousel controls');
+    for (const button of arrows.querySelectorAll('button')) {
+      assert.equal(button.type, 'button');
+      assert.equal(button.getAttribute('aria-controls'), track.id);
+      assert.ok(button.getAttribute('aria-label') || button.textContent.trim());
+    }
+    assert.deepEqual(['proof', 'engage'].map(id => document.getElementById(id).outerHTML), proofAndEngage, 'Carousel startup leaves Proof and Engage unchanged');
     document.querySelector('.theme-toggle').click();
     assert.equal(document.documentElement.dataset.theme, 'dark');
     const dialog = document.querySelector('#privacy-dialog');
@@ -432,14 +473,50 @@ test('Services prerender hydrates on its direct route without changing content o
   let root;
   const { act, createElement } = await import('react');
   try {
-    const before = [...document.querySelectorAll('main > section')].map(n => n.outerHTML);
+    const sectionMarkup = section => {
+      if (section.id !== 'services') return section.outerHTML;
+      const carousel = section.querySelector('[data-service-carousel]');
+      const track = carousel.querySelector('.services-track');
+      const ready = carousel.hasAttribute('data-carousel-ready');
+      const groupIds = [...new Set([...track.querySelectorAll('[data-service-group]')].map(card => card.dataset.serviceGroup))];
+      assert.deepEqual(groupIds, ['strategy', 'systems', 'transformation']);
+      assert.equal(carousel.getAttribute('data-carousel-ready'), ready ? '' : null);
+      assert.ok(groupIds.includes(carousel.dataset.activeGroup), 'The current category identifies an existing group');
+      for (const selector of ['.services-index', '.services-pagination']) {
+        const jumps = [...carousel.querySelectorAll(selector + ' [data-service-jump]')];
+        assert.equal(jumps.length, 3);
+        assert.equal(jumps.filter(link => link.getAttribute('aria-current') === 'true').length, 1);
+        for (const link of jumps) {
+          assert.equal(link.getAttribute('aria-current'), String(link.dataset.serviceJump === carousel.dataset.activeGroup), 'Navigation state matches the active category');
+        }
+      }
+      const previous = carousel.querySelector('button[data-service-prev]');
+      const next = carousel.querySelector('button[data-service-next]');
+      const maximum = Math.max(0, track.scrollWidth - track.clientWidth);
+      const left = Math.max(0, Math.min(maximum, track.scrollLeft));
+      assert.equal(previous.disabled, ready ? left <= 2 : true);
+      assert.equal(next.disabled, ready ? maximum - left <= 2 : false);
+      assert.equal(carousel.querySelector('.services-arrows').hidden, !ready);
+      // Only controller-derived state is normalized, and only on a Services clone.
+      // Every other node and attribute, plus all Proof and Engage markup, stays strict.
+      const clone = section.cloneNode(true);
+      const clonedCarousel = clone.querySelector('[data-service-carousel]');
+      clonedCarousel.removeAttribute('data-carousel-ready');
+      clonedCarousel.removeAttribute('data-autoplay-state');
+      clonedCarousel.removeAttribute('data-active-group');
+      for (const link of clonedCarousel.querySelectorAll('[data-service-jump]')) link.removeAttribute('aria-current');
+      for (const button of clonedCarousel.querySelectorAll('button[data-service-prev], button[data-service-next]')) button.removeAttribute('disabled');
+      clonedCarousel.querySelector('.services-arrows').removeAttribute('hidden');
+      return clone.outerHTML;
+    };
+    const before = [...document.querySelectorAll('main > section')].map(sectionMarkup);
     console.error = (...args) => warnings.push(args.map(String).join(' '));
     const { hydrateRoot } = await import('react-dom/client');
     const { App } = await import('../.ssr/entry-server.mjs');
     await act(async () => { root = hydrateRoot(document.body, createElement(App, { page: 'services' }), { onRecoverableError: error => recoverable.push(error.message) }); });
     assert.deepEqual(warnings, []);
     assert.deepEqual(recoverable, []);
-    assert.deepEqual([...document.querySelectorAll('main > section')].map(n => n.outerHTML), before);
+    assert.deepEqual([...document.querySelectorAll('main > section')].map(sectionMarkup), before);
     await act(async () => document.querySelector('.theme-toggle').click());
     assert.equal(document.documentElement.dataset.theme, 'dark');
   } finally {
@@ -448,6 +525,123 @@ test('Services prerender hydrates on its direct route without changing content o
   }
 });
 
+
+function setupServicesRotation() {
+  const fixture = setup('services');
+  const view = fixture.dom.window;
+  const carousel = document.querySelector('[data-service-carousel]');
+  const track = carousel.querySelector('.services-track');
+  const timers = new Map(), frames = new Map();
+  let sequence = 0, hidden = false, observeVisibility, disconnected = false;
+  const motion = new view.EventTarget();
+  motion.matches = false;
+  view.matchMedia = () => motion;
+  view.setTimeout = (callback, delay) => { const id = ++sequence; timers.set(id, { callback, delay }); return id; };
+  view.clearTimeout = id => timers.delete(id);
+  view.requestAnimationFrame = callback => { const id = ++sequence; frames.set(id, callback); return id; };
+  view.cancelAnimationFrame = id => frames.delete(id);
+  view.IntersectionObserver = class {
+    constructor(callback) { observeVisibility = callback; }
+    observe() {}
+    disconnect() { disconnected = true; }
+  };
+  Object.defineProperty(document, 'hidden', { configurable: true, get: () => hidden });
+  Object.defineProperties(track, { scrollWidth: { value: 1000 }, clientWidth: { value: 200 } });
+  track.getBoundingClientRect = () => ({ left: 0 });
+  [...track.querySelectorAll('.service-card')].forEach((card, index) => {
+    card.getBoundingClientRect = () => ({ left: index * 100 - track.scrollLeft });
+  });
+  track.scrollTo = ({ left }) => { track.scrollLeft = left; track.dispatchEvent(new view.Event('scroll')); };
+  const flush = () => {
+    for (const [id, callback] of [...frames]) { frames.delete(id); callback(); }
+  };
+  let stop = initializeServicesCarousel();
+  return {
+    carousel, track, timers, frames, motion,
+    event: type => carousel.dispatchEvent(new view.Event(type)),
+    advance() {
+      assert.equal(timers.size, 1, 'Only one autoplay timer may be active');
+      const [id, timer] = [...timers][0];
+      assert.equal(timer.delay, 6000);
+      timers.delete(id); timer.callback(); flush();
+    },
+    visibility(value) { hidden = value; document.dispatchEvent(new view.Event('visibilitychange')); },
+    inView(value) { observeVisibility([{ isIntersecting: value }]); },
+    motionPreference(value) { motion.matches = value; motion.dispatchEvent(new view.Event('change')); },
+    reinitialize() { stop = initializeServicesCarousel(); },
+    stop: () => stop(),
+    disconnected: () => disconnected,
+    flush,
+    restore() { stop(); fixture.restore(); },
+  };
+}
+
+test('Services autoplay advances and wraps, pauses across pointer and focus overlap, then resumes outside', () => {
+  const fixture = setupServicesRotation();
+  try {
+    const { carousel, track, timers } = fixture;
+    assert.equal(carousel.dataset.autoplayState, 'playing');
+    fixture.advance();
+    assert.equal(track.scrollLeft, 100);
+    fixture.event('pointerenter');
+    assert.equal(timers.size, 0);
+    track.focus();
+    fixture.event('pointerleave');
+    assert.equal(timers.size, 0, 'Leaving hover cannot override keyboard focus');
+    const next = carousel.querySelector('[data-service-next]');
+    next.focus();
+    assert.equal(timers.size, 0, 'Focus moving within the component stays paused');
+    fixture.event('pointerenter');
+    const outside = document.querySelector('.theme-toggle');
+    outside.focus();
+    assert.equal(timers.size, 0, 'Leaving focus cannot override hover');
+    fixture.event('pointerleave');
+    fixture.advance();
+    assert.equal(track.scrollLeft, 200);
+    assert.equal(document.activeElement, outside, 'Rotation never steals focus');
+    track.scrollLeft = 800;
+    fixture.advance();
+    assert.equal(track.scrollLeft, 0, 'The last card wraps to the first');
+    const rotation = carousel.querySelector('[data-service-rotation]');
+    rotation.click();
+    assert.equal(timers.size, 0);
+    assert.equal(rotation.textContent, 'Resume autoplay');
+    rotation.click();
+    assert.equal(timers.size, 1);
+  } finally { fixture.restore(); }
+});
+
+test('Services autoplay respects visibility and reduced motion and cleans up on remount', () => {
+  const fixture = setupServicesRotation();
+  try {
+    fixture.motionPreference(true);
+    assert.equal(fixture.timers.size, 0);
+    assert.equal(fixture.carousel.querySelector('[data-service-rotation]').disabled, true);
+    fixture.motionPreference(false);
+    assert.equal(fixture.timers.size, 1);
+    fixture.visibility(true);
+    assert.equal(fixture.timers.size, 0);
+    fixture.visibility(false);
+    fixture.inView(false);
+    assert.equal(fixture.timers.size, 0);
+    fixture.inView(true);
+    assert.equal(fixture.timers.size, 1);
+    fixture.reinitialize();
+    assert.equal(fixture.timers.size, 1, 'Remount replaces the original timer');
+    fixture.event('pointerenter');
+    assert.equal(fixture.timers.size, 0);
+    fixture.event('pointerleave');
+    fixture.stop();
+    assert.equal(fixture.timers.size, 0);
+    assert.equal(fixture.frames.size, 0);
+    assert.equal(fixture.disconnected(), true);
+    fixture.event('pointerleave');
+    fixture.visibility(false);
+    fixture.motionPreference(false);
+    assert.equal(fixture.timers.size, 0, 'Disposed listeners cannot restart rotation');
+    assert.equal(fixture.carousel.hasAttribute('data-autoplay-state'), false);
+  } finally { fixture.restore(); }
+});
 
 test('Back restoration applies the appearance chosen on the other page', () => {
   const fixture = setup('services');

@@ -6,21 +6,25 @@
     "/",
     "/services/"
   ],
-  "comparison": "Body matches the supplied source after the explicit contact adaptations and approved Personio-count/recommendation-label edits. Only formatting whitespace and framework comments are otherwise ignored.",
+  "comparison": "Body matches the supplied source after explicit contact/copy adaptations and the hash-pinned v51 Services composition plus autoplay control. Only formatting whitespace and framework comments are otherwise ignored.",
   "declaredAdaptations": [
     "Visible contact-processing notice and form aria-describedby",
     "Privacy explanation describing saved enquiries and approved admin notifications",
     "Remove the Personio 1,950 count while retaining the card and field-inventory description",
-    "Read more recommendations on LinkedIn label"
+    "Read more recommendations on LinkedIn label",
+    "v51 Services carousel with a pause/resume autoplay control"
   ],
   "exactAssetsAndStylesheets": 57,
   "approvedStylesheetAdaptations": {
-    "services-editorial.css": "59a0e5ada9a1b5cb7c9639011b911ad807ee49c9b6348a3fcfda8dc44d8c9269"
+    "services-editorial.css": "2ff8e75e44216ff64ce17f70df0559ec8f4beadc1a461bd2fae339cb076e864d"
+  },
+  "addedAssets": {
+    "assets/services/material-study.png": "6772838eb3cf09f1b9e1b1483cbf4d0542f2278542c619f4bf45fe9f29dea5e8"
   },
   "cssByteForByte": false,
   "cssEquivalentExceptDeclaredAdaptations": true,
   "assetsByteForByte": true,
-  "additionalLayoutWrappers": 0,
+  "additionalLayoutWrappersOutsideServices": 0,
   "prerenderedWithoutJavaScript": true,
   "videoElements": 0
 }

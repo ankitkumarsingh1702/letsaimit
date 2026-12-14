@@ -10,6 +10,9 @@ const findWhere = (node, match) => match(node) ? node : (node.childNodes || []).
 const hasId = id => node => node.attrs?.some(attribute => attribute.name === 'id' && attribute.value === id);
 const text = node => node.nodeName === '#text' ? node.value : (node.childNodes || []).map(text).join('');
 const originalPrivacyExplanation = 'The contact form is not connected yet and does not send your message. Please use the email link to get in touch.';
+const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+const servicesReference = await readFile('reference/approved-services-v51.html', 'utf8');
+assert.equal(hash(servicesReference), 'e8cdedc294baea746ac20335a7de64c02fe75e4bc277db110da7388bbff67318', 'Approved v51 Services reference must remain unchanged');
 
 // These are the only deliberate body changes required to connect the supplied
 // form to the existing backend. The source reference remains untouched.
@@ -72,20 +75,35 @@ function firstDifference(a, b, path = 'body') {
   }
   return null;
 }
+function applyApprovedServicesChanges(original) {
+  const section = findWhere(original, hasId('services'));
+  if (!section) return;
+  const approved = parseFragment(servicesReference).childNodes.find(node => node.nodeName === 'section');
+  assert.deepEqual(canonical(find(section, 'header')), canonical(find(approved, 'header')), 'The original Services heading remains unchanged');
+  const arrows = findWhere(approved, node => node.attrs?.some(attribute => attribute.name === 'class' && attribute.value === 'services-arrows'));
+  const rotation = parseFragment('<button class="services-rotation" type="button" data-service-rotation aria-controls="services-track">Pause autoplay</button>').childNodes[0];
+  rotation.parentNode = arrows;
+  arrows.childNodes.push(rotation);
+  section.childNodes = approved.childNodes;
+  section.childNodes.forEach(node => { node.parentNode = section; });
+}
 for (const path of ['index.html', 'services/index.html']) {
   const original = parse(await readFile('reference/current-published/' + path, 'utf8'));
   const converted = parse(await readFile('dist/' + path, 'utf8'));
   applyDeclaredContactChanges(original);
   applyApprovedCopyChanges(original);
+  applyApprovedServicesChanges(original);
   const difference = firstDifference(canonical(find(original, 'body')), canonical(find(converted, 'body')));
   if (difference) throw new Error(`React markup differs at ${path}: ${JSON.stringify(difference)}`);
 }
 
-const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 // Only this reviewed, Services-scoped stylesheet may differ from the supplied
 // snapshot. Pin the exact adaptation rather than excluding it from verification.
 const approvedStylesheets = {
-  'services-editorial.css': '59a0e5ada9a1b5cb7c9639011b911ad807ee49c9b6348a3fcfda8dc44d8c9269',
+  'services-editorial.css': '2ff8e75e44216ff64ce17f70df0559ec8f4beadc1a461bd2fae339cb076e864d',
+};
+const addedAssets = {
+  'assets/services/material-study.png': '6772838eb3cf09f1b9e1b1483cbf4d0542f2278542c619f4bf45fe9f29dea5e8',
 };
 for (const item of manifest.assets) {
   if (approvedStylesheets[item.path]) {
@@ -95,19 +113,24 @@ for (const item of manifest.assets) {
   assert.equal(hash(await readFile(`public/${item.path}`)), expected, `Source asset changed: ${item.path}`);
   assert.equal(hash(await readFile(`dist/${item.path}`)), expected, `Build asset changed: ${item.path}`);
 }
+for (const [path, expected] of Object.entries(addedAssets)) {
+  assert.equal(hash(await readFile(`public/${path}`)), expected, `Added source asset changed: ${path}`);
+  assert.equal(hash(await readFile(`dist/${path}`)), expected, `Added build asset changed: ${path}`);
+}
 const report = {
   sourceCommit: manifest.sourceCommit,
   bodyMarkupEquivalent: false,
   bodyEquivalentExceptDeclaredAdaptations: true,
   pagesCompared: ["/", "/services/"],
-  comparison: 'Body matches the supplied source after the explicit contact adaptations and approved Personio-count/recommendation-label edits. Only formatting whitespace and framework comments are otherwise ignored.',
-  declaredAdaptations: ['Visible contact-processing notice and form aria-describedby', 'Privacy explanation describing saved enquiries and approved admin notifications', 'Remove the Personio 1,950 count while retaining the card and field-inventory description', 'Read more recommendations on LinkedIn label'],
+  comparison: 'Body matches the supplied source after explicit contact/copy adaptations and the hash-pinned v51 Services composition plus autoplay control. Only formatting whitespace and framework comments are otherwise ignored.',
+  declaredAdaptations: ['Visible contact-processing notice and form aria-describedby', 'Privacy explanation describing saved enquiries and approved admin notifications', 'Remove the Personio 1,950 count while retaining the card and field-inventory description', 'Read more recommendations on LinkedIn label', 'v51 Services carousel with a pause/resume autoplay control'],
   exactAssetsAndStylesheets: manifest.assets.length - Object.keys(approvedStylesheets).length,
   approvedStylesheetAdaptations: approvedStylesheets,
+  addedAssets,
   cssByteForByte: false,
   cssEquivalentExceptDeclaredAdaptations: true,
   assetsByteForByte: true,
-  additionalLayoutWrappers: 0,
+  additionalLayoutWrappersOutsideServices: 0,
   prerenderedWithoutJavaScript: true,
   videoElements: manifest.videoElements,
 };
