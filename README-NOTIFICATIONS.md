@@ -75,6 +75,8 @@ The shared backend already supports consulting intake through
 its explicit email renderer must be retained alongside school/community alerts.
 Consulting keeps its own saved table, consent, fixed email subject and reply-only
 action; it does not become a school/society record or a parent request.
+The coaching and consulting sites share this worker; every worker release must
+retain all four outbox kinds rather than deploying a site-specific subset.
 
 Deploy the compatible notification Edge source **before** the guarded
 `20261214165448_enquiry_email_contract_compatibility.sql` forward bridge.

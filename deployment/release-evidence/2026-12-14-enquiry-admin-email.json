@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-14",
+  "status": "Application/backend/CI/real Chrome/native/Inbox gates passed; documentation-only release record",
+  "pullRequests": [
+    37,
+    39,
+    38
+  ],
+  "testedFeatureSource": "bc7ace898debc1e6a094675f176111f312ed0f9f",
+  "applicationTree": "b14531ab80752ebdfba944904be3d726c65a6c72",
+  "counts": {
+    "node": 677,
+    "nodeFailed": 0,
+    "browserMountedScenarios": 130,
+    "additionalScopeIsolation": 1,
+    "assets": 68,
+    "indexing": 13
+  },
+  "changes": {
+    "newAlerts": "Atomic saved school/community enquiry jobs to the existing four approved admins through the current private outbox/Gmail worker; canonical retries and follow-up edits do not create more alerts.",
+    "consultingPreservation": "Restored the pre-existing consulting kind, saved DTO and reply-only email action alongside the new alerts; existing delivery uncertainty and membership checks retained.",
+    "recovery": "One exact saved non-QA production society enquiry was queued once for the existing four approved admins; no bulk historical backfill."
+  },
+  "uat": {
+    "source": "747f14b9630e67f33d2dd4c88e174906b8956551",
+    "deployment": "dpl_87A7RvPUmp54FafwUrkF1FoTazPe",
+    "readyAndActualAliasVerified": true,
+    "ciRun": 49344412838,
+    "origin": "https://uat.letsaimit.com",
+    "actualChrome": "Fresh final school and 390x844 community saves, school field/consent reset, society automatic close/unlock and clean reopen; metrics restored.",
+    "nativeFreshRows": 2,
+    "nativeFreshAdminJobsSent": 8,
+    "maxAttempts": 1,
+    "consentVersion": "2026-12-11",
+    "nativeChecks": 21,
+    "preservationGuards": 9,
+    "inspectedAdminInboxes": 1,
+    "bothNewEmailsInInbox": true,
+    "emailActionOpenedCorrectDashboard": true,
+    "bothRowsVisibleInAdmin": true,
+    "evidence": [
+      "uat-final-chrome-e2e.json",
+      "uat-bridge-enquiry-e2e-1797268532501.json"
+    ]
+  },
+  "production": {
+    "source": "371e719a79b1baa4e2c2a30c7228526fa0a38a40",
+    "deployment": "dpl_5rEtop8nfJnYAu6nDhVowEvRMaEy",
+    "origin": "https://letsaimit.com",
+    "ciRun": 49346152481,
+    "readyAndActualAliasVerified": true,
+    "actualChrome": "Fresh final school and mobile society saves, reset/automatic close, blank consent reset, both matching admin Inbox messages and community action into correct dashboard with both rows visible.",
+    "bridgeCommittedAt": "2026-12-14T17:18:23.752532Z",
+    "independentReadbackAt": "2026-12-14T17:18:41.652239Z",
+    "nativeChecks": 21,
+    "preservationGuards": 9,
+    "advisorErrorFindings": 0,
+    "nativeFreshRows": 2,
+    "nativeFreshAdminJobsSent": 8,
+    "maxAttempts": 1,
+    "inspectedAdminInboxes": 1,
+    "bothNewEmailsInInbox": true,
+    "bothRowsVisibleInAdmin": true,
+    "schoolSavedAt": "2026-12-14T17:22:14.667789Z",
+    "societySavedAt": "2026-12-14T17:22:28.188324Z",
+    "evidence": [
+      "production-final-chrome-e2e.json",
+      "production-bridge-enquiry-e2e-1797268969948.json"
+    ],
+    "ciStatus": "success"
+  },
+  "backend": {
+    "sourceMigrations": 28,
+    "functions": 5,
+    "sourceInventoryDigest": "215420666bcaacbb7318132f5601f27ef3e94f8364c69b85bbcbd486f453aeee",
+    "bothTargetsDownloadedFilesMatched": 18,
+    "safeNegativeGuardsPerTarget": 7,
+    "advisorErrorFindingsBothTargets": 0,
+    "importedExistingConsultingBaseline": {
+      "name": "20261214044746_consulting_enquiry_notifications.sql",
+      "sha256": "fbbfa5c09670f36dc4ae16112b5e7926113fabc29be3d5ee97bddf2dc4de2bb9",
+      "alreadyLiveBeforeTask": true,
+      "replayed": false
+    },
+    "originalEnquiryMigration": {
+      "name": "20261214161111_enquiry_admin_email.sql",
+      "sha256": "f6470c557b20c25f29d1d7e161d0fb22f505741b22287c7463df3c44ee9c25f4",
+      "uat": "Applied once, then superseded by complete bridge",
+      "production": "Safely rolled back, not replayed; complete bridge supplies its feature"
+    },
+    "completeForwardBridge": {
+      "name": "20261214165448_enquiry_email_contract_compatibility.sql",
+      "sha256": "193748f5a32ad8002185ad14d32659cf9776b0e0a1b1b0b5793d4dd0594d7872",
+      "appliedOnceEachTarget": true,
+      "automaticBackfill": false
+    }
+  },
+  "compatibilityIncident": {
+    "omittedExistingConsultingContract": true,
+    "productionOriginalMigrationCommitted": false,
+    "unsupportedConsultingWorkerAffectedJobs": 4,
+    "smtpAttemptBeforeFailure": false,
+    "sameJobsRecoveredSent": 4,
+    "attemptsAfterNormalRecovery": 4,
+    "duplicateJobs": 0,
+    "manualWorkerInvokeOrStateReset": false
+  },
+  "limits": [
+    "Only one approved admin mailbox has Inbox-placement proof; other recipients have SMTP acknowledgement evidence.",
+    "No absolute exactly-once or future Spam-placement guarantee.",
+    "Installed desktop Chrome mobile metrics were used; no physical handset claim.",
+    "School/community forms collect no enquirer email, so these are admin alerts, not submitter acknowledgements.",
+    "The public coach contact is not on the current approved roster and was not added.",
+    "No payment, refund, admin approval, account deletion, credential or delivery-setting change in this release.",
+    "Labelled QA rows remain; real intake and follow-up data are protected.",
+    "Initial school network test failed before native commit; no live committed-ACK-loss claim."
+  ],
+  "ci": {
+    "featurePush": 49342373480,
+    "featurePullRequest": 49342409623,
+    "uatPush": 49344412838,
+    "promotionPullRequest": 49344427818,
+    "mainPush": 49346152481,
+    "allStatus": "success",
+    "browserBoundary": "Mounted components with mocked boundaries are separate from actual Chrome/native/Inbox evidence."
+  },
+  "recovery": {
+    "target": "production",
+    "savedSourceReceivedIst": "14 Dec 2026, 9:17 pm IST",
+    "sourceRows": 1,
+    "queuedAt": "2026-12-14T17:27:22.532088Z",
+    "jobsSent": 4,
+    "maxAttempts": 1,
+    "latestSentAt": "2026-12-14T17:28:09.930192Z",
+    "existingApprovedRecipients": 4,
+    "duplicateJobs": 0,
+    "sourceBodyAndStatusUnchanged": true,
+    "allCurrentNineGroupsIncludingQaAndConsultingUnchanged": true,
+    "newActivityOrBillingRows": 0,
+    "workerInvokeOrManualWakeOrReset": false,
+    "inspectedAdminInboxes": 1,
+    "canonicalMessageIdSearchMatchedInbox": true,
+    "correctProdAdminRoute": true,
+    "screenshotSubmitterIdentityConfirmed": false,
+    "evidence": [
+      "bridge-27/production-recovery-current-guards-final.json",
+      "production-recovery-chrome-inbox.json"
+    ]
+  },
+  "retainedQaRowsThisTask": {
+    "uat": 4,
+    "production": 2
+  },
+  "bookkeeping": "Documentation-only descendant READY/aliases/CI and unchanged four runtime assets per target are recorded separately; no repeat user journey claimed."
+}
