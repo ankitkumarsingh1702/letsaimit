@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildNewRequestEmail, buildNewEnquiryEmail, buildDigestEmail } from "../supabase/functions/_shared/notification-email.js";
+import { buildNewRequestEmail, buildNewEnquiryEmail, buildConsultingEnquiryEmail, buildDigestEmail } from "../supabase/functions/_shared/notification-email.js";
 
 const dashboardOrigin = "https://uat.letsaimit.com";
 const request = {
@@ -22,6 +22,43 @@ function enquiry(formType = "school", patch = {}) {
     contactName: data.contactName, phone: data.phone, locality: formType === "school" ? data.city : data.locality,
     data, submittedAt: "2026-12-14T05:00:00+00:00" };
 }
+
+test("existing consulting enquiries preserve escaped full content, optional company and the original reply-only action", () => {
+  const saved = { id: request.id, name: '<script>Contact & adult</script>', company: 'Example <company>', email: 'contact+tag@example.test', message: 'First line\r\n\tSecond line <img onerror="bad">', submittedAt: request.submittedAt };
+  const email = buildConsultingEnquiryEmail({ enquiry: saved });
+  assert.equal(email.subject, "LetsAimIt: New consulting enquiry");
+  assert.match(email.html, /&lt;script&gt;Contact &amp; adult&lt;\/script&gt;/);
+  assert.match(email.html, /Example &lt;company&gt;/);
+  assert.match(email.html, /Second line &lt;img onerror=&quot;bad&quot;&gt;/);
+  assert.match(email.html, /white-space:pre-wrap/);
+  assert.doesNotMatch(email.html, /<script|<img|onerror="bad"/);
+  assert.ok(email.text.includes(saved.message));
+  assert.match(email.text, /Work email: contact\+tag@example.test/);
+  assert.match(email.text, /Received \(IST\): .*10:30.*IST/);
+  assert.deepEqual([...email.html.matchAll(/href="([^"]+)"/g)].map(match => match[1]), ["mailto:contact%2Btag%40example.test"]);
+  assert.deepEqual(Object.keys(email).sort(), ["html", "subject", "text"]);
+  assert.doesNotMatch(email.html + email.text, /Accept:|Decline:|requestedDecision|billing|payment terms/i);
+  const optional = buildConsultingEnquiryEmail({ enquiry: { ...saved, company: "" } });
+  assert.doesNotMatch(optional.text, /Company:/);
+});
+
+test("consulting validation matches saved codepoint bounds, multiline rules and body-only Unicode separators", () => {
+  const saved = { id: request.id, name: "Adult contact", company: "Company", email: "contact@example.test", message: "Message", submittedAt: request.submittedAt };
+  for (const [name, maximum] of [["name", 100], ["company", 140], ["message", 5000]]) {
+    const value = "🏀".repeat(maximum);
+    assert.ok(buildConsultingEnquiryEmail({ enquiry: { ...saved, [name]: value } }).text.includes(value));
+    assert.throws(() => buildConsultingEnquiryEmail({ enquiry: { ...saved, [name]: `${value}🏀` } }), TypeError);
+  }
+  const unicode = { ...saved, name: "\u2028Adult\u2029", company: "\u00a0Company\u00a0", message: "\u2028First\nSecond\u2029" };
+  const email = buildConsultingEnquiryEmail({ enquiry: unicode });
+  for (const name of ["name", "company", "message"]) assert.ok(email.text.includes(unicode[name]));
+  for (const patch of [
+    { id: `${request.id}\n` }, { id: null }, { name: "" }, { message: "" }, { message: "private\u0001message" },
+    { company: "private\ncompany" }, { name: "private\tname" }, { email: "bad@example.test\r\nBcc:other@example.test" },
+    { email: "a..b@example.test" }, { email: "contact@example.test?subject=injection" },
+    { email: "a".repeat(65) + "@example.test" }, { submittedAt: "2026-02-30T05:00:00Z" },
+  ]) assert.throws(() => buildConsultingEnquiryEmail({ enquiry: { ...saved, ...patch } }), error => error instanceof TypeError && !error.message.includes("private"));
+});
 
 test("school and community enquiry emails include every saved intake field and received IST", () => {
   for (const formType of ["school", "society"]) {

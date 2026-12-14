@@ -74,6 +74,34 @@ function actionLink(url, label, primary = false) {
   return `<a href="${escapeHtml(url)}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border:1px solid ${primary ? "#143e35" : "#cbd6cf"};border-radius:5px;background:${primary ? "#143e35" : "#ffffff"};color:${primary ? "#ffffff" : "#143e35"};font-size:14px;line-height:20px;font-weight:600;text-decoration:none">${escapeHtml(label)}</a>`;
 }
 
+/** Existing consulting contact messages are body content, never SMTP headers or recipient authority. */
+export function buildConsultingEnquiryEmail({ enquiry } = {}) {
+  if (!enquiry || typeof enquiry !== "object" || Array.isArray(enquiry)
+    || typeof enquiry.id !== "string" || enquiry.id.length !== 36 || !UUID.test(enquiry.id)) throw new TypeError("Invalid consulting enquiry.");
+  const contactField = (value, name, maximum, { optional = false, multiline = false } = {}) => {
+    if (optional && (value === undefined || value === null || value === "")) return "";
+    const controls = multiline ? /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f]/u : /[\u0000-\u001f\u007f-\u009f]/u;
+    if (typeof value !== "string" || controls.test(value)) throw new TypeError(`Invalid consulting ${name}.`);
+    const clean = value.replace(/^[ \n\r\t]+|[ \n\r\t]+$/g, "");
+    if ((!optional && !clean) || Array.from(clean).length > maximum) throw new TypeError(`Invalid consulting ${name}.`);
+    return clean;
+  };
+  const name = contactField(enquiry.name, "name", 100);
+  const company = contactField(enquiry.company, "company", 140, { optional: true });
+  const email = field(enquiry.email, "consulting email", 200);
+  const [local, domain, extra] = email.split("@");
+  if (extra !== undefined || !/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+$/i.test(local) || local.length > 64 || local.startsWith(".") || local.endsWith(".") || local.includes("..") || !/^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i.test(domain || "")) throw new TypeError("Invalid consulting email.");
+  const message = contactField(enquiry.message, "message", 5000, { multiline: true });
+  const received = `${formatter.format(instant(enquiry.submittedAt, "received time"))} IST`;
+  const title = "New consulting enquiry";
+  const rows = [["Name", name], ...(company ? [["Company", company]] : []), ["Work email", email], ["Received (IST)", received]];
+  return {
+    subject: `LetsAimIt: ${title}`,
+    html: shell(title, `${table(rows)}<h2 style="margin:20px 0 12px;font-size:16px;font-weight:600">Message</h2><p style="margin:0 0 20px;font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere">${escapeHtml(message)}</p>${actionLink(`mailto:${encodeURIComponent(email)}`, "Reply to enquiry", true)}<p style="margin:12px 0 0;color:#60736c;font-size:12px;line-height:1.6">Saved from the LetsAimIt consulting contact form and shared with current approved admins.</p>`),
+    text: [`LetsAimIt — ${title}`, "", ...rows.map(([label, value]) => `${label}: ${value}`), "", "Message:", message, "", `Reply to: ${email}`, "", "Saved from the LetsAimIt consulting contact form and shared with current approved admins."].join("\n"),
+  };
+}
+
 /** Links only open the existing dashboard. An authenticated explicit action must record the decision. */
 export function buildNewRequestEmail({ request, dashboardOrigin } = {}) {
   if (!request || typeof request !== "object" || Array.isArray(request)) throw new TypeError("Invalid request.");

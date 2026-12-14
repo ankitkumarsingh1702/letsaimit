@@ -81,6 +81,19 @@ test('new school and community enquiries use only prepared saved content, approv
   assert.deepEqual(calls.filter(item=>item.name==='finish_admin_notification').map(item=>item.args.p_outcome),['sent','sent']);
 });
 
+test('existing consulting and new school/community jobs coexist without changing recipients or delivery acknowledgements',async()=>{
+  const consulting={id:'40000000-0000-4000-8000-000000000001',name:'Synthetic adult',company:'Synthetic company',email:'contact@example.test',message:'Existing consulting message\nSecond line',submittedAt:'2026-12-14T05:00:00.000Z'};
+  const jobs=[prepared('consulting','approved@gmail.com','consulting_enquiry',consulting),prepared('school','approved@gmail.com','new_enquiry',enquiryContent('school')),prepared('community','approved@gmail.com','new_enquiry',enquiryContent('society')),prepared('request'),prepared('digest','approved@gmail.com','digest')];
+  const {handler,calls,sent}=fixture({jobs});
+  assert.equal((await (await handler(call())).json()).sent,5);
+  assert.deepEqual(sent.map(message=>message.subject),['LetsAimIt: New consulting enquiry','LetsAimIt: New school enquiry','LetsAimIt: New community enquiry','LetsAimIt: New enrolment request','LetsAimIt: Four-hour activity summary']);
+  assert.equal(sent[0].recipientEmail,'approved@gmail.com');assert.notEqual(sent[0].recipientEmail,consulting.email);
+  assert.ok(sent[0].text.includes(consulting.message));assert.match(sent[0].html,/mailto:contact%40example.test/);
+  assert.equal(sent[0].messageId,'<consulting@letsaimit.com>');assert.equal(sent[0].replyTo,undefined);
+  assert.equal(calls.filter(item=>item.name==='begin_admin_notification_send').length,5);
+  assert.ok(calls.filter(item=>item.name==='finish_admin_notification').every(item=>item.args.p_outcome==='sent'));
+});
+
 test('new-enquiry content cannot bypass current recipient membership or begin authorization',async()=>{
   const jobs=[prepared('enquiry','approved@gmail.com','new_enquiry')];
   const revoked=fixture({jobs,prepare:()=>null});

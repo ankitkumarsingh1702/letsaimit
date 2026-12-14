@@ -12,7 +12,7 @@ declare production_ref text:=current_setting('letsaimit.production_ref',true);
   coach_email text:=lower(btrim(current_setting('letsaimit.approved_coach_email',true)));
   name text;column_name text;relation regclass;routine regprocedure;
   rls boolean;n bigint;valid boolean;
-  tables text[]:=array['public.allowed_admins','public.registrations','public.enquiries',
+  tables text[]:=array['public.allowed_admins','public.registrations','public.enquiries','public.consulting_enquiries',
     'private.notification_settings','private.notification_digest_windows','private.notification_activity','private.admin_notification_outbox',
     'private.billing_settings','private.billing_accounts','private.billing_invoices','private.billing_ledger','private.billing_jobs',
     'private.billing_webhook_events','private.billing_approval_quotes','private.billing_price_changes','private.billing_month_summaries',
@@ -148,7 +148,7 @@ begin
     if routine is null or not has_function_privilege('authenticated',routine,'EXECUTE')
       or has_function_privilege('anon',routine,'EXECUTE') then raise exception 'FRESH_BACKEND_AUTHENTICATED_RPC_GRANT: %',name;end if;
   end loop;
-  foreach name in array array['public.registration_health()','public.get_billing_terms()','public.submit_enquiry(jsonb)'] loop
+  foreach name in array array['public.registration_health()','public.get_billing_terms()','public.submit_enquiry(jsonb)','public.submit_consulting_enquiry(jsonb)'] loop
     routine:=to_regprocedure(name);
     if routine is null or not has_function_privilege('anon',routine,'EXECUTE')
       or not has_function_privilege('authenticated',routine,'EXECUTE') then raise exception 'FRESH_BACKEND_PUBLIC_RPC_GRANT: %',name;end if;

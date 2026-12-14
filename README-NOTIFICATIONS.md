@@ -70,12 +70,23 @@ admin alert, not a submitter acknowledgement. WhatsApp stays an optional manual
 handoff after the save. No SMTP request delays the browser's saved receipt or
 confirmed close/reset flow.
 
-For the `20261214161111_enquiry_admin_email.sql` upgrade, deploy the compatible
-notification Edge source **before** applying that one forward migration. The
-older worker cannot render the new job kind. Existing settings and credentials
-remain unchanged. The migration does not enqueue historical enquiries; any
-authorized recovery must pin the exact saved records and use the same durable
-per-enquiry/per-admin dedupe, never replay every historical row.
+The shared backend already supports consulting intake through
+`20261214044746_consulting_enquiry_notifications.sql`. That existing contract and
+its explicit email renderer must be retained alongside school/community alerts.
+Consulting keeps its own saved table, consent, fixed email subject and reply-only
+action; it does not become a school/society record or a parent request.
+
+Deploy the compatible notification Edge source **before** the guarded
+`20261214165448_enquiry_email_contract_compatibility.sql` forward bridge.
+It accepts both the UAT state where `20261214161111_enquiry_admin_email.sql`
+already applied and the production consulting state where that earlier file
+rolled back. On that existing production state apply **only the complete bridge**;
+do not retry the earlier enquiry file or replay the consulting baseline. Fresh
+empty targets run the complete ordered chain. The bridge preserves all four job
+kinds, existing jobs, current membership and delivery uncertainty boundaries.
+Existing settings and credentials remain unchanged. No historical enquiry is
+automatically queued; any authorized recovery must pin the exact saved records
+and use the same per-enquiry/per-admin dedupe.
 
 ## First-install deployment order
 
