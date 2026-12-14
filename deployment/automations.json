@@ -141,8 +141,22 @@
         "jobKind": "new_enquiry",
         "recipients": "Current approved admins",
         "trigger": "New saved enquiry only; same-submission retries and follow-up edits do not send another alert",
-        "migration": "supabase/migrations/20261214161111_enquiry_admin_email.sql"
+        "migration": "supabase/migrations/20261214165448_enquiry_email_contract_compatibility.sql"
       }
+    },
+    "consultingEnquiries": {
+      "platform": "Supabase",
+      "publicRpc": "submit_consulting_enquiry",
+      "destination": "public.consulting_enquiries (private)",
+      "trigger": "Consent-bound consulting contact save; exact retries return original receipt",
+      "worker": "admin-notifications",
+      "transport": "gmailSmtp",
+      "outbox": "private.admin_notification_outbox",
+      "jobKind": "consulting_enquiry",
+      "recipients": "Current approved admins",
+      "action": "Reply through the saved contact email; no dashboard or approval action",
+      "migration": "supabase/migrations/20261214044746_consulting_enquiry_notifications.sql",
+      "status": "Existing shared-backend contract preserved by the enquiry compatibility bridge"
     },
     "searchDiscovery": {
       "platform": "Post-deploy CLI",
