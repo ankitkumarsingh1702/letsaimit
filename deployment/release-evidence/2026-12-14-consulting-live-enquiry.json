@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "observationsRecordedAt": "2026-12-14T05:30:28Z",
+  "backendReadbackAt": "2026-12-14T05:26:05.832242+00:00",
+  "verificationDateLocal": "2026-12-14",
+  "timezone": "Asia/Kolkata",
+  "origin": "https://consulting.letsaimit.com",
+  "branch": "consulting",
+  "applicationCommit": "e22ca5300900735ef12f151d684d0a9a8f49b479",
+  "deploymentId": "dpl_APjvQ7NTrt4QmnBdEgFJ41qFAsiL",
+  "backendTarget": "production",
+  "projectRef": "ktsrkjfysdqxangssrbf",
+  "liveBrowser": {
+    "observer": "Primary agent using the in-app browser for the real form submission",
+    "submitClicks": 1,
+    "successfulReceiptNoticeObserved": true,
+    "clearedContactFieldCount": 4,
+    "additionalSubmissionOrResend": false
+  },
+  "database": {
+    "verificationMethod": "Native Supabase CLI read-only SQL",
+    "enquiryCount": 1,
+    "enquiry": {
+      "companyPresent": true,
+      "consentVersion": "2026-12-14",
+      "createdAt": "2026-12-14T05:25:00.08863+00:00",
+      "id": "2efc38e1-7956-4b77-ba4e-4af918a606be",
+      "messageHasMarker": true,
+      "namePresent": true,
+      "submissionId": "0247aebf-3002-43b4-a913-e6a832436d37",
+      "validEmail": true
+    },
+    "submittedContentEquality": {
+      "allExact": true,
+      "checks": {
+        "companyMatches": true,
+        "emailMatches": true,
+        "messageMatches": true,
+        "nameMatches": true
+      },
+      "count": 1
+    }
+  },
+  "notifications": {
+    "evidenceBoundary": "Worker-confirmed SMTP acceptance; sent state alone does not prove inbox placement or reading",
+    "currentApprovedAdminCount": 4,
+    "outboxCount": 4,
+    "distinctRecipientCount": 4,
+    "recipientSetMatchesCurrentAdmins": true,
+    "jobs": [
+      {
+        "id": "4e3aca82-5199-444b-8c28-5d7554fce348",
+        "recipient": "Ankit (1)",
+        "currentlyApproved": true,
+        "kind": "consulting_enquiry",
+        "state": "sent",
+        "attempts": 1,
+        "failureCode": "",
+        "sentAt": "2026-12-14T05:25:03.1002+00:00"
+      },
+      {
+        "id": "526a5728-9b3e-4d4b-8f60-1c14501e2e5c",
+        "recipient": "Ankit (2)",
+        "currentlyApproved": true,
+        "kind": "consulting_enquiry",
+        "state": "sent",
+        "attempts": 1,
+        "failureCode": "",
+        "sentAt": "2026-12-14T05:25:02.925581+00:00"
+      },
+      {
+        "id": "ffaecd03-57c9-4ac9-8f72-c0915cf8fbcc",
+        "recipient": "Ankit (3)",
+        "currentlyApproved": true,
+        "kind": "consulting_enquiry",
+        "state": "sent",
+        "attempts": 1,
+        "failureCode": "",
+        "sentAt": "2026-12-14T05:25:05.155042+00:00"
+      },
+      {
+        "id": "a70654fc-f153-48f6-9daa-834f3f2e3b36",
+        "recipient": "Dhiraj",
+        "currentlyApproved": true,
+        "kind": "consulting_enquiry",
+        "state": "sent",
+        "attempts": 1,
+        "failureCode": "",
+        "sentAt": "2026-12-14T05:25:04.954776+00:00"
+      }
+    ]
+  },
+  "inboxVerification": {
+    "requiredMinimumRecipients": 1,
+    "userAcceptedAnyApprovedAdminInbox": true,
+    "requestedVerificationSatisfied": true,
+    "observer": "Primary agent manually checked existing signed-in Gmail accounts",
+    "verifiedRecipientCount": 3,
+    "receipts": [
+      {
+        "recipient": "Ankit personal 97593",
+        "gmailThreadId": "FMfcgzQjhSxjmXWSLzpMsnJqqpTlGDGZ",
+        "folder": "Inbox",
+        "matchingTestMarkerObserved": true,
+        "exactNameCompanyEmailMessageObserved": true
+      },
+      {
+        "recipient": "Ankit personal 44924",
+        "gmailThreadId": "FMfcgzQjhSxjmXWSKvJLXmXlgVnhJqbV",
+        "folder": "Inbox",
+        "matchingTestMarkerObserved": true,
+        "exactNameCompanyEmailMessageObserved": true
+      },
+      {
+        "recipient": "Ankit work",
+        "gmailThreadId": "FMfcgzQjhSxjmXWSKvJLWtDKHHbsrsWL",
+        "folder": "Inbox",
+        "matchingTestMarkerObserved": true,
+        "exactNameCompanyEmailMessageObserved": true
+      }
+    ],
+    "pending": [
+      {
+        "recipient": "Dhiraj",
+        "smtpAccepted": true,
+        "sentAt": "2026-12-14T05:25:04.954776+00:00",
+        "inboxVerified": false,
+        "reason": "Normal Google sign-in to the recipient mailbox reached a genuine passkey challenge. Inbox placement remains unverified pending the recipient account passkey; no authentication was bypassed and no delivery failure is inferred.",
+        "reasonCode": "authentication_required",
+        "requiredAuthentication": "passkey"
+      }
+    ]
+  },
+  "allAdminReadback": {
+    "checkedAt": "2026-12-14T16:07:59.438329Z",
+    "readOnly": true,
+    "matchingEnquiryCount": 1,
+    "approvedAdminCount": 4,
+    "eachCurrentAdminHasExactlyOneSentJob": true,
+    "missingAdminCount": 0,
+    "duplicateAdminCount": 0,
+    "unsentJobCount": 0,
+    "unapprovedRecipientJobCount": 0
+  },
+  "historicalEvidence": "deployment/release-evidence/2026-12-14-consulting-v49.json remains the earlier pre-submission verification snapshot",
+  "independentReadbackMutations": {
+    "databaseWrites": false,
+    "workerInvocationOrAdditionalEmailSend": false,
+    "credentialsRecipientsOrSettingsChanged": false
+  }
+}

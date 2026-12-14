@@ -1304,6 +1304,29 @@ its runtime bytes. Future coaching backend releases must carry this
 source extension instead of overwriting the admin worker with a pre-consulting
 version. The website target remains the dedicated `consulting` branch.
 
+## 14 December 2026 — Live consulting enquiry and admin Inbox follow-up
+
+This later journey verifies application source
+`e22ca5300900735ef12f151d684d0a9a8f49b479`, READY deployment
+`dpl_APjvQ7NTrt4QmnBdEgFJ41qFAsiL`, at
+`https://consulting.letsaimit.com`. The preceding v49 release section and its
+evidence retain their historical pre-submission boundary.
+
+| Verification boundary | Observed result |
+| --- | --- |
+| Real public browser submission | One Send click in the in-app browser returned the saved confirmation and reset all four contact fields. No second submission or resend was made for this verification. |
+| Independent production database readback | Exactly one matching enquiry; exact full name/company/email/message equality, consent `2026-12-14`, and the durable submission/receipt IDs verified by read-only native SQL. |
+| Durable admin notifications | Exactly four jobs and four distinct recipients, matching all four current approved admins. All four are `sent`, each with one attempt, no failure code and a recorded SMTP-acceptance timestamp. |
+| Actual Inbox observations | The primary agent opened the matching message in the existing Ankit personal 97593, Ankit personal 44924 and Ankit work Gmail accounts. Each Inbox message contained the exact test marker and all four expected contact fields. |
+| Verification limit | Dhiraj's job is `sent` with SMTP acceptance at `2026-12-14T05:25:04.954776Z`. His Inbox placement was not verified because Google requested a passkey. The user subsequently accepted verification through any approved admin Inbox; three were verified. No authentication was bypassed and no delivery failure is inferred. |
+| All-admin readback | A later read-only production check at `2026-12-14T16:07:59.438329Z` found the same one enquiry and exactly one `sent` job for each of all four current approved admin addresses, with zero missing, duplicate, unsent or unapproved recipient jobs. |
+| Verification changes | No additional enquiry, resend, worker invocation, credential/recipient change or backend/settings mutation. No production coaching website promotion was performed. |
+
+[Sanitized live-enquiry evidence](../deployment/release-evidence/2026-12-14-consulting-live-enquiry.json)
+contains only correlation IDs, outcome counts, exact-content booleans, sanitized
+recipient labels and the observed Gmail thread references. SMTP acceptance,
+actual Inbox observations and the unverified recipient mailbox are recorded
+separately.
 
 ## 14 December 2026 — Scoped consulting Results and recommendation copy
 

@@ -47,3 +47,32 @@ existing SMTP sending/uncertainty guards. Backend source in this branch is the
 reference for this separately published consulting capability. Do not replay
 historical migrations or promote the consulting website bundle to coaching
 production.
+
+## 14 December 2026 — Live contact save and recipient verification
+
+The later live check used application source
+`e22ca5300900735ef12f151d684d0a9a8f49b479`, READY Vercel deployment
+`dpl_APjvQ7NTrt4QmnBdEgFJ41qFAsiL`, on the public consulting domain. One
+Send click produced the saved confirmation and cleared all four contact fields.
+Independent production read-only SQL found exactly one matching enquiry, with
+the full name, company, email and message equal to the submitted values and
+consent version `2026-12-14`.
+
+Exactly four distinct notification jobs cover all four current approved admins.
+Every job is `sent` after one attempt, with an empty failure code and a recorded
+SMTP-acceptance time. The primary agent also observed the matching marker and
+all four contact fields in Inbox messages in the existing Ankit personal 97593,
+Ankit personal 44924 and Ankit work accounts. Dhiraj's job records SMTP acceptance
+at `2026-12-14T05:25:04.954776Z`. Normal Google sign-in to his mailbox reached a
+genuine passkey challenge, so his Inbox placement remains unverified. The user
+accepted verification through any approved admin Inbox; three were verified.
+A later read-only check at `2026-12-14T16:07:59.438329Z` again found all four
+current approved admin addresses with exactly one `sent` job each and zero
+missing, duplicate or unsent jobs. No authentication was bypassed and no delivery
+failure is inferred.
+
+[Sanitized live-enquiry evidence](../deployment/release-evidence/2026-12-14-consulting-live-enquiry.json)
+records the receipt, exact-content booleans, four delivery outcomes and three
+observed Inbox receipts. The earlier v49 release evidence remains the historical
+pre-submission snapshot. The independent readback and Inbox checks added no
+further submission, resend, credential, recipient, backend or setting change.
