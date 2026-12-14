@@ -1347,3 +1347,29 @@ existing Vercel domain branch. Backend source digest stays
 backend, provider configuration or coaching-site changes are included. This
 source/local checkpoint is separate from the subsequent platform deployment
 record and public-domain readback. [Verification record](../deployment/release-evidence/2026-12-14-consulting-services-grid.json).
+
+
+## 14 December 2026 — v51 Services carousel with autoplay
+
+User supplied v51 ZIP and requested the Services update with autoplay that pauses
+while a visitor is inside the component and resumes outside. Implementation
+`2a02c507ecb372cbc84a256623f92b8c5d393dc0` imports only the v51 Services renderer, scoped CSS,
+controller and local material artwork, plus bootstrap initialization/cleanup. The
+new six-second rotation loops and pauses for pointer/focus/touch interaction,
+hidden pages, offscreen content and reduced motion; a persistent pause/resume
+control remains available. All nine descriptions and the original main heading
+are preserved. Existing enquiry integration, privacy, Personio and LinkedIn copy
+remain unchanged despite older versions in the supplied ZIP.
+
+Build, strict scoped preservation and all 36 frontend tests pass. Local browser
+checks at 1440, 768, 390 and 320px verify complete cards, readable 16/14px text,
+no page overflow and no clipped descriptions. Real pointer hover held the scroll
+position across a complete rotation interval; leaving resumed rotation. Category
+focus paused it, and a fresh phone load aligned the first card correctly.
+Independent source review found no material issues.
+
+Target remains `consulting` → `https://consulting.letsaimit.com`; no coaching-site
+or backend changes. The source parity digest remains
+`279ef6e2c1e29298c1732218f07663936385381ae761aedf4edcd8df8b359713`.
+This source/local checkpoint is distinct from the subsequent Vercel deployment
+and public-domain verification. [Verification record](../deployment/release-evidence/2026-12-14-consulting-v51.json).
