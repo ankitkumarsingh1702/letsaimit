@@ -64,9 +64,12 @@ SMTP-acceptance time. The primary agent also observed the matching marker and
 all four contact fields in Inbox messages in the existing Ankit personal 97593,
 Ankit personal 44924 and Ankit work accounts. Dhiraj's job records SMTP acceptance
 at `2026-12-14T05:25:04.954776Z`. Normal Google sign-in to his mailbox reached a
-genuine passkey challenge. Inbox placement remains unverified pending that
-account's passkey; no authentication was bypassed and no delivery failure is
-inferred.
+genuine passkey challenge, so his Inbox placement remains unverified. The user
+accepted verification through any approved admin Inbox; three were verified.
+A later read-only check at `2026-12-14T16:07:59.438329Z` again found all four
+current approved admin addresses with exactly one `sent` job each and zero
+missing, duplicate or unsent jobs. No authentication was bypassed and no delivery
+failure is inferred.
 
 [Sanitized live-enquiry evidence](../deployment/release-evidence/2026-12-14-consulting-live-enquiry.json)
 records the receipt, exact-content booleans, four delivery outcomes and three

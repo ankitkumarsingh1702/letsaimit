@@ -2,6 +2,7 @@
 import { initializePhotoCollage } from './collage.js';
 import { initializeRecommendations } from './recommendations.js';
 import { initializeContactForm } from './contact-form.js';
+import { initializeServicesCarousel } from './services-carousel.js';
 
 export function initializePortfolio({ navigate = href => { window.location.href = href; } } = {}) {
   let active = true;
@@ -136,6 +137,7 @@ export function initializePortfolio({ navigate = href => { window.location.href 
   const initialFrame = requestAnimationFrame(centreInitialWork);
   listen(window, 'load', centreInitialWork, { once: true });
 
+  const cleanupServices = initializeServicesCarousel();
   const cleanupCollage = initializePhotoCollage();
   const cleanupRecommendations = initializeRecommendations();
 
@@ -145,6 +147,7 @@ export function initializePortfolio({ navigate = href => { window.location.href 
     clearTimeout(toastTimer);
     cancelAnimationFrame(initialFrame);
     cleanupContact();
+    cleanupServices();
     cleanupCollage();
     cleanupRecommendations();
   };

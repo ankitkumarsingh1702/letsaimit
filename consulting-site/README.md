@@ -10,6 +10,27 @@ React equivalent of Dhiraj Mishra’s lead-to-cash advisory portfolio, matching 
 
 ## Current revision
 
+The supplied v51 Services carousel supersedes the earlier three-column layout.
+Strategy, Systems and Transformation retain all nine complete descriptions,
+16px service titles, 14px copy, category links and previous/next controls. The
+locally bundled material artwork and card composition come from the supplied ZIP
+(source `a91884ff1b448adfd3da56506c690fb9e12b9da2`).
+
+The carousel advances every six seconds and loops after its final card. Pointer
+hover, keyboard focus anywhere inside, touch interaction, an offscreen section,
+a hidden page or reduced-motion preference pause rotation. Leaving the component
+resumes it when eligible. Pause/Resume autoplay provides a persistent manual
+choice. Cleanup removes timers, observers and event listeners on remount.
+
+The preservation gate compares the exact hash-pinned v51 Services reference plus
+the requested autoplay control, preserves the original heading and all markup
+outside Services, pins the adapted stylesheet/new artwork, and checks the other
+57 original asset hashes. The existing enquiry backend, privacy explanation,
+Personio count removal and LinkedIn wording remain intact; the ZIP's unconnected
+contact adapter is not imported. Original native snapshots remain historical.
+
+### Imported Contact revision
+
 Contact now shows four fields directly: **Name**, **Company**, **Work email**, and **How can I help?**, followed by **Send message**. Company is optional; the other fields are required. LinkedIn, Email and an accessible 44px copy button sit below the form. The intro, navigation, identity panel, badge and disclosure are removed.
 
 The warm textured surface retains the 820px outer rail, 40px desktop / 24px phone insets and footer alignment. Name and Company share a desktop row and stack in narrow containers. Plus Jakarta Sans uses 14px labels/status/social text and 16px inputs/action text. The shared **Get in touch** heading remains 24px desktop / 22px phone.
@@ -24,7 +45,7 @@ On a validated Send action, `src/behavior/contact-submit.js` posts to `/rest/v1/
 
 A complete matching backend receipt confirms durable acceptance and permits an unchanged draft to reset. Notifications and admin recipients are owned by the backend. The UI says **Message received**, which is not a claim of inbox delivery. Unknown/error/timeout responses retain the draft and the request UUID for an exact retry; editing the payload creates a new attempt. No enquiry drafts or keys are written to browser storage. The separate Email link remains a real `mailto:` link.
 
-The supplied reference snapshot remains unchanged. `npm run verify` explicitly declares the contact notice/form description and updated privacy explanation as intended body adaptations, verifies the rest of both pages against that snapshot, and verifies all supplied asset hashes. `reference/`, `docs/contact49/` and `verify-scoped-revision.mjs` record the original export before this backend integration; that historical scope checker is not a current deployment gate.
+The supplied reference snapshot remains unchanged. `npm run verify` explicitly declares the contact notice/form description, updated privacy explanation, Personio-count removal and LinkedIn-label edit as intended body adaptations, verifies the rest of both pages against that snapshot, and verifies all asset hashes including the exact approved Services stylesheet adaptation. `reference/`, `docs/contact49/` and `verify-scoped-revision.mjs` record the original export before this backend integration; that historical scope checker is not a current deployment gate.
 
 ## Source map
 

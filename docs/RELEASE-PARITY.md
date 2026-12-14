@@ -1318,7 +1318,8 @@ evidence retain their historical pre-submission boundary.
 | Independent production database readback | Exactly one matching enquiry; exact full name/company/email/message equality, consent `2026-12-14`, and the durable submission/receipt IDs verified by read-only native SQL. |
 | Durable admin notifications | Exactly four jobs and four distinct recipients, matching all four current approved admins. All four are `sent`, each with one attempt, no failure code and a recorded SMTP-acceptance timestamp. |
 | Actual Inbox observations | The primary agent opened the matching message in the existing Ankit personal 97593, Ankit personal 44924 and Ankit work Gmail accounts. Each Inbox message contained the exact test marker and all four expected contact fields. |
-| Precise remaining gap | Dhiraj's job is `sent` with SMTP acceptance at `2026-12-14T05:25:04.954776Z`. Normal Google mailbox sign-in reached a genuine passkey challenge (`authentication_required`). Inbox placement remains unverified pending that account's passkey. No authentication was bypassed and no delivery failure is inferred. |
+| Verification limit | Dhiraj's job is `sent` with SMTP acceptance at `2026-12-14T05:25:04.954776Z`. His Inbox placement was not verified because Google requested a passkey. The user subsequently accepted verification through any approved admin Inbox; three were verified. No authentication was bypassed and no delivery failure is inferred. |
+| All-admin readback | A later read-only production check at `2026-12-14T16:07:59.438329Z` found the same one enquiry and exactly one `sent` job for each of all four current approved admin addresses, with zero missing, duplicate, unsent or unapproved recipient jobs. |
 | Verification changes | No additional enquiry, resend, worker invocation, credential/recipient change or backend/settings mutation. No production coaching website promotion was performed. |
 
 [Sanitized live-enquiry evidence](../deployment/release-evidence/2026-12-14-consulting-live-enquiry.json)
@@ -1326,3 +1327,72 @@ contains only correlation IDs, outcome counts, exact-content booleans, sanitized
 recipient labels and the observed Gmail thread references. SMTP acceptance,
 actual Inbox observations and the unverified recipient mailbox are recorded
 separately.
+
+## 14 December 2026 — Scoped consulting Results and recommendation copy
+
+The user requested two copy changes at `https://consulting.letsaimit.com`: remove
+`1,950` from the Personio Systems and data result (headline and supporting note),
+retain the complete card, and label the existing LinkedIn destination
+“Read more recommendations on LinkedIn”. Application source
+`0f761affe3dbdbc6074c8cf719a683fb4ae84a91` implements only those public copy edits.
+The Personio card retains its field-inventory caption and all three work notes;
+other result numbers, all recommendation content and the destination are retained.
+
+Build, all 34 consulting frontend tests and the strict preservation verifier pass.
+The verifier permits only the exact requested text-node edits in addition to the
+existing contact/privacy adaptations; all 58 supplied assets and stylesheets remain
+byte-for-byte unchanged. No layout wrapper, CSS, backend, configuration, sender,
+recipient, database or coaching website change is included. `npm run parity:plan`
+retains backend digest `279ef6e2c1e29298c1732218f07663936385381ae761aedf4edcd8df8b359713`.
+
+Release target remains the dedicated `consulting` branch and custom domain.
+This implementation checkpoint records automated evidence; the matching Vercel
+consulting deployment and subsequent public-domain readback establish live status.
+
+## 14 December 2026 — Services grid and readable type
+
+The user requested distinct Strategy, Systems and Transformation groups with
+aligned columns, less empty side space and the 24/16/14px type scale. Source
+`c2013ea` changes only Services presentation: three equal desktop columns on the
+existing 1152px editorial axis, 24px gaps, left-aligned descriptions and stacked
+groups at 960px and below. Phone gutters are 16px. The nine complete descriptions,
+all anchors, prior Personio-count removal and LinkedIn copy remain unchanged.
+
+Build, preservation verification and all 34 frontend tests pass. The preservation
+gate pins the exact approved Services stylesheet and retains the other 57 asset
+hashes and full body comparison. Local browser checks at 1440, 1024, 768, 390 and
+320px verify typography, equal columns or stacking, all descriptions and no
+horizontal overflow; desktop dark and phone light screenshots were inspected.
+
+Target remains `consulting` → `https://consulting.letsaimit.com`, verified as the
+existing Vercel domain branch. Backend source digest stays
+`279ef6e2c1e29298c1732218f07663936385381ae761aedf4edcd8df8b359713`; no
+backend, provider configuration or coaching-site changes are included. This
+source/local checkpoint is separate from the subsequent platform deployment
+record and public-domain readback. [Verification record](../deployment/release-evidence/2026-12-14-consulting-services-grid.json).
+
+
+## 14 December 2026 — v51 Services carousel with autoplay
+
+User supplied v51 ZIP and requested the Services update with autoplay that pauses
+while a visitor is inside the component and resumes outside. Implementation
+`2a02c507ecb372cbc84a256623f92b8c5d393dc0` imports only the v51 Services renderer, scoped CSS,
+controller and local material artwork, plus bootstrap initialization/cleanup. The
+new six-second rotation loops and pauses for pointer/focus/touch interaction,
+hidden pages, offscreen content and reduced motion; a persistent pause/resume
+control remains available. All nine descriptions and the original main heading
+are preserved. Existing enquiry integration, privacy, Personio and LinkedIn copy
+remain unchanged despite older versions in the supplied ZIP.
+
+Build, strict scoped preservation and all 36 frontend tests pass. Local browser
+checks at 1440, 768, 390 and 320px verify complete cards, readable 16/14px text,
+no page overflow and no clipped descriptions. Real pointer hover held the scroll
+position across a complete rotation interval; leaving resumed rotation. Category
+focus paused it, and a fresh phone load aligned the first card correctly.
+Independent source review found no material issues.
+
+Target remains `consulting` → `https://consulting.letsaimit.com`; no coaching-site
+or backend changes. The source parity digest remains
+`279ef6e2c1e29298c1732218f07663936385381ae761aedf4edcd8df8b359713`.
+This source/local checkpoint is distinct from the subsequent Vercel deployment
+and public-domain verification. [Verification record](../deployment/release-evidence/2026-12-14-consulting-v51.json).

@@ -1,5 +1,13 @@
 # Services: editorial artwork revision
 
+> Historical artwork guidance. The latest 14 December 2026 consulting amendment
+> imports the supplied v51 horizontal Services carousel: three category groups,
+> nine complete cards, 16px service titles and 14px copy. Rotation advances every
+> six seconds, pauses while hovered/focused and resumes outside, with an explicit
+> pause/resume control and reduced-motion handling. See the current
+> [React export README](../../README.md). The artwork guidance below and the
+> earlier three-column amendment are historical.
+
 ## Scope and source
 
 This revision continues public v41, commit `bf03834fcd49416e64d444388ebc2fb2462bf56d`. Only the three compositions inside `#services` change. The latest request is for purposeful minimal artwork and confident approved colors. It supersedes the prior thin workflow schematics. Keep all nine service names, approved paragraphs, 27 original source capabilities, six category anchors and reading typography.

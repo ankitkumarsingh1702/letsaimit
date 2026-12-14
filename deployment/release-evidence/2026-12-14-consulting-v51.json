@@ -1,0 +1,45 @@
+{
+  "scope": "source-and-local-browser-verification",
+  "origin": "https://consulting.letsaimit.com",
+  "branch": "consulting",
+  "implementationCommit": "2a02c507ecb372cbc84a256623f92b8c5d393dc0",
+  "rollbackSource": "ce50b8e61a6d7fec52e87774d895bc5257b76d8f",
+  "zipSha256": "bc03dcb73c19051fa79d2c549c871aeba4e1fd5224f39c7874c06a76296e3d90",
+  "nativeV51Source": "a91884ff1b448adfd3da56506c690fb9e12b9da2",
+  "autoplay": {
+    "intervalMs": 6000,
+    "loop": true,
+    "pauseOn": [
+      "pointer hover",
+      "keyboard focus within",
+      "touch interaction",
+      "document hidden",
+      "section offscreen",
+      "reduced motion"
+    ],
+    "resumeOutside": true,
+    "persistentPauseControl": true
+  },
+  "checks": {
+    "build": "passed",
+    "preservation": "passed; hash-pinned v51 Services and exact outside-section markup; 57 original assets unchanged",
+    "testsPassed": 36,
+    "readOnlyReview": "no material findings",
+    "localBrowserWidths": [
+      1440,
+      768,
+      390,
+      320
+    ],
+    "horizontalOverflow": false,
+    "clippedDescriptions": 0,
+    "hoverPauseObserved": true,
+    "resumeObserved": true,
+    "keyboardFocusPauseObserved": true,
+    "freshPhoneFirstCardAligned": true
+  },
+  "backendArtifactDigest": "279ef6e2c1e29298c1732218f07663936385381ae761aedf4edcd8df8b359713",
+  "existingContactAndCopyPreserved": true,
+  "liveDeployment": "established by subsequent Vercel deployment record and public-domain readback",
+  "limitations": "Controlled Chrome viewports; not physical-device or Safari certification. No enquiry sent."
+}

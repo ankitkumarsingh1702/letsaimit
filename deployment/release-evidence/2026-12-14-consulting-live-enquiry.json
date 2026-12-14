@@ -91,6 +91,9 @@
     ]
   },
   "inboxVerification": {
+    "requiredMinimumRecipients": 1,
+    "userAcceptedAnyApprovedAdminInbox": true,
+    "requestedVerificationSatisfied": true,
     "observer": "Primary agent manually checked existing signed-in Gmail accounts",
     "verifiedRecipientCount": 3,
     "receipts": [
@@ -127,6 +130,17 @@
         "requiredAuthentication": "passkey"
       }
     ]
+  },
+  "allAdminReadback": {
+    "checkedAt": "2026-12-14T16:07:59.438329Z",
+    "readOnly": true,
+    "matchingEnquiryCount": 1,
+    "approvedAdminCount": 4,
+    "eachCurrentAdminHasExactlyOneSentJob": true,
+    "missingAdminCount": 0,
+    "duplicateAdminCount": 0,
+    "unsentJobCount": 0,
+    "unapprovedRecipientJobCount": 0
   },
   "historicalEvidence": "deployment/release-evidence/2026-12-14-consulting-v49.json remains the earlier pre-submission verification snapshot",
   "independentReadbackMutations": {
