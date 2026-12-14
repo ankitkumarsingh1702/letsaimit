@@ -139,9 +139,11 @@
         "transport": "gmailSmtp",
         "outbox": "private.admin_notification_outbox",
         "jobKind": "new_enquiry",
-        "recipients": "Current approved admins",
+        "recipients": "Current approved admins and enabled school/community email recipients",
         "trigger": "New saved enquiry only; same-submission retries and follow-up edits do not send another alert",
-        "migration": "supabase/migrations/20261214165448_enquiry_email_contract_compatibility.sql"
+        "migration": "supabase/migrations/20261214174412_enquiry_email_recipients.sql",
+        "recipientSetting": "private.enquiry_notification_recipients",
+        "settingScope": "Enabled email-only recipients plus current approved admins; only new school/community alerts"
       }
     },
     "consultingEnquiries": {

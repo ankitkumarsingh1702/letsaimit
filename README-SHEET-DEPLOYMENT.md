@@ -150,6 +150,12 @@ school/community alerts. Deploy compatible Edge source first; see
 production rollback; do not retry it on the existing consulting production state.
 Existing enquiries and follow-up changes are not automatically replayed into email.
 
+The subsequent `20261214174412_enquiry_email_recipients.sql` adds a private,
+initially empty email-only recipient setting for new school/community alerts.
+Configure confirmed target mailboxes separately on each environment; this does
+not grant dashboard access or change consulting/parent/billing recipients.
+See the notification guide for exact eligibility and upgrade behavior.
+
 Apply the complete migration set in order to a new, empty target. For an existing
 target, verify what is applied and apply only the missing forward migrations.
 Record actual target versions and checks in the release ledger. Never copy UAT
