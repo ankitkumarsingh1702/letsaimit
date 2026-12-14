@@ -1,11 +1,12 @@
 # Services: editorial artwork revision
 
-> Historical artwork guidance. The 14 December 2026 consulting amendment keeps
-> the current paragraph-only markup and all nine descriptions, using three equal
-> desktop columns with 24px category headings, 16px service names and 14px body
-> text. Groups stack at 960px and below with 16px phone gutters. See the current
-> [React export README](../../README.md). The rejected artwork below is not a
-> current implementation requirement.
+> Historical artwork guidance. The latest 14 December 2026 consulting amendment
+> imports the supplied v51 horizontal Services carousel: three category groups,
+> nine complete cards, 16px service titles and 14px copy. Rotation advances every
+> six seconds, pauses while hovered/focused and resumes outside, with an explicit
+> pause/resume control and reduced-motion handling. See the current
+> [React export README](../../README.md). The artwork guidance below and the
+> earlier three-column amendment are historical.
 
 ## Scope and source
 
