@@ -24,11 +24,19 @@ test('consulting contact uses its own private intake and the existing current-ad
   const directory = new URL('../supabase/migrations/', import.meta.url);
   const migrations = (await readdir(directory)).filter(n => n.endsWith('.sql')).sort();
   const own = migrations.find(n => n.endsWith('_consulting_enquiry_notifications.sql'));
-  for (const name of migrations.filter(n => n !== own)) await db.exec(await readFile(new URL(name, directory), 'utf8'));
+  assert.ok(own, 'the consulting migration must be present in the ordered source');
+  for (const name of migrations.filter(n => n < own)) await db.exec(await readFile(new URL(name, directory), 'utf8'));
   const preservedFunctions = ['public.submit_enquiry(jsonb)', 'public.save_enquiry_follow_up(uuid,text,text,text,bigint,uuid)', 'public.claim_admin_notification()', 'public.begin_admin_notification_send(uuid,uuid)', 'public.finish_admin_notification(uuid,uuid,text,text)'];
   const definitions = async () => Promise.all(preservedFunctions.map(async name => (await db.query('select pg_get_functiondef($1::regprocedure) source', [name])).rows[0].source));
   const before = await definitions();
   await db.exec(await readFile(new URL(own, directory), 'utf8'));
+  await t.test('the original consulting migration preserves unrelated intake, follow-up and delivery contracts byte-for-byte', async () => {
+    assert.deepEqual(await definitions(), before);
+  });
+  // Later shared-outbox migrations are real successors, not prerequisites of
+  // the consulting migration. Exercise the remaining intake/worker cases on
+  // the final coexisting schema after checking the original migration boundary.
+  for (const name of migrations.filter(n => n > own)) await db.exec(await readFile(new URL(name, directory), 'utf8'));
   const admins = Array.from({ length: 4 }, (_, i) => ({ id: randomUUID(), email: `consulting.admin${i}@example.test` }));
   for (const [i, actor] of admins.entries()) {
     await db.query('insert into auth.users values($1,$2)', [actor.id, actor.email]);
@@ -70,7 +78,6 @@ test('consulting contact uses its own private intake and the existing current-ad
       assert.equal(job.registration_id, null); assert.equal(job.window_end, null);
     }
     for (const table of ['public.registrations','public.enquiries','private.billing_accounts','private.notification_activity']) assert.equal(await n(table), 0);
-    assert.deepEqual(await definitions(), before, 'existing intake, follow-up, queue claim and delivery uncertainty contracts remain byte-for-byte');
   });
   await t.test('normalized exact replay has the original receipt and never queues another notification', async () => {
     const retry = structuredClone(body); retry.submissionId = retry.submissionId.toUpperCase();

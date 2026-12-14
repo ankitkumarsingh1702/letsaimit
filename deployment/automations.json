@@ -152,16 +152,29 @@
       "source": "supabase/functions/razorpay-webhook/index.ts"
     },
     "societyAndSchoolEnquiries": {
-      "platform": "Google Apps Script",
-      "trigger": "Society or school form submitted",
-      "destination": "Private Google Sheet",
+      "platform": "Supabase",
+      "trigger": "Consented school or society form submitted",
+      "destination": "public.enquiries (restricted admin reads)",
       "websiteSettings": [
-        "VITE_LEAD_ENDPOINT"
+        "VITE_SUPABASE_URL",
+        "VITE_SUPABASE_PUBLISHABLE_KEY"
       ],
-      "scriptProperties": [
-        "LETSAIMIT_LEAD_SHEET_ID"
-      ],
-      "source": "integrations/google-sheets/Code.gs"
+      "publicRpc": "submit_enquiry",
+      "adminRoute": "/admin/?view=enquiries",
+      "followUpRpc": "save_enquiry_follow_up",
+      "source": "src/lib/publicEnquiry.js",
+      "sourceReference": "Coaching source on uat at 3439b3d; this frontend file is not part of the dedicated consulting branch.",
+      "migration": "supabase/migrations/20261211171640_public_enquiry_database_storage.sql",
+      "delivery": "Database save and durable email alerts to current approved admins; WhatsApp remains optional and manual",
+      "notification": {
+        "worker": "admin-notifications",
+        "transport": "gmailSmtp",
+        "outbox": "private.admin_notification_outbox",
+        "jobKind": "new_enquiry",
+        "recipients": "Current approved admins",
+        "trigger": "New saved enquiry only; same-submission retries and follow-up edits do not send another alert",
+        "migration": "supabase/migrations/20261214165448_enquiry_email_contract_compatibility.sql"
+      }
     },
     "searchDiscovery": {
       "platform": "Post-deploy CLI",
@@ -202,7 +215,11 @@
         "VITE_CONSULTING_SUPABASE_PUBLISHABLE_KEY"
       ],
       "source": "consulting-site/src/behavior/contact-submit.js",
-      "migration": "supabase/migrations/20261214044746_consulting_enquiry_notifications.sql"
+      "migration": "supabase/migrations/20261214044746_consulting_enquiry_notifications.sql",
+      "outbox": "private.admin_notification_outbox",
+      "jobKind": "consulting_enquiry",
+      "compatibilityMigration": "supabase/migrations/20261214165448_enquiry_email_contract_compatibility.sql",
+      "workerContract": "Preserve consulting, school/community, registration and digest dispatch together; existing-target migration applies remain separately verified."
     }
   }
 }

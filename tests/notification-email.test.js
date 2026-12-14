@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildNewRequestEmail, buildDigestEmail, buildConsultingEnquiryEmail } from "../supabase/functions/_shared/notification-email.js";
+import { buildNewRequestEmail, buildNewEnquiryEmail, buildConsultingEnquiryEmail, buildDigestEmail } from "../supabase/functions/_shared/notification-email.js";
 
 const dashboardOrigin = "https://uat.letsaimit.com";
 const request = {
@@ -12,21 +12,143 @@ const summary = {
   windowStartUtc: "2026-11-10T04:00:00Z", windowEndUtc: "2026-11-10T08:00:00Z", generatedAtUtc: "2026-11-10T08:05:00Z",
   newTrials: 3, newEnrolments: 2, acceptedDecisions: 1, declinedDecisions: 2, pendingRequests: 7,
 };
+function enquiry(formType = "school", patch = {}) {
+  const data = formType === "school"
+    ? { schoolName: "Synthetic School", contactName: "Adult Contact", phone: "+919876543210", city: "Bengaluru", role: "Principal", needs: "Basketball coaching" }
+    : { societyName: "Synthetic Community", contactName: "Adult Contact", phone: "+919876543210", locality: "Whitefield", role: "Resident coordinator", childrenCount: "24", space: "Community court", message: "Weekend sessions" };
+  Object.assign(data, patch);
+  return { id: "30000000-0000-4000-8000-000000000001", formType,
+    organizationName: formType === "school" ? data.schoolName : data.societyName,
+    contactName: data.contactName, phone: data.phone, locality: formType === "school" ? data.city : data.locality,
+    data, submittedAt: "2026-12-14T05:00:00+00:00" };
+}
 
-test('consulting enquiry email includes escaped full contact and multiline content without any header authority', () => {
-  const enquiry = { id: request.id, name: '<script>Contact & adult</script>', company: 'Example <company>', email: 'contact@example.test', message: 'First line\nSecond line <img onerror="bad">', submittedAt: request.submittedAt };
-  const message = buildConsultingEnquiryEmail({ enquiry });
-  assert.equal(message.subject, 'LetsAimIt: New consulting enquiry');
-  assert.match(message.html, /&lt;script&gt;Contact &amp; adult&lt;\/script&gt;/);
-  assert.match(message.html, /Example &lt;company&gt;/); assert.match(message.html, /Second line &lt;img onerror=&quot;bad&quot;&gt;/);
-  assert.doesNotMatch(message.html, /<script|<img|onerror="bad"/);
-  assert.match(message.text, /First line\nSecond line/); assert.match(message.text, /Work email: contact@example.test/);
-  assert.match(message.html, /mailto:contact%40example.test/);
-  assert.equal(message.recipientEmail, undefined); assert.equal(message.replyTo, undefined);
-  assert.doesNotThrow(() => buildConsultingEnquiryEmail({ enquiry: { ...enquiry, company: '', name: '😀'.repeat(100), message: '😀'.repeat(5000) } }));
-  for (const patch of [{ name: 'x'.repeat(101) }, { company: 'x'.repeat(141) }, { message: 'x'.repeat(5001) }, { email: 'bad@example.test\r\nBcc:other@example.test' }, { email: 'a..b@example.test' }, { message: 'bad\u0001message' }]) {
-    assert.throws(() => buildConsultingEnquiryEmail({ enquiry: { ...enquiry, ...patch } }), TypeError);
+test("existing consulting enquiries preserve escaped full content, optional company and the original reply-only action", () => {
+  const saved = { id: request.id, name: '<script>Contact & adult</script>', company: 'Example <company>', email: 'contact+tag@example.test', message: 'First line\r\n\tSecond line <img onerror="bad">', submittedAt: request.submittedAt };
+  const email = buildConsultingEnquiryEmail({ enquiry: saved });
+  assert.equal(email.subject, "LetsAimIt: New consulting enquiry");
+  assert.match(email.html, /&lt;script&gt;Contact &amp; adult&lt;\/script&gt;/);
+  assert.match(email.html, /Example &lt;company&gt;/);
+  assert.match(email.html, /Second line &lt;img onerror=&quot;bad&quot;&gt;/);
+  assert.match(email.html, /white-space:pre-wrap/);
+  assert.doesNotMatch(email.html, /<script|<img|onerror="bad"/);
+  assert.ok(email.text.includes(saved.message));
+  assert.match(email.text, /Work email: contact\+tag@example.test/);
+  assert.match(email.text, /Received \(IST\): .*10:30.*IST/);
+  assert.deepEqual([...email.html.matchAll(/href="([^"]+)"/g)].map(match => match[1]), ["mailto:contact%2Btag%40example.test"]);
+  assert.deepEqual(Object.keys(email).sort(), ["html", "subject", "text"]);
+  assert.doesNotMatch(email.html + email.text, /Accept:|Decline:|requestedDecision|billing|payment terms/i);
+  const optional = buildConsultingEnquiryEmail({ enquiry: { ...saved, company: "" } });
+  assert.doesNotMatch(optional.text, /Company:/);
+});
+
+test("consulting validation matches saved codepoint bounds, multiline rules and body-only Unicode separators", () => {
+  const saved = { id: request.id, name: "Adult contact", company: "Company", email: "contact@example.test", message: "Message", submittedAt: request.submittedAt };
+  for (const [name, maximum] of [["name", 100], ["company", 140], ["message", 5000]]) {
+    const value = "🏀".repeat(maximum);
+    assert.ok(buildConsultingEnquiryEmail({ enquiry: { ...saved, [name]: value } }).text.includes(value));
+    assert.throws(() => buildConsultingEnquiryEmail({ enquiry: { ...saved, [name]: `${value}🏀` } }), TypeError);
   }
+  const unicode = { ...saved, name: "\u2028Adult\u2029", company: "\u00a0Company\u00a0", message: "\u2028First\nSecond\u2029" };
+  const email = buildConsultingEnquiryEmail({ enquiry: unicode });
+  for (const name of ["name", "company", "message"]) assert.ok(email.text.includes(unicode[name]));
+  for (const patch of [
+    { id: `${request.id}\n` }, { id: null }, { name: "" }, { message: "" }, { message: "private\u0001message" },
+    { company: "private\ncompany" }, { name: "private\tname" }, { email: "bad@example.test\r\nBcc:other@example.test" },
+    { email: "a..b@example.test" }, { email: "contact@example.test?subject=injection" },
+    { email: "a".repeat(65) + "@example.test" }, { submittedAt: "2026-02-30T05:00:00Z" },
+  ]) assert.throws(() => buildConsultingEnquiryEmail({ enquiry: { ...saved, ...patch } }), error => error instanceof TypeError && !error.message.includes("private"));
+});
+
+test("school and community enquiry emails include every saved intake field and received IST", () => {
+  for (const formType of ["school", "society"]) {
+    const saved = enquiry(formType);
+    const email = buildNewEnquiryEmail({ enquiry: saved, dashboardOrigin });
+    assert.equal(email.subject, `LetsAimIt: New ${formType === "school" ? "school" : "community"} enquiry`);
+    for (const value of Object.values(saved.data)) assert.ok(email.text.includes(value), value);
+    assert.match(email.text, /Received \(IST\): .*10:30.*IST/);
+    assert.deepEqual(Object.keys(email).sort(), ["html", "subject", "text"]);
+    assert.doesNotMatch(email.html + email.text, /Accept:|Decline:|requestedDecision|requestId|billing|payment terms/i);
+  }
+  const optional = buildNewEnquiryEmail({ enquiry: enquiry("school", { role: "", needs: "" }), dashboardOrigin });
+  assert.match(optional.text, /Role: Not provided\nNeeds: Not provided/);
+  assert.match(buildNewEnquiryEmail({ enquiry: enquiry("society", { childrenCount: "Not sure", message: "" }), dashboardOrigin }).text, /Message: Not provided/);
+});
+
+test("enquiry content is escaped, preserves legitimate multiline body text and cannot choose links or headers", () => {
+  const body = 'First line\r\nBcc: injected@example.test\n\t<img src=x onerror="bad"> & second line';
+  const saved = enquiry("society", { societyName: '<a href="https://evil.test">Community</a>', contactName: "O'Neil & Adult", message: body });
+  const email = buildNewEnquiryEmail({ enquiry: { ...saved, dashboardOrigin: "https://evil.test", url: "https://evil.test" }, dashboardOrigin });
+  assert.match(email.html, /&lt;a href=&quot;https:\/\/evil.test&quot;&gt;Community&lt;\/a&gt;/);
+  assert.match(email.html, /O&#39;Neil &amp; Adult/);
+  assert.match(email.html, /&lt;img src=x onerror=&quot;bad&quot;&gt; &amp; second line/);
+  assert.match(email.html, /white-space:pre-wrap/);
+  assert.ok(email.text.includes(body));
+  assert.equal(email.subject, "LetsAimIt: New community enquiry");
+  assert.doesNotMatch(email.subject, /[\r\n]|injected/);
+  assert.doesNotMatch(email.html, /<img|<a href="https:\/\/evil/);
+  const links = [...email.html.matchAll(/href="([^"]+)"/g)].map(match => match[1].replaceAll("&amp;", "&"));
+  assert.deepEqual(links, ["https://uat.letsaimit.com/admin/?view=enquiries"]);
+  assert.match(buildNewEnquiryEmail({ enquiry: enquiry(), dashboardOrigin: "https://letsaimit.com/" }).text, /Open enquiries: https:\/\/letsaimit.com\/admin\/\?view=enquiries$/);
+});
+
+test("enquiry bounds count Unicode codepoints and preserve saved Unicode separators in bodies", () => {
+  for (const [formType, fields] of [["school", { schoolName: 120, contactName: 80, city: 100, role: 80, needs: 500 }], ["society", { societyName: 120, contactName: 80, locality: 120, role: 80, space: 120, message: 500 }]]) {
+    for (const [name, limit] of Object.entries(fields)) {
+      const maximum = "🏀".repeat(limit);
+      const email = buildNewEnquiryEmail({ enquiry: enquiry(formType, { [name]: maximum }), dashboardOrigin });
+      assert.ok(email.text.includes(maximum));
+      assert.throws(() => buildNewEnquiryEmail({ enquiry: enquiry(formType, { [name]: `${maximum}🏀` }), dashboardOrigin }), new RegExp(`enquiry ${name}`));
+    }
+  }
+  for (const separator of ["\u2028", "\u2029"]) {
+    const saved = enquiry("school", { schoolName: `Unicode${separator}School`, needs: `First${separator}Second` });
+    const email = buildNewEnquiryEmail({ enquiry: saved, dashboardOrigin });
+    assert.ok(email.text.includes(saved.data.schoolName));
+    assert.ok(email.text.includes(saved.data.needs));
+    assert.equal(email.subject, "LetsAimIt: New school enquiry");
+  }
+});
+
+test("enquiry validation rejects unsupported controls while allowing SQL-trimmed multiline answers", () => {
+  for (const [formType, names] of [["school", ["schoolName", "contactName", "city", "role"]], ["society", ["societyName", "contactName", "locality", "role", "space"]]]) {
+    for (const name of names) for (const control of ["\n", "\r", "\t", "\u0000", "\u007f"]) {
+      assert.throws(() => buildNewEnquiryEmail({ enquiry: enquiry(formType, { [name]: `private${control}value` }), dashboardOrigin }), error => error instanceof TypeError && !error.message.includes("private"));
+    }
+  }
+  for (const [formType, name] of [["school", "needs"], ["society", "message"]]) {
+    for (const control of ["\u0000", "\u000b", "\u007f"]) assert.throws(() => buildNewEnquiryEmail({ enquiry: enquiry(formType, { [name]: `first${control}second` }), dashboardOrigin }), /Invalid enquiry/);
+    const email = buildNewEnquiryEmail({ enquiry: enquiry(formType, { [name]: " \t\nFirst\nSecond\r\n\t " }), dashboardOrigin });
+    assert.ok(email.text.includes(`${name === "needs" ? "Needs" : "Message"}: First\nSecond`));
+  }
+});
+
+test("enquiry data shape, required fields and canonical phone/children count are validated before rendering", () => {
+  for (const formType of ["school", "society"]) {
+    const saved = enquiry(formType);
+    for (const data of [null, [], { ...saved.data, extra: "unbounded" }, { ...saved.data, phone: undefined }]) {
+      assert.throws(() => buildNewEnquiryEmail({ enquiry: { ...saved, data }, dashboardOrigin }), /Invalid enquiry/);
+    }
+    for (const name of Object.keys(saved.data)) {
+      if (["needs", "message"].includes(name) || (formType === "school" && name === "role")) continue;
+      assert.throws(() => buildNewEnquiryEmail({ enquiry: enquiry(formType, { [name]: "" }), dashboardOrigin }), /Invalid enquiry/);
+    }
+    for (const phone of ["+91 9876543210", "1234567", "1234567890123456", "++12345678", "12345678\r\nBcc:test@example.test"]) {
+      assert.throws(() => buildNewEnquiryEmail({ enquiry: enquiry(formType, { phone }), dashboardOrigin }), /Invalid enquiry/);
+    }
+    for (const phone of ["12345678", "+123456789012345"]) assert.doesNotThrow(() => buildNewEnquiryEmail({ enquiry: enquiry(formType, { phone }), dashboardOrigin }));
+  }
+  for (const childrenCount of ["0", "10000", "01", "not sure", "2.5"]) assert.throws(() => buildNewEnquiryEmail({ enquiry: enquiry("society", { childrenCount }), dashboardOrigin }), /childrenCount/);
+  assert.doesNotThrow(() => buildNewEnquiryEmail({ enquiry: enquiry("society", { childrenCount: "9999" }), dashboardOrigin }));
+});
+
+test("enquiry DTO mirrors must match saved data and its identifier/type/time and target origin are bounded", () => {
+  const saved = enquiry();
+  for (const name of ["organizationName", "contactName", "phone", "locality"]) assert.throws(() => buildNewEnquiryEmail({ enquiry: { ...saved, [name]: "different" }, dashboardOrigin }), /Invalid enquiry/);
+  for (const id of [undefined, "not-a-uuid", "30000000-0000-4000-8000-000000000001\nBcc:test"]) assert.throws(() => buildNewEnquiryEmail({ enquiry: { ...saved, id }, dashboardOrigin }), /enquiry id/);
+  for (const formType of [undefined, "trial", "school\r\nBcc:test"]) assert.throws(() => buildNewEnquiryEmail({ enquiry: { ...saved, formType }, dashboardOrigin }), /enquiry type/);
+  for (const submittedAt of ["2026-02-30T05:00:00Z", "2026-12-14T25:00:00Z", "invalid"]) assert.throws(() => buildNewEnquiryEmail({ enquiry: { ...saved, submittedAt }, dashboardOrigin }), /received time/);
+  for (const invalidOrigin of ["http://letsaimit.com", "https://evil.test", "https://letsaimit.com.evil.test", "https://user@letsaimit.com", "https://letsaimit.com/redirect", "https://letsaimit.com?next=evil", "https://letsaimit.com#fragment"]) assert.throws(() => buildNewEnquiryEmail({ enquiry: saved, dashboardOrigin: invalidOrigin }), /dashboard origin/);
 });
 
 test("new-request content escapes every rendered field and preserves readable plain text", () => {

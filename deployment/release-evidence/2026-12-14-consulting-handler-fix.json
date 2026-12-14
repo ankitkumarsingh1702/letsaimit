@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "target": "consulting",
+  "origin": "https://consulting.letsaimit.com",
+  "implementationSourceReference": "32fea3be40fab3a059022e21ab30991b97aafb8e",
+  "unchangedFrontendBaseline": "edb4c510c79d1feedd5e8b53bfec0b02ef72d9d8",
+  "sourceRuntimeHashes": {
+    "supabase/functions/_shared/notification-email.js": "6cef8baa435203c79fd820f409bf6523e23266a80b1ed26ca45546eb73db580e",
+    "supabase/functions/_shared/notification-worker.js": "2404f297c12af4866bf1867477b4bc20c017a1094772cd98dc48fb8bfc216a39"
+  },
+  "checks": {
+    "targetedNotificationAndDatabaseTests": 88,
+    "consultingFrontendTests": 36,
+    "frontendBuildPassed": true,
+    "preservationPassed": true,
+    "frontendAndVercelConfigUnchanged": true,
+    "preservedConsultingPrivacyGuards": true,
+    "parityPlanScope": "source-plan-only",
+    "backendArtifactDigest": "215420666bcaacbb7318132f5601f27ef3e94f8364c69b85bbcbd486f453aeee",
+    "orderedMigrationCount": 28,
+    "broadRepositoryTest": {
+      "passed": false,
+      "baselineFailingCases": 21,
+      "patchedFailingCases": 21,
+      "introducedFailureCases": 0,
+      "sameFailureNames": true,
+      "boundary": "The consulting branch retains coaching-only and archived-document tests that already fail. Both trees were built with identical installed dependencies before comparison. No full-suite success is claimed."
+    }
+  },
+  "runtimeReadback": {
+    "sourceCommit": "bc7ace898debc1e6a094675f176111f312ed0f9f",
+    "readOnlyAudit": true,
+    "targets": {
+      "uat": {
+        "runtimeFileCount": 7,
+        "exactSourceFileMatches": 7,
+        "runtimeDifferences": [],
+        "runtimeFiles": [
+          {
+            "path": "supabase/functions/_shared/notification-email.js",
+            "sha256": "6cef8baa435203c79fd820f409bf6523e23266a80b1ed26ca45546eb73db580e",
+            "matchesSource": true
+          },
+          {
+            "path": "supabase/functions/_shared/notification-worker.js",
+            "sha256": "2404f297c12af4866bf1867477b4bc20c017a1094772cd98dc48fb8bfc216a39",
+            "matchesSource": true
+          },
+          {
+            "path": "supabase/functions/_shared/razorpay-billing.js",
+            "sha256": "4e0c16de59ffd8ee40a28ad29216c2dae0dd6400b829bfb22a1bf967fc063e16",
+            "matchesSource": true
+          },
+          {
+            "path": "supabase/functions/_shared/smtp-delivery.js",
+            "sha256": "85e0cfc541d5e8c799fba84b0c7129b4c385ca80aa01cf8b39c4b3a4cc8879bb",
+            "matchesSource": true
+          },
+          {
+            "path": "supabase/functions/_shared/worker-diagnostics.js",
+            "sha256": "f8014dece57d754ac71d18f4d832dbcb1b75ae87a0fe3a53f7930a86d6762154",
+            "matchesSource": true
+          },
+          {
+            "path": "supabase/functions/admin-notifications/deno.json",
+            "sha256": "4a962dd45fb7adf1334f0dc6bbddc41c25516997d95a166d08e5d18ae6ca4286",
+            "matchesSource": true
+          },
+          {
+            "path": "supabase/functions/admin-notifications/index.ts",
+            "sha256": "abe29700ac50fea6656282e1d8330268d079de73b48fc1a3fd3625dad15a1fb5",
+            "matchesSource": true
+          }
+        ],
+        "contract": {
+          "prepareSha256": "a5af391be649971d71e9a5edeba02ced5a6727b0503193f0ba3467600b687c84",
+          "prepareConsultingBranch": false,
+          "prepareNewEnquiryBranch": true,
+          "kindConstraintConsulting": false,
+          "kindConstraintNewEnquiry": true
+        },
+        "database": {
+          "checkedAt": "2026-12-14T17:07:31.030299+00:00",
+          "consultingStates": null,
+          "consultingSubmitExists": true,
+          "consultingTableExists": true,
+          "currentApprovedAdminCount": 4,
+          "dispatchEnabled": true,
+          "finalTestDistinctRecipients": 0,
+          "finalTestEnquiryCount": 0,
+          "finalTestJobs": 0,
+          "finalTestMaxAttempts": null,
+          "finalTestMinAttempts": null,
+          "finalTestNoFailure": 0,
+          "finalTestNoLease": 0,
+          "finalTestRecipientsMatchCurrentAdmins": false,
+          "finalTestSent": 0,
+          "ongoingConsultingFailures": 0
+        }
+      },
+      "production": {
+        "runtimeFileCount": 7,
+        "exactSourceFileMatches": 7,
+        "runtimeDifferences": [],
+        "runtimeFiles": [
+          {
+            "path": "supabase/functions/_shared/notification-email.js",
+            "sha256": "6cef8baa435203c79fd820f409bf6523e23266a80b1ed26ca45546eb73db580e",
+            "matchesSource": true
+          },
+          {
+            "path": "supabase/functions/_shared/notification-worker.js",
+            "sha256": "2404f297c12af4866bf1867477b4bc20c017a1094772cd98dc48fb8bfc216a39",
+            "matchesSource": true
+          },
+          {
+            "path": "supabase/functions/_shared/razorpay-billing.js",
+            "sha256": "4e0c16de59ffd8ee40a28ad29216c2dae0dd6400b829bfb22a1bf967fc063e16",
+            "matchesSource": true
+          },
+          {
+            "path": "supabase/functions/_shared/smtp-delivery.js",
+            "sha256": "85e0cfc541d5e8c799fba84b0c7129b4c385ca80aa01cf8b39c4b3a4cc8879bb",
+            "matchesSource": true
+          },
+          {
+            "path": "supabase/functions/_shared/worker-diagnostics.js",
+            "sha256": "f8014dece57d754ac71d18f4d832dbcb1b75ae87a0fe3a53f7930a86d6762154",
+            "matchesSource": true
+          },
+          {
+            "path": "supabase/functions/admin-notifications/deno.json",
+            "sha256": "4a962dd45fb7adf1334f0dc6bbddc41c25516997d95a166d08e5d18ae6ca4286",
+            "matchesSource": true
+          },
+          {
+            "path": "supabase/functions/admin-notifications/index.ts",
+            "sha256": "abe29700ac50fea6656282e1d8330268d079de73b48fc1a3fd3625dad15a1fb5",
+            "matchesSource": true
+          }
+        ],
+        "contract": {
+          "prepareSha256": "3de7c2d0a00507606e121b8bb55ba20fb58e86cce926af123872a348af104542",
+          "prepareConsultingBranch": true,
+          "prepareNewEnquiryBranch": false,
+          "kindConstraintConsulting": true,
+          "kindConstraintNewEnquiry": false
+        },
+        "database": {
+          "checkedAt": "2026-12-14T17:07:31.039123+00:00",
+          "consultingStates": [
+            {
+              "jobs": 16,
+              "state": "sent"
+            }
+          ],
+          "consultingSubmitExists": true,
+          "consultingTableExists": true,
+          "currentApprovedAdminCount": 4,
+          "dispatchEnabled": true,
+          "finalTestDistinctRecipients": 4,
+          "finalTestEnquiryCount": 1,
+          "finalTestJobs": 4,
+          "finalTestMaxAttempts": 4,
+          "finalTestMinAttempts": 4,
+          "finalTestNoFailure": 4,
+          "finalTestNoLease": 4,
+          "finalTestRecipientsMatchCurrentAdmins": true,
+          "finalTestSent": 4,
+          "ongoingConsultingFailures": 0
+        }
+      }
+    },
+    "runtimeTargetsIdentical": true,
+    "prepareTargetsIdentical": false
+  },
+  "priorAuthorizedFinalTest": {
+    "enquiryCount": 1,
+    "approvedAdminCount": 4,
+    "sentJobCount": 4,
+    "duplicateJobCount": 0,
+    "earlierPreSmtpFailuresPerJob": 3,
+    "finalAttemptsPerJob": 4,
+    "workAdminInboxVerified": true,
+    "bodyFieldsMatch": true,
+    "gmailMessageId": "1a275813c6905875",
+    "receivedAt": "2026-12-14T17:02:11.000Z",
+    "rfcMessageIdMatchesOutboxJob": true
+  },
+  "releaseMutations": {
+    "newEnquiries": 0,
+    "additionalEmails": 0,
+    "databaseMigrationApplied": false,
+    "credentialsOrRecipientsChanged": false,
+    "coachingWebsitePromoted": false
+  },
+  "databaseParityBoundary": "Bridge source is staged. At readback production supports consulting and UAT supports school/community; no unified live SQL parity claim."
+}

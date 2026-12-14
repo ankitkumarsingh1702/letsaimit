@@ -1396,3 +1396,34 @@ or backend changes. The source parity digest remains
 `279ef6e2c1e29298c1732218f07663936385381ae761aedf4edcd8df8b359713`.
 This source/local checkpoint is distinct from the subsequent Vercel deployment
 and public-domain verification. [Verification record](../deployment/release-evidence/2026-12-14-consulting-v51.json).
+
+## 14 December 2026 — Consulting handler coexistence source release
+
+An explicitly authorized final public enquiry exposed a shared-worker regression:
+school/community dispatch had replaced the consulting branch. The saved enquiry
+and all four current-admin jobs existed, but three attempts failed before SMTP.
+Compatibility source `32fea3b` restored consulting dispatch alongside the other
+message kinds without changing SMTP credentials, current membership, leases or
+delivery uncertainty handling. Both hosted workers were downloaded and all seven
+runtime/configuration files matched that source.
+
+The same single enquiry subsequently produced four SMTP-accepted jobs, with all
+attempt counters/history preserved and no duplicate intake/job. The exact new
+message was observed in an approved work-admin Inbox with matching saved fields
+and RFC Message-ID. The scoped recovery advanced only the four existing jobs'
+retry timestamps under exact-ID/state/recipient guards; normal minute cron sent
+them. No further enquiry or email is part of this Git release verification.
+
+The dedicated `consulting` source now carries the complete compatible runtime,
+ordered migration sources and regression coverage while retaining the v51
+website/configuration bytes. All 88 targeted notification/database cases and 36
+consulting frontend tests, build and preservation verification pass. Existing
+consulting privacy checks remain; a fresh database installs 28 ordered migrations.
+The source-only parity plan is not an apply or a live parity claim.
+
+**Live database boundary at the read-only audit:** production supports consulting
+intake/dispatch, and UAT supports school/community dispatch. Their prepare
+branches and kind constraints still differ. The complete forward bridge is
+staged in source; this release executes no database migration or coaching-site
+promotion. [Sanitized repair evidence](../deployment/release-evidence/2026-12-14-consulting-handler-fix.json)
+records these limits, deployed runtime hashes and prior live receipt separately.

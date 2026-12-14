@@ -128,6 +128,20 @@ begin
       raise exception 'FRESH_BACKEND_ENQUIRY_INTERNAL_COLUMN_GRANT: %',column_name;
     end if;
   end loop;
+  routine:=to_regprocedure('private.enqueue_enquiry_notification()');
+  if routine is null
+    or has_function_privilege('service_role',routine,'EXECUTE')
+    or not exists(select 1 from pg_attribute where attrelid='private.admin_notification_outbox'::regclass
+      and attname='enquiry_id' and atttypid='uuid'::regtype and not attisdropped)
+    or not exists(select 1 from pg_trigger where tgrelid='public.enquiries'::regclass
+      and tgname='enqueue_enquiry_notification' and tgfoid=routine::oid and tgenabled='O' and tgtype=5)
+    or not exists(select 1 from pg_index i join pg_class c on c.oid=i.indexrelid
+      where c.relnamespace='private'::regnamespace and c.relname='notification_new_enquiry_dedupe'
+      and i.indisunique and i.indisvalid)
+    or not exists(select 1 from pg_constraint where conrelid='private.admin_notification_outbox'::regclass
+      and conname='notification_outbox_source_check' and convalidated) then
+    raise exception 'FRESH_BACKEND_ENQUIRY_NOTIFICATIONS_REQUIRED';
+  end if;
   foreach name in array service_rpcs loop
     routine:=to_regprocedure(name);
     if routine is null or not has_function_privilege('service_role',routine,'EXECUTE')

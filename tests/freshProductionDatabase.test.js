@@ -27,7 +27,7 @@ test('fresh production acceptance checks the complete migration set without enab
     for(const [,name] of source.matchAll(/create table\s+([\w.]+)/gi))createdTables.push(name);
     await db.exec(source);
   }
-  assert.equal(files.length,26);
+  assert.equal(files.length,28);
   assert.equal(createdTables.length,27);
   for(const table of createdTables)assert.ok(acceptance.includes("'"+table+"'"),'Acceptance covers '+table);
   const bootstrap=await readFile(new URL('../supabase/bootstrap-owner.sql',import.meta.url),'utf8');
@@ -94,6 +94,26 @@ test('fresh production acceptance checks the complete migration set without enab
       await expectFailure('FRESH_BACKEND_SERVICE_RPC_GRANT');
       await db.exec(`revoke execute on function public.${name}(uuid,uuid) from authenticated`);
     }
+    await verify();
+  });
+  await t.test('enquiry notification triggers and dedupe are required while their enqueue helper remains internal',async()=>{
+    const helper='private.enqueue_enquiry_notification()';
+    for(const role of ['anon','authenticated','service_role']){
+      await db.exec(`grant execute on function ${helper} to ${role}`);
+      await expectFailure(role==='service_role'?'FRESH_BACKEND_ENQUIRY_NOTIFICATIONS_REQUIRED':'FRESH_BACKEND_PRIVATE_FUNCTION_GRANT');
+      await db.exec(`revoke execute on function ${helper} from ${role}`);
+    }
+    await db.exec('alter table public.enquiries disable trigger enqueue_enquiry_notification');
+    await expectFailure('FRESH_BACKEND_ENQUIRY_NOTIFICATIONS_REQUIRED');
+    await db.exec('alter table public.enquiries enable trigger enqueue_enquiry_notification');
+    const index=(await db.query("select pg_get_indexdef('private.notification_new_enquiry_dedupe'::regclass) definition")).rows[0].definition;
+    await db.exec('drop index private.notification_new_enquiry_dedupe');
+    await expectFailure('FRESH_BACKEND_ENQUIRY_NOTIFICATIONS_REQUIRED');
+    await db.exec(index);
+    const constraint=(await db.query("select pg_get_constraintdef(oid) definition from pg_constraint where conrelid='private.admin_notification_outbox'::regclass and conname='notification_outbox_source_check'")).rows[0].definition;
+    await db.exec('alter table private.admin_notification_outbox drop constraint notification_outbox_source_check');
+    await expectFailure('FRESH_BACKEND_ENQUIRY_NOTIFICATIONS_REQUIRED');
+    await db.exec('alter table private.admin_notification_outbox add constraint notification_outbox_source_check '+constraint);
     await verify();
   });
   await t.test('production workers cannot route into the UAT backend',async()=>{

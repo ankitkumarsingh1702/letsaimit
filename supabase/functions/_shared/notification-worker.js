@@ -1,6 +1,6 @@
 import { withWorkerDiagnostics } from "./worker-diagnostics.js";
 import { timingSafeEqual } from "node:crypto";
-import { buildNewRequestEmail, buildDigestEmail, buildConsultingEnquiryEmail } from "./notification-email.js";
+import { buildNewRequestEmail, buildNewEnquiryEmail, buildConsultingEnquiryEmail, buildDigestEmail } from "./notification-email.js";
 import { isDefiniteSmtpRejection } from "./smtp-delivery.js";
 
 const response = (status, value) => new Response(JSON.stringify(value), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
@@ -45,8 +45,9 @@ export function createNotificationHandler({ secret, dashboardOrigin, assertReady
           if (!prepared) { counts.skipped += 1; continue; }
           const message = prepared.kind === "new_request"
             ? buildNewRequestEmail({ request: prepared.content, dashboardOrigin })
-            : prepared.kind === "digest" ? buildDigestEmail({ summary: prepared.content, dashboardOrigin })
-            : prepared.kind === "consulting_enquiry" ? buildConsultingEnquiryEmail({ enquiry: prepared.content }) : null;
+            : prepared.kind === "new_enquiry" ? buildNewEnquiryEmail({ enquiry: prepared.content, dashboardOrigin })
+              : prepared.kind === "consulting_enquiry" ? buildConsultingEnquiryEmail({ enquiry: prepared.content })
+                : prepared.kind === "digest" ? buildDigestEmail({ summary: prepared.content, dashboardOrigin }) : null;
           if (!message || !isSingleMailbox(prepared.recipientEmail)) throw new Error("invalid_job");
           // A lost begin acknowledgement may have committed. This worker has
           // not invoked SMTP yet, so explicit not_sent can safely release it.
