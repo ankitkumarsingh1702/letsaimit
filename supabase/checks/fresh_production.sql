@@ -12,7 +12,7 @@ declare production_ref text:=current_setting('letsaimit.production_ref',true);
   coach_email text:=lower(btrim(current_setting('letsaimit.approved_coach_email',true)));
   name text;column_name text;relation regclass;routine regprocedure;
   rls boolean;n bigint;valid boolean;
-  tables text[]:=array['public.allowed_admins','public.registrations','public.enquiries',
+  tables text[]:=array['public.allowed_admins','public.registrations','public.enquiries','public.consulting_enquiries',
     'private.notification_settings','private.notification_digest_windows','private.notification_activity','private.admin_notification_outbox',
     'private.billing_settings','private.billing_accounts','private.billing_invoices','private.billing_ledger','private.billing_jobs',
     'private.billing_webhook_events','private.billing_approval_quotes','private.billing_price_changes','private.billing_month_summaries',
@@ -122,6 +122,20 @@ begin
       raise exception 'FRESH_BACKEND_ENQUIRY_INTERNAL_COLUMN_GRANT: %',column_name;
     end if;
   end loop;
+  routine:=to_regprocedure('private.enqueue_enquiry_notification()');
+  if routine is null
+    or has_function_privilege('service_role',routine,'EXECUTE')
+    or not exists(select 1 from pg_attribute where attrelid='private.admin_notification_outbox'::regclass
+      and attname='enquiry_id' and atttypid='uuid'::regtype and not attisdropped)
+    or not exists(select 1 from pg_trigger where tgrelid='public.enquiries'::regclass
+      and tgname='enqueue_enquiry_notification' and tgfoid=routine::oid and tgenabled='O' and tgtype=5)
+    or not exists(select 1 from pg_index i join pg_class c on c.oid=i.indexrelid
+      where c.relnamespace='private'::regnamespace and c.relname='notification_new_enquiry_dedupe'
+      and i.indisunique and i.indisvalid)
+    or not exists(select 1 from pg_constraint where conrelid='private.admin_notification_outbox'::regclass
+      and conname='notification_outbox_source_check' and convalidated) then
+    raise exception 'FRESH_BACKEND_ENQUIRY_NOTIFICATIONS_REQUIRED';
+  end if;
   foreach name in array service_rpcs loop
     routine:=to_regprocedure(name);
     if routine is null or not has_function_privilege('service_role',routine,'EXECUTE')
@@ -134,7 +148,7 @@ begin
     if routine is null or not has_function_privilege('authenticated',routine,'EXECUTE')
       or has_function_privilege('anon',routine,'EXECUTE') then raise exception 'FRESH_BACKEND_AUTHENTICATED_RPC_GRANT: %',name;end if;
   end loop;
-  foreach name in array array['public.registration_health()','public.get_billing_terms()','public.submit_enquiry(jsonb)'] loop
+  foreach name in array array['public.registration_health()','public.get_billing_terms()','public.submit_enquiry(jsonb)','public.submit_consulting_enquiry(jsonb)'] loop
     routine:=to_regprocedure(name);
     if routine is null or not has_function_privilege('anon',routine,'EXECUTE')
       or not has_function_privilege('authenticated',routine,'EXECUTE') then raise exception 'FRESH_BACKEND_PUBLIC_RPC_GRANT: %',name;end if;

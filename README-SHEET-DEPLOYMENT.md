@@ -141,6 +141,15 @@ internal fingerprints and retry actor/request metadata remain inaccessible to
 application roles. Public submission and parent registration contracts remain
 separate. No notification delivery is added.
 
+School/society approved-admin email alerts use the existing private outbox.
+The complete `20261214165448_enquiry_email_contract_compatibility.sql` bridge
+retains the already-deployed consulting intake and its email kind while adding
+school/community alerts. Deploy compatible Edge source first; see
+[the exact existing-target upgrade order](README-NOTIFICATIONS.md). The earlier
+`20261214161111_enquiry_admin_email.sql` file remains the recorded UAT apply and
+production rollback; do not retry it on the existing consulting production state.
+Existing enquiries and follow-up changes are not automatically replayed into email.
+
 Apply the complete migration set in order to a new, empty target. For an existing
 target, verify what is applied and apply only the missing forward migrations.
 Record actual target versions and checks in the release ledger. Never copy UAT
