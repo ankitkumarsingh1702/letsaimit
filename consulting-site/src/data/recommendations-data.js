@@ -32,4 +32,4 @@ export const testimonials = [
   }
 ];
 export const recommendationsHref = "https://www.linkedin.com/in/dhiraj-mishra-20274717/details/recommendations/";
-export const recommendationsLabel = "Read all 11 recommendations on LinkedIn";
+export const recommendationsLabel = "Read more recommendations on LinkedIn";

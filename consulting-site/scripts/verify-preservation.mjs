@@ -30,6 +30,25 @@ function applyDeclaredContactChanges(original) {
   notice.parentNode = fieldset;
   fieldset.childNodes.splice(actionIndex, 0, notice);
 }
+function applyApprovedCopyChanges(original) {
+  const systems = findWhere(original, hasId('personio-systems'));
+  if (systems) {
+    const fieldMetric = findWhere(systems, hasId('result-personio-fields'));
+    const value = find(fieldMetric, 'dt');
+    assert.equal(text(value), '1,950', 'Reference Personio count must match the approved removal');
+    value.childNodes = [];
+    const note = findWhere(systems, node => node.attrs?.some(attribute => attribute.name === 'data-personio-note' && attribute.value === '4'));
+    const previous = 'Led an SFDC clean-up: 1,950 fields inventoried, 19 validation rules phased in from report to warn to block, and a role-based CPQ Smart Approval redesign.';
+    assert.equal(text(note), previous, 'Reference Personio note must match the approved removal');
+    note.childNodes = [{ nodeName: '#text', value: previous.replace('1,950 ', ''), parentNode: note }];
+  }
+  const link = findWhere(original, node => node.nodeName === 'a' && node.attrs?.some(attribute => attribute.name === 'class' && attribute.value.split(/\s+/).includes('rec-link')));
+  if (link) {
+    assert.equal(text(link), 'Read all 11 recommendations on LinkedIn', 'Reference recommendation label must match the approved change');
+    link.childNodes = [{ nodeName: '#text', value: 'Read more recommendations on LinkedIn', parentNode: link }];
+  }
+  assert.ok(systems || link, 'Each reference page must retain its approved copy target');
+}
 function canonical(node) {
   if (node.nodeName === '#comment') return null;
   if (node.nodeName === '#text') {
@@ -57,6 +76,7 @@ for (const path of ['index.html', 'services/index.html']) {
   const original = parse(await readFile('reference/current-published/' + path, 'utf8'));
   const converted = parse(await readFile('dist/' + path, 'utf8'));
   applyDeclaredContactChanges(original);
+  applyApprovedCopyChanges(original);
   const difference = firstDifference(canonical(find(original, 'body')), canonical(find(converted, 'body')));
   if (difference) throw new Error(`React markup differs at ${path}: ${JSON.stringify(difference)}`);
 }
@@ -71,8 +91,8 @@ const report = {
   bodyMarkupEquivalent: false,
   bodyEquivalentExceptDeclaredAdaptations: true,
   pagesCompared: ["/", "/services/"],
-  comparison: 'Body matches the supplied source after the explicit contact-processing notice/description and privacy-explanation adaptations. Only formatting whitespace and framework comments are otherwise ignored.',
-  declaredAdaptations: ['Visible contact-processing notice and form aria-describedby', 'Privacy explanation describing saved enquiries and approved admin notifications'],
+  comparison: 'Body matches the supplied source after the explicit contact adaptations and approved Personio-count/recommendation-label edits. Only formatting whitespace and framework comments are otherwise ignored.',
+  declaredAdaptations: ['Visible contact-processing notice and form aria-describedby', 'Privacy explanation describing saved enquiries and approved admin notifications', 'Remove the Personio 1,950 count while retaining the card and field-inventory description', 'Read more recommendations on LinkedIn label'],
   exactAssetsAndStylesheets: manifest.assets.length,
   cssByteForByte: true,
   assetsByteForByte: true,

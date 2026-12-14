@@ -402,6 +402,11 @@ test('Services has three readable sections and theme, navigation and privacy wor
     }
     assert.equal(document.querySelectorAll('#proof .result-metric').length, 9);
     assert.equal(document.querySelectorAll('#proof .result-work-notes li').length, 5);
+    const personioSystems = document.querySelector('article#personio-systems');
+    assert.ok(personioSystems, 'Removing the Personio count must retain the complete card');
+    assert.equal(personioSystems.querySelectorAll('.result-work-notes li').length, 3);
+    assert.equal(personioSystems.querySelector('#result-personio-fields dd').textContent, 'Fields inventoried');
+    assert.doesNotMatch(personioSystems.textContent, /1,?950/);
     assert.equal(document.querySelectorAll('#engage .engagement-option').length, 4);
     assert.equal(document.querySelector('.page-nav [aria-current="page"]').textContent, 'Services');
     assert.equal(document.querySelector('.engagement-cta').getAttribute('href'), '/#contact');
