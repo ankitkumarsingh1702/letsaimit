@@ -102,6 +102,16 @@ test('contact validates required fields and passes exactly four trimmed values',
   assert.deepEqual(submissions[1], { ...payload, company: '' }, 'company is optional');
 });
 
+test('Send is explained by a visible processing notice without an extra consent checkbox', t => {
+  const fixture = setup(t);
+  assert.equal(fixture.form.getAttribute('aria-describedby'), 'contact-privacy-note');
+  const notice = fixture.document.querySelector('#contact-privacy-note');
+  assert.match(notice.textContent, /By sending, you agree LetsAimIt may use your details to respond/);
+  assert.match(notice.textContent, /approved admins/);
+  assert.equal(notice.closest('[hidden], [inert], [aria-hidden="true"]'), null);
+  assert.equal(fixture.form.querySelector('input[type=checkbox]'), null);
+});
+
 test('default adapter is not configured and leaves the draft without sending or resetting', async t => {
   const fixture = setup(t);
   const sideEffects = [];
@@ -183,6 +193,19 @@ test('pending submission ignores duplicates and accepts a retry after completion
   await tick();
   assert.equal(fixture.resets, 0);
   assert.equal(fixture.button.disabled, false);
+});
+
+test('server field validation preserves the draft and focuses the field for correction', async t => {
+  const fixture = setup(t);
+  fixture.start({ submit: async () => ({ status: 'failed', field: 'email' }) });
+  fixture.fill();
+  const before = fixture.values();
+  fixture.submit();
+  await tick();
+  assert.deepEqual(fixture.values(), before);
+  assert.equal(fixture.resets, 0);
+  assert.equal(fixture.document.activeElement, fixture.fields.email);
+  assert.match(fixture.status.textContent, /please retry/);
 });
 
 test('edits made while pending survive a confirmed sent response', async t => {

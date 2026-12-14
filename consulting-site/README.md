@@ -2,8 +2,8 @@
 
 React equivalent of Dhiraj Mishra’s lead-to-cash advisory portfolio, matching the published Site v49.
 
-- Live: [Portfolio](https://dhiraj-mishra-advisory.one92843.chatgpt.site/)
-- Contact: [Get in touch](https://dhiraj-mishra-advisory.one92843.chatgpt.site/#contact)
+- Live: [Portfolio](https://consulting.letsaimit.com/)
+- Contact: [Get in touch](https://consulting.letsaimit.com/#contact)
 - Source commit: `11ac1f9c82e1ad0a5da68d01fcab610bebb6b178`
 - Exported: `2026-12-14T10:11:02.135225+05:30`
 - Baseline: public v48, `ed8411ad8edf7f502e943dada68331693f99800e`.
@@ -16,11 +16,15 @@ The warm textured surface retains the 820px outer rail, 40px desktop / 24px phon
 
 Changes are confined to Contact, its runtime and the accurate Privacy form sentence. Header, footer, other sections and unrelated behavior are preserved against v48.
 
-## Frontend and Google Sheet handoff
+## LetsAimIt enquiry integration
 
-**No Google Sheet or backend is connected.** `submitContact(payload)` currently returns `{ status: 'not-configured' }` without requests, storage or navigation. Valid submission retains values and reports “Message not sent. Please use email below.” The separate Email link remains a real `mailto:` link.
+The consulting deployment uses the existing LetsAimIt Supabase backend. Configure `VITE_CONSULTING_SUPABASE_URL` and `VITE_CONSULTING_SUPABASE_PUBLISHABLE_KEY` on the consulting branch. Only a public `sb_publishable_` key belongs in this browser build; never configure a service-role or secret key here.
 
-Connect your backend through both maintained `contact-submit.js` adapters below. The payload is exactly `{ name, company, email, message }`, with trimmed strings. Return `{ status: 'sent' }` only after confirmed acceptance; only an unchanged draft may then clear. Preserve pending/revision guards and update Privacy when actual data handling changes.
+On a validated Send action, `src/behavior/contact-submit.js` posts to `/rest/v1/rpc/submit_consulting_enquiry` with `{payload:{submissionId,consent:{agreed:true,version:'2026-12-14'},data:{name,company,email,message}}}`. The visible processing notice explains that sending shares the enquiry with approved admins so they can respond. It is not marketing consent.
+
+A complete matching backend receipt confirms durable acceptance and permits an unchanged draft to reset. Notifications and admin recipients are owned by the backend. The UI says **Message received**, which is not a claim of inbox delivery. Unknown/error/timeout responses retain the draft and the request UUID for an exact retry; editing the payload creates a new attempt. No enquiry drafts or keys are written to browser storage. The separate Email link remains a real `mailto:` link.
+
+The supplied reference snapshot remains unchanged. `npm run verify` explicitly declares the contact notice/form description and updated privacy explanation as intended body adaptations, verifies the rest of both pages against that snapshot, and verifies all supplied asset hashes. `reference/`, `docs/contact49/` and `verify-scoped-revision.mjs` record the original export before this backend integration; that historical scope checker is not a current deployment gate.
 
 ## Source map
 
@@ -49,12 +53,11 @@ npm run build
 npm run preview
 npm run verify
 npm test
-node scripts/verify-scoped-revision.mjs
 ```
 
 Serve `dist` from the domain root. Home and Services are prerendered and retain essential content without JavaScript.
 
-## Recorded verification
+## Original export verification
 
 Native build/runtime syntax, React build, Home/Services body parity and scoped preservation passed. The final whole-suite run passed 25 tests with no failures or skipped cases. The semantic audit passed all 28 checks.
 

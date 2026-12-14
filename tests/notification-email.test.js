@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildNewRequestEmail, buildDigestEmail } from "../supabase/functions/_shared/notification-email.js";
+import { buildNewRequestEmail, buildDigestEmail, buildConsultingEnquiryEmail } from "../supabase/functions/_shared/notification-email.js";
 
 const dashboardOrigin = "https://uat.letsaimit.com";
 const request = {
@@ -12,6 +12,22 @@ const summary = {
   windowStartUtc: "2026-11-10T04:00:00Z", windowEndUtc: "2026-11-10T08:00:00Z", generatedAtUtc: "2026-11-10T08:05:00Z",
   newTrials: 3, newEnrolments: 2, acceptedDecisions: 1, declinedDecisions: 2, pendingRequests: 7,
 };
+
+test('consulting enquiry email includes escaped full contact and multiline content without any header authority', () => {
+  const enquiry = { id: request.id, name: '<script>Contact & adult</script>', company: 'Example <company>', email: 'contact@example.test', message: 'First line\nSecond line <img onerror="bad">', submittedAt: request.submittedAt };
+  const message = buildConsultingEnquiryEmail({ enquiry });
+  assert.equal(message.subject, 'LetsAimIt: New consulting enquiry');
+  assert.match(message.html, /&lt;script&gt;Contact &amp; adult&lt;\/script&gt;/);
+  assert.match(message.html, /Example &lt;company&gt;/); assert.match(message.html, /Second line &lt;img onerror=&quot;bad&quot;&gt;/);
+  assert.doesNotMatch(message.html, /<script|<img|onerror="bad"/);
+  assert.match(message.text, /First line\nSecond line/); assert.match(message.text, /Work email: contact@example.test/);
+  assert.match(message.html, /mailto:contact%40example.test/);
+  assert.equal(message.recipientEmail, undefined); assert.equal(message.replyTo, undefined);
+  assert.doesNotThrow(() => buildConsultingEnquiryEmail({ enquiry: { ...enquiry, company: '', name: '😀'.repeat(100), message: '😀'.repeat(5000) } }));
+  for (const patch of [{ name: 'x'.repeat(101) }, { company: 'x'.repeat(141) }, { message: 'x'.repeat(5001) }, { email: 'bad@example.test\r\nBcc:other@example.test' }, { email: 'a..b@example.test' }, { message: 'bad\u0001message' }]) {
+    assert.throws(() => buildConsultingEnquiryEmail({ enquiry: { ...enquiry, ...patch } }), TypeError);
+  }
+});
 
 test("new-request content escapes every rendered field and preserves readable plain text", () => {
   const email = buildNewRequestEmail({ request: { ...request, parentName: '<script>alert("parent")</script>', childName: "O'Neil & Child", sport: '<img src=x onerror="bad">', community: '<a href="evil">Community</a>' }, dashboardOrigin });

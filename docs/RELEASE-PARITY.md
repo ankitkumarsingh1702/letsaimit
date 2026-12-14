@@ -1246,3 +1246,34 @@ logos load on demand; their HTTP/hash checks passed independently.
 [Release evidence](../deployment/release-evidence/2026-12-11-consulting.json)
 records this verified application SHA; subsequent documentation-only descendants
 retain the tested runtime bytes.
+
+## 14 December 2026 — Consulting v49 contact intake and admin notifications
+
+The user explicitly requested v49 at `consulting.letsaimit.com` and a real
+name/company/email/message save using the existing LetsAimIt backend, with mail
+to all admins including Dhiraj and Ankit. Imported v49 and implemented the native
+`submit_consulting_enquiry` receipt boundary with atomic approved-admin email jobs.
+This adds no per-item model, content analysis, signup or marketing stage.
+
+The dedicated consulting table preserves the school/society contract and private
+admin dashboard DTOs. It has RLS, revoked direct app grants, bounded validation,
+exact-UUID/payload receipt recovery and a fixed five-per-email/15-minute quota.
+The existing Gmail sender, worker secret, wake/minute schedule and enabled delivery
+gate are reused. Recipient identity comes only from current `allowed_admins`,
+checked again before send. The four current admins include Dhiraj and Ankit; no
+identity or membership grant was created. The existing SMTP delivery-uncertainty
+guards and school/society claim/save contracts remain unchanged.
+
+Tested backend source commits `766379d` and acceptance-gate descendant `8486d5f`
+pass 650 Node tests (including actual local PostgreSQL plus mocked SMTP). Frontend
+build, 34 tests and 58 exact supplied asset/stylesheet hashes pass; only the
+disclosed contact/privacy adaptations differ from the supplied body.
+The migration `20261214044746_consulting_enquiry_notifications.sql` has SHA-256
+`fbbfa5c09670f36dc4ae16112b5e7926113fabc29be3d5ee97bddf2dc4de2bb9`.
+
+Backend changes are applied separately to UAT and production without changing
+coaching website branches, Google identity, billing, other sender credentials or
+business records. Actual target readback, deployment and journey evidence follows
+after the consulting release. Future coaching backend releases must carry this
+source extension instead of overwriting the admin worker with a pre-consulting
+version. The website target remains the dedicated `consulting` branch.

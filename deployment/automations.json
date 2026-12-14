@@ -38,7 +38,10 @@
       "requiresGoogleSenderApproval": true
     }
   },
-  "sharedFunctionSettings": ["NOTIFICATION_CRON_SECRET", "ADMIN_DASHBOARD_ORIGIN"],
+  "sharedFunctionSettings": [
+    "NOTIFICATION_CRON_SECRET",
+    "ADMIN_DASHBOARD_ORIGIN"
+  ],
   "automations": {
     "registrationAndActivity": {
       "worker": "admin-notifications",
@@ -61,8 +64,20 @@
       "cronJob": "letsaimit-billing-worker",
       "cronSchedule": "* * * * *",
       "dispatchSetting": "private.billing_settings.enabled",
-      "parentEmails": ["Invoices", "Updated invoices", "Reminders", "Receipts", "Refunds", "Fee changes"],
-      "reminderSlotsIst": ["09:00", "12:00", "15:00", "18:00"],
+      "parentEmails": [
+        "Invoices",
+        "Updated invoices",
+        "Reminders",
+        "Receipts",
+        "Refunds",
+        "Fee changes"
+      ],
+      "reminderSlotsIst": [
+        "09:00",
+        "12:00",
+        "15:00",
+        "18:00"
+      ],
       "adminSummary": "Last day of the month, from 18:00 IST"
     },
     "attendance": {
@@ -81,7 +96,11 @@
       "recipients": "One email per current approved admin per session date",
       "maxRosterSize": 100,
       "ticketLifetimeHours": 48,
-      "actions": ["Present", "Absent", "No session"],
+      "actions": [
+        "Present",
+        "Absent",
+        "No session"
+      ],
       "parentNotifications": {
         "transport": "gmailSmtp",
         "dispatchSetting": "private.coaching_settings.parent_attendance_email_enabled",
@@ -98,8 +117,14 @@
       "trigger": "Confirmed account deletion request",
       "cronJob": "letsaimit-account-deletions",
       "cronSchedule": "* * * * *",
-      "settings": ["ADMIN_DASHBOARD_ORIGIN", "NOTIFICATION_CRON_SECRET"],
-      "vaultEntries": ["letsaimit_notification_worker_url", "letsaimit_notification_worker_secret"],
+      "settings": [
+        "ADMIN_DASHBOARD_ORIGIN",
+        "NOTIFICATION_CRON_SECRET"
+      ],
+      "vaultEntries": [
+        "letsaimit_notification_worker_url",
+        "letsaimit_notification_worker_secret"
+      ],
       "source": "supabase/migrations/20261110190347_account_deletion.sql"
     },
     "uatDatabaseHealth": {
@@ -110,22 +135,32 @@
       "rpc": "registration_health",
       "cronSchedule": "0 6 */3 * *",
       "timezone": "UTC",
-      "settings": ["CRON_SECRET", "SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY"],
+      "settings": [
+        "CRON_SECRET",
+        "SUPABASE_URL",
+        "SUPABASE_PUBLISHABLE_KEY"
+      ],
       "source": "deployment/uat-health/vercel.json"
     },
     "razorpayEvents": {
       "platform": "Supabase",
       "worker": "razorpay-webhook",
       "trigger": "Signed Razorpay invoice, payment or refund event",
-      "settings": ["RAZORPAY_WEBHOOK_SECRET"],
+      "settings": [
+        "RAZORPAY_WEBHOOK_SECRET"
+      ],
       "source": "supabase/functions/razorpay-webhook/index.ts"
     },
     "societyAndSchoolEnquiries": {
       "platform": "Google Apps Script",
       "trigger": "Society or school form submitted",
       "destination": "Private Google Sheet",
-      "websiteSettings": ["VITE_LEAD_ENDPOINT"],
-      "scriptProperties": ["LETSAIMIT_LEAD_SHEET_ID"],
+      "websiteSettings": [
+        "VITE_LEAD_ENDPOINT"
+      ],
+      "scriptProperties": [
+        "LETSAIMIT_LEAD_SHEET_ID"
+      ],
       "source": "integrations/google-sheets/Code.gs"
     },
     "searchDiscovery": {
@@ -150,6 +185,24 @@
         "Public IndexNow host verification",
         "Provider credentials and eligibility"
       ]
+    },
+    "consultingEnquiries": {
+      "platform": "Supabase",
+      "trigger": "Consulting Send message after displayed processing notice",
+      "destination": "public.consulting_enquiries (no direct app reads/writes)",
+      "publicRpc": "submit_consulting_enquiry",
+      "worker": "admin-notifications",
+      "transport": "gmailSmtp",
+      "recipients": "All current approved public.allowed_admins; rechecked before send",
+      "delivery": "Atomic one-job-per-enquiry-per-admin enqueue; existing wake and minute cron",
+      "dispatchSetting": "private.notification_settings.dispatch_enabled",
+      "consentVersion": "2026-12-14",
+      "websiteSettings": [
+        "VITE_CONSULTING_SUPABASE_URL",
+        "VITE_CONSULTING_SUPABASE_PUBLISHABLE_KEY"
+      ],
+      "source": "consulting-site/src/behavior/contact-submit.js",
+      "migration": "supabase/migrations/20261214044746_consulting_enquiry_notifications.sql"
     }
   }
 }

@@ -35,6 +35,6 @@ Deno.serve(createCoachingHandler({
     if (!transportOptions) throw new Error('configuration_error');
     return sendEmail(message, senderEmail, transportOptions);
   },
-  rpc,
+  rpc, log: (entry: unknown) => console.info(JSON.stringify(entry)),
   assertReady:assertBackend,assertActionReady:assertBackend,
 }));
