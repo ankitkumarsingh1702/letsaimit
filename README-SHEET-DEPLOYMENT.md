@@ -141,6 +141,12 @@ internal fingerprints and retry actor/request metadata remain inaccessible to
 application roles. Public submission and parent registration contracts remain
 separate. No notification delivery is added.
 
+The later `20261214161111_enquiry_admin_email.sql` upgrade adds approved-admin
+email alerts for new school/society enquiries through the existing private
+notification outbox. Deploy its compatible Edge source before this exact forward
+file; see [the notification upgrade order](README-NOTIFICATIONS.md). Existing
+enquiries and follow-up changes are not automatically replayed into email.
+
 Apply the complete migration set in order to a new, empty target. For an existing
 target, verify what is applied and apply only the missing forward migrations.
 Record actual target versions and checks in the release ledger. Never copy UAT

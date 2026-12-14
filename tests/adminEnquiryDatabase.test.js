@@ -208,6 +208,7 @@ test('admin enquiry follow-up is identity-bound, revision-safe and separate from
   });
   await t.test('follow-up changes roll back atomically and never enqueue mail, billing or registration work', async () => {
     const before = await row(societyReceipt.id); const args = argsFor({id:societyReceipt.id});
+    const intakeJobs = (await db.query('select * from private.admin_notification_outbox order by id')).rows;
     await assert.rejects(db.transaction(async tx => {
       await tx.query("select set_config('request.jwt.claims',$1,true)",[JSON.stringify(claims(owner))]);
       await tx.exec('set local role authenticated');
@@ -216,7 +217,8 @@ test('admin enquiry follow-up is identity-bound, revision-safe and separate from
     }),/synthetic rollback/);
     assert.deepEqual(await row(societyReceipt.id),before);
     assert.equal((await save(owner,args)).duplicate,false);
-    for (const table of ['public.registrations','private.billing_accounts','private.admin_notification_outbox','private.notification_activity']) {
+    assert.deepEqual((await db.query('select * from private.admin_notification_outbox order by id')).rows,intakeJobs,'follow-up retains the existing intake jobs without adding or changing mail');
+    for (const table of ['public.registrations','private.billing_accounts','private.notification_activity']) {
       assert.equal((await db.query(`select count(*)::integer as n from ${table}`)).rows[0].n,0,`${table} is unaffected`);
     }
   });

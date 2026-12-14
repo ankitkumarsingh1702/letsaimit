@@ -44,13 +44,44 @@ references and the separate migration-history administration limitation.
   Abandoned forms, attendance and time spent are not tracked. Pending payments
   and month-end fee summaries belong to the separate billing contract.
 
-Parent trial/enrolment requests are covered. Existing society/school enquiry
-integrations are preserved and are not silently routed into this parent queue.
+Parent trial/enrolment requests and school/community admin alerts are covered.
+School/community enquiries keep their own saved records, consent and follow-up
+flow; they use the same private email outbox without becoming parent requests.
 Legacy Apps Script trial/enrol modes are retired in source; previously published
 Apps Script versions and native forms have not been remotely audited or removed.
 See `integrations/google-sheets/README.md` for the remaining deployment boundary.
 
-## Deployment order
+## School and community enquiry alerts
+
+A newly saved school or society enquiry creates one `new_enquiry` job per
+currently approved admin in the same database transaction. An unchanged retry
+returns the original receipt without another email job. Follow-up edits do not
+send new intake alerts. The existing notification worker uses the approved Gmail
+SMTP sender and rechecks current admin membership immediately before dispatch.
+Known nonacceptance can retry within the existing bounds; uncertain delivery is
+`unconfirmed` and is never automatically resent.
+
+The email contains the saved adult contact and enquiry details, the received time
+in IST, and an **Open enquiries** link to that environment's admin dashboard.
+Opening the dashboard requires current Google admin access. The email has no
+Accept/Decline action, and cannot create a child registration or a bill. These
+forms do not collect an email address for the person enquiring, so this is an
+admin alert, not a submitter acknowledgement. WhatsApp stays an optional manual
+handoff after the save. No SMTP request delays the browser's saved receipt or
+confirmed close/reset flow.
+
+For the `20261214161111_enquiry_admin_email.sql` upgrade, deploy the compatible
+notification Edge source **before** applying that one forward migration. The
+older worker cannot render the new job kind. Existing settings and credentials
+remain unchanged. The migration does not enqueue historical enquiries; any
+authorized recovery must pin the exact saved records and use the same durable
+per-enquiry/per-admin dedupe, never replay every historical row.
+
+## First-install deployment order
+
+For an existing installation adding school/community alerts, use the
+Edge-before-migration upgrade order above. The initial setup below describes
+the original parent-notification bootstrap.
 
 1. Review and test the complete ordered migrations, including
    `supabase/migrations/20261109204510_parent_review_notifications.sql`. Apply to
