@@ -51,6 +51,6 @@ export const personio = {
     "Quantified the data gap with live Salesforce checks: 15.4% of 63,540 PLG sessions never completed, and 32.4% of active subscriptions had no Chargebee ID.",
     "Built the case for refreshing renewal quotes before auto-closure: about 1 in 10 renewals change after T-120, with around 1,233 rework hours a year.",
     "Supported renewal uplift pricing toward 80%+ automation, against 62.5% manual today: tracker, user stories, test pack, and a Workato, HubSpot and Salesforce notification design.",
-    "Led an SFDC clean-up: 1,950 fields inventoried, 19 validation rules phased in from report to warn to block, and a role-based CPQ Smart Approval redesign."
+    "Led an SFDC clean-up: fields inventoried, 19 validation rules phased in from report to warn to block, and a role-based CPQ Smart Approval redesign."
   ]
 };

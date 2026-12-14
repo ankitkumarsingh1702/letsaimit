@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { JSDOM } from 'jsdom';
 import { initializeRecommendations } from '../src/behavior/recommendations.js';
-import { testimonials, recommendationsHref, recommendationsLabel } from '../src/data/recommendations-data.js';
+import { testimonials, recommendationsHref } from '../src/data/recommendations-data.js';
 
 const html = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8');
 const fixture = () => new JSDOM(html, { pretendToBeVisual: true, url: 'https://portfolio.example/' });
@@ -23,7 +23,7 @@ test('recommendations are complete without scripting, with the exact existing ex
     });
     assert.ok(section.querySelector('[data-rec-selectors]').hidden);
     assert.ok(section.querySelector('[data-rec-next]').hidden);
-    assert.equal(section.querySelector('.rec-link').textContent, recommendationsLabel);
+    assert.equal(section.querySelector('.rec-link').textContent, 'Read more recommendations on LinkedIn');
     assert.equal(section.querySelector('.rec-link').href, recommendationsHref);
   } finally { dom.window.close(); }
 });

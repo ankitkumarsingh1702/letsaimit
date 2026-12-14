@@ -1303,3 +1303,25 @@ records the tested application SHA; later documentation-only descendants retain
 its runtime bytes. Future coaching backend releases must carry this
 source extension instead of overwriting the admin worker with a pre-consulting
 version. The website target remains the dedicated `consulting` branch.
+
+
+## 14 December 2026 — Scoped consulting Results and recommendation copy
+
+The user requested two copy changes at `https://consulting.letsaimit.com`: remove
+`1,950` from the Personio Systems and data result (headline and supporting note),
+retain the complete card, and label the existing LinkedIn destination
+“Read more recommendations on LinkedIn”. Application source
+`0f761affe3dbdbc6074c8cf719a683fb4ae84a91` implements only those public copy edits.
+The Personio card retains its field-inventory caption and all three work notes;
+other result numbers, all recommendation content and the destination are retained.
+
+Build, all 34 consulting frontend tests and the strict preservation verifier pass.
+The verifier permits only the exact requested text-node edits in addition to the
+existing contact/privacy adaptations; all 58 supplied assets and stylesheets remain
+byte-for-byte unchanged. No layout wrapper, CSS, backend, configuration, sender,
+recipient, database or coaching website change is included. `npm run parity:plan`
+retains backend digest `279ef6e2c1e29298c1732218f07663936385381ae761aedf4edcd8df8b359713`.
+
+Release target remains the dedicated `consulting` branch and custom domain.
+This implementation checkpoint records automated evidence; the matching Vercel
+consulting deployment and subsequent public-domain readback establish live status.
