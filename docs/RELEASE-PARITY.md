@@ -1273,7 +1273,33 @@ The migration `20261214044746_consulting_enquiry_notifications.sql` has SHA-256
 
 Backend changes are applied separately to UAT and production without changing
 coaching website branches, Google identity, billing, other sender credentials or
-business records. Actual target readback, deployment and journey evidence follows
-after the consulting release. Future coaching backend releases must carry this
+business records. **Applied and verified on both target backends:** guarded native CLI transactions
+applied only the new migration, retaining existing settings and recipients. RLS
+and direct-read denial passed; dispatch and minute cron remain enabled. Hosted
+anonymous-role rollback assertions proved original save/retry receipts, exactly
+one canonical intake and four exact current-admin jobs; rollback left zero
+synthetic rows and no outgoing test mail. Both downloaded admin worker sources
+match all seven tested runtime/config files; security advisors at error level
+returned zero findings on both targets. No historical migrations were replayed
+or CLI history manufactured.
+
+**Published consulting website:** PR
+[#31](https://github.com/ankitkumarsingh1702/letsaimit/pull/31), merged application
+source `004743decd21dfe259942b9eef57daf14928c6f4`, READY Vercel deployment
+`dpl_CnREvaUvy3kXpb8q49feEZyCs9QV`. Public `/` and `/services/` return HTTPS
+200 with correct canonical/Open Graph URLs. All 58 supplied static hashes plus
+the scoped deployment stylesheet match; compiled client uses production backend
+only and a publishable key. Invalid anonymous RPC returns 400/22023, and the
+consulting CORS preflight permits required POST headers.
+
+Live browser checks at 1440×900 and 390×844 verified four fields, required/email
+validation with draft retention, processing notice/privacy dialog, Home/Services
+navigation, no page overflow and no captured warnings/errors. Successful submit
+reset and failures/retries use mocked frontend tests; actual database/atomic jobs
+were verified separately in hosted rollback transactions. No committed browser
+enquiry or live inbox delivery is claimed, and no test email was sent.
+[Sanitized release evidence](../deployment/release-evidence/2026-12-14-consulting-v49.json)
+records the tested application SHA; later documentation-only descendants retain
+its runtime bytes. Future coaching backend releases must carry this
 source extension instead of overwriting the admin worker with a pre-consulting
 version. The website target remains the dedicated `consulting` branch.

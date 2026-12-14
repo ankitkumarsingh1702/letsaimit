@@ -1,0 +1,105 @@
+{
+  "verifiedAt": "2026-12-14T05:02:20.600054+00:00",
+  "origin": "https://consulting.letsaimit.com",
+  "branch": "consulting",
+  "applicationCommit": "004743decd21dfe259942b9eef57daf14928c6f4",
+  "pullRequest": "https://github.com/ankitkumarsingh1702/letsaimit/pull/31",
+  "deploymentId": "dpl_CnREvaUvy3kXpb8q49feEZyCs9QV",
+  "backendSourceCommits": [
+    "766379d8a36014357cdcf5770545f0cd3580f378",
+    "8486d5fdae4b2397109e69648741c045939b7697"
+  ],
+  "sourcePlanDigest": "279ef6e2c1e29298c1732218f07663936385381ae761aedf4edcd8df8b359713",
+  "migration": {
+    "migration": "20261214044746_consulting_enquiry_notifications.sql",
+    "migrationSha256": "fbbfa5c09670f36dc4ae16112b5e7926113fabc29be3d5ee97bddf2dc4de2bb9",
+    "guardedApplySha256": "71f3e93d84805830ae1bbe4bac3c893cc88cb1a2882a98bcb96e813aa1055cfa",
+    "backendSourceCommit": "766379d8a36014357cdcf5770545f0cd3580f378"
+  },
+  "automated": {
+    "backendTestsPassed": 650,
+    "frontendTestsPassed": 34,
+    "frontendBuild": "passed",
+    "suppliedAssetHashes": 58,
+    "bodyEquivalentExceptDeclaredContactPrivacyAdaptations": true
+  },
+  "backend": {
+    "uat": {
+      "projectRef": "nlgfcmywgwibvmbsgkox",
+      "apply": {
+        "applied": true,
+        "approvedAdmins": 4,
+        "dispatchEnabled": true,
+        "intakeRows": 0,
+        "privateReadsDenied": true,
+        "publicSubmitEnabled": true,
+        "rls": true
+      },
+      "hostedRollbackAssertionsPassed": true,
+      "asserted": [
+        "matching receipt",
+        "exact retry duplicate receipt",
+        "exactly one canonical intake",
+        "exactly four current-admin jobs",
+        "no other recipient",
+        "jobs pending before rollback"
+      ],
+      "cleanup": {
+        "syntheticRowsRemaining": 0
+      },
+      "runtimeFilesDownloadedAndHashMatched": 7,
+      "securityErrorFindings": 0
+    },
+    "production": {
+      "projectRef": "ktsrkjfysdqxangssrbf",
+      "apply": {
+        "applied": true,
+        "approvedAdmins": 4,
+        "dispatchEnabled": true,
+        "intakeRows": 0,
+        "privateReadsDenied": true,
+        "publicSubmitEnabled": true,
+        "rls": true
+      },
+      "hostedRollbackAssertionsPassed": true,
+      "asserted": [
+        "matching receipt",
+        "exact retry duplicate receipt",
+        "exactly one canonical intake",
+        "exactly four current-admin jobs",
+        "no other recipient",
+        "jobs pending before rollback"
+      ],
+      "cleanup": {
+        "syntheticRowsRemaining": 0
+      },
+      "runtimeFilesDownloadedAndHashMatched": 7,
+      "securityErrorFindings": 0
+    }
+  },
+  "publicHttp": {
+    "home": 200,
+    "services": 200,
+    "correctCanonicalsAndOpenGraph": true,
+    "staticFileHashesMatched": 59,
+    "productionBackendOnly": true,
+    "privateCredentialMarkersDetected": false,
+    "invalidAnonymousRpcStatus": 400,
+    "corsPreflightStatus": 200,
+    "corsAllowsConsultingOrigin": true
+  },
+  "browser": {
+    "desktop": "1440x900",
+    "mobile": "390x844",
+    "noHorizontalOverflow": true,
+    "invalidRequiredAndEmailRejected": true,
+    "draftRetainedOnValidation": true,
+    "processingNoticeVisible": true,
+    "privacyOpenClose": true,
+    "homeServicesNavigation": true,
+    "capturedErrorsWarnings": 0,
+    "validSaveJourney": "Covered by mocked frontend tests and real hosted rollback assertions, not a committed browser enquiry."
+  },
+  "actualTestEmailSent": false,
+  "inboxDeliveryVerified": false
+}
