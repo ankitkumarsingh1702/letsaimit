@@ -77,9 +77,10 @@ test('public school/society enquiries save in their own private database with du
     assert.equal(row.data.childrenCount, 'Not sure'); assert.equal(row.data.message, 'Coaching enquiry.');
     assert.deepEqual(Object.keys(row.data).sort(), ['childrenCount','contactName','locality','message','phone','role','societyName','space']);
     assert.equal(row.phone, '+12025550456'); assert.equal(row.organization_name, 'Synthetic society');
-    for (const table of ['public.registrations','private.billing_accounts','private.admin_notification_outbox','private.notification_activity']) {
+    for (const table of ['public.registrations','private.billing_accounts','private.notification_activity']) {
       assert.equal((await db.query(`select count(*)::integer as n from ${table}`)).rows[0].n, 0, `${table} is unaffected`);
     }
+    assert.equal((await db.query("select count(*)::integer as n from private.admin_notification_outbox where kind='new_enquiry'")).rows[0].n, 4, 'two intakes enqueue once for each of the two approved admins');
   });
   await t.test('unchanged canonical retry returns the original row/time even across visitor roles', async () => {
     const retry = structuredClone(schoolInput); retry.submissionId = retry.submissionId.toUpperCase();

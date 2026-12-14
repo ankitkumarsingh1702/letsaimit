@@ -133,7 +133,16 @@
       "followUpRpc": "save_enquiry_follow_up",
       "source": "src/lib/publicEnquiry.js",
       "migration": "supabase/migrations/20261211171640_public_enquiry_database_storage.sql",
-      "delivery": "Database save only; no email or WhatsApp message is sent automatically"
+      "delivery": "Database save and durable email alerts to current approved admins; WhatsApp remains optional and manual",
+      "notification": {
+        "worker": "admin-notifications",
+        "transport": "gmailSmtp",
+        "outbox": "private.admin_notification_outbox",
+        "jobKind": "new_enquiry",
+        "recipients": "Current approved admins",
+        "trigger": "New saved enquiry only; same-submission retries and follow-up edits do not send another alert",
+        "migration": "supabase/migrations/20261214161111_enquiry_admin_email.sql"
+      }
     },
     "searchDiscovery": {
       "platform": "Post-deploy CLI",

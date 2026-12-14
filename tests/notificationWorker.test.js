@@ -6,9 +6,15 @@ const secret='synthetic-cron-secret-at-least-32-characters';
 const origin='https://uat.letsaimit.com';
 const requestContent={id:'f84940a4-e4cb-4ebf-88cb-e63537834565',formType:'enrol',parentName:'Synthetic Parent',childName:'Synthetic Child',sport:'Basketball',community:'Synthetic locality',submittedAt:'2026-11-09T10:30:00.000Z'};
 const summary={windowStartUtc:'2026-11-09T08:00:00.000Z',windowEndUtc:'2026-11-09T12:00:00.000Z',generatedAtUtc:'2026-11-09T12:01:00.000Z',newTrials:2,newEnrolments:1,acceptedDecisions:1,declinedDecisions:0,pendingRequests:3};
-const prepared=(id='job1',recipientEmail='approved@gmail.com',kind='new_request')=>({id,kind,recipientEmail,content:kind==='digest'?summary:requestContent});
+function enquiryContent(formType='school') {
+  const data=formType==='school'
+    ?{schoolName:'Synthetic School',contactName:'Adult Contact',phone:'+919876543210',city:'Bengaluru',role:'Principal',needs:'First line\nSecond line'}
+    :{societyName:'Synthetic Community',contactName:'Adult Contact',phone:'+919876543210',locality:'Whitefield',role:'Resident',childrenCount:'24',space:'Community court',message:'Weekend sessions'};
+  return {id:'30000000-0000-4000-8000-000000000001',formType,organizationName:formType==='school'?data.schoolName:data.societyName,contactName:data.contactName,phone:data.phone,locality:formType==='school'?data.city:data.locality,data,submittedAt:'2026-12-14T05:00:00.000Z'};
+}
+const prepared=(id='job1',recipientEmail='approved@gmail.com',kind='new_request',content=kind==='digest'?summary:kind==='new_enquiry'?enquiryContent():requestContent)=>({id,kind,recipientEmail,content});
 const call=(method='POST',authorization=`Bearer ${secret}`,body)=>new Request('https://project.supabase.co/functions/v1/admin-notifications',{method,headers:authorization?{Authorization:authorization}:undefined,...(body?{body:JSON.stringify(body)}:{})});
-function fixture({jobs=[prepared()],prepare,send,finish,ready,overrides={}}={}) {
+function fixture({jobs=[prepared()],prepare,begin,send,finish,ready,overrides={}}={}) {
   const calls=[];const sent=[];let index=0;
   const handler=createNotificationHandler({secret,dashboardOrigin:origin,assertReady:ready||(()=>{}),
     rpc:async(name,args)=>{
@@ -16,7 +22,7 @@ function fixture({jobs=[prepared()],prepare,send,finish,ready,overrides={}}={}) 
       if(name==='enqueue_admin_notification_digests')return 0;
       if(name==='claim_admin_notification'){const job=jobs[index++];return job?{id:job.id,leaseToken:`lease-${job.id}`,attempt:1}:null;}
       if(name==='prepare_admin_notification')return prepare?prepare(args):jobs.find(job=>job.id===args.p_id);
-      if(name==='begin_admin_notification_send')return true;
+      if(name==='begin_admin_notification_send')return begin?begin(args):true;
       if(name==='finish_admin_notification')return finish?finish(args):true;
       throw new Error('unexpected RPC');
     },sendEmail:async message=>{sent.push(message);return send?send(message):{accepted:true};},...overrides});
@@ -56,6 +62,45 @@ test('recipient revocation returns no content and cannot send an email',async()=
 
 test('new-request and digest jobs are sent separately to their approved recipients',async()=>{
   const {handler,sent}=fixture({jobs:[prepared('new','first@gmail.com'),prepared('digest','second@company.test','digest')]});const result=await handler(call());assert.equal((await result.json()).sent,2);assert.deepEqual(sent.map(message=>message.recipientEmail),['first@gmail.com','second@company.test']);assert.equal(sent[1].subject,'LetsAimIt: Four-hour activity summary');assert.match(sent[1].text,/Pending requests as of/);
+});
+
+test('new school and community enquiries use only prepared saved content, approved recipients and the existing enquiry list',async()=>{
+  const jobs=[prepared('school','first@gmail.com','new_enquiry',enquiryContent('school')),prepared('community','second@company.test','new_enquiry',enquiryContent('society'))];
+  const {handler,calls,sent}=fixture({jobs});
+  const result=await handler(call('POST',`Bearer ${secret}`,{to:'attacker@example.test',content:{schoolName:'override'},dashboardOrigin:'https://attacker.test',decision:'accepted'}));
+  assert.equal((await result.json()).sent,2);
+  assert.deepEqual(sent.map(message=>message.subject),['LetsAimIt: New school enquiry','LetsAimIt: New community enquiry']);
+  assert.deepEqual(sent.map(message=>message.recipientEmail),['first@gmail.com','second@company.test']);
+  assert.deepEqual(sent.map(message=>message.messageId),['<school@letsaimit.com>','<community@letsaimit.com>']);
+  for(const [index,message] of sent.entries()){
+    for(const value of Object.values(jobs[index].content.data))assert.ok(message.text.includes(value));
+    assert.match(message.text,/Open enquiries: https:\/\/uat\.letsaimit\.com\/admin\/\?view=enquiries$/);
+    assert.doesNotMatch(message.html+message.text,/requestedDecision|requestId|attacker|override|Accept:|Decline:/);
+  }
+  assert.equal(calls.filter(item=>item.name==='begin_admin_notification_send').length,2);
+  assert.deepEqual(calls.filter(item=>item.name==='finish_admin_notification').map(item=>item.args.p_outcome),['sent','sent']);
+});
+
+test('new-enquiry content cannot bypass current recipient membership or begin authorization',async()=>{
+  const jobs=[prepared('enquiry','approved@gmail.com','new_enquiry')];
+  const revoked=fixture({jobs,prepare:()=>null});
+  assert.equal((await (await revoked.handler(call())).json()).skipped,1);
+  assert.equal(revoked.sent.length,0);
+  assert.equal(revoked.calls.some(item=>item.name==='begin_admin_notification_send'),false);
+  const denied=fixture({jobs,begin:()=>false});
+  assert.equal((await (await denied.handler(call())).json()).failedAttempts,1);
+  assert.equal(denied.sent.length,0);
+  assert.equal(denied.calls.find(item=>item.name==='finish_admin_notification').args.p_outcome,'not_sent');
+});
+
+test('invalid saved enquiry data fails before SMTP without exposing the intake in the worker response',async()=>{
+  const content=enquiryContent();content.data.contactName='private\nBcc: victim@example.test';
+  const {handler,calls,sent}=fixture({jobs:[prepared('invalid-enquiry','approved@gmail.com','new_enquiry',content)]});
+  const result=await handler(call());const body=await result.text();
+  assert.equal(result.status,200);assert.equal(JSON.parse(body).failedAttempts,1);assert.equal(sent.length,0);
+  assert.doesNotMatch(body,/private|victim|Bcc/);
+  assert.equal(calls.some(item=>item.name==='begin_admin_notification_send'),false);
+  assert.equal(calls.find(item=>item.name==='finish_admin_notification').args.p_outcome,'not_sent');
 });
 
 test('Uncertain SMTP errors preserve a non-retryable durable outcome and expose no provider message or recipient',async()=>{
