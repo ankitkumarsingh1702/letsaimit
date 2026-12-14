@@ -76,3 +76,40 @@ records the receipt, exact-content booleans, four delivery outcomes and three
 observed Inbox receipts. The earlier v49 release evidence remains the historical
 pre-submission snapshot. The independent readback and Inbox checks added no
 further submission, resend, credential, recipient, backend or setting change.
+
+## 14 December 2026 — Preserve the consulting email handler in release source
+
+The final live test found that a later shared-worker release supported school and
+community alerts but omitted `consulting_enquiry`. Its preparation failed before
+SMTP even though the consulting form and four approved-admin jobs had saved.
+The repaired worker dispatches consulting, school/community, registration and
+digest messages together. Its two changed JavaScript files exactly match the
+already tested and deployed compatibility source `32fea3b`; the other five
+notification runtime/configuration files and delivery uncertainty guards remain
+unchanged.
+
+This consulting-branch source release carries both renderers, coexistence tests,
+and the immutable school migration plus complete compatibility bridge for future
+ordered database installations. It retains the original consulting migration and
+privacy acceptance checks. Existing-target SQL application is separate: do not
+replay the intermediate school migration on a production database with consulting
+jobs. This release applies no remote SQL and promotes no coaching website.
+
+Local gates passed: 88 targeted notification/database tests, 36 consulting
+frontend tests, build and preservation verification. The v51 frontend and
+`vercel.json` match the preceding consulting release exactly. A read-only audit
+found all seven notification runtime/config files equal to the repaired source
+on UAT and production. Production retains one final live enquiry and exactly
+four sent jobs; its work-admin Inbox receipt contained all four correct fields.
+UAT's database still lacks the consulting prepare/constraint branches, while
+production still lacks the school prepare/constraint branches. The unified SQL
+bridge is staged source, not a claim of applied database parity.
+
+The broad repository test command still has the same 21 pre-existing coaching
+and archived-document failures as the fully built consulting baseline. This
+patch introduces no additional failing case; no full-suite success is claimed.
+
+[Handler repair evidence](../deployment/release-evidence/2026-12-14-consulting-handler-fix.json)
+keeps source checks, runtime readback, the earlier authorized live test and the
+subsequent website release distinct. The matching merged SHA and final public
+deployment are recorded in the release PR and its deployment checks.
