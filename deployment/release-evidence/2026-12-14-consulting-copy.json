@@ -1,0 +1,18 @@
+{
+  "dateLocal": "2026-12-14",
+  "origin": "https://consulting.letsaimit.com",
+  "branch": "consulting",
+  "applicationCommit": "0f761affe3dbdbc6074c8cf719a683fb4ae84a91",
+  "rollbackSource": "e22ca5300900735ef12f151d684d0a9a8f49b479",
+  "checks": {
+    "build": "passed",
+    "frontendTestsPassed": 34,
+    "strictBodyPreservation": "passed with exact approved copy adaptations",
+    "unchangedAssetsAndStylesheets": 58,
+    "personioCardAndThreeNotesRetained": true,
+    "linkedInDestinationUnchanged": true
+  },
+  "backendArtifactDigest": "279ef6e2c1e29298c1732218f07663936385381ae761aedf4edcd8df8b359713",
+  "deploymentState": "implementation-checkpoint; live state is recorded by the matching Vercel deployment",
+  "outboundMessagesSent": false
+}
