@@ -90,6 +90,28 @@ Existing settings and credentials remain unchanged. No historical enquiry is
 automatically queued; any authorized recovery must pin the exact saved records
 and use the same per-enquiry/per-admin dedupe.
 
+## Additional school/community email recipients
+
+`private.enquiry_notification_recipients` holds operator-configured, enabled
+email recipients for school/community alerts only. The enqueue trigger uses a
+deduplicated union of current approved admins and this setting. It does not add
+these addresses to dashboard membership. Existing dashboard actions still require
+an approved Google account; the full saved contact details are in the email.
+
+Apply `20261214174412_enquiry_email_recipients.sql` only after the complete
+compatibility bridge is verified. The migration creates an empty private table;
+recipient values are target configuration, saved separately through the authorized
+native operator path and verified by readback. No public/client configuration RPC
+or direct application-role table access is granted. Existing SMTP/worker source
+is compatible and does not need replacement for this database-only change.
+
+Adding a recipient affects new enquiry saves, never historical rows or exact
+submission retries. Disabling/removing an email-only recipient prevents pending
+send authorization unless that address is independently a current approved admin.
+Prepare and the existing begin-send recheck enforce current eligibility. Request,
+digest, consulting and all financial/coaching recipient rules remain unchanged;
+sent and uncertain-delivery jobs are never reset by this setting.
+
 ## First-install deployment order
 
 For an existing installation adding school/community alerts, use the

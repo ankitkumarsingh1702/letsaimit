@@ -27,8 +27,8 @@ test('fresh production acceptance checks the complete migration set without enab
     for(const [,name] of source.matchAll(/create table\s+([\w.]+)/gi))createdTables.push(name);
     await db.exec(source);
   }
-  assert.equal(files.length,28);
-  assert.equal(createdTables.length,27);
+  assert.equal(files.length,29);
+  assert.equal(createdTables.length,28);
   for(const table of createdTables)assert.ok(acceptance.includes("'"+table+"'"),'Acceptance covers '+table);
   const bootstrap=await readFile(new URL('../supabase/bootstrap-owner.sql',import.meta.url),'utf8');
   await db.exec(bootstrap.replace('REPLACE_WITH_OWNER_GMAIL',ownerEmail));
@@ -114,6 +114,27 @@ test('fresh production acceptance checks the complete migration set without enab
     await db.exec('alter table private.admin_notification_outbox drop constraint notification_outbox_source_check');
     await expectFailure('FRESH_BACKEND_ENQUIRY_NOTIFICATIONS_REQUIRED');
     await db.exec('alter table private.admin_notification_outbox add constraint notification_outbox_source_check '+constraint);
+    await verify();
+  });
+  await t.test('email-only enquiry configuration stays unseeded, private and enabled by default without service access',async()=>{
+    const table='private.enquiry_notification_recipients';
+    assert.equal((await db.query('select count(*)::int n from '+table)).rows[0].n,0);
+    await db.exec('alter table '+table+' disable row level security');
+    await expectFailure('FRESH_BACKEND_RLS_MISSING');
+    await db.exec('alter table '+table+' enable row level security');
+    await db.exec('grant select on '+table+' to service_role');
+    await expectFailure('FRESH_BACKEND_ENQUIRY_RECIPIENT_GRANT');
+    await db.exec('revoke select on '+table+' from service_role');
+    await db.exec('grant update(enabled) on '+table+' to authenticated');
+    await expectFailure('FRESH_BACKEND_PRIVATE_GRANT');
+    await db.exec('revoke update(enabled) on '+table+' from authenticated');
+    await db.exec('alter table '+table+' alter column enabled set default false');
+    await expectFailure('FRESH_BACKEND_ENQUIRY_RECIPIENT_CONFIGURATION_REQUIRED');
+    await db.exec('alter table '+table+' alter column enabled set default true');
+    const constraint=(await db.query("select pg_get_constraintdef(oid) definition from pg_constraint where conrelid=$1::regclass and conname='enquiry_notification_recipient_email_check'",[table])).rows[0].definition;
+    await db.exec('alter table '+table+' drop constraint enquiry_notification_recipient_email_check');
+    await expectFailure('FRESH_BACKEND_ENQUIRY_RECIPIENT_CONFIGURATION_REQUIRED');
+    await db.exec('alter table '+table+' add constraint enquiry_notification_recipient_email_check '+constraint);
     await verify();
   });
   await t.test('production workers cannot route into the UAT backend',async()=>{

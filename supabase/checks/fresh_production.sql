@@ -13,7 +13,7 @@ declare production_ref text:=current_setting('letsaimit.production_ref',true);
   name text;column_name text;relation regclass;routine regprocedure;
   rls boolean;n bigint;valid boolean;
   tables text[]:=array['public.allowed_admins','public.registrations','public.enquiries','public.consulting_enquiries',
-    'private.notification_settings','private.notification_digest_windows','private.notification_activity','private.admin_notification_outbox',
+    'private.notification_settings','private.notification_digest_windows','private.notification_activity','private.admin_notification_outbox','private.enquiry_notification_recipients',
     'private.billing_settings','private.billing_accounts','private.billing_invoices','private.billing_ledger','private.billing_jobs',
     'private.billing_webhook_events','private.billing_approval_quotes','private.billing_price_changes','private.billing_month_summaries',
     'private.account_deletions','private.account_deletion_registrations',
@@ -71,6 +71,23 @@ begin
       if n<>0 then raise exception 'FRESH_BACKEND_APP_DATA_PRESENT: %',name;end if;
     end if;
   end loop;
+  relation:='private.enquiry_notification_recipients'::regclass;
+  if has_table_privilege('service_role',relation,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER')
+    or has_any_column_privilege('service_role',relation,'SELECT,INSERT,UPDATE,REFERENCES') then
+    raise exception 'FRESH_BACKEND_ENQUIRY_RECIPIENT_GRANT';
+  end if;
+  if not exists(select 1 from pg_attribute where attrelid=relation and attname='email'
+      and atttypid='text'::regtype and attnotnull and not attisdropped)
+    or not exists(select 1 from pg_attribute a join pg_attrdef d on d.adrelid=a.attrelid and d.adnum=a.attnum
+      where a.attrelid=relation and a.attname='enabled' and a.atttypid='boolean'::regtype and a.attnotnull
+        and not a.attisdropped and pg_get_expr(d.adbin,d.adrelid)='true')
+    or not exists(select 1 from pg_constraint where conrelid=relation and contype='p'
+      and conkey=array[(select attnum from pg_attribute where attrelid=relation and attname='email')]::smallint[])
+    or not exists(select 1 from pg_constraint where conrelid=relation
+      and conname='enquiry_notification_recipient_email_check' and contype='c' and convalidated)
+    or exists(select 1 from pg_policy where polrelid=relation) then
+    raise exception 'FRESH_BACKEND_ENQUIRY_RECIPIENT_CONFIGURATION_REQUIRED';
+  end if;
   if (select count(*) from public.allowed_admins)<>1
     or not exists(select 1 from public.allowed_admins where is_owner and email=owner_email) then
     raise exception 'FRESH_BACKEND_OWNER_REQUIRED';
