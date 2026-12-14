@@ -1,21 +1,31 @@
-/* Nine open paragraphs on the existing, continuous editorial paper canvas. */
+/* Three aligned service groups on the existing editorial paper canvas. */
 #services {
-  --service-type-copy: .75rem;
-  --service-leading: 1.75;
-  width: 760px;
-  max-width: calc(100% - 80px);
-  margin-inline: auto;
+  --portfolio-title-size: 1.5rem;
+  --service-type-copy: .875rem;
+  --service-leading: 1.7;
+}
+[data-page="services"] #main > #services.service-editorial {
+  position: relative;
+  left: 50%;
+  width: min(1152px, calc(100vw - 48px));
+  max-width: none;
+  min-width: 0;
+  margin-inline: 0;
+  transform: translateX(-50%);
 }
 #services > .section-heading { margin-bottom: 24px; }
 #services .service-categories {
-  display: block;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-size: var(--service-type-copy);
   font-weight: 400;
   line-height: var(--service-leading);
   letter-spacing: 0;
   color: var(--editorial-ink);
-  text-align: center;
+  text-align: left;
   text-wrap: pretty;
 }
 #services .service-categories,
@@ -36,10 +46,9 @@
 }
 #services .service-story--systems { --service-tone: var(--editorial-orchid-soft); }
 #services .service-story--transformation { --service-tone: var(--editorial-accent-soft); }
-#services .service-story + .service-story { margin-top: 28px; }
 #services .service-prose {
-  width: min(100%, 62ch, 30rem);
-  margin-inline: auto;
+  width: 100%;
+  margin: 0;
 }
 #services .service-opening { margin: 0; }
 #services .category-title,
@@ -52,29 +61,26 @@
   line-height: var(--service-leading);
   letter-spacing: 0;
   color: var(--editorial-ink);
-  text-align: center;
+  text-align: left;
   text-wrap: pretty;
   overflow-wrap: break-word;
 }
 #services .category-title {
-  display: inline;
-  margin: 0;
-  padding: 0;
-  border: 0;
+  display: block;
+  margin: 0 0 16px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--editorial-border);
+  font-size: 1.5rem;
   font-weight: 600;
+  line-height: 1.35;
   text-decoration: none;
 }
-#services .category-separator { padding-inline: .25em; }
+#services .category-separator { display: none; }
 #services .service-paragraph {
   display: block;
   margin: 0;
 }
-#services .service-opening > .service-paragraph { display: inline; }
-#services .service-prose > .service-paragraph { margin-top: 12px; }
-#services .service-opening,
-#services .service-prose > .service-paragraph {
-  text-wrap: balance;
-}
+#services .service-prose > .service-paragraph { margin-top: 16px; }
 #services .service-name {
   display: inline;
   min-height: 0;
@@ -83,13 +89,17 @@
   border-radius: 0;
   background: var(--service-tone);
   box-shadow: none;
+  font-size: 1rem;
   font-weight: 600;
   text-decoration: none;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
+@media (max-width: 60rem) {
+  #services .service-categories { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}
 @media (max-width: 560px) {
-  #services { width: auto; max-width: none; margin-inline: 24px; }
+  [data-page="services"] #main > #services.service-editorial { width: calc(100vw - 32px); }
 }
 @media (forced-colors: active) {
   #services .service-categories,
@@ -100,6 +110,8 @@
   #services .service-name { background: Canvas; }
 }
 @media print {
+  [data-page="services"] #main > #services.service-editorial { left: auto; width: 100%; transform: none; }
+  #services .service-categories { grid-template-columns: minmax(0, 1fr); }
   #services .service-categories,
   #services .category-title,
   #services .category-separator,

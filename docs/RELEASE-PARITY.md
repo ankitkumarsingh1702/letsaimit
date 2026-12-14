@@ -1325,3 +1325,25 @@ retains backend digest `279ef6e2c1e29298c1732218f07663936385381ae761aedf4edcd8df
 Release target remains the dedicated `consulting` branch and custom domain.
 This implementation checkpoint records automated evidence; the matching Vercel
 consulting deployment and subsequent public-domain readback establish live status.
+
+## 14 December 2026 — Services grid and readable type
+
+The user requested distinct Strategy, Systems and Transformation groups with
+aligned columns, less empty side space and the 24/16/14px type scale. Source
+`c2013ea` changes only Services presentation: three equal desktop columns on the
+existing 1152px editorial axis, 24px gaps, left-aligned descriptions and stacked
+groups at 960px and below. Phone gutters are 16px. The nine complete descriptions,
+all anchors, prior Personio-count removal and LinkedIn copy remain unchanged.
+
+Build, preservation verification and all 34 frontend tests pass. The preservation
+gate pins the exact approved Services stylesheet and retains the other 57 asset
+hashes and full body comparison. Local browser checks at 1440, 1024, 768, 390 and
+320px verify typography, equal columns or stacking, all descriptions and no
+horizontal overflow; desktop dark and phone light screenshots were inspected.
+
+Target remains `consulting` → `https://consulting.letsaimit.com`, verified as the
+existing Vercel domain branch. Backend source digest stays
+`279ef6e2c1e29298c1732218f07663936385381ae761aedf4edcd8df8b359713`; no
+backend, provider configuration or coaching-site changes are included. This
+source/local checkpoint is separate from the subsequent platform deployment
+record and public-domain readback. [Verification record](../deployment/release-evidence/2026-12-14-consulting-services-grid.json).

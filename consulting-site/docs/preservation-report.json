@@ -13,8 +13,12 @@
     "Remove the Personio 1,950 count while retaining the card and field-inventory description",
     "Read more recommendations on LinkedIn label"
   ],
-  "exactAssetsAndStylesheets": 58,
-  "cssByteForByte": true,
+  "exactAssetsAndStylesheets": 57,
+  "approvedStylesheetAdaptations": {
+    "services-editorial.css": "59a0e5ada9a1b5cb7c9639011b911ad807ee49c9b6348a3fcfda8dc44d8c9269"
+  },
+  "cssByteForByte": false,
+  "cssEquivalentExceptDeclaredAdaptations": true,
   "assetsByteForByte": true,
   "additionalLayoutWrappers": 0,
   "prerenderedWithoutJavaScript": true,

@@ -1,5 +1,12 @@
 # Services: editorial artwork revision
 
+> Historical artwork guidance. The 14 December 2026 consulting amendment keeps
+> the current paragraph-only markup and all nine descriptions, using three equal
+> desktop columns with 24px category headings, 16px service names and 14px body
+> text. Groups stack at 960px and below with 16px phone gutters. See the current
+> [React export README](../../README.md). The rejected artwork below is not a
+> current implementation requirement.
+
 ## Scope and source
 
 This revision continues public v41, commit `bf03834fcd49416e64d444388ebc2fb2462bf56d`. Only the three compositions inside `#services` change. The latest request is for purposeful minimal artwork and confident approved colors. It supersedes the prior thin workflow schematics. Keep all nine service names, approved paragraphs, 27 original source capabilities, six category anchors and reading typography.

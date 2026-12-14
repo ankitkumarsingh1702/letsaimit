@@ -82,9 +82,18 @@ for (const path of ['index.html', 'services/index.html']) {
 }
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+// Only this reviewed, Services-scoped stylesheet may differ from the supplied
+// snapshot. Pin the exact adaptation rather than excluding it from verification.
+const approvedStylesheets = {
+  'services-editorial.css': '59a0e5ada9a1b5cb7c9639011b911ad807ee49c9b6348a3fcfda8dc44d8c9269',
+};
 for (const item of manifest.assets) {
-  assert.equal(hash(await readFile(`public/${item.path}`)), item.sha256, `Source asset changed: ${item.path}`);
-  assert.equal(hash(await readFile(`dist/${item.path}`)), item.sha256, `Build asset changed: ${item.path}`);
+  if (approvedStylesheets[item.path]) {
+    assert.equal(hash(await readFile(`reference/current-published/${item.path}`)), item.sha256, `Reference asset changed: ${item.path}`);
+  }
+  const expected = approvedStylesheets[item.path] || item.sha256;
+  assert.equal(hash(await readFile(`public/${item.path}`)), expected, `Source asset changed: ${item.path}`);
+  assert.equal(hash(await readFile(`dist/${item.path}`)), expected, `Build asset changed: ${item.path}`);
 }
 const report = {
   sourceCommit: manifest.sourceCommit,
@@ -93,8 +102,10 @@ const report = {
   pagesCompared: ["/", "/services/"],
   comparison: 'Body matches the supplied source after the explicit contact adaptations and approved Personio-count/recommendation-label edits. Only formatting whitespace and framework comments are otherwise ignored.',
   declaredAdaptations: ['Visible contact-processing notice and form aria-describedby', 'Privacy explanation describing saved enquiries and approved admin notifications', 'Remove the Personio 1,950 count while retaining the card and field-inventory description', 'Read more recommendations on LinkedIn label'],
-  exactAssetsAndStylesheets: manifest.assets.length,
-  cssByteForByte: true,
+  exactAssetsAndStylesheets: manifest.assets.length - Object.keys(approvedStylesheets).length,
+  approvedStylesheetAdaptations: approvedStylesheets,
+  cssByteForByte: false,
+  cssEquivalentExceptDeclaredAdaptations: true,
   assetsByteForByte: true,
   additionalLayoutWrappers: 0,
   prerenderedWithoutJavaScript: true,

@@ -10,6 +10,17 @@ React equivalent of Dhiraj Mishra’s lead-to-cash advisory portfolio, matching 
 
 ## Current revision
 
+The 14 December Services layout amendment supersedes the imported 12px centered
+paragraph treatment. Strategy, Systems and Transformation form three equal,
+left-aligned desktop columns on the existing 1152px editorial rail. They stack
+at 960px and below. Category headings are 24px, service names 16px and descriptions
+14px at every viewport. All nine descriptions and existing anchors remain intact.
+Only `public/services-editorial.css` changes presentation; the preservation gate
+pins its exact approved hash and retains the other 57 original asset hashes and
+the complete body comparison. Native reference snapshots remain historical.
+
+### Imported Contact revision
+
 Contact now shows four fields directly: **Name**, **Company**, **Work email**, and **How can I help?**, followed by **Send message**. Company is optional; the other fields are required. LinkedIn, Email and an accessible 44px copy button sit below the form. The intro, navigation, identity panel, badge and disclosure are removed.
 
 The warm textured surface retains the 820px outer rail, 40px desktop / 24px phone insets and footer alignment. Name and Company share a desktop row and stack in narrow containers. Plus Jakarta Sans uses 14px labels/status/social text and 16px inputs/action text. The shared **Get in touch** heading remains 24px desktop / 22px phone.
@@ -24,7 +35,7 @@ On a validated Send action, `src/behavior/contact-submit.js` posts to `/rest/v1/
 
 A complete matching backend receipt confirms durable acceptance and permits an unchanged draft to reset. Notifications and admin recipients are owned by the backend. The UI says **Message received**, which is not a claim of inbox delivery. Unknown/error/timeout responses retain the draft and the request UUID for an exact retry; editing the payload creates a new attempt. No enquiry drafts or keys are written to browser storage. The separate Email link remains a real `mailto:` link.
 
-The supplied reference snapshot remains unchanged. `npm run verify` explicitly declares the contact notice/form description and updated privacy explanation as intended body adaptations, verifies the rest of both pages against that snapshot, and verifies all supplied asset hashes. `reference/`, `docs/contact49/` and `verify-scoped-revision.mjs` record the original export before this backend integration; that historical scope checker is not a current deployment gate.
+The supplied reference snapshot remains unchanged. `npm run verify` explicitly declares the contact notice/form description, updated privacy explanation, Personio-count removal and LinkedIn-label edit as intended body adaptations, verifies the rest of both pages against that snapshot, and verifies all asset hashes including the exact approved Services stylesheet adaptation. `reference/`, `docs/contact49/` and `verify-scoped-revision.mjs` record the original export before this backend integration; that historical scope checker is not a current deployment gate.
 
 ## Source map
 
