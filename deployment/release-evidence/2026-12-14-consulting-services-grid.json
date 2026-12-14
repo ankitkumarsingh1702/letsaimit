@@ -1,0 +1,32 @@
+{
+  "scope": "source-and-local-browser-verification",
+  "target": "https://consulting.letsaimit.com",
+  "branch": "consulting",
+  "implementationCommit": "c2013ea",
+  "rollbackSource": "c5069186f29c96b0f9dc4d8088cf18f1fd97c296",
+  "presentationFile": "consulting-site/public/services-editorial.css",
+  "typographyPx": { "category": 24, "serviceName": 16, "description": 14 },
+  "desktopColumns": 3,
+  "desktopGapPx": 24,
+  "maximumWidthPx": 1152,
+  "stackAtOrBelowPx": 960,
+  "phoneGutterPx": 16,
+  "content": { "groups": 3, "visibleDescriptions": 9, "bodyMarkupUnchanged": true },
+  "checks": {
+    "build": "passed",
+    "preservation": "passed; exact approved stylesheet hash and 57 unchanged assets",
+    "testsPassed": 34,
+    "independentSourceReview": "no material findings",
+    "localBrowser": [
+      { "widthPx": 1440, "theme": "dark", "columns": 3, "columnWidthPx": 368, "horizontalOverflow": false },
+      { "widthPx": 1024, "theme": "light", "columns": 3, "columnWidthPx": 309.33, "horizontalOverflow": false },
+      { "widthPx": 768, "theme": "light", "columns": 1, "columnWidthPx": 720, "horizontalOverflow": false },
+      { "widthPx": 390, "theme": "light", "columns": 1, "columnWidthPx": 358, "horizontalOverflow": false },
+      { "widthPx": 320, "theme": "light", "columns": 1, "columnWidthPx": 288, "horizontalOverflow": false }
+    ]
+  },
+  "backendArtifactDigest": "279ef6e2c1e29298c1732218f07663936385381ae761aedf4edcd8df8b359713",
+  "backendChanges": false,
+  "liveDeployment": "established by subsequent Vercel commit record and custom-domain readback",
+  "limitations": "Controlled browser viewports; not physical-device, Safari, print or forced-colors certification."
+}
