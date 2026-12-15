@@ -184,9 +184,26 @@ test("the configured production origin works without importing a row-supplied UR
   assert.doesNotMatch(email.text, /uat\.letsaimit/);
 });
 
-test("names and untrusted text reject header/control injection without echoing private input", () => {
+test("registration body validation matches saved Unicode bounds and preserves body-only separators", () => {
+  for (const [name, maximum] of [["parentName", 80], ["childName", 80], ["community", 120]]) {
+    const value = "🏀".repeat(maximum);
+    assert.ok(buildNewRequestEmail({ request: { ...request, [name]: value }, dashboardOrigin }).text.includes(value));
+    assert.throws(() => buildNewRequestEmail({ request: { ...request, [name]: `${value}🏀` }, dashboardOrigin }), TypeError);
+  }
+  const saved = { ...request, parentName: "Parent\u2028Guardian", childName: "Child\t<name>", community: "\u00a0First\r\nSecond\u2029" };
+  const email = buildNewRequestEmail({ request: saved, dashboardOrigin });
+  for (const name of ["parentName", "childName", "community"]) assert.ok(email.text.includes(saved[name]));
+  assert.match(email.html, /Child\t&lt;name&gt;/);
+  assert.match(email.html, /white-space:pre-wrap/);
+  const bodyOnly = buildNewRequestEmail({ request: { ...request, parentName: "Name\r\nBcc: victim@example.com" }, dashboardOrigin });
+  assert.ok(bodyOnly.text.includes("Name\r\nBcc: victim@example.com"));
+  assert.equal(bodyOnly.subject, "LetsAimIt: New enrolment request");
+  assert.deepEqual(Object.keys(bodyOnly).sort(), ["html", "subject", "text"]);
+});
+
+test("unsupported registration body controls are rejected without echoing private input", () => {
   for (const name of ["parentName", "childName", "sport", "community"]) {
-    for (const attack of ["Name\r\nBcc: victim@example.com", "Name\u0000hidden", "Name\u2028injected"]) {
+    for (const attack of ["Name\u0000victim", "Name\u000bvictim", "Name\u0085victim"]) {
       assert.throws(() => buildNewRequestEmail({ request: { ...request, [name]: attack }, dashboardOrigin }), error => error instanceof TypeError && !error.message.includes("victim"));
     }
   }

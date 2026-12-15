@@ -46,7 +46,9 @@
       "cronJob": "letsaimit-admin-notifications",
       "cronSchedule": "* * * * *",
       "dispatchSetting": "private.notification_settings.dispatch_enabled",
-      "recipients": "Current approved admins",
+      "recipients": "New trial/enrolment alerts: current approved admins plus enabled public-form email recipients; periodic digests: current approved admins only",
+      "registrationRecipientSetting": "private.enquiry_notification_recipients",
+      "registrationRecipientMigration": "supabase/migrations/20261215073458_all_public_form_notification_recipients.sql",
       "registrationAlert": "After a saved trial or enrolment request",
       "activityReport": {
         "windowHours": 4,
@@ -139,11 +141,11 @@
         "transport": "gmailSmtp",
         "outbox": "private.admin_notification_outbox",
         "jobKind": "new_enquiry",
-        "recipients": "Current approved admins and enabled school/community email recipients",
+        "recipients": "Current approved admins and enabled public-form email recipients",
         "trigger": "New saved enquiry only; same-submission retries and follow-up edits do not send another alert",
-        "migration": "supabase/migrations/20261214174412_enquiry_email_recipients.sql",
+        "migration": "supabase/migrations/20261215073458_all_public_form_notification_recipients.sql",
         "recipientSetting": "private.enquiry_notification_recipients",
-        "settingScope": "Enabled email-only recipients plus current approved admins; only new school/community alerts"
+        "settingScope": "Email-only recipients for newly saved trial, enrolment, school, society and consulting forms; no dashboard access or periodic digests"
       }
     },
     "consultingEnquiries": {
@@ -155,7 +157,9 @@
       "transport": "gmailSmtp",
       "outbox": "private.admin_notification_outbox",
       "jobKind": "consulting_enquiry",
-      "recipients": "Current approved admins",
+      "recipients": "Current approved admins and enabled public-form email recipients",
+      "recipientSetting": "private.enquiry_notification_recipients",
+      "recipientMigration": "supabase/migrations/20261215073458_all_public_form_notification_recipients.sql",
       "action": "Reply through the saved contact email; no dashboard or approval action",
       "migration": "supabase/migrations/20261214044746_consulting_enquiry_notifications.sql",
       "status": "Existing shared-backend contract preserved by the enquiry compatibility bridge"

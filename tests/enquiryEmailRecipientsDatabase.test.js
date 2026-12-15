@@ -166,3 +166,207 @@ test('email-only recipients extend school/community delivery without any admin o
     assert.ok(sent.every(message => message.recipientEmail === extra.email));
   }));
 });
+
+test('migration29 to all-form recipient scope preserves history and delivers every newly saved public intake', async t => {
+  const allFormsMigration = '20261215073458_all_public_form_notification_recipients.sql';
+  const parent = { id: randomUUID(), email: 'public.forms.parent@example.test' };
+  const db = new PGlite(); t.after(() => db.close());
+  await db.exec(`create role anon nologin;create role authenticated nologin;create role service_role nologin;
+    create schema auth;create table auth.users(id uuid primary key,email text);
+    create function auth.jwt() returns jsonb language sql stable as $$select coalesce(nullif(current_setting('request.jwt.claims',true),''),'{}')::jsonb$$;
+    create function auth.uid() returns uuid language sql stable as $$select nullif(auth.jwt()->>'sub','')::uuid$$;
+    grant usage on schema auth to anon,authenticated;grant execute on function auth.jwt(),auth.uid() to anon,authenticated;
+    alter default privileges in schema public grant all on tables to anon,authenticated,service_role;
+    alter default privileges in schema public grant execute on functions to anon,authenticated,service_role;`);
+  const names = (await readdir(directory)).filter(name => name.endsWith('.sql')).sort();
+  assert.ok(names.includes(allFormsMigration));
+  for (const name of names.filter(name => name <= migration)) await db.exec(await readFile(new URL(name, directory), 'utf8'));
+  for (const actor of [...admins, extra, parent]) await db.query('insert into auth.users(id,email) values($1,$2)', [actor.id,actor.email]);
+  for (const [index, actor] of admins.entries()) await db.query('insert into public.allowed_admins(email,is_owner) values($1,$2)', [actor.email,index === 0]);
+  await db.query('insert into private.enquiry_notification_recipients(email) values($1),($2)', [extra.email,admins[1].email]);
+  await db.query('insert into private.enquiry_notification_recipients(email,enabled) values($1,false)', [disabledEmail]);
+  async function as(role, actor, work) {
+    const claims = actor ? { sub: actor.id, email: actor.email, app_metadata: { provider: actor.provider || 'google' }, user_metadata: { provider: 'google' } } : {};
+    await db.query("select set_config('request.jwt.claims',$1,false)", [JSON.stringify(claims)]); await db.exec(`set role ${role}`);
+    try { return await work(); } finally { await db.exec('reset role'); await db.query("select set_config('request.jwt.claims','{}',false)"); }
+  }
+  const call = async (name, args = {}) => {
+    const entries = Object.entries(args);
+    return (await db.query(`select public.${name}(${entries.map(([key], index) => `${key}=>$${index + 1}`).join(',')}) value`, entries.map(([, value]) => value))).rows[0].value;
+  };
+  const service = (name, args) => as('service_role', null, () => call(name, args));
+  const registration = formType => ({ full_name: 'Synthetic public-form parent', email: parent.email, phone: '+12025550999', metadata: {
+    submissionId: randomUUID(), formType, childName: 'Synthetic child', age: '9', community: 'Synthetic locality', sport: 'Football', phoneCountry: 'US',
+    address: 'Synthetic address', note: 'Synthetic private parent note', guardianConsent: true, consentVersion: '2026-11-09',
+    termsAccepted: formType === 'enrol', termsVersion: formType === 'enrol' ? '2026-11-05' : '',
+  } });
+  const intake = type => type === 'trial' || type === 'enrol'
+    ? { type, rpc: 'submit_registration', actor: parent, payload: registration(type), jobKind: 'new_request' }
+    : { type, rpc: type === 'consulting' ? 'submit_consulting_enquiry' : 'submit_enquiry', actor: null,
+      payload: type === 'consulting' ? consulting() : type === 'school' ? school() : society(), jobKind: type === 'consulting' ? 'consulting_enquiry' : 'new_enquiry' };
+  const submit = item => as(item.actor ? 'authenticated' : 'anon', item.actor, () => call(item.rpc, { payload: JSON.stringify(item.payload) }));
+  const jobs = async () => (await db.query('select * from private.admin_notification_outbox order by id')).rows;
+  const cohort = async receipt => (await jobs()).filter(job => [job.registration_id,job.enquiry_id,job.consulting_enquiry_id].includes(receipt.id));
+  const isolated = async work => { await db.exec('begin'); try { await work(); } finally { await db.exec('rollback'); } };
+  const expectedRecipients = [...admins.map(actor => actor.email),extra.email].sort();
+  const legacy = [];
+  for (const type of ['trial','enrol','school','society','consulting']) {
+    const item = intake(type); item.receipt = await submit(item); legacy.push(item);
+    assert.equal((await cohort(item.receipt)).length, ['school','society'].includes(type) ? 5 : 4);
+  }
+  await db.exec("insert into private.notification_digest_windows(window_start,window_end,generated_at,summary) values('2026-11-02T00:00:00Z','2026-11-02T04:00:00Z','2026-11-02T04:01:00Z','{}')");
+  for (const actor of admins) await db.query("insert into private.admin_notification_outbox(kind,window_end,recipient_email) values('digest','2026-11-02T04:00:00Z',$1)", [actor.email]);
+  for (const [index, job] of (await jobs()).entries()) {
+    const state = ['pending','sent','unconfirmed','cancelled'][index % 4];
+    await db.query("update private.admin_notification_outbox set state=$2,attempts=$3,next_attempt_at=now()+interval '1 day',sent_at=case when $2='sent' then now() else null end,failure_code=case when $2='unconfirmed' then 'delivery_unconfirmed' when $2='cancelled' then 'recipient_revoked' else '' end where id=$1", [job.id,state,state === 'unconfirmed' ? 2 : 1]);
+  }
+  const oldJobs = await jobs();
+  async function snapshot() {
+    const result = {};
+    const tables = (await db.query("select table_schema||'.'||table_name name from information_schema.tables where table_schema in ('public','private','auth') and table_type='BASE TABLE' order by 1")).rows;
+    for (const { name } of tables) result[name] = (await db.query(`select to_jsonb(r) value from ${name} r order by to_jsonb(r)::text`)).rows;
+    result.functions = (await db.query("select p.oid::regprocedure::text signature,pg_get_functiondef(p.oid) definition from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname in ('public','private') and p.proname not in ('enqueue_registration_notification','enqueue_consulting_enquiry_notification','prepare_admin_notification') order by 1")).rows;
+    result.grants = (await db.query("select * from information_schema.table_privileges where table_schema in ('public','private') order by table_schema,table_name,grantee,privilege_type")).rows;
+    result.triggers = (await db.query("select t.tgrelid::regclass::text relation,pg_get_triggerdef(t.oid) definition,t.tgenabled from pg_trigger t join pg_class c on c.oid=t.tgrelid join pg_namespace n on n.oid=c.relnamespace where n.nspname in ('public','private') and not t.tgisinternal order by 1,2")).rows;
+    return result;
+  }
+  const before = await snapshot();
+  await db.exec(await readFile(new URL(allFormsMigration, directory), 'utf8'));
+
+  await t.test('upgrade reuses existing configuration without changing any old data, roles, mixed jobs, trigger, unrelated function or grant', async () => {
+    assert.deepEqual(await snapshot(), before);
+    assert.deepEqual(await jobs(), oldJobs);
+    for (const item of legacy) assert.deepEqual(await submit(item), { ...item.receipt, duplicate: true });
+    assert.deepEqual(await snapshot(), before, 'migration and old UUID retries never backfill an enlarged recipient cohort');
+  });
+
+  const fresh = [];
+  await t.test('all five intake types each save one row and exactly five distinct authorized recipients, including overlap deduplication', async () => {
+    for (const type of ['trial','enrol','school','society','consulting']) {
+      const item = intake(type); item.receipt = await submit(item); fresh.push(item);
+      const queued = await cohort(item.receipt);
+      assert.equal(queued.length, 5, type);
+      assert.deepEqual(queued.map(job => job.recipient_email).sort(), expectedRecipients, type);
+      assert.ok(queued.every(job => job.kind === item.jobKind && job.state === 'pending' && job.attempts === 0), type);
+      assert.equal(queued.some(job => job.recipient_email === disabledEmail), false, type);
+      assert.deepEqual(await submit(item), { ...item.receipt, duplicate: true });
+      assert.equal((await cohort(item.receipt)).length, 5, 'same UUID does not enqueue twice');
+    }
+    assert.equal((await jobs()).length, oldJobs.length + 25);
+    assert.equal((await db.query('select count(*)::int n from private.billing_accounts')).rows[0].n, 0, 'registration saves do not approve or start billing');
+  });
+
+  await t.test('changed UUID payloads, invalid consent/fields and missing or non-Google authentication create no cohort', async () => {
+    const prior = await snapshot();
+    for (const item of fresh) {
+      const conflict = structuredClone(item);
+      if (item.rpc === 'submit_registration') conflict.payload.full_name = 'Changed parent';
+      else if (item.type === 'consulting') conflict.payload.data.message = 'Changed consulting message';
+      else conflict.payload.data.contactName = 'Changed adult';
+      await assert.rejects(submit(conflict), { code: 'PT409' });
+      const invalidConsent = intake(item.type);
+      if (item.rpc === 'submit_registration') invalidConsent.payload.metadata.guardianConsent = false;
+      else invalidConsent.payload.consent.agreed = false;
+      await assert.rejects(submit(invalidConsent), { code: '22023' });
+      const invalidField = intake(item.type);
+      if (item.rpc === 'submit_registration') invalidField.payload.full_name = '';
+      else if (item.type === 'consulting') invalidField.payload.data.message = '';
+      else invalidField.payload.data.contactName = '';
+      await assert.rejects(submit(invalidField), { code: '22023' });
+    }
+    for (const type of ['trial','enrol']) {
+      const anonymous = intake(type); anonymous.actor = null;
+      await assert.rejects(submit(anonymous), { code: '42501' });
+      const nonGoogle = intake(type); nonGoogle.actor = { ...parent, provider: 'email' };
+      await assert.rejects(submit(nonGoogle), { code: '42501' });
+    }
+    assert.deepEqual(await snapshot(), prior, 'all rejected submissions leave canonical rows, configuration, activity and outbox unchanged');
+  });
+
+  await t.test('email-only identity cannot read private settings or gain dashboard, parent-review or follow-up authority', async () => {
+    for (const role of ['anon','authenticated','service_role']) {
+      assert.equal((await db.query("select has_table_privilege($1,'private.enquiry_notification_recipients','SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER') allowed", [role])).rows[0].allowed, false);
+      assert.equal((await db.query("select has_any_column_privilege($1,'private.enquiry_notification_recipients','SELECT,INSERT,UPDATE,REFERENCES') allowed", [role])).rows[0].allowed, false);
+      await as(role, role === 'authenticated' ? extra : null, () => assert.rejects(db.query('select * from private.enquiry_notification_recipients'), { code: '42501' }));
+    }
+    await as('authenticated', extra, async () => {
+      assert.equal(await call('is_admin'), false);
+      assert.deepEqual((await db.query('select id from public.registrations')).rows, []);
+      assert.deepEqual((await db.query('select id from public.enquiries')).rows, []);
+      await assert.rejects(call('review_registration', { p_id: fresh[0].receipt.id, p_decision: 'accepted', p_expected_revision: 1 }), { code: '42501' });
+      await assert.rejects(call('save_enquiry_follow_up', { p_id: fresh.find(item => item.type === 'school').receipt.id, p_status: 'contacted', p_notes: 'Not authorized', p_assignee: '', p_expected_revision: 1, p_request_id: randomUUID() }), { code: '42501' });
+    });
+    assert.deepEqual((await db.query('select to_jsonb(a) value from public.allowed_admins a order by to_jsonb(a)::text')).rows, before['public.allowed_admins']);
+    assert.deepEqual((await db.query('select to_jsonb(r) value from private.enquiry_notification_recipients r order by to_jsonb(r)::text')).rows, before['private.enquiry_notification_recipients']);
+  });
+
+  await t.test('periodic digest producer remains admin-only and forged email-only digest jobs are denied', () => isolated(async () => {
+    await db.exec("update private.notification_settings set dispatch_enabled=true,digest_cursor=date_bin(interval '4 hours',now(),timestamptz '1970-01-01')-interval '4 hours'");
+    await db.query("update private.notification_activity set occurred_at=date_bin(interval '4 hours',now(),timestamptz '1970-01-01')-interval '1 minute',digest_window_end=null where registration_id=$1", [fresh[0].receipt.id]);
+    assert.equal(await service('enqueue_admin_notification_digests', {}), 4);
+    const digest = (await db.query("select * from private.admin_notification_outbox where kind='digest' and window_end=date_bin(interval '4 hours',now(),timestamptz '1970-01-01') order by recipient_email")).rows;
+    assert.deepEqual(digest.map(job => job.recipient_email).sort(), admins.map(actor => actor.email).sort());
+    const id = randomUUID(), lease = randomUUID();
+    await db.query("insert into private.admin_notification_outbox(id,kind,window_end,recipient_email,state,attempts,lease_token,lease_until) values($1,'digest',$2,$3,'processing',1,$4,now()+interval '2 minutes')", [id,digest[0].window_end,extra.email,lease]);
+    const args = { p_id: id, p_lease_token: lease };
+    assert.equal(await service('prepare_admin_notification', args), null);
+    assert.equal(await service('begin_admin_notification_send', args), false);
+    assert.deepEqual((await db.query('select state,failure_code from private.admin_notification_outbox where id=$1', [id])).rows[0], { state: 'cancelled', failure_code: 'recipient_revoked' });
+  }));
+
+  const secret = 'synthetic-all-public-form-worker-secret-longer-than32';
+  const request = () => new Request('https://example.supabase.co/functions/v1/admin-notifications', { method: 'POST', headers: { Authorization: `Bearer ${secret}` } });
+  await t.test('actual SQL and worker deliver 25 form jobs with five matching subjects and the correct email-only recipient, without replaying history', async () => {
+    await db.exec('update private.notification_settings set dispatch_enabled=true'); const sent = [];
+    const handler = createNotificationHandler({ secret, dashboardOrigin: 'https://uat.letsaimit.com', rpc: service, sendEmail: async message => { sent.push(message); return { accepted: true }; } });
+    let sentCount = 0;
+    for (let index = 0; index < 4; index++) {
+      const response = await handler(request()); assert.equal(response.status, 200);
+      const result = await response.json(); sentCount += result.sent;
+      assert.equal(result.failedAttempts, 0); assert.equal(result.unconfirmed, 0);
+    }
+    assert.equal(sentCount, 25); assert.equal(sent.length, 25);
+    const subjects = ['LetsAimIt: New trial request','LetsAimIt: New enrolment request','LetsAimIt: New school enquiry','LetsAimIt: New community enquiry','LetsAimIt: New consulting enquiry'];
+    for (const subject of subjects) {
+      const matching = sent.filter(message => message.subject === subject);
+      assert.equal(matching.length, 5, subject);
+      assert.deepEqual(matching.map(message => message.recipientEmail).sort(), expectedRecipients, subject);
+    }
+    assert.deepEqual(sent.filter(message => message.recipientEmail === extra.email).map(message => message.subject).sort(), [...subjects].sort());
+    assert.equal(sent.some(message => message.recipientEmail === disabledEmail), false);
+    assert.equal(new Set(sent.map(message => message.messageId)).size, 25);
+    for (const message of sent) { assert.match(message.messageId, /^<[0-9a-f-]{36}@letsaimit\.com>$/); assert.equal(message.replyTo, undefined); }
+    for (const item of fresh) assert.ok((await cohort(item.receipt)).every(job => job.state === 'sent' && job.attempts === 1));
+    assert.deepEqual((await jobs()).filter(job => oldJobs.some(old => old.id === job.id)), oldJobs);
+    assert.equal((await db.query('select count(*)::int n from public.allowed_admins')).rows[0].n, 4);
+  });
+
+  for (const type of ['trial','enrol','consulting']) await t.test(`disabled extra is omitted when a fresh ${type} intake is enqueued`, () => isolated(async () => {
+    await db.query('update private.enquiry_notification_recipients set enabled=false where email=$1', [extra.email]);
+    const item = intake(type); const receipt = await submit(item);
+    assert.deepEqual((await cohort(receipt)).map(job => job.recipient_email).sort(), admins.map(actor => actor.email).sort());
+  }));
+
+  for (const type of ['trial','enrol','consulting']) for (const phase of ['before-prepare','after-prepare']) await t.test(`worker ${type} revocation ${phase} never invokes SMTP`, () => isolated(async () => {
+    const item = intake(type); const receipt = await submit(item); const job = (await cohort(receipt)).find(value => value.recipient_email === extra.email);
+    await db.query("update private.admin_notification_outbox set next_attempt_at=now()+interval '1 day' where id<>$1 and state='pending'", [job.id]);
+    if (phase === 'before-prepare') await db.query('update private.enquiry_notification_recipients set enabled=false where email=$1', [extra.email]);
+    let prepared = false; let prepareCalls = 0; let smtpCalls = 0;
+    const rpc = async (name, args) => {
+      const result = await service(name, args);
+      if (name === 'prepare_admin_notification' && args.p_id === job.id) {
+        prepareCalls++;
+        if (phase === 'before-prepare') assert.equal(result, null);
+        else {
+          assert.equal(result.kind, item.jobKind); assert.equal(result.recipientEmail, extra.email);
+          prepared = true; await db.query('update private.enquiry_notification_recipients set enabled=false where email=$1', [extra.email]);
+        }
+      }
+      return result;
+    };
+    const handler = createNotificationHandler({ secret, dashboardOrigin: 'https://uat.letsaimit.com', rpc, sendEmail: async () => { smtpCalls++; return { accepted: true }; } });
+    assert.equal((await handler(request())).status, 200);
+    assert.equal(prepareCalls, 1); assert.equal(prepared, phase === 'after-prepare'); assert.equal(smtpCalls, 0);
+    assert.deepEqual((await db.query('select state,failure_code from private.admin_notification_outbox where id=$1', [job.id])).rows[0], { state: 'cancelled', failure_code: 'recipient_revoked' });
+  }));
+});
