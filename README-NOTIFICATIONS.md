@@ -30,9 +30,10 @@ references and the separate migration-history administration limitation.
 - Parent identity and admin permission are independent. A Google account may use
   My requests and, when currently allowlisted, the team dashboard. This does not
   automatically grant coach permissions or create an exclusive account-role enum.
-- A saved parent request creates one durable email job for each approved admin.
-  Delivery rechecks membership and sends one message to one account at a time.
-  New admins do not automatically receive historical individual alerts.
+- A saved parent request creates one durable email job for each approved admin
+  and enabled form-alert email recipient, deduplicating overlap. Delivery rechecks
+  current eligibility and sends one message to one account at a time. New recipients
+  do not automatically receive historical individual alerts.
 - Accept/Decline links carry navigation intent only. An approved admin signs in,
   reviews the request and explicitly confirms. The server saves an independent,
   audited decision with a revision check. Follow-up status remains separate.
@@ -90,27 +91,50 @@ Existing settings and credentials remain unchanged. No historical enquiry is
 automatically queued; any authorized recovery must pin the exact saved records
 and use the same per-enquiry/per-admin dedupe.
 
-## Additional school/community email recipients
+## Additional public-form email recipients
 
 `private.enquiry_notification_recipients` holds operator-configured, enabled
-email recipients for school/community alerts only. The enqueue trigger uses a
-deduplicated union of current approved admins and this setting. It does not add
+email recipients for newly saved trial, enrolment, school, community and consulting
+forms. Each intake enqueue trigger uses a deduplicated union of current approved
+admins and this setting. It does not add
 these addresses to dashboard membership. Existing dashboard actions still require
-an approved Google account; the full saved contact details are in the email.
+an approved Google account. School/community and consulting emails carry their
+saved enquiry contact details; registration emails retain their existing request
+summary and approved-admin dashboard boundary.
 
 Apply `20261214174412_enquiry_email_recipients.sql` only after the complete
 compatibility bridge is verified. The migration creates an empty private table;
 recipient values are target configuration, saved separately through the authorized
 native operator path and verified by readback. No public/client configuration RPC
-or direct application-role table access is granted. Existing SMTP/worker source
-is compatible and does not need replacement for this database-only change.
+or direct application-role table access is granted. That original migration29
+was database-only and required no worker replacement; the later migration30
+upgrade order is described below.
 
-Adding a recipient affects new enquiry saves, never historical rows or exact
+The forward `20261215073458_all_public_form_notification_recipients.sql` extends
+the original school/community-only setting to the other saved public forms.
+It preserves the private setting name for compatibility and does not insert or
+copy recipient rows. Existing configured enabled recipients become eligible for
+`new_request`, `new_enquiry` and `consulting_enquiry`; periodic digests still use
+only approved admins. No form caller chooses the recipients.
+
+Deploy the matching Edge source before this forward migration. Registration body
+text now uses the same Unicode character limits and whitespace rules as the saved
+registration contract, with HTML escaping retained; valid pasted text must not
+save successfully and then fail to render its alert. SMTP headers, origin checks
+and fixed subjects remain strict. The shared module is bundled by
+`admin-notifications`, `billing-worker` and `coaching-worker`; carry the same source
+to these affected functions without changing their settings or dispatch flags.
+
+Adding a recipient affects new form saves, never historical rows or exact
 submission retries. Disabling/removing an email-only recipient prevents pending
 send authorization unless that address is independently a current approved admin.
-Prepare and the existing begin-send recheck enforce current eligibility. Request,
-digest, consulting and all financial/coaching recipient rules remain unchanged;
-sent and uncertain-delivery jobs are never reset by this setting.
+Prepare and the existing begin-send recheck enforce current eligibility. Digest
+and all financial/coaching recipient rules remain unchanged; sent and
+uncertain-delivery jobs are never reset by this setting. Rejected or unsaved
+attempts generate no intake alert. If a save commits but its receipt is lost,
+retry the same submission UUID to recover the original receipt and one cohort.
+A sign-in, search, filter, admin
+edit or external WhatsApp/mailto link is not a new saved public form.
 
 ## First-install deployment order
 

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import { PGlite } from '@electric-sql/pglite';
+import { createNotificationHandler } from '../supabase/functions/_shared/notification-worker.js';
 
 const directory=new URL('../supabase/migrations/',import.meta.url);
 const names=(await readdir(directory)).filter(name=>name.endsWith('.sql')).sort();
@@ -249,6 +250,48 @@ test('full migration chain protects parent ownership and admin decisions, with d
     assert.equal(await service('enqueue_admin_notification_digests'),0,'revisiting a frozen window never sends a correction email');
     assert.equal((await db.query('select digest_window_end from private.notification_activity where registration_id=$1',[later.id])).rows[0].digest_window_end,null,'newly visible activity waits for a NEW scheduled window');
     assert.deepEqual((await db.query('select summary from private.notification_digest_windows where window_end=$1',[closed])).rows[0].summary,summary);
+  });
+  await context.test('saved registration separators and Unicode limits pass the actual worker without duplicate alerts or billing',async()=>{
+    await db.exec('begin');
+    try {
+      await db.exec("delete from private.admin_notification_outbox; update private.notification_settings set dispatch_enabled=true,digest_cursor=date_bin(interval '4 hours',now(),timestamptz '1970-01-01 00:00:00+00') where id");
+      const billingBefore=(await db.query('select to_jsonb(a) value from private.billing_accounts a order by id')).rows;
+      const saved=[];
+      for (const kind of ['trial','enrol']) {
+        const payload=input(kind);
+        payload.full_name='Parent\u2028Guardian\t<saved>';
+        payload.metadata.childName='Child\r\n<saved>\u2029';
+        payload.metadata.community='🏀'.repeat(120);
+        const receipt=await as('authenticated',parentA,()=>submit(payload));
+        assert.equal(receipt.ok,true);
+        assert.equal((await as('authenticated',parentA,()=>submit(payload))).duplicate,true);
+        saved.push(receipt);
+      }
+      const secret='synthetic-registration-renderer-worker-secret-longer-than32';
+      const messages=[];
+      const handler=createNotificationHandler({secret,dashboardOrigin:'https://uat.letsaimit.com',
+        rpc:(name,args={})=>service(name,Object.values(args)),
+        sendEmail:async message=>{messages.push(message);return {accepted:true};}});
+      const request=()=>new Request('https://example.supabase.co/functions/v1/admin-notifications',{method:'POST',headers:{Authorization:`Bearer ${secret}`}});
+      const result=await (await handler(request())).json();
+      assert.deepEqual([result.sent,result.failedAttempts,result.unconfirmed],[4,0,0]);
+      await handler(request());assert.equal(messages.length,4);
+      assert.deepEqual(messages.map(message=>message.subject).sort(),['LetsAimIt: New trial request','LetsAimIt: New trial request','LetsAimIt: New enrolment request','LetsAimIt: New enrolment request'].sort());
+      for (const message of messages) {
+        assert.ok([owner.email,backup.email].includes(message.recipientEmail));
+        assert.ok(message.text.includes('Parent\u2028Guardian\t<saved>'));
+        assert.ok(message.text.includes('🏀'.repeat(120)));
+        assert.match(message.html,/&lt;saved&gt;/);
+        assert.doesNotMatch(message.html,/<saved>/);
+        assert.equal(message.replyTo,undefined);
+        assert.match(message.messageId,/^<[0-9a-f-]{36}@letsaimit\.com>$/);
+      }
+      for (const receipt of saved) {
+        const jobs=(await db.query('select state,attempts from private.admin_notification_outbox where registration_id=$1',[receipt.id])).rows;
+        assert.equal(jobs.length,2);assert.ok(jobs.every(job=>job.state==='sent'&&job.attempts===1));
+      }
+      assert.deepEqual((await db.query('select to_jsonb(a) value from private.billing_accounts a order by id')).rows,billingBefore);
+    } finally {await db.exec('rollback');}
   });
   await context.test('deleting an auth account detaches ownership without claiming or exposing that row elsewhere',async()=>{
     const before=await mine(parentB);assert.ok(before.length>0);

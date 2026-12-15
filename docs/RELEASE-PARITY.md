@@ -1445,3 +1445,43 @@ on UAT and production, with no admin-role grant. The address remains outside Git
 | Actual public Chrome and database | UAT public UI **406**, READY **`dpl_CpJTz2FGrn52i2Z9iM5yuqu2umzF`** on its actual alias; production public UI **`8f0c90957bc3557f1cd52ff2c52a14091c87de81`** on the existing production deployment during the journey. Both exercised live schema29/configuration: **one school + one society save per target → 2 canonical rows/10 SENT at attempt1**, including **2 jobs to the confirmed email-only recipient** and0 other-kind jobs to it. School reset/status and society automatic close/body unlock/clean unchecked-consent reopen passed. Existing data, consulting/history/jobs, settings, catalog and recipient configuration were preserved. UAT main/Admin JS+CSS matched8f in all4 path/byte/hash comparisons. |
 | Sender Sent-copy proof and limits | In the approved sender's connected Gmail, **both canonical Message-ID searches per target** matched the school/community Sent copies; explicit To headers matched the confirmed recipient, with exact target content and correct environment admin action. This is **not recipient Inbox or Spam inspection**. Native SENT is SMTP acknowledgement, not a guarantee of placement or future delivery. Existing admin links still require admin authorization. No payment, approval, deletion, fresh OAuth or other notification-kind expansion; the two labelled QA rows per target remain. |
 | Evidence and finalization | [Sanitized release record](../deployment/release-evidence/2026-12-14-enquiry-email-recipient.json); detailed native/Chrome/Sent/CI proof outside Git in `/Users/ankit.kumar/Desktop/LetsAimIt-audit-2026-12-14/notification-recipient-addition-2026-12-14/`. Exact target address and row/job/message identifiers are private. Final Git/Vercel READY aliases, CI and four runtime asset fingerprints per target are recorded separately after the documentation descendant/promotion; no repeated browser journey is implied. |
+
+## 15 December 2026 — All Public Form Alert Coverage (staged)
+
+The user requested an admin notification for every saved website form, continuing
+with the confirmed email-only recipient on UAT and production. The source audit
+maps all coaching-site entry points to four shared intake modes: trial,
+enrolment, school and society. The existing consulting intake shares the backend
+and worker. Search/sign-in/admin editors and manual WhatsApp/mailto links are
+not saved public form submissions; unused historical Google Forms deployments
+remain a separate, unaudited external boundary.
+
+The new forward `20261215073458_all_public_form_notification_recipients.sql`
+extends the existing private recipient setting to `new_request` and
+`consulting_enquiry` alongside `new_enquiry`. It replaces only the two intake
+producers and current-recipient preparation check, with one table comment update.
+It seeds no data and grants no dashboard role; digest, billing and coaching
+recipient rules remain unchanged. All existing receipt/recipient dedupe,
+begin-send rechecks and delivery-uncertainty behavior remain in use.
+
+A second reproduced gap allowed valid saved registration text to fail email
+rendering: internal tabs/Unicode separators and SQL-valid emoji character counts.
+The body renderer now follows the accepted registration text contract, retains
+HTML escaping, and leaves header/origin validation strict. Carry the changed
+shared module to `admin-notifications`, `billing-worker` and `coaching-worker`
+before the forward SQL on each target, preserving current settings and secrets.
+
+Local verification passed **710 Node tests/0 failures**, the build, **68 assets**
+and **13 indexing checks**. Actual SQL/worker regressions cover all five intake
+modes, five deduplicated recipients each, exact retries, rejected attempts,
+unchanged old rows/jobs/roles, digest exclusion, revocation at prepare/begin-send,
+valid Unicode text and mocked SMTP. Fresh acceptance rejects disabled triggers
+and incorrect dedupe indexes. Provider responses are mocked in these tests.
+
+Fresh read-only native preflight on both targets found no open, failed or
+unconfirmed notification jobs. Current owning routing bodies match the prior
+source; the configured mailbox is enabled and non-admin. Each target's own
+unrelated catalog differences are preserved, including existing UAT-only helper
+objects. This is preparation, not a claim of applied SQL, deployed Edge source,
+new live submissions or receiving-Inbox placement. Exact release and live
+verification evidence will be recorded after the target checks.

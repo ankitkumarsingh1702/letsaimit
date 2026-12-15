@@ -11,7 +11,7 @@ declare production_ref text:=current_setting('letsaimit.production_ref',true);
   owner_email text:=lower(btrim(current_setting('letsaimit.approved_owner_email',true)));
   coach_email text:=lower(btrim(current_setting('letsaimit.approved_coach_email',true)));
   name text;column_name text;relation regclass;routine regprocedure;
-  rls boolean;n bigint;valid boolean;
+  rls boolean;n bigint;valid boolean;intake record;
   tables text[]:=array['public.allowed_admins','public.registrations','public.enquiries','public.consulting_enquiries',
     'private.notification_settings','private.notification_digest_windows','private.notification_activity','private.admin_notification_outbox','private.enquiry_notification_recipients',
     'private.billing_settings','private.billing_accounts','private.billing_invoices','private.billing_ledger','private.billing_jobs',
@@ -153,6 +153,24 @@ begin
       and conname='notification_outbox_source_check' and convalidated) then
     raise exception 'FRESH_BACKEND_ENQUIRY_NOTIFICATIONS_REQUIRED';
   end if;
+  for intake in select * from (values
+    ('private.enqueue_registration_notification()','public.registrations','enqueue_registration_notification','notification_new_request_dedupe','registration_id','(kind = ''new_request''::text)'),
+    ('private.enqueue_consulting_enquiry_notification()','public.consulting_enquiries','enqueue_consulting_enquiry_notification','notification_consulting_dedupe','consulting_enquiry_id','(consulting_enquiry_id IS NOT NULL)')
+  ) expected(signature,source_table,trigger_name,dedupe_name,source_column,predicate) loop
+    routine:=to_regprocedure(intake.signature);
+    if routine is null or has_function_privilege('service_role',routine,'EXECUTE')
+      or not exists(select 1 from pg_trigger where tgrelid=intake.source_table::regclass
+        and tgname=intake.trigger_name and tgfoid=routine::oid and tgenabled='O' and tgtype=5)
+      or not exists(select 1 from pg_index i join pg_class c on c.oid=i.indexrelid
+        where c.relnamespace='private'::regnamespace and c.relname=intake.dedupe_name
+          and i.indrelid='private.admin_notification_outbox'::regclass
+          and i.indisunique and i.indisvalid and i.indnkeyatts=2 and i.indnatts=2
+          and i.indkey[0]=(select attnum from pg_attribute where attrelid=i.indrelid and attname=intake.source_column)
+          and i.indkey[1]=(select attnum from pg_attribute where attrelid=i.indrelid and attname='recipient_email')
+          and pg_get_expr(i.indpred,i.indrelid)=intake.predicate) then
+      raise exception 'FRESH_BACKEND_FORM_NOTIFICATIONS_REQUIRED: %',intake.source_table;
+    end if;
+  end loop;
   foreach name in array service_rpcs loop
     routine:=to_regprocedure(name);
     if routine is null or not has_function_privilege('service_role',routine,'EXECUTE')
