@@ -153,7 +153,12 @@ Existing enquiries and follow-up changes are not automatically replayed into ema
 The subsequent `20261214174412_enquiry_email_recipients.sql` adds a private,
 initially empty email-only recipient setting for new school/community alerts.
 Configure confirmed target mailboxes separately on each environment; this does
-not grant dashboard access or change consulting/parent/billing recipients.
+not grant dashboard access. The later
+`20261215073458_all_public_form_notification_recipients.sql` extends that existing
+email-only setting to new trial/enrolment and consulting submissions as well.
+Periodic digest, billing and coaching recipients stay separate. Deploy the
+matching shared notification renderer to its affected workers first; no recipient
+row, credential or historical submission is copied or replayed by this migration.
 See the notification guide for exact eligibility and upgrade behavior.
 
 Apply the complete migration set in order to a new, empty target. For an existing

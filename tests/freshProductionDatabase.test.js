@@ -27,7 +27,7 @@ test('fresh production acceptance checks the complete migration set without enab
     for(const [,name] of source.matchAll(/create table\s+([\w.]+)/gi))createdTables.push(name);
     await db.exec(source);
   }
-  assert.equal(files.length,29);
+  assert.equal(files.length,30);
   assert.equal(createdTables.length,28);
   for(const table of createdTables)assert.ok(acceptance.includes("'"+table+"'"),'Acceptance covers '+table);
   const bootstrap=await readFile(new URL('../supabase/bootstrap-owner.sql',import.meta.url),'utf8');
@@ -135,6 +135,35 @@ test('fresh production acceptance checks the complete migration set without enab
     await db.exec('alter table '+table+' drop constraint enquiry_notification_recipient_email_check');
     await expectFailure('FRESH_BACKEND_ENQUIRY_RECIPIENT_CONFIGURATION_REQUIRED');
     await db.exec('alter table '+table+' add constraint enquiry_notification_recipient_email_check '+constraint);
+    await verify();
+  });
+  await t.test('registration and consulting each require an enabled intake trigger and recipient dedupe',async()=>{
+    for(const [table,trigger,index,sourceColumn] of [
+      ['public.registrations','enqueue_registration_notification','private.notification_new_request_dedupe','registration_id'],
+      ['public.consulting_enquiries','enqueue_consulting_enquiry_notification','private.notification_consulting_dedupe','consulting_enquiry_id'],
+    ]){
+      const helper='private.'+trigger+'()';
+      await db.exec('grant execute on function '+helper+' to service_role');
+      await expectFailure('FRESH_BACKEND_FORM_NOTIFICATIONS_REQUIRED');
+      await db.exec('revoke execute on function '+helper+' from service_role');
+      await db.exec('alter table '+table+' disable trigger '+trigger);
+      await expectFailure('FRESH_BACKEND_FORM_NOTIFICATIONS_REQUIRED');
+      await db.exec('alter table '+table+' enable trigger '+trigger);
+      const definition=(await db.query('select pg_get_indexdef($1::regclass) definition',[index])).rows[0].definition;
+      await db.exec('drop index '+index);
+      await expectFailure('FRESH_BACKEND_FORM_NOTIFICATIONS_REQUIRED');
+      const name=index.split('.')[1];
+      for(const wrongTarget of [
+        'private.enquiry_notification_recipients(email)',
+        'private.admin_notification_outbox(id)',
+        'private.admin_notification_outbox('+sourceColumn+',recipient_email) where false',
+      ]){
+        await db.exec('create unique index '+name+' on '+wrongTarget);
+        await expectFailure('FRESH_BACKEND_FORM_NOTIFICATIONS_REQUIRED');
+        await db.exec('drop index '+index);
+      }
+      await db.exec(definition);
+    }
     await verify();
   });
   await t.test('production workers cannot route into the UAT backend',async()=>{

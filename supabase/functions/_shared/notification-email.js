@@ -35,6 +35,17 @@ function field(value, name, max, { optional = false } = {}) {
   return clean;
 }
 
+// Match private.registration_text for saved body content. PostgreSQL counts
+// Unicode codepoints, trims spaces, and permits CR/LF/TAB in these values.
+// Header addresses, configured origins and fixed subjects keep their own rules.
+function registrationBodyField(value, name, max, { optional = false } = {}) {
+  if (optional && (value === undefined || value === null)) return "";
+  if (typeof value !== "string" || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f]/u.test(value)) throw new TypeError(`Invalid ${name}.`);
+  const clean = value.replace(/^ +| +$/g, "");
+  if ((!optional && !clean) || [...clean].length > max) throw new TypeError(`Invalid ${name}.`);
+  return clean;
+}
+
 function instant(value, name) {
   if (typeof value !== "string" || !ISO_INSTANT.test(value)) throw new TypeError(`Invalid ${name}.`);
   const calendarDate = value.slice(0, 10);
@@ -97,8 +108,8 @@ export function buildConsultingEnquiryEmail({ enquiry } = {}) {
   const rows = [["Name", name], ...(company ? [["Company", company]] : []), ["Work email", email], ["Received (IST)", received]];
   return {
     subject: `LetsAimIt: ${title}`,
-    html: shell(title, `${table(rows)}<h2 style="margin:20px 0 12px;font-size:16px;font-weight:600">Message</h2><p style="margin:0 0 20px;font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere">${escapeHtml(message)}</p>${actionLink(`mailto:${encodeURIComponent(email)}`, "Reply to enquiry", true)}<p style="margin:12px 0 0;color:#60736c;font-size:12px;line-height:1.6">Saved from the LetsAimIt consulting contact form and shared with current approved admins.</p>`),
-    text: [`LetsAimIt — ${title}`, "", ...rows.map(([label, value]) => `${label}: ${value}`), "", "Message:", message, "", `Reply to: ${email}`, "", "Saved from the LetsAimIt consulting contact form and shared with current approved admins."].join("\n"),
+    html: shell(title, `${table(rows)}<h2 style="margin:20px 0 12px;font-size:16px;font-weight:600">Message</h2><p style="margin:0 0 20px;font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere">${escapeHtml(message)}</p>${actionLink(`mailto:${encodeURIComponent(email)}`, "Reply to enquiry", true)}<p style="margin:12px 0 0;color:#60736c;font-size:12px;line-height:1.6">Saved from the LetsAimIt consulting contact form and shared with configured notification recipients.</p>`),
+    text: [`LetsAimIt — ${title}`, "", ...rows.map(([label, value]) => `${label}: ${value}`), "", "Message:", message, "", `Reply to: ${email}`, "", "Saved from the LetsAimIt consulting contact form and shared with configured notification recipients."].join("\n"),
   };
 }
 
@@ -108,10 +119,10 @@ export function buildNewRequestEmail({ request, dashboardOrigin } = {}) {
   if (typeof request.id !== "string" || !UUID.test(request.id)) throw new TypeError("Invalid request id.");
   if (!["trial", "enrol"].includes(request.formType)) throw new TypeError("Invalid request type.");
   const base = origin(dashboardOrigin);
-  const parentName = field(request.parentName, "parent name", 80);
-  const childName = field(request.childName, "child name", 80, { optional: true });
-  const sport = field(request.sport, "sport", 80);
-  const community = field(request.community, "community", 120);
+  const parentName = registrationBodyField(request.parentName, "parent name", 80);
+  const childName = registrationBodyField(request.childName, "child name", 80, { optional: true });
+  const sport = registrationBodyField(request.sport, "sport", 80);
+  const community = registrationBodyField(request.community, "community", 120);
   const received = `${formatter.format(instant(request.submittedAt, "received time"))} IST`;
   const type = request.formType === "trial" ? "Trial" : "Enrolment";
   const title = `New ${type.toLowerCase()} request`;
@@ -125,7 +136,7 @@ export function buildNewRequestEmail({ request, dashboardOrigin } = {}) {
   const instruction = "Open the request with your approved Google account, then confirm your decision in the dashboard.";
   return {
     subject: `LetsAimIt: ${title}`,
-    html: shell(title, `${table(rows)}<p style="margin:20px 0 14px;font-size:14px;line-height:1.6">${instruction}</p><div>${actionLink(links.accept, "Accept", true)}${actionLink(links.decline, "Decline")}</div><p style="margin:10px 0 0;color:#60736c;font-size:12px;line-height:1.6">The links open the request for review. Your decision is saved only after you confirm it there.</p>`),
+    html: shell(title, `${table(rows, { preserveLines: true })}<p style="margin:20px 0 14px;font-size:14px;line-height:1.6">${instruction}</p><div>${actionLink(links.accept, "Accept", true)}${actionLink(links.decline, "Decline")}</div><p style="margin:10px 0 0;color:#60736c;font-size:12px;line-height:1.6">The links open the request for review. Your decision is saved only after you confirm it there.</p>`),
     text: [`LetsAimIt — ${title}`, "", ...rows.map(([label, value]) => `${label}: ${value}`), "", instruction, "", `Accept: ${links.accept}`, `Decline: ${links.decline}`, "", "The links open the request for review. Your decision is saved only after you confirm it there."].join("\n"),
   };
 }
