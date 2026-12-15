@@ -9,16 +9,20 @@ export const engagementsSection = items => `<section class="section reading enga
 function renderEngagementBrief() {
   return `<div class="engagement-brief">
     <p class="engagement-intro"><strong>Scope, length and fees</strong> are set per project once we've talked through the problem.</p>
-    <div class="engagement-contact"><a class="engagement-cta" href="/#contact">Start a conversation</a></div>
+    <div class="engagement-contact"><a class="engagement-cta" href="https://calendar.app.google/U41uRb5JkxNTtpQ98" target="_blank" rel="noopener noreferrer">Book a call</a></div>
   </div>`;
 }
 
 function renderEngagementToolbar() {
-  return `<div class="engagement-toolbar"><p class="engagement-overview">${esc('Four ways to engage.')}</p><div class="engagement-swatches" aria-hidden="true"><span data-engagement-tone="plum"></span><span data-engagement-tone="coral"></span><span data-engagement-tone="violet"></span><span data-engagement-tone="honey"></span></div></div>`;
+  return `<div class="engagement-toolbar"><p class="engagement-overview">Six ways to engage. Select one for timing and deliverables.</p><div class="engagement-swatches" aria-hidden="true"><span data-engagement-tone="plum"></span><span data-engagement-tone="coral"></span><span data-engagement-tone="violet"></span><span data-engagement-tone="honey"></span></div></div>`;
 }
 
 function renderEngagementOption(item, index) {
-  const tone = ['plum', 'coral', 'violet', 'honey'][index];
+  const tones = ['plum', 'coral', 'violet', 'honey'];
+  const tone = tones[index % tones.length];
   const titleId = `engagement-option-${index + 1}-title`;
-  return `<article class="engagement-option" data-engagement-tone="${tone}" aria-labelledby="${titleId}"><h3 id="${titleId}">${esc(item.title)}</h3><div class="engagement-ribbon"><p>${esc(item.description)}</p></div></article>`;
+  return `<details class="engagement-option" data-engagement-tone="${tone}">
+    <summary class="engagement-summary"><h3 class="engagement-summary-heading"><span class="engagement-option-title" id="${titleId}">${esc(item.title)}</span> <span class="engagement-ribbon"><span class="engagement-description">${esc(item.description)}</span></span></h3></summary>
+    <div class="engagement-detail"><dl class="engagement-timing"><dt>Timing</dt><dd>${esc(item.timing)}</dd></dl><div class="engagement-deliverables"><p class="engagement-detail-label">Deliverables</p><ul>${item.deliverables.map(deliverable => `<li>${esc(deliverable)}</li>`).join('')}</ul></div></div>
+  </details>`;
 }

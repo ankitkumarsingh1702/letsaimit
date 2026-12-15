@@ -3,7 +3,7 @@ import { initializePortfolio } from './behavior/portfolio.js';
 import SiteHeader from './components/SiteHeader.jsx';
 import Footer from './components/Footer.jsx';
 import Hero from './components/Hero.jsx';
-import WorkStrip from './components/WorkStrip.jsx';
+import Credibility from './components/Credibility.jsx';
 import Experience from './components/Experience.jsx';
 import RevenueLeaks from './components/RevenueLeaks.jsx';
 import Services from './components/Services.jsx';
@@ -19,11 +19,11 @@ export default function App({ page = 'home' }) {
     <a className="skip-link" href="#main">Skip to content</a>
     <div className="paper" id="top">
       <SiteHeader page={page} />
-      {page === 'home' && <noscript><p className="route-fallback">Find services, results and ways to work together on the <a href="/services/">Services page</a>.</p></noscript>}
+      {page === 'home' && <noscript><p className="route-fallback">Explore the full <a href="/services/">work experience</a>.</p></noscript>}
       <main id="main" tabIndex="-1">
         {page === 'services'
-          ? <><Services pageHeading /><Results /><Engagements /></>
-          : <><Hero /><WorkStrip /><Experience /><RevenueLeaks /><Recommendations /><Contact /></>}
+          ? <Experience pageHeading />
+          : <><Hero /><Credibility /><RevenueLeaks /><Services /><Results /><Engagements /><Recommendations /><Contact /></>}
       </main>
       <Footer />
     </div>

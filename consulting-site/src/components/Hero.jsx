@@ -1,4 +1,4 @@
-// Full-hero composition kept equivalent to the native build.
+// The advisory introduction uses the existing architectural hero composition.
 export default function Hero() {
   return (
     <section className="hero reading" aria-labelledby="hero-title">
@@ -9,23 +9,19 @@ export default function Hero() {
     {"\n"}
     <div className="hero-blueprint-copy">
     {"\n"}
-    <h1 id="hero-title" className="hero-blueprint-title"><span className="hero-draft-line hero-draft-line--lead">From</span>
+    <h1 id="hero-title" className="hero-blueprint-title"><span className="hero-title-context">Transforming how SaaS companies</span>{' '}<span className="hero-title-outcome">sell, quote, bill and grow.</span></h1>
     {"\n"}
-    <span className="hero-draft-line hero-draft-line--bridge">first lead to</span>
+    <p className="hero-role">Independent Lead-to-Cash Advisor &amp; Fractional Product Leader</p>
     {"\n"}
-    <span className="hero-draft-line hero-draft-line--focus">paid</span>
-    {"\n"}
-    <span className="hero-draft-line hero-draft-line--signoff">invoice.</span></h1>
-    {"\n"}
-    <p className="hero-description">I’m Dhiraj. I help software companies connect pricing, sales quotes <span className="hero-copy-ending">and billing.</span></p>
+    <p className="hero-description">19 years of enterprise technology and product experience. Helping businesses simplify revenue operations, accelerate growth and scale their monetization platforms.</p>
     {"\n"}
     <div className="hero-actions">
     {"\n"}
     <div className="hero-action-links">
     {"\n"}
-    <a className="hero-cta poster-action poster-action--primary" href="#contact">Let’s talk</a>
+    <a className="hero-cta poster-action poster-action--primary" href="https://calendar.app.google/U41uRb5JkxNTtpQ98" target="_blank" rel="noopener noreferrer">Book Call</a>
     {"\n"}
-    <a className="hero-services-link poster-action poster-action--secondary" href="/services/">Services</a>
+    <a className="hero-services-link poster-action poster-action--secondary" href="#services">Explore services</a>
     {"\n"}
     </div>
     {"\n"}

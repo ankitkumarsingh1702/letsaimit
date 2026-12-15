@@ -1,0 +1,70 @@
+{
+  "scope": "Dedicated consulting presentation release",
+  "sourceCommit": "8caf247df5dc6548df3894595f8193c26c5cc4ee",
+  "baseCommit": "932047703239783a1f5ad468d1bf97bf0e81ca2a",
+  "targetBranch": "consulting",
+  "targetOrigin": "https://consulting.letsaimit.com",
+  "homeOrder": [
+    "hero",
+    "credibility",
+    "leaks",
+    "services",
+    "proof",
+    "engage",
+    "recommendations",
+    "contact"
+  ],
+  "experienceRoute": "/services/",
+  "bookingUrl": "https://calendar.app.google/U41uRb5JkxNTtpQ98",
+  "checks": {
+    "frontendTests": {
+      "passed": 42,
+      "failed": 0
+    },
+    "build": "passed",
+    "preservation": "passed",
+    "diffCheck": "passed",
+    "sourceOnlyParityPlan": "passed",
+    "backendArtifactDigest": "215420666bcaacbb7318132f5601f27ef3e94f8364c69b85bbcbd486f453aeee",
+    "orderedMigrationSources": 28
+  },
+  "localBrowser": {
+    "viewportsChecked": [
+      320,
+      390,
+      819,
+      1280
+    ],
+    "lightAndDark": true,
+    "noHorizontalOverflow": true,
+    "credibilityBoxes": 3,
+    "servicesAndSvgs": 6,
+    "experienceCards": 11,
+    "engagementOptions": 6,
+    "keyboardTimingExpansionVerified": true,
+    "bookingPageOpened": "Discovery call with Dhiraj, 30 min appointments; Google Meet details added after booking",
+    "bookingSubmitted": false,
+    "heroFont": "Plus Jakarta Sans",
+    "heroSizeEquality": {
+      "819px": [
+        "39.312px",
+        "39.312px"
+      ],
+      "390px": [
+        "32px",
+        "32px"
+      ]
+    },
+    "unusedArchivoPreloadRemoved": true
+  },
+  "sourceBoundary": {
+    "backendDeploymentAndConfigurationFilesUnchanged": 77,
+    "contactIntegrationUnchanged": true,
+    "remoteSqlApplied": false,
+    "providerSettingsChanged": false,
+    "coachingWebsitePromoted": false,
+    "liveEnquiriesSubmitted": 0,
+    "emailsTriggered": 0
+  },
+  "verificationBoundary": "This committed record is the source/local checkpoint. Exact merged SHA, READY deployment/alias binding, and final public HTTP/browser evidence are recorded in the release PR and final deployment artifact. Source parity planning does not establish applied backend parity."
+}

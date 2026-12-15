@@ -1,5 +1,5 @@
 /* Pinned evidence notes: one warm board, six complete company cards. */
-[data-page="services"] #main > #proof.results-editorial {
+#main > #proof.results-editorial {
   --result-type-value: 1.5rem;
   --result-type-title: 1rem;
   --result-type-copy: .875rem;
@@ -85,7 +85,7 @@
   #proof .result-logo-tile img { height: 26px; }
 }
 @media (max-width: 560px) {
-  [data-page="services"] #main > #proof.results-editorial { left: auto; width: auto; max-width: none; margin-inline: 16px; transform: none; }
+  #main > #proof.results-editorial { left: auto; width: auto; max-width: none; margin-inline: 16px; transform: none; }
   #proof .result-board-background { inset-inline: 0; }
   #proof .result-note-sheet { padding: 16px 14px; }
   #proof .result-company-heading { grid-template-columns: minmax(0, 1fr); gap: 8px; }
@@ -96,7 +96,7 @@
   #proof .result-metric dt, #proof .result-metric dd, #proof .result-company-heading h3, #proof .result-detail-copy, #proof .result-detail-copy p, #proof .result-work-notes li, #proof .result-card-subtitle { color: CanvasText; }
 }
 @media print {
-  [data-page="services"] #main > #proof.results-editorial { left: auto; width: 100%; max-width: none; margin-inline: 0; transform: none; }
+  #main > #proof.results-editorial { left: auto; width: 100%; max-width: none; margin-inline: 0; transform: none; }
   #proof .result-board-background, #proof .result-pin { display: none; }
   #proof .result-companies { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   #proof .result-company { margin-top: 0 !important; padding: 0; border: 0; box-shadow: none; break-inside: avoid; }

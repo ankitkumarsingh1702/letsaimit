@@ -5,7 +5,7 @@ const icon=n=>`<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="current
 export function headerContents(page, contact) {
   return `<div class="header-bar">
 <a class="header-wordmark" href="/" aria-label="Dhiraj Mishra — home"><span>Dhiraj</span> <span>Mishra</span></a>
-<nav class="page-nav" aria-label="Pages"><a href="/"${page==='home'?' aria-current="page"':''}>Home</a><a href="/services/"${page==='services'?' aria-current="page"':''}>Services</a></nav>
+<nav class="page-nav" aria-label="Pages"><a href="/"${page==='home'?' aria-current="page"':''}>Home</a><a href="/services/"${page==='services'?' aria-current="page"':''}>Experience</a></nav>
 <div class="header-controls">
 <a class="header-ribbon" href="${page==='services'?'/#contact':'#contact'}" aria-label="Talk to Dhiraj"><span>Talk</span><span class="ribbon-joining-word">to</span><span>Dhiraj</span></a>
 <button class="theme-toggle nav-icon" aria-label="Switch to dark appearance" title="Change appearance" type="button"><span class="sun-icon">${icon('sun')}</span><span class="moon-icon">${icon('moon')}</span></button>
@@ -32,7 +32,7 @@ function footerBrand() {
 }
 
 function footerNavigation() {
-  return `<nav class="footer-nav footer-column" aria-label="Footer navigation"><a href="/">Home</a><a href="/services/" aria-label="Services — See what I cover">Services</a></nav>`;
+  return `<nav class="footer-nav footer-column" aria-label="Footer navigation"><a href="/">Home</a><a href="/services/" aria-label="Work experience — See my background">Experience</a></nav>`;
 }
 
 function footerColumns(contact) {
