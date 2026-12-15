@@ -1427,3 +1427,39 @@ branches and kind constraints still differ. The complete forward bridge is
 staged in source; this release executes no database migration or coaching-site
 promotion. [Sanitized repair evidence](../deployment/release-evidence/2026-12-14-consulting-handler-fix.json)
 records these limits, deployed runtime hashes and prior live receipt separately.
+
+
+## 15 December 2026 — Consulting Home journey and unified hero typography
+
+The user explicitly selected `consulting.letsaimit.com`. Presentation source
+`8caf247df5dc6548df3894595f8193c26c5cc4ee` reorganizes Home as Hero, three
+credibility boxes, revenue problems, six Services, Results, six expandable ways
+to work together, recommendations and Contact. The full original 11-card work
+history moves to the existing second route, now labelled Experience. Legacy
+bookmarks retain queries/fragments and resolve to the section's current page.
+Both booking CTAs use the supplied Google Calendar discovery-call page.
+
+The final requested hero uses Plus Jakarta Sans at the same responsive font size
+for both black and plum text. Local browser readback verified 39.312px/39.312px
+at 819px and 32px/32px at 390px; the unused Archivo preload was removed. Local
+320/390/819/1280px checks found no horizontal overflow. Light/dark styles,
+keyboard expansion of engagement timing/deliverables, service carousel controls,
+new section ownership, Personio qualifiers and the real 30-minute booking-page
+opening were verified without booking an appointment or submitting an enquiry.
+
+Build, strict scoped preservation, all 42 frontend tests and diff checks pass.
+The original published references remain immutable; requested sections and
+adapted CSS are hash-pinned. Other company results, work-history records, Contact
+and backend integration remain preserved. Source review found no release blocker.
+
+Target remains the existing Vercel `consulting` domain branch. All 77 tracked
+backend/deployment/configuration files match the preceding consulting release.
+The source-only parity digest remains
+`215420666bcaacbb7318132f5601f27ef3e94f8364c69b85bbcbd486f453aeee`, with 28
+ordered migration sources. This release applies no SQL, changes no credentials,
+triggers no email and promotes no coaching website. Existing database-parity
+work is outside this presentation release; no new live parity claim is made.
+
+[Source and local verification record](../deployment/release-evidence/2026-12-15-consulting-home-reorganization.json).
+The release PR records its final merged SHA and the subsequent READY deployment,
+custom-domain alias and live checks separately from this source checkpoint.
