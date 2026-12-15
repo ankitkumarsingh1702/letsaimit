@@ -38,6 +38,8 @@
 [data-page="services"] .section-heading { margin-bottom: 24px; }
 [data-page="services"] .section-heading > h1 { max-width: 560px; margin-inline: auto; }
 [data-page="services"] .site-footer { margin-top: 48px; padding-top: 32px; }
+/* Moved wide boards keep their separator rules inside the Home viewport. */
+#main > :is(#services, #proof, #engage)::before { left: 0; right: 0; }
 #engage { font-size: .875rem; }
 #engage > .section-heading > p { margin-top: 14px; }
 #engage .engagement-options { display: grid; gap: 20px; }
@@ -84,7 +86,7 @@
 
 /* Engagement board revision: all additions are scoped to #engage. */
 /* Engagement board foundation; later fragments own tracks, tones and type. */
-[data-page="services"] #main > #engage.engagement-section {
+#main > #engage.engagement-section {
   --engage-title: 1rem;
   --engage-copy: .875rem;
   --engage-label-width: 12rem;
@@ -100,7 +102,7 @@
   transform: translateX(-50%);
 }
 
-[data-page="services"] #main > #engage.engagement-section .engagement-board {
+#main > #engage.engagement-section .engagement-board {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -113,18 +115,18 @@
     inset 0 1px 0 var(--editorial-highlight);
 }
 
-[data-page="services"] #main > #engage.engagement-section .engagement-board,
-[data-page="services"] #main > #engage.engagement-section .engagement-board * {
+#main > #engage.engagement-section .engagement-board,
+#main > #engage.engagement-section .engagement-board * {
   box-sizing: border-box;
   min-width: 0;
 }
 
-[data-page="services"] #main > #engage.engagement-section .engagement-workspace {
+#main > #engage.engagement-section .engagement-workspace {
   min-width: 0;
 }
 
 /* Brief base: responsive rail geometry and CTA treatment live in later fragments. */
-[data-page="services"] #main > #engage.engagement-section .engagement-brief {
+#main > #engage.engagement-section .engagement-brief {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -134,7 +136,7 @@
   padding: min(1rem, 16px);
 }
 
-[data-page="services"] #main > #engage.engagement-section .engagement-intro {
+#main > #engage.engagement-section .engagement-intro {
   margin: 0;
   font-family: inherit;
   font-size: var(--engage-copy);
@@ -148,7 +150,7 @@
   overflow-wrap: break-word;
 }
 
-[data-page="services"] #main > #engage.engagement-section .engagement-intro strong {
+#main > #engage.engagement-section .engagement-intro strong {
   font-size: inherit;
   font-weight: 600;
   line-height: inherit;
@@ -156,7 +158,7 @@
 }
 
 /* Compact workspace strip; swatch tones are supplied by 12-tones.css. */
-[data-page="services"] #main > #engage.engagement-section .engagement-toolbar {
+#main > #engage.engagement-section .engagement-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -167,7 +169,7 @@
   border-bottom: 1px solid var(--editorial-border);
 }
 
-[data-page="services"] #main > #engage.engagement-section .engagement-overview {
+#main > #engage.engagement-section .engagement-overview {
   flex: 0 1 auto;
   min-width: 0;
   margin: 0;
@@ -183,7 +185,7 @@
   overflow-wrap: break-word;
 }
 
-[data-page="services"] #main > #engage.engagement-section .engagement-swatches {
+#main > #engage.engagement-section .engagement-swatches {
   order: -1;
   display: flex;
   flex: 0 1 auto;
@@ -196,7 +198,7 @@
   padding: 0;
 }
 
-[data-page="services"] #main > #engage.engagement-section .engagement-swatches > span {
+#main > #engage.engagement-section .engagement-swatches > span {
   display: block;
   flex: 0 0 24px;
   width: 24px;
@@ -207,7 +209,7 @@
 }
 
 /* Shared intrinsic lanes; responsive tracks and ribbon offsets are owned later. */
-[data-page="services"] #main > #engage.engagement-section .engagement-options {
+#main > #engage.engagement-section .engagement-options {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-auto-rows: auto;
@@ -218,24 +220,89 @@
   padding: 0;
 }
 
-[data-page="services"] #main > #engage.engagement-section .engagement-option {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: start;
-  gap: .5rem;
+#main > #engage.engagement-section .engagement-option {
+  display: block;
   min-width: 0;
   margin: 0;
   padding: min(.875rem, 14px) min(1rem, 16px);
   border-bottom: 1px dotted var(--editorial-border);
 }
 
+/* Native disclosures keep the complete title and description visible. */
+#main > #engage.engagement-section .engagement-summary {
+  display: block;
+  list-style: none;
+  cursor: pointer;
+  border-radius: .25rem;
+}
+
+#main > #engage.engagement-section .engagement-summary::-webkit-details-marker {
+  display: none;
+}
+
+#main > #engage.engagement-section .engagement-summary:focus-visible {
+  outline: 3px solid var(--editorial-accent);
+  outline-offset: 5px;
+}
+
+#main > #engage.engagement-section .engagement-summary-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: .5rem;
+  margin: 0;
+}
+
+#main > #engage.engagement-section .engagement-option-title::after {
+  content: "+";
+  display: inline-block;
+  margin-inline-start: .5rem;
+  color: var(--editorial-muted);
+  font-weight: 400;
+}
+
+#main > #engage.engagement-section .engagement-option[open] .engagement-option-title::after {
+  content: "−";
+}
+
+#main > #engage.engagement-section .engagement-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .75rem;
+  margin-block-start: .875rem;
+  padding-block-start: .75rem;
+  border-block-start: 1px dotted var(--editorial-border);
+  color: var(--editorial-muted);
+  font-size: var(--engage-copy);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+#main > #engage.engagement-section .engagement-timing,
+#main > #engage.engagement-section .engagement-timing dd,
+#main > #engage.engagement-section .engagement-detail-label,
+#main > #engage.engagement-section .engagement-deliverables ul {
+  margin: 0;
+}
+
+#main > #engage.engagement-section .engagement-timing dt,
+#main > #engage.engagement-section .engagement-detail-label {
+  color: var(--editorial-ink);
+  font-size: inherit;
+  font-weight: 600;
+}
+
+#main > #engage.engagement-section .engagement-deliverables ul {
+  padding-inline-start: 1.2rem;
+}
+
 /* Keep the last lane's padding while removing only its divider. */
-[data-page="services"] #main > #engage.engagement-section .engagement-option:last-child {
+#main > #engage.engagement-section .engagement-option:last-child {
   border-bottom: 0;
 }
 
 /* Intrinsic title role; row spacing and responsive tracks belong to layout fragments. */
-[data-page="services"] #main > #engage.engagement-section .engagement-option > h3 {
+#main > #engage.engagement-section .engagement-option-title {
   min-width: 0;
   margin: 0;
   align-self: start;
@@ -253,7 +320,7 @@
 }
 
 /* Flat reading bands; ::after is reserved for the trailing texture fragment. */
-[data-page="services"] #main > #engage.engagement-section .engagement-ribbon {
+#main > #engage.engagement-section .engagement-ribbon {
   --engage-ribbon-tail: min(.875rem, 14px);
   --engage-ribbon-inset: min(.625rem, 10px);
   position: relative;
@@ -275,7 +342,7 @@
 }
 
 /* Each complete description uses its ribbon's full available reading measure. */
-[data-page="services"] #main > #engage.engagement-section .engagement-ribbon > p {
+#main > #engage.engagement-section .engagement-description {
   min-width: 0;
   max-width: none;
   margin: 0;
@@ -294,22 +361,22 @@
 
 /* Shared decorative tones for engagement options and toolbar swatches.
  * Native editorial tokens supply both explicit light and dark appearances. */
-[data-page="services"] #main > #engage.engagement-section [data-engagement-tone="plum"] {
+#main > #engage.engagement-section [data-engagement-tone="plum"] {
   --engage-tone: var(--editorial-accent);
   --engage-tone-soft: var(--editorial-accent-soft);
 }
 
-[data-page="services"] #main > #engage.engagement-section [data-engagement-tone="coral"] {
+#main > #engage.engagement-section [data-engagement-tone="coral"] {
   --engage-tone: var(--editorial-poster-coral);
   --engage-tone-soft: color-mix(in srgb, var(--editorial-poster-coral) 20%, var(--editorial-paper));
 }
 
-[data-page="services"] #main > #engage.engagement-section [data-engagement-tone="violet"] {
+#main > #engage.engagement-section [data-engagement-tone="violet"] {
   --engage-tone: var(--editorial-poster-violet);
   --engage-tone-soft: var(--editorial-orchid-soft);
 }
 
-[data-page="services"] #main > #engage.engagement-section [data-engagement-tone="honey"] {
+#main > #engage.engagement-section [data-engagement-tone="honey"] {
   --engage-tone: var(--editorial-honey);
   --engage-tone-soft: var(--editorial-honey-soft);
 }
@@ -317,7 +384,7 @@
 /* Native appearance and route attributes share the document root.
  * Dark shell only: ribbon tones and all text retain their semantic tokens. */
 @media screen and (forced-colors: none) {
-  :root[data-theme="dark"][data-page="services"] #main > #engage.engagement-section .engagement-board {
+  :root[data-theme="dark"] #main > #engage.engagement-section .engagement-board {
     background-color: color-mix(in srgb, var(--editorial-card) 80%, var(--editorial-paper));
     border-color: color-mix(in srgb, var(--editorial-border) 90%, transparent);
     box-shadow:
@@ -327,12 +394,12 @@
 }
 
 /* Sparse guides stay beneath the opaque reading bands and shared row rules. */
-[data-page="services"] #main > #engage.engagement-section .engagement-options {
+#main > #engage.engagement-section .engagement-options {
   position: relative;
   isolation: isolate;
 }
 
-[data-page="services"] #main > #engage.engagement-section .engagement-options::before {
+#main > #engage.engagement-section .engagement-options::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -349,7 +416,7 @@
 }
 
 /* The 12px maximum hatch stays inside the 14px tail; the reading inset is clear. */
-[data-page="services"] #main > #engage.engagement-section .engagement-ribbon::after {
+#main > #engage.engagement-section .engagement-ribbon::after {
   content: "";
   position: absolute;
   inset-block: min(.25rem, 4px);
@@ -365,7 +432,7 @@
 }
 
 /* Keep the real action in the brief's normal flow; responsive rail placement follows. */
-[data-page="services"] #main > #engage.engagement-section .engagement-contact {
+#main > #engage.engagement-section .engagement-contact {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -377,7 +444,7 @@
   text-align: left;
 }
 
-[data-page="services"] #main > #engage.engagement-section .engagement-cta {
+#main > #engage.engagement-section .engagement-cta {
   box-sizing: border-box;
   display: inline-flex;
   flex: 0 1 auto;
@@ -408,26 +475,26 @@
   word-break: normal;
 }
 
-[data-page="services"] #main > #engage.engagement-section .engagement-cta:hover {
+#main > #engage.engagement-section .engagement-cta:hover {
   border-color: var(--editorial-primary-hover);
   background: var(--editorial-primary-hover);
   color: var(--editorial-primary-ink);
   text-decoration: none;
 }
 
-[data-page="services"] #main > #engage.engagement-section .engagement-cta:focus-visible {
+#main > #engage.engagement-section .engagement-cta:focus-visible {
   outline: 3px solid var(--editorial-accent);
   outline-offset: 4px;
 }
 
 /* Desktop rail uses the workspace's intrinsic height; all text stays in flow. */
 @container engage (min-width: 62rem) {
-  [data-page="services"] #main > #engage.engagement-section .engagement-board {
+  #main > #engage.engagement-section .engagement-board {
     grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
     gap: 0;
   }
 
-  [data-page="services"] #main > #engage.engagement-section .engagement-brief {
+  #main > #engage.engagement-section .engagement-brief {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -439,11 +506,11 @@
     border-inline-end: 1px solid var(--editorial-border);
   }
 
-  [data-page="services"] #main > #engage.engagement-section .engagement-brief > .engagement-contact {
+  #main > #engage.engagement-section .engagement-brief > .engagement-contact {
     margin-block-start: auto;
   }
 
-  [data-page="services"] #main > #engage.engagement-section .engagement-workspace {
+  #main > #engage.engagement-section .engagement-workspace {
     min-width: 0;
   }
 }
@@ -451,48 +518,54 @@
 /* Independent alternatives: clear, nonsequential offsets with broad text tracks.
    Below 66rem, the ribbon foundation's zero margins remain in effect. */
 @container engage (min-width: 66rem) {
-  [data-page="services"] #main > #engage.engagement-section .engagement-option {
+  #main > #engage.engagement-section .engagement-option {
     --engage-label-width: 14rem;
   }
 
-  [data-page="services"] #main > #engage.engagement-section .engagement-option:nth-child(1) > .engagement-ribbon {
+  #main > #engage.engagement-section .engagement-option:nth-child(4n + 1) .engagement-ribbon {
     margin-inline: 0 4rem;
   }
 
-  [data-page="services"] #main > #engage.engagement-section .engagement-option:nth-child(2) > .engagement-ribbon {
+  #main > #engage.engagement-section .engagement-option:nth-child(4n + 2) .engagement-ribbon {
     margin-inline: 3rem 0;
   }
 
-  [data-page="services"] #main > #engage.engagement-section .engagement-option:nth-child(3) > .engagement-ribbon {
+  #main > #engage.engagement-section .engagement-option:nth-child(4n + 3) .engagement-ribbon {
     margin-inline: 1rem 3rem;
   }
 
-  [data-page="services"] #main > #engage.engagement-section .engagement-option:nth-child(4) > .engagement-ribbon {
+  #main > #engage.engagement-section .engagement-option:nth-child(4n + 4) .engagement-ribbon {
     margin-inline: 4rem 1rem;
   }
 }
 
 /* Shared label tracks begin when the container can preserve the reading measure. */
 @container engage (min-width: 44rem) {
-  [data-page="services"] #main > #engage.engagement-section .engagement-option {
+  #main > #engage.engagement-section .engagement-summary-heading {
     grid-template-columns: minmax(0, var(--engage-label-width)) minmax(0, 1fr);
     column-gap: var(--engage-gap);
     align-items: center;
   }
 
+  #main > #engage.engagement-section .engagement-detail {
+    grid-template-columns: minmax(0, .7fr) minmax(0, 1fr);
+    margin-inline-start: calc(var(--engage-label-width) + var(--engage-gap));
+    column-gap: var(--engage-gap);
+  }
+
   /* Override the narrow-layout label alignment from 09-labels.css explicitly. */
-  [data-page="services"] #main > #engage.engagement-section .engagement-option > h3 {
+  #main > #engage.engagement-section .engagement-option-title {
     align-self: center;
   }
 }
 
 /* Keep the brief above the workspace until the desktop rail has room. */
 @container engage (min-width: 44rem) and (width < 62rem) {
-  [data-page="services"] #main > #engage.engagement-section .engagement-ribbon > p {
+  #main > #engage.engagement-section .engagement-description {
     text-wrap: balance;
   }
 
-  [data-page="services"] #main > #engage.engagement-section .engagement-brief {
+  #main > #engage.engagement-section .engagement-brief {
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
@@ -500,23 +573,23 @@
     gap: min(.75rem, 12px) var(--engage-gap);
   }
 
-  [data-page="services"] #main > #engage.engagement-section .engagement-intro {
+  #main > #engage.engagement-section .engagement-intro {
     flex: 1 1 24rem;
   }
 
-  [data-page="services"] #main > #engage.engagement-section .engagement-contact {
+  #main > #engage.engagement-section .engagement-contact {
     flex: 0 1 auto;
   }
 }
 
 /* Narrow containers retain one shared board; fixed modest insets leave room for enlarged text. */
 @container engage (width < 44rem) {
-  [data-page="services"] #main > #engage.engagement-section .engagement-board {
+  #main > #engage.engagement-section .engagement-board {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }
 
-  [data-page="services"] #main > #engage.engagement-section .engagement-brief {
+  #main > #engage.engagement-section .engagement-brief {
     flex-direction: column;
     align-items: stretch;
     justify-content: flex-start;
@@ -526,35 +599,38 @@
     border-block-end: 1px solid var(--editorial-border);
   }
 
-  [data-page="services"] #main > #engage.engagement-section .engagement-brief > .engagement-contact {
+  #main > #engage.engagement-section .engagement-brief > .engagement-contact {
     margin-block-start: 0;
   }
 
-  [data-page="services"] #main > #engage.engagement-section .engagement-toolbar {
+  #main > #engage.engagement-section .engagement-toolbar {
     gap: 8px 12px;
     padding: 10px 12px;
   }
 
-  [data-page="services"] #main > #engage.engagement-section .engagement-option {
-    grid-template-columns: minmax(0, 1fr);
-    align-items: start;
-    gap: 8px;
+  #main > #engage.engagement-section .engagement-option {
     padding: 14px 12px;
   }
 
-  [data-page="services"] #main > #engage.engagement-section .engagement-option > h3 {
+  #main > #engage.engagement-section .engagement-summary-heading {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 8px;
+  }
+
+  #main > #engage.engagement-section .engagement-option-title {
     align-self: start;
   }
 
   /* Preserve 10-ribbons.css's 14px tail plus 10px reading clearance for 14-grid-texture.css. */
-  [data-page="services"] #main > #engage.engagement-section .engagement-option > .engagement-ribbon {
+  #main > #engage.engagement-section .engagement-option .engagement-ribbon {
     margin-inline: 0;
   }
 }
 
 /* System-color and print output retain the complete live content and its type roles. */
 @media (forced-colors: active), print {
-  [data-page="services"] #main > #engage.engagement-section {
+  #main > #engage.engagement-section {
     --engage-output-paper: Canvas;
     --engage-output-ink: CanvasText;
     --engage-output-link: LinkText;
@@ -564,13 +640,13 @@
     color: var(--engage-output-ink);
   }
 
-  [data-page="services"] #main > #engage.engagement-section .engagement-board,
-  [data-page="services"] #main > #engage.engagement-section .engagement-brief,
-  [data-page="services"] #main > #engage.engagement-section .engagement-workspace,
-  [data-page="services"] #main > #engage.engagement-section .engagement-toolbar,
-  [data-page="services"] #main > #engage.engagement-section .engagement-options,
-  [data-page="services"] #main > #engage.engagement-section .engagement-option,
-  [data-page="services"] #main > #engage.engagement-section .engagement-ribbon {
+  #main > #engage.engagement-section .engagement-board,
+  #main > #engage.engagement-section .engagement-brief,
+  #main > #engage.engagement-section .engagement-workspace,
+  #main > #engage.engagement-section .engagement-toolbar,
+  #main > #engage.engagement-section .engagement-options,
+  #main > #engage.engagement-section .engagement-option,
+  #main > #engage.engagement-section .engagement-ribbon {
     background: var(--engage-output-paper);
     color: var(--engage-output-ink);
     border-color: var(--engage-output-ink);
@@ -578,31 +654,31 @@
     text-shadow: none;
   }
 
-  [data-page="services"] #main > #engage.engagement-section .engagement-board :is(h3, p, strong) {
+  #main > #engage.engagement-section .engagement-board :is(h3, p, strong) {
     color: var(--engage-output-ink);
     text-shadow: none;
   }
 
   /* Both pseudo-elements are decoration; no text or lane information is removed. */
-  [data-page="services"] #main > #engage.engagement-section .engagement-options::before,
-  [data-page="services"] #main > #engage.engagement-section .engagement-ribbon::after {
+  #main > #engage.engagement-section .engagement-options::before,
+  #main > #engage.engagement-section .engagement-ribbon::after {
     content: none;
     display: none;
     background: none;
   }
 
-  [data-page="services"] #main > #engage.engagement-section .engagement-swatches[aria-hidden="true"] {
+  #main > #engage.engagement-section .engagement-swatches[aria-hidden="true"] {
     display: none;
   }
 
-  [data-page="services"] #main > #engage.engagement-section .engagement-option:not(:last-child) {
+  #main > #engage.engagement-section .engagement-option:not(:last-child) {
     border-bottom: 1px solid var(--engage-output-ink);
   }
 
-  [data-page="services"] #main > #engage.engagement-section .engagement-cta,
-  [data-page="services"] #main > #engage.engagement-section .engagement-cta:visited,
-  [data-page="services"] #main > #engage.engagement-section .engagement-cta:hover,
-  [data-page="services"] #main > #engage.engagement-section .engagement-cta:active {
+  #main > #engage.engagement-section .engagement-cta,
+  #main > #engage.engagement-section .engagement-cta:visited,
+  #main > #engage.engagement-section .engagement-cta:hover,
+  #main > #engage.engagement-section .engagement-cta:active {
     min-height: 44px;
     background: var(--engage-output-paper);
     color: var(--engage-output-link);
@@ -613,7 +689,7 @@
     text-underline-offset: .2em;
   }
 
-  [data-page="services"] #main > #engage.engagement-section .engagement-cta:focus-visible {
+  #main > #engage.engagement-section .engagement-cta:focus-visible {
     outline: 3px solid var(--engage-output-focus);
     outline-offset: 4px;
   }
@@ -621,7 +697,7 @@
 
 /* Printed pages use their available width and intrinsic block fragmentation. */
 @media print {
-  [data-page="services"] #main > #engage.engagement-section {
+  #main > #engage.engagement-section {
     --engage-output-paper: #fff;
     --engage-output-ink: #000;
     --engage-output-link: #000;
@@ -635,17 +711,17 @@
     overflow: visible;
   }
 
-  [data-page="services"] #main > #engage.engagement-section .engagement-board,
-  [data-page="services"] #main > #engage.engagement-section .engagement-workspace,
-  [data-page="services"] #main > #engage.engagement-section .engagement-options,
-  [data-page="services"] #main > #engage.engagement-section .engagement-option {
+  #main > #engage.engagement-section .engagement-board,
+  #main > #engage.engagement-section .engagement-workspace,
+  #main > #engage.engagement-section .engagement-options,
+  #main > #engage.engagement-section .engagement-option {
     display: block;
     width: auto;
     max-width: 100%;
     overflow: visible;
   }
 
-  [data-page="services"] #main > #engage.engagement-section .engagement-brief {
+  #main > #engage.engagement-section .engagement-brief {
     display: block;
     padding: .75rem;
     border-inline-end: 0;
@@ -654,25 +730,25 @@
     page-break-inside: avoid;
   }
 
-  [data-page="services"] #main > #engage.engagement-section .engagement-brief > .engagement-contact {
+  #main > #engage.engagement-section .engagement-brief > .engagement-contact {
     margin-block-start: .5rem;
   }
 
-  [data-page="services"] #main > #engage.engagement-section .engagement-toolbar {
+  #main > #engage.engagement-section .engagement-toolbar {
     display: block;
     padding: .5rem .75rem;
     break-after: avoid;
     page-break-after: avoid;
   }
 
-  [data-page="services"] #main > #engage.engagement-section .engagement-option {
+  #main > #engage.engagement-section .engagement-option {
     padding: .75rem;
     break-inside: avoid;
     page-break-inside: avoid;
   }
 
   /* Match the desktop offset selectors while preserving every complete paragraph. */
-  [data-page="services"] #main > #engage.engagement-section .engagement-option:nth-child(n) > .engagement-ribbon {
+  #main > #engage.engagement-section .engagement-option:nth-child(n) .engagement-ribbon {
     width: auto;
     max-width: 100%;
     margin: .375rem 0 0;

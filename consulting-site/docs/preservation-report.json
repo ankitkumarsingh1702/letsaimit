@@ -6,25 +6,33 @@
     "/",
     "/services/"
   ],
-  "comparison": "Body matches the supplied source after explicit contact/copy adaptations and the hash-pinned v51 Services composition plus autoplay control. Only formatting whitespace and framework comments are otherwise ignored.",
+  "comparison": "The immutable published reference preserves Contact, recommendations, revenue problems, full work history, company results and chrome outside the explicit Home reorganization, booking/navigation and hash-pinned requested section revisions. Only whitespace and framework comments are otherwise ignored.",
   "declaredAdaptations": [
-    "Visible contact-processing notice and form aria-describedby",
-    "Privacy explanation describing saved enquiries and approved admin notifications",
-    "Remove the Personio 1,950 count while retaining the card and field-inventory description",
-    "Read more recommendations on LinkedIn label",
-    "v51 Services carousel with a pause/resume autoplay control"
+    "Existing contact integration and privacy explanation",
+    "Existing recommendation label change",
+    "Requested hero content and Google Calendar booking link",
+    "Three separate credibility boxes replacing the work-artwork strip",
+    "Services, Results and How I work moved to Home; work history moved to the existing second route with an H1",
+    "Six plain-English services and corresponding SVG illustrations in the existing carousel",
+    "Four Personio findings/targets/requirements, with other company results unchanged",
+    "Six engagement options with timing and deliverables revealed by native details",
+    "Experience navigation labels and preserved cross-page anchors"
   ],
-  "exactAssetsAndStylesheets": 57,
+  "exactAssetsAndStylesheets": 54,
   "approvedStylesheetAdaptations": {
-    "services-editorial.css": "2ff8e75e44216ff64ce17f70df0559ec8f4beadc1a461bd2fae339cb076e864d"
+    "results-editorial.css": "83e6e4d3ce6d26affe0157cfb64e313c39d4284a5a15c68d7cebed547c3e0e3a",
+    "pages.css": "681682de0b8d3321f0aae0200b2bb461cfc7bade0fd8a8348722fb221387758b",
+    "services-editorial.css": "cf923d3b67a197b20d83342caee36e3cba5e715e4f6b140bbe6a5ec14edd0807",
+    "hero-editorial.css": "db2caf2f196cbf647a2377ccb12a7e545ad1d180ad3b13a96aa152cc672aebca"
   },
   "addedAssets": {
+    "credibility.css": "f44fae135c1fc974056b8e67e0e7115793284b46140e5fbfc86f3cb95ddc0a65",
     "assets/services/material-study.png": "6772838eb3cf09f1b9e1b1483cbf4d0542f2278542c619f4bf45fe9f29dea5e8"
   },
   "cssByteForByte": false,
   "cssEquivalentExceptDeclaredAdaptations": true,
   "assetsByteForByte": true,
-  "additionalLayoutWrappersOutsideServices": 0,
+  "additionalLayoutWrappersOutsideDeclaredSections": 0,
   "prerenderedWithoutJavaScript": true,
   "videoElements": 0
 }

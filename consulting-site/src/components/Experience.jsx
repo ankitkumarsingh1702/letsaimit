@@ -10,10 +10,10 @@ function Plus() {
   return <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" /></svg>;
 }
 
-export default function Experience() {
+export default function Experience({ pageHeading = false }) {
   return (
     <section className="section reading career" id="experience" aria-labelledby="experience-title">
-      <header className="section-heading"><SectionTitle id="experience" /></header>
+      <header className="section-heading"><SectionTitle id="experience" level={pageHeading ? 'h1' : 'h2'} /></header>
       <svg className="career-gallery-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><clipPath id="career-gallery-notch" clipPathUnits="objectBoundingBox"><path d={galleryNotchPath} /></clipPath></defs></svg>
       <ol className="career-gallery-grid" role="list">
         {records.map(record => {

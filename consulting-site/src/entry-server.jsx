@@ -19,7 +19,7 @@ export function renderDocument(template, page = 'home') {
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(meta.description)}">`)
     .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(meta.title)}">`)
     .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(meta.description)}">`)
-    .replace('<!--HERO_FONT_PRELOAD-->', page === 'home' ? '<link rel="preload" href="/assets/fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>' : '')
+    .replace('<!--HERO_FONT_PRELOAD-->', '')
     .replace('<!--LEGACY_ROUTES-->', `<script>${legacyRouteScript}</script>`)
     .replace('</head>', `${preloads}</head>`)
     .replace('<!--APP_HTML-->', markup.slice(preloads.length));

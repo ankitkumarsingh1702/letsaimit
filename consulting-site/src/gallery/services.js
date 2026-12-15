@@ -1,4 +1,5 @@
 import { sectionTitle } from './section-headings.js';
+import { serviceIllustration } from './service-illustrations.js';
 
 const esc = (value = '') => String(value).replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -6,7 +7,7 @@ const esc = (value = '') => String(value).replace(/[&<>"']/g, char => ({
 
 const serviceStoryIds = ['strategy', 'systems', 'transformation'];
 
-export function serviceStory(group, index, pageHeading = false) {
+export function serviceStory(group, index, pageHeading = false, firstCardIndex = 0) {
   const storyId = serviceStoryIds[index];
   const id = 'service-' + storyId;
   const categoryTag = pageHeading ? 'h2' : 'h3';
@@ -18,18 +19,14 @@ export function serviceStory(group, index, pageHeading = false) {
       ? '<' + categoryTag + ' class="service-card-category" id="' + id + '-title">' + esc(group.name) + '</' + categoryTag + '>'
       : '<p class="service-card-category" aria-hidden="true">' + esc(group.name) + '</p>';
     const title = '<' + cardHeadingTag + ' class="service-card-title" id="' + titleId + '">' + esc(service.title) + '</' + cardHeadingTag + '>';
-    const cardHead = isLead
-      ? '<div class="service-card-visual">' +
-          '<img src="/assets/services/material-study.png" alt="" width="1586" height="992" loading="lazy" decoding="async">' +
-          category + title +
-        '</div>'
-      : title;
+    const cardHead = '<div class="service-card-visual">' + serviceIllustration(service.illustration) + category + title + '</div>';
 
     return '<article class="service-card' + (isLead ? ' service-card--lead' : '') + '"' +
       (isLead ? ' id="' + id + '-detail"' : '') +
-      ' data-service-group="' + storyId + '" data-service-index="' + (index * 3 + serviceIndex) + '" aria-labelledby="' + titleId + '">' +
-        '<div class="service-card-head">' + (isLead ? '' : category) + cardHead + '</div>' +
-        '<div class="service-card-copy"><p class="service-paragraph">' + esc(service.paragraph) + '</p></div>' +
+      ' data-service-group="' + storyId + '" data-service-index="' + (firstCardIndex + serviceIndex) + '" aria-labelledby="' + titleId + '">' +
+        '<div class="service-card-head">' + cardHead + '</div>' +
+        '<div class="service-card-copy"><p class="service-paragraph">' + esc(service.paragraph) + '</p>' +
+          '<p class="service-audience"><span>For</span> ' + esc(service.audience) + '</p></div>' +
         '<div class="service-card-footer">' +
           '<a class="service-card-contact" href="/#contact" aria-label="Discuss ' + esc(service.title) + '">' +
             '<span class="service-contact-arrow" aria-hidden="true"></span>' +
@@ -63,7 +60,7 @@ export function servicesContents(groups, pageHeading = false) {
       '<div class="services-stage">' +
         '<div class="services-orbit" aria-hidden="true"></div>' +
         '<div class="services-track" id="services-track" role="region" aria-roledescription="carousel" aria-label="Advisory services" tabindex="0">' +
-          groups.map((group, index) => serviceStory(group, index, pageHeading)).join('') +
+          groups.map((group, index) => serviceStory(group, index, pageHeading, groups.slice(0, index).reduce((total, previous) => total + previous.services.length, 0))).join('') +
         '</div>' +
         '<div class="services-navigation">' +
           '<div class="services-arrows" hidden>' +

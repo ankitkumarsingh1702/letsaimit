@@ -1,0 +1,70 @@
+/* Three separate proof boxes, on the same paper and grid as the introduction. */
+#main > .credibility {
+  width: 760px;
+  max-width: calc(100% - 80px);
+  margin: 28px auto 0;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+.credibility .credibility-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+}
+.credibility .credibility-card {
+  --credibility-tint: var(--editorial-orchid-soft);
+  min-width: 0;
+  padding: 26px 16px 22px;
+  border: 1px solid var(--editorial-border);
+  border-radius: 22px;
+  background-color: color-mix(in srgb, var(--credibility-tint) 66%, var(--editorial-card));
+  background-image: linear-gradient(90deg, var(--editorial-grid) 1px, transparent 1px), linear-gradient(var(--editorial-grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--editorial-accent) 7%, transparent);
+  text-align: center;
+}
+.credibility .credibility-card[data-credibility-tone="rose"] { --credibility-tint: var(--editorial-accent-soft); }
+.credibility .credibility-card[data-credibility-tone="honey"] { --credibility-tint: var(--editorial-honey-soft); }
+.credibility .credibility-value {
+  margin: 0;
+  color: var(--editorial-ink);
+  font-size: 2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+}
+.credibility .credibility-label {
+  margin: 10px 0 0;
+  color: var(--editorial-muted);
+  font-size: .875rem;
+  font-weight: 400;
+  line-height: 1.45;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+#main > .credibility + #leaks { margin-top: 64px; padding-top: 48px; }
+@media (max-width: 560px) {
+  #main > .credibility { width: auto; max-width: none; margin: 24px 24px 0; }
+  .credibility .credibility-grid { gap: 10px; }
+  .credibility .credibility-card { padding: 20px 10px 18px; border-radius: 16px; }
+  .credibility .credibility-value { font-size: clamp(1.375rem, 6vw, 1.625rem); letter-spacing: -.04em; }
+  .credibility .credibility-label { margin-top: 8px; font-size: .8125rem; }
+  #main > .credibility + #leaks { margin-top: 48px; padding-top: 40px; }
+}
+@media (max-width: 360px) {
+  #main > .credibility { margin-inline: 20px; }
+  .credibility .credibility-grid { gap: 8px; }
+  .credibility .credibility-card { padding-inline: 8px; }
+}
+@media (forced-colors: active) {
+  .credibility .credibility-card { background: Canvas; border-color: CanvasText; box-shadow: none; }
+  .credibility :is(.credibility-value, .credibility-label) { color: CanvasText; }
+}
+@media print {
+  #main > .credibility { max-width: 100%; }
+  .credibility .credibility-card { background: white; border-color: #938b8a; box-shadow: none; break-inside: avoid; }
+  .credibility :is(.credibility-value, .credibility-label) { color: black; }
+}

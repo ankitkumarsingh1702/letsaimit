@@ -1,18 +1,38 @@
 export default [
   {
-    "title": "Lead-to-Cash Diagnostic",
-    "description": "A fixed-scope review of your flow from lead to cash. You get a ranked list of leaks and a 90-day roadmap."
+    "title": "Lead-to-Cash Health Check",
+    "description": "Review how leads become revenue and identify gaps across the process.",
+    "timing": "1–2 weeks",
+    "deliverables": ["Gap analysis", "Revenue leakage assessment", "Prioritized roadmap"]
   },
   {
-    "title": "Implementation Sprint",
-    "description": "Hands-on CPQ, billing or integration delivery alongside your team or SI partner, from requirements through go-live."
+    "title": "CPQ & Billing Advisory",
+    "description": "Review your quoting and billing setup and plan the right solution for your business.",
+    "timing": "2–4 weeks",
+    "deliverables": ["Solution architecture", "Platform assessment", "Implementation plan"]
   },
   {
-    "title": "Migration & M&A Support",
-    "description": "Planning, data reconciliation and cut-over for system changes and acquisitions, with financial accuracy as the measure of success."
+    "title": "Transformation Project",
+    "description": "Guide a change to your revenue systems from requirements through go-live.",
+    "timing": "2–6 months",
+    "deliverables": ["Requirements", "Roadmap", "Delivery governance", "Go-live support"]
   },
   {
-    "title": "Fractional L2C Leader",
-    "description": "Ongoing product and RevOps leadership for Quote-to-Cash: roadmap, vendors, and a sounding board for your CRO and CFO."
+    "title": "Fractional Product Leader",
+    "description": "Provide ongoing product leadership and help your team turn priorities into action.",
+    "timing": "10–20 hrs/week",
+    "deliverables": ["Ongoing strategy", "Execution support", "Stakeholder alignment"]
+  },
+  {
+    "title": "AI Readiness Assessment",
+    "description": "Find practical AI use cases and assess whether they fit your business.",
+    "timing": "1–2 weeks",
+    "deliverables": ["AI use cases", "Feasibility assessment", "Business value assessment", "Adoption roadmap"]
+  },
+  {
+    "title": "Expert Advisory",
+    "description": "Get an independent expert opinion on a specific decision, solution or challenge.",
+    "timing": "Hourly or on demand",
+    "deliverables": ["Independent expert opinion", "Solution review"]
   }
 ];

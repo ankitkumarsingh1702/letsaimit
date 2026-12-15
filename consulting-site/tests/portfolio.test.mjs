@@ -5,25 +5,38 @@ import { JSDOM } from 'jsdom';
 import { initializePortfolio } from '../src/behavior/portfolio.js';
 import { initializeServicesCarousel } from '../src/behavior/services-carousel.js';
 import serviceGroups from '../src/data/service-groups.js';
-import baselineContent from '../docs/history/version-39/content.js';
 
 const html = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8');
 const servicesHtml = await readFile(new URL('../dist/services/index.html', import.meta.url), 'utf8');
 const tick = () => new Promise(resolve => setTimeout(resolve, 0));
 
-// Independent approved-copy fixture: each paragraph incorporates the three
-// capability strings retained in the archived v39 service record. Exact copy
-// checks protect qualifiers and vendor names as well as the paragraph count.
-const approvedServiceParagraphs = {
-  'GTM Strategy': 'I match customer segments to sales-led, self-serve and partner approaches, work on the quote-to-signature funnel and conversion, and align revenue operations (RevOps), Finance and financial planning and analysis (FP&A) around shared growth metrics.',
-  'Product & Pricing Strategy': 'I design packaging and price books for one-time, subscription and usage-based models, and enable pricing experiments without waiting in engineering queues.',
-  'Partner Ecosystem': 'I build tiered programs for systems integrators (SIs), independent software vendors (ISVs) and resellers, with partner price books, rules and discount matrices, plus marketplace, commission and payout automation.',
-  'Salesforce CRM': 'I design opportunity-to-order processes and approvals, build data foundations for forecasting and health scoring, and apply AI to CRM data, including Claude via Salesforce MCP.',
-  'CPQ & Revenue Cloud': 'I work with Salesforce CPQ, Revenue Cloud and Apttus on ramp deals, renewal price uplifts and contract amendments, with instant quoting and approval workflows.',
-  'Billing Systems': 'I work with Salesforce Billing, Chargebee, Zuora and GoTransverse on global indirect tax and invoice compliance, revenue recognition and cash reconciliation.',
-  'Data Migration': 'I migrate contracts, invoices and subscriptions, reconcile lifetime value (LTV) and verify financial accuracy, and establish data-quality rules that hold after go-live.',
-  'M&A Integration': "I move an acquired company's lead-to-cash onto the parent company's systems, set up order-to-cash, procure-to-pay and general ledger for new legal entities, and consolidate tools with SOX-ready controls.",
-  'Middleware & Integration': 'I connect CRM, CPQ, Billing and ERP (NetSuite, Oracle, SAP) in both directions using Workato, Oracle SOA, SAP PI and API-led architecture, and build Snowflake and Fivetran data pipelines.',
+// Independent accepted six-service copy and audience fixture. These descriptions
+// explain the requested scope without adding customer outcomes or credentials.
+const approvedServices = {
+  'Lead-to-Cash Transformation': {
+    paragraph: 'I help connect the full journey from a sales lead to payment. I review how teams and systems work together, design the processes and system connections, and build a practical roadmap for automation and change.',
+    audience: 'CIOs, CFOs and CROs', illustration: 'lead-to-cash',
+  },
+  'Fractional Product Leadership': {
+    paragraph: 'I provide part-time product leadership to set direction and turn priorities into a clear roadmap. I bring teams together, guide vendor decisions and help move the work from planning to delivery.',
+    audience: 'CEOs, CPOs and CTOs', illustration: 'product-leadership',
+  },
+  'Salesforce CPQ & Revenue Cloud': {
+    paragraph: 'I help teams make sales quoting, pricing and approvals easier in Salesforce CPQ and Revenue Cloud. I work on renewals, contract changes and updating older quoting setups so the process supports how the business sells.',
+    audience: 'Enterprise Applications and RevOps teams', illustration: 'cpq',
+  },
+  'Billing & Monetization': {
+    paragraph: 'I help turn subscription and usage-based pricing into a workable billing process. I connect billing with sales and finance systems, and simplify the steps from tracking charges to creating invoices.',
+    audience: 'CFOs and billing leads', illustration: 'billing',
+  },
+  'M&A and Data Migration': {
+    paragraph: 'I help bring systems and data together after an acquisition or platform change. I plan how to move contracts, subscriptions and invoices, check the financial totals, and prepare the switch to the new setup.',
+    audience: 'CIOs and transformation leaders', illustration: 'migration',
+  },
+  'AI-Enabled Revenue Operations': {
+    paragraph: 'I help teams find practical ways to use AI in quoting, approvals and revenue workflows. I connect useful revenue data with the steps people follow, and plan automation around the work the business needs to do.',
+    audience: 'CTOs, RevOps and Product teams', illustration: 'ai-revenue',
+  },
 };
 
 function setup(page = 'home') {
@@ -68,9 +81,9 @@ function setup(page = 'home') {
 
 // These tests exercise the existing public behavior. Nothing is sent to a server
 // or email application; the navigation boundary is captured in memory.
-test('Home career links reach visible metrics on the Services page and preserve independent details', () => {
-  const fixture = setup();
-  const targetPage = new JSDOM(servicesHtml);
+test('Experience career links reach visible Home metrics and preserve independent details', () => {
+  const fixture = setup('services');
+  const targetPage = new JSDOM(html);
   let stop;
   try {
     stop = fixture.start();
@@ -80,8 +93,8 @@ test('Home career links reach visible metrics on the Services page and preserve 
     first.dispatchEvent(new window.Event('toggle'));
     assert.equal(first.querySelector('summary').getAttribute('aria-expanded'), 'true');
     assert.equal(cards[1].querySelector('details').open, false);
-    const link = document.querySelector('.career-gallery-launch[href="/services/#result-intuit"]');
-    assert.equal(link.pathname, '/services/');
+    const link = document.querySelector('.career-gallery-launch[href="/#result-intuit"]');
+    assert.equal(link.pathname, '/');
     const destination = targetPage.window.document.getElementById(link.hash.slice(1));
     assert.equal(destination.closest('details'), null);
     assert.equal(destination.closest('section').id, 'proof');
@@ -154,7 +167,7 @@ test('appearance, disclosures, copy and cleanup retain the original behavior', a
     assert.equal(localStorage.getItem('letsaimit-appearance'), 'light');
     assert.equal(document.querySelector('meta[name="theme-color"]').content, '#FAF6F0');
 
-    const disclosure = document.querySelector('.career-gallery-card details');
+    const disclosure = document.querySelector('#engage details.engagement-option');
     disclosure.open = true;
     disclosure.dispatchEvent(new window.Event('toggle'));
     assert.equal(disclosure.querySelector('summary').getAttribute('aria-expanded'), 'true');
@@ -336,14 +349,14 @@ test('prerendered React hydrates without mismatches or additional layout wrapper
   }
 });
 
-test('header has direct Home and Services links; appearance changes never open navigation', async () => {
+test('header has direct Home and Experience links; appearance changes never open navigation', async () => {
   for (const page of ['home', 'services']) {
     const fixture = setup(page);
     let stop;
     try {
       const nav = document.querySelector('.page-nav');
-      assert.deepEqual([...nav.querySelectorAll('a')].map(a => [a.textContent, a.getAttribute('href')]), [['Home', '/'], ['Services', '/services/']]);
-      assert.equal(nav.querySelector('[aria-current="page"]').textContent, page === 'home' ? 'Home' : 'Services');
+      assert.deepEqual([...nav.querySelectorAll('a')].map(a => [a.textContent, a.getAttribute('href')]), [['Home', '/'], ['Experience', '/services/']]);
+      assert.equal(nav.querySelector('[aria-current="page"]').textContent, page === 'home' ? 'Home' : 'Experience');
       assert.equal(document.querySelector('#header-menu-panel, .header-menu, .menu-toggle'), null);
       stop = fixture.start();
       document.querySelector('.theme-toggle').click();
@@ -355,29 +368,27 @@ test('header has direct Home and Services links; appearance changes never open n
   }
 });
 
-test('Services has three semantic groups with nine readable cards and preserves page behavior', async () => {
-  const fixture = setup('services');
+test('Home Services has three semantic groups with six illustrated cards and preserves page behavior', async () => {
+  const fixture = setup();
   let stop;
   try {
-    assert.deepEqual([...document.querySelectorAll('main > section')].map(n => n.id), ['services', 'proof', 'engage']);
-    assert.equal(document.querySelectorAll('#proof [hidden], #proof details, #proof summary, #engage [hidden], #engage details, #engage summary').length, 0);
-    assert.deepEqual(serviceGroups.map(group => ({
-      ...group,
-      services: group.services.map(({ paragraph, ...service }) => service),
-    })), baselineContent.serviceGroups, 'Original categories, service titles and all 27 source capabilities remain intact');
-    assert.equal(serviceGroups.flatMap(group => group.services.flatMap(service => service.bullets)).length, 27);
+    assert.ok(document.querySelector('main > #services'));
+    assert.equal(document.querySelectorAll('#proof [hidden], #proof details, #proof summary').length, 0);
+    assert.deepEqual(serviceGroups.map(group => group.name), ['Strategy', 'Systems', 'Transformation']);
+    assert.deepEqual(serviceGroups.map(group => group.services.length), [2, 2, 2]);
     const section = document.querySelector('#services');
     const carousel = section.querySelector('[data-service-carousel]');
     const track = carousel.querySelector('.services-track');
     const groups = [...track.querySelectorAll('.service-story')];
     const cards = [...track.querySelectorAll('article.service-card')];
     const arrows = carousel.querySelector('.services-arrows');
-    assert.equal(section.querySelectorAll('p.service-paragraph').length, 9);
+    assert.equal(section.querySelectorAll('p.service-paragraph').length, 6);
     assert.equal(section.querySelector('details, summary, [inert], [aria-expanded]'), null, 'Services has no accordion or concealed descriptions');
     assert.equal(groups.length, 3);
-    assert.equal(cards.length, 9);
-    assert.deepEqual([...section.querySelectorAll('.service-card-title')].map(node => node.textContent), Object.keys(approvedServiceParagraphs));
-    assert.equal(section.querySelector('#services-title')?.tagName, 'H1');
+    assert.equal(cards.length, 6);
+    assert.deepEqual(cards.map(card => card.dataset.serviceIndex), ['0', '1', '2', '3', '4', '5']);
+    assert.deepEqual([...section.querySelectorAll('.service-card-title')].map(node => node.textContent), Object.keys(approvedServices));
+    assert.equal(section.querySelector('#services-title')?.tagName, 'H2');
     assert.equal(track.getAttribute('role'), 'region');
     assert.equal(track.getAttribute('aria-roledescription'), 'carousel');
     assert.equal(track.getAttribute('aria-label'), 'Advisory services');
@@ -395,30 +406,41 @@ test('Services has three semantic groups with nine readable cards and preserves 
       assert.equal(story.dataset.serviceCategory, groupIds[index]);
       assert.ok(story.classList.contains('service-story--' + groupIds[index]));
       for (const suffix of ['title', 'detail']) assert.equal(document.querySelectorAll('#' + id + '-' + suffix).length, 1);
-      const category = story.querySelector('h2.service-card-category#' + id + '-title');
-      assert.equal(category?.textContent, group.name, 'Each category has its own level-two heading');
+      const category = story.querySelector('h3.service-card-category#' + id + '-title');
+      assert.equal(category?.textContent, group.name, 'Each category has its own level-three heading');
       assert.equal(category.closest('[hidden], [inert], [aria-hidden="true"]'), null);
-      assert.equal(story.querySelectorAll('h2').length, 1);
+      assert.equal(story.querySelectorAll('h3').length, 1);
       const groupCards = [...story.children];
-      assert.equal(groupCards.length, 3);
-      assert.equal(story.querySelectorAll('p.service-paragraph').length, 3);
+      assert.equal(groupCards.length, 2);
+      assert.equal(story.querySelectorAll('p.service-paragraph').length, 2);
       for (const [serviceIndex, service] of group.services.entries()) {
-        const expected = approvedServiceParagraphs[service.title];
-        assert.equal(typeof expected, 'string', 'Every original service has approved complete copy');
-        assert.equal(service.paragraph, expected, 'Canonical data retains the approved capability wording');
+        const expected = approvedServices[service.title];
+        assert.ok(expected, 'Every accepted service has independently approved scope and audience');
+        assert.deepEqual({ paragraph: service.paragraph, audience: service.audience, illustration: service.illustration }, expected);
         const card = groupCards[serviceIndex];
         assert.ok(card.matches('article.service-card'));
         assert.equal(card.dataset.serviceGroup, groupIds[index]);
-        const heading = card.querySelector('h3.service-card-title');
-        assert.ok(heading, 'Each service has a level-three heading');
+        const heading = card.querySelector('h4.service-card-title');
+        assert.ok(heading, 'Each service has a level-four heading below its category');
         assert.equal(card.getAttribute('aria-labelledby'), heading.id);
         assert.equal(heading.textContent, service.title, 'Service headings retain the exact approved names');
         assert.equal(heading.childElementCount, 0);
         assert.equal(heading.closest('[hidden], [inert], [aria-hidden="true"]'), null);
         const paragraph = card.querySelector('p.service-paragraph');
-        assert.equal(paragraph.textContent, expected, 'All approved capabilities and qualifiers are present in full');
+        assert.equal(paragraph.textContent, expected.paragraph, 'The complete accepted scope is readable');
         assert.equal(paragraph.childElementCount, 0);
         assert.equal(paragraph.closest('[hidden], [inert], [aria-hidden="true"]'), null);
+        const audience = card.querySelector('p.service-audience');
+        assert.equal(audience.textContent, 'For ' + expected.audience);
+        assert.equal(audience.closest('[hidden], [inert], [aria-hidden="true"]'), null);
+        const illustration = card.querySelector('svg.service-illustration');
+        assert.equal(illustration?.dataset.serviceIllustration, expected.illustration);
+        assert.equal(illustration.namespaceURI, 'http://www.w3.org/2000/svg');
+        assert.equal(illustration.getAttribute('viewBox'), '0 0 240 96');
+        assert.equal(illustration.getAttribute('aria-hidden'), 'true');
+        assert.equal(illustration.getAttribute('focusable'), 'false');
+        assert.ok(illustration.querySelectorAll('path, rect, circle, ellipse').length >= 3, 'Each illustration is a native, relevant diagram');
+        assert.equal(illustration.querySelector('image, foreignObject, script'), null, 'Illustrations need no external content or executable SVG');
         const contact = card.querySelector('a.service-card-contact');
         assert.equal(contact.getAttribute('href'), '/#contact');
         assert.equal(contact.getAttribute('aria-label'), 'Discuss ' + service.title);
@@ -433,16 +455,17 @@ test('Services has three semantic groups with nine readable cards and preserves 
         assert.ok(link.getAttribute('aria-label') || link.textContent.trim(), 'Every navigation link has a name');
       }
     }
-    assert.equal(document.querySelectorAll('#proof .result-metric').length, 9);
-    assert.equal(document.querySelectorAll('#proof .result-work-notes li').length, 5);
+    assert.equal(new Set([...section.querySelectorAll('[data-service-illustration]')].map(svg => svg.innerHTML)).size, 6, 'All six service diagrams are distinct');
+    assert.equal(document.querySelectorAll('#proof .result-metric').length, 10);
+    assert.equal(document.querySelectorAll('#proof .result-company').length, 6);
     const personioSystems = document.querySelector('article#personio-systems');
     assert.ok(personioSystems, 'The complete Personio card remains');
-    assert.equal(personioSystems.querySelectorAll('.result-work-notes li').length, 3);
+    assert.match(personioSystems.querySelector('h3').textContent, /Plans and requirements/);
     assert.doesNotMatch(personioSystems.textContent, /1,?950/);
-    assert.equal(document.querySelectorAll('#engage .engagement-option').length, 4);
-    assert.equal(document.querySelector('.page-nav [aria-current="page"]').textContent, 'Services');
-    assert.equal(document.querySelector('.engagement-cta').getAttribute('href'), '/#contact');
-    assert.equal(document.querySelector('#contact-form'), null);
+    assert.equal(document.querySelectorAll('#engage .engagement-option').length, 6);
+    assert.equal(document.querySelector('.page-nav [aria-current="page"]').textContent, 'Home');
+    assert.equal(document.querySelector('.engagement-cta').getAttribute('href'), 'https://calendar.app.google/U41uRb5JkxNTtpQ98');
+    assert.ok(document.querySelector('#contact-form'));
     const proofAndEngage = ['proof', 'engage'].map(id => document.getElementById(id).outerHTML);
     stop = fixture.start();
     assert.equal(carousel.hasAttribute('data-carousel-ready'), true);
@@ -466,8 +489,9 @@ test('Services has three semantic groups with nine readable cards and preserves 
   } finally { stop?.(); fixture.restore(); }
 });
 
-test('Services prerender hydrates on its direct route without changing content or wrappers', async () => {
-  const fixture = setup('services');
+test('Home carousel and direct Experience route hydrate without changing content or wrappers', async () => {
+  for (const page of ['home', 'services']) {
+  const fixture = setup(page);
   const warnings = [], recoverable = [];
   const originalError = console.error;
   let root;
@@ -497,7 +521,7 @@ test('Services prerender hydrates on its direct route without changing content o
       assert.equal(previous.disabled, ready ? left <= 2 : true);
       assert.equal(next.disabled, ready ? maximum - left <= 2 : false);
       assert.equal(carousel.querySelector('.services-arrows').hidden, !ready);
-      // Only controller-derived state is normalized, and only on a Services clone.
+      // Only controller-derived state is normalized, and only on a Services-section clone.
       // Every other node and attribute, plus all Proof and Engage markup, stays strict.
       const clone = section.cloneNode(true);
       const clonedCarousel = clone.querySelector('[data-service-carousel]');
@@ -509,25 +533,27 @@ test('Services prerender hydrates on its direct route without changing content o
       clonedCarousel.querySelector('.services-arrows').removeAttribute('hidden');
       return clone.outerHTML;
     };
-    const before = [...document.querySelectorAll('main > section')].map(sectionMarkup);
+    const sections = () => [...document.querySelectorAll(page === 'home' ? 'main > #services, main > #proof, main > #engage' : 'main > section')].map(sectionMarkup);
+    const before = sections();
     console.error = (...args) => warnings.push(args.map(String).join(' '));
     const { hydrateRoot } = await import('react-dom/client');
     const { App } = await import('../.ssr/entry-server.mjs');
-    await act(async () => { root = hydrateRoot(document.body, createElement(App, { page: 'services' }), { onRecoverableError: error => recoverable.push(error.message) }); });
+    await act(async () => { root = hydrateRoot(document.body, createElement(App, { page }), { onRecoverableError: error => recoverable.push(error.message) }); });
     assert.deepEqual(warnings, []);
     assert.deepEqual(recoverable, []);
-    assert.deepEqual([...document.querySelectorAll('main > section')].map(sectionMarkup), before);
+    assert.deepEqual(sections(), before);
     await act(async () => document.querySelector('.theme-toggle').click());
     assert.equal(document.documentElement.dataset.theme, 'dark');
   } finally {
     if (root) await act(async () => root.unmount());
     console.error = originalError; fixture.restore();
   }
+  }
 });
 
 
 function setupServicesRotation() {
-  const fixture = setup('services');
+  const fixture = setup();
   const view = fixture.dom.window;
   const carousel = document.querySelector('[data-service-carousel]');
   const track = carousel.querySelector('.services-track');
@@ -546,7 +572,7 @@ function setupServicesRotation() {
     disconnect() { disconnected = true; }
   };
   Object.defineProperty(document, 'hidden', { configurable: true, get: () => hidden });
-  Object.defineProperties(track, { scrollWidth: { value: 1000 }, clientWidth: { value: 200 } });
+  Object.defineProperties(track, { scrollWidth: { value: 600 }, clientWidth: { value: 200 } });
   track.getBoundingClientRect = () => ({ left: 0 });
   [...track.querySelectorAll('.service-card')].forEach((card, index) => {
     card.getBoundingClientRect = () => ({ left: index * 100 - track.scrollLeft });
@@ -599,7 +625,7 @@ test('Services autoplay advances and wraps, pauses across pointer and focus over
     fixture.advance();
     assert.equal(track.scrollLeft, 200);
     assert.equal(document.activeElement, outside, 'Rotation never steals focus');
-    track.scrollLeft = 800;
+    track.scrollLeft = track.scrollWidth - track.clientWidth;
     fixture.advance();
     assert.equal(track.scrollLeft, 0, 'The last card wraps to the first');
     const rotation = carousel.querySelector('[data-service-rotation]');

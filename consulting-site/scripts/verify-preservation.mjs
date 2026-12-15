@@ -8,11 +8,14 @@ const manifest = JSON.parse(await readFile('reference/preservation-manifest.json
 const find = (node, name) => node.nodeName === name ? node : (node.childNodes || []).map(n => find(n, name)).find(Boolean);
 const findWhere = (node, match) => match(node) ? node : (node.childNodes || []).map(n => findWhere(n, match)).find(Boolean);
 const hasId = id => node => node.attrs?.some(attribute => attribute.name === 'id' && attribute.value === id);
+const hasClass = name => node => node.attrs?.some(attribute => attribute.name === 'class' && attribute.value.split(/\s+/).includes(name));
 const text = node => node.nodeName === '#text' ? node.value : (node.childNodes || []).map(text).join('');
 const originalPrivacyExplanation = 'The contact form is not connected yet and does not send your message. Please use the email link to get in touch.';
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const servicesReference = await readFile('reference/approved-services-v51.html', 'utf8');
 assert.equal(hash(servicesReference), 'e8cdedc294baea746ac20335a7de64c02fe75e4bc277db110da7388bbff67318', 'Approved v51 Services reference must remain unchanged');
+const requestedSections = await readFile('reference/requested-home-sections-20261215.html', 'utf8');
+assert.equal(hash(requestedSections), '5eef3de80f678b4005ced2c5f0996bd91c18090a2992320235ad7b5a71d9a103', 'Requested section snapshot must remain unchanged');
 
 // These are the only deliberate body changes required to connect the supplied
 // form to the existing backend. The source reference remains untouched.
@@ -52,6 +55,39 @@ function applyApprovedCopyChanges(original) {
   }
   assert.ok(systems || link, 'Each reference page must retain its approved copy target');
 }
+function applyApprovedHomeHeroChanges(original, path) {
+  const hero = findWhere(original, hasClass('hero'));
+  if (path !== 'index.html') {
+    assert.equal(hero, undefined, 'Services must not gain a Home hero');
+    return;
+  }
+  assert.ok(hero, 'Home reference must retain its hero');
+  const title = findWhere(hero, hasId('hero-title'));
+  const description = findWhere(hero, hasClass('hero-description'));
+  const primary = findWhere(hero, hasClass('hero-cta'));
+  const secondary = findWhere(hero, hasClass('hero-services-link'));
+  const expectedTitle = parseFragment('<h1 id="hero-title" class="hero-blueprint-title"><span class="hero-draft-line hero-draft-line--lead">From</span>\n<span class="hero-draft-line hero-draft-line--bridge">first lead to</span>\n<span class="hero-draft-line hero-draft-line--focus">paid</span>\n<span class="hero-draft-line hero-draft-line--signoff">invoice.</span></h1>').childNodes[0];
+  const expectedDescription = parseFragment('<p class="hero-description">I’m Dhiraj. I help software companies connect pricing, sales quotes <span class="hero-copy-ending">and billing.</span></p>').childNodes[0];
+  assert.deepEqual(canonical(title), canonical(expectedTitle), 'Reference hero title must match the exact approved replacement target');
+  assert.deepEqual(canonical(description), canonical(expectedDescription), 'Reference hero description must match the exact approved replacement target');
+  assert.equal(text(primary), 'Let’s talk', 'Reference primary hero label must match the approved change');
+  assert.equal(text(secondary), 'Services', 'Reference secondary hero label must match the approved change');
+  assert.equal(primary.attrs.find(attribute => attribute.name === 'href')?.value, '#contact', 'Primary hero destination must remain Contact');
+  assert.equal(secondary.attrs.find(attribute => attribute.name === 'href')?.value, '/services/', 'Secondary hero destination must remain Services');
+  assert.equal(findWhere(hero, hasClass('hero-role')), undefined, 'Reference must not already contain the new advisory subheading');
+
+  title.childNodes = parseFragment('<span class="hero-title-context">Transforming how SaaS companies</span> <span class="hero-title-outcome">sell, quote, bill and grow.</span>').childNodes;
+  title.childNodes.forEach(node => { node.parentNode = title; });
+  const role = parseFragment('<p class="hero-role">Independent Lead-to-Cash Advisor &amp; Fractional Product Leader</p>').childNodes[0];
+  role.parentNode = description.parentNode;
+  description.parentNode.childNodes.splice(description.parentNode.childNodes.indexOf(description), 0, role);
+  description.childNodes = [{ nodeName: '#text', value: '19 years of enterprise technology and product experience. Helping businesses simplify revenue operations, accelerate growth and scale their monetization platforms.', parentNode: description }];
+  primary.childNodes = [{ nodeName: '#text', value: 'Book Call', parentNode: primary }];
+  primary.attrs.find(attribute => attribute.name === 'href').value = 'https://calendar.app.google/U41uRb5JkxNTtpQ98';
+  primary.attrs.push({ name: 'target', value: '_blank' }, { name: 'rel', value: 'noopener noreferrer' });
+  secondary.childNodes = [{ nodeName: '#text', value: 'Explore services', parentNode: secondary }];
+  secondary.attrs.find(attribute => attribute.name === 'href').value = '#services';
+}
 function canonical(node) {
   if (node.nodeName === '#comment') return null;
   if (node.nodeName === '#text') {
@@ -75,34 +111,82 @@ function firstDifference(a, b, path = 'body') {
   }
   return null;
 }
-function applyApprovedServicesChanges(original) {
-  const section = findWhere(original, hasId('services'));
-  if (!section) return;
-  const approved = parseFragment(servicesReference).childNodes.find(node => node.nodeName === 'section');
-  assert.deepEqual(canonical(find(section, 'header')), canonical(find(approved, 'header')), 'The original Services heading remains unchanged');
-  const arrows = findWhere(approved, node => node.attrs?.some(attribute => attribute.name === 'class' && attribute.value === 'services-arrows'));
-  const rotation = parseFragment('<button class="services-rotation" type="button" data-service-rotation aria-controls="services-track">Pause autoplay</button>').childNodes[0];
-  rotation.parentNode = arrows;
-  arrows.childNodes.push(rotation);
-  section.childNodes = approved.childNodes;
-  section.childNodes.forEach(node => { node.parentNode = section; });
+function replaceNode(oldNode, newNode) {
+  const parent = oldNode.parentNode;
+  const index = parent.childNodes.indexOf(oldNode);
+  assert.ok(index >= 0, 'Declared replacement must have its original parent');
+  parent.childNodes[index] = newNode;
+  newNode.parentNode = parent;
 }
-for (const path of ['index.html', 'services/index.html']) {
-  const original = parse(await readFile('reference/current-published/' + path, 'utf8'));
+function applyExperienceNavigation(original) {
+  const header = findWhere(original, hasClass('page-nav'));
+  const footer = findWhere(original, hasClass('footer-nav'));
+  for (const nav of [header, footer]) {
+    const link = findWhere(nav, node => node.nodeName === 'a' && node.attrs?.some(attribute => attribute.name === 'href' && attribute.value === '/services/'));
+    assert.equal(text(link), 'Services', 'Only the old Services navigation label changes');
+    link.childNodes = [{ nodeName: '#text', value: 'Experience', parentNode: link }];
+    if (nav === footer) link.attrs.find(attribute => attribute.name === 'aria-label').value = 'Work experience — See my background';
+  }
+}
+const originalHome = parse(await readFile('reference/current-published/index.html', 'utf8'));
+const originalExperience = parse(await readFile('reference/current-published/services/index.html', 'utf8'));
+for (const [path, document] of [['index.html', originalHome], ['services/index.html', originalExperience]]) {
+  applyDeclaredContactChanges(document);
+  applyApprovedCopyChanges(document);
+  applyApprovedHomeHeroChanges(document, path);
+  applyExperienceNavigation(document);
+}
+const snapshot = parseFragment(requestedSections);
+const requested = id => {
+  const node = findWhere(snapshot, hasId(id));
+  assert.ok(node, 'Requested section must exist: ' + id);
+  return node;
+};
+const homeMain = find(originalHome, 'main');
+const experienceMain = find(originalExperience, 'main');
+const history = findWhere(homeMain, hasId('experience'));
+assert.ok(history, 'Original work history must be preserved');
+const historyHeading = findWhere(history, hasId('experience-title'));
+assert.equal(historyHeading.nodeName, 'h2');
+historyHeading.nodeName = historyHeading.tagName = 'h1';
+function moveCareerLinks(node) {
+  if (hasClass('career-gallery-launch')(node)) {
+    const href = node.attrs.find(attribute => attribute.name === 'href');
+    if (href.value.startsWith('/services/#')) href.value = href.value.replace('/services/#', '/#');
+  }
+  for (const child of node.childNodes || []) moveCareerLinks(child);
+}
+moveCareerLinks(history);
+const proof = findWhere(experienceMain, hasId('proof'));
+for (const id of ['personio', 'personio-systems']) replaceNode(findWhere(proof, hasId(id)), requested(id));
+const hero = findWhere(homeMain, hasClass('hero'));
+const leaks = findWhere(homeMain, hasId('leaks'));
+const recommendations = findWhere(homeMain, hasId('recommendations'));
+const contact = findWhere(homeMain, hasId('contact'));
+assert.ok(hero && leaks && recommendations && contact && proof);
+homeMain.childNodes = [hero, requested('credibility'), leaks, requested('services'), proof, requested('engage'), recommendations, contact];
+homeMain.childNodes.forEach(node => { node.parentNode = homeMain; });
+experienceMain.childNodes = [history];
+history.parentNode = experienceMain;
+const fallback = find(originalHome, 'noscript');
+assert.equal(text(fallback), '<p class="route-fallback">Find services, results and ways to work together on the <a href="/services/">Services page</a>.</p>', 'Original no-script fallback must match the declared target');
+fallback.childNodes = [{ nodeName: '#text', value: '<p class="route-fallback">Explore the full <a href="/services/">work experience</a>.</p>', parentNode: fallback }];
+for (const [path, original] of [['index.html', originalHome], ['services/index.html', originalExperience]]) {
   const converted = parse(await readFile('dist/' + path, 'utf8'));
-  applyDeclaredContactChanges(original);
-  applyApprovedCopyChanges(original);
-  applyApprovedServicesChanges(original);
   const difference = firstDifference(canonical(find(original, 'body')), canonical(find(converted, 'body')));
   if (difference) throw new Error(`React markup differs at ${path}: ${JSON.stringify(difference)}`);
 }
 
-// Only this reviewed, Services-scoped stylesheet may differ from the supplied
+// Only these reviewed, hero/Services-scoped stylesheets may differ from the supplied
 // snapshot. Pin the exact adaptation rather than excluding it from verification.
 const approvedStylesheets = {
-  'services-editorial.css': '2ff8e75e44216ff64ce17f70df0559ec8f4beadc1a461bd2fae339cb076e864d',
+  'results-editorial.css': '83e6e4d3ce6d26affe0157cfb64e313c39d4284a5a15c68d7cebed547c3e0e3a',
+  'pages.css': '681682de0b8d3321f0aae0200b2bb461cfc7bade0fd8a8348722fb221387758b',
+  'services-editorial.css': 'cf923d3b67a197b20d83342caee36e3cba5e715e4f6b140bbe6a5ec14edd0807',
+  'hero-editorial.css': 'db2caf2f196cbf647a2377ccb12a7e545ad1d180ad3b13a96aa152cc672aebca',
 };
 const addedAssets = {
+  'credibility.css': 'f44fae135c1fc974056b8e67e0e7115793284b46140e5fbfc86f3cb95ddc0a65',
   'assets/services/material-study.png': '6772838eb3cf09f1b9e1b1483cbf4d0542f2278542c619f4bf45fe9f29dea5e8',
 };
 for (const item of manifest.assets) {
@@ -122,15 +206,15 @@ const report = {
   bodyMarkupEquivalent: false,
   bodyEquivalentExceptDeclaredAdaptations: true,
   pagesCompared: ["/", "/services/"],
-  comparison: 'Body matches the supplied source after explicit contact/copy adaptations and the hash-pinned v51 Services composition plus autoplay control. Only formatting whitespace and framework comments are otherwise ignored.',
-  declaredAdaptations: ['Visible contact-processing notice and form aria-describedby', 'Privacy explanation describing saved enquiries and approved admin notifications', 'Remove the Personio 1,950 count while retaining the card and field-inventory description', 'Read more recommendations on LinkedIn label', 'v51 Services carousel with a pause/resume autoplay control'],
+  comparison: 'The immutable published reference preserves Contact, recommendations, revenue problems, full work history, company results and chrome outside the explicit Home reorganization, booking/navigation and hash-pinned requested section revisions. Only whitespace and framework comments are otherwise ignored.',
+  declaredAdaptations: ['Existing contact integration and privacy explanation', 'Existing recommendation label change', 'Requested hero content and Google Calendar booking link', 'Three separate credibility boxes replacing the work-artwork strip', 'Services, Results and How I work moved to Home; work history moved to the existing second route with an H1', 'Six plain-English services and corresponding SVG illustrations in the existing carousel', 'Four Personio findings/targets/requirements, with other company results unchanged', 'Six engagement options with timing and deliverables revealed by native details', 'Experience navigation labels and preserved cross-page anchors'],
   exactAssetsAndStylesheets: manifest.assets.length - Object.keys(approvedStylesheets).length,
   approvedStylesheetAdaptations: approvedStylesheets,
   addedAssets,
   cssByteForByte: false,
   cssEquivalentExceptDeclaredAdaptations: true,
   assetsByteForByte: true,
-  additionalLayoutWrappersOutsideServices: 0,
+  additionalLayoutWrappersOutsideDeclaredSections: 0,
   prerenderedWithoutJavaScript: true,
   videoElements: manifest.videoElements,
 };
