@@ -1446,42 +1446,20 @@ on UAT and production, with no admin-role grant. The address remains outside Git
 | Sender Sent-copy proof and limits | In the approved sender's connected Gmail, **both canonical Message-ID searches per target** matched the school/community Sent copies; explicit To headers matched the confirmed recipient, with exact target content and correct environment admin action. This is **not recipient Inbox or Spam inspection**. Native SENT is SMTP acknowledgement, not a guarantee of placement or future delivery. Existing admin links still require admin authorization. No payment, approval, deletion, fresh OAuth or other notification-kind expansion; the two labelled QA rows per target remain. |
 | Evidence and finalization | [Sanitized release record](../deployment/release-evidence/2026-12-14-enquiry-email-recipient.json); detailed native/Chrome/Sent/CI proof outside Git in `/Users/ankit.kumar/Desktop/LetsAimIt-audit-2026-12-14/notification-recipient-addition-2026-12-14/`. Exact target address and row/job/message identifiers are private. Final Git/Vercel READY aliases, CI and four runtime asset fingerprints per target are recorded separately after the documentation descendant/promotion; no repeated browser journey is implied. |
 
-## 15 December 2026 — All Public Form Alert Coverage (staged)
+## 15 December 2026 — All Public Form Notifications
 
-The user requested an admin notification for every saved website form, continuing
-with the confirmed email-only recipient on UAT and production. The source audit
-maps all coaching-site entry points to four shared intake modes: trial,
-enrolment, school and society. The existing consulting intake shares the backend
-and worker. Search/sign-in/admin editors and manual WhatsApp/mailto links are
-not saved public form submissions; unused historical Google Forms deployments
-remain a separate, unaudited external boundary.
+The user requested alerts for every saved public form, including the previously
+confirmed email-only recipient. All coaching-site entry points share the trial,
+enrolment, school or society intake; consulting retains its separate shared-backend
+contract. Manual WhatsApp/mailto links and unused historical Google Forms are
+separate channels, not newly saved website submissions.
 
-The new forward `20261215073458_all_public_form_notification_recipients.sql`
-extends the existing private recipient setting to `new_request` and
-`consulting_enquiry` alongside `new_enquiry`. It replaces only the two intake
-producers and current-recipient preparation check, with one table comment update.
-It seeds no data and grants no dashboard role; digest, billing and coaching
-recipient rules remain unchanged. All existing receipt/recipient dedupe,
-begin-send rechecks and delivery-uncertainty behavior remain in use.
-
-A second reproduced gap allowed valid saved registration text to fail email
-rendering: internal tabs/Unicode separators and SQL-valid emoji character counts.
-The body renderer now follows the accepted registration text contract, retains
-HTML escaping, and leaves header/origin validation strict. Carry the changed
-shared module to `admin-notifications`, `billing-worker` and `coaching-worker`
-before the forward SQL on each target, preserving current settings and secrets.
-
-Local verification passed **710 Node tests/0 failures**, the build, **68 assets**
-and **13 indexing checks**. Actual SQL/worker regressions cover all five intake
-modes, five deduplicated recipients each, exact retries, rejected attempts,
-unchanged old rows/jobs/roles, digest exclusion, revocation at prepare/begin-send,
-valid Unicode text and mocked SMTP. Fresh acceptance rejects disabled triggers
-and incorrect dedupe indexes. Provider responses are mocked in these tests.
-
-Fresh read-only native preflight on both targets found no open, failed or
-unconfirmed notification jobs. Current owning routing bodies match the prior
-source; the configured mailbox is enabled and non-admin. Each target's own
-unrelated catalog differences are preserved, including existing UAT-only helper
-objects. This is preparation, not a claim of applied SQL, deployed Edge source,
-new live submissions or receiving-Inbox placement. Exact release and live
-verification evidence will be recorded after the target checks.
+| Boundary | Verified evidence |
+| --- | --- |
+| Source and behavior | [PR #44](https://github.com/ankitkumarsingh1702/letsaimit/pull/44), feature **`3dcf960d97f8d334a75228dfc217c4076bde9456`**, UAT merge **`95e26469ba88f16d684f0a4e4ad454f283229f6c`**, equal tree **`7db2c40b1e57935133c91c91cc4202879ac5bc53`**. The existing private recipient setting now covers `new_request`, `new_enquiry` and `consulting_enquiry`: Current configuration yields **5 deduplicated recipients** per newly saved intake. Periodic digests retain the **4 existing admins**. No recipient seed, role grant or historical backfill. |
+| Renderer and automated checks | Registration body validation now matches saved Unicode character bounds and accepted separators, retaining HTML escaping and strict headers/origins. **710 Node tests/0 failures, 130 mounted browser checks plus 1 isolation, build, 68 assets and 13 indexing checks** passed. Feature push **49490946002**, PR **49490952156** and UAT merge **49491836255** all succeeded. Actual SQL/worker fixtures cover all five intake modes, retries/conflicts/errors, dedupe, revocation and unchanged history; provider operations are mocked. |
+| Applied backend | Only forward **`20261215073458_all_public_form_notification_recipients.sql`**, SHA256 **`56691f81bbe7c34900f225af8d016f540dce3a03bd9f344148873c1d8fe3976a`**, applied once per target after the matching Edge source. It changes three routing bodies and one table comment, without configuration or business-row edits. Both readbacks passed **12 feature checks**, private ACL, existing roles/settings/configuration and per-target preservation guards. Post-change ERROR-level advisors reported no issues on either target; warnings/info were not assessed. Each target's unrelated catalog differences remain intact: UAT **133 functions/29 tables**, production **130/28**; this is not a claim of cross-target catalog equality. |
+| Edge and hosted UAT | `admin-notifications`, `billing-worker` and `coaching-worker` are ACTIVE on both targets with gateway JWT behavior retained. **25 returned source/config copies per target** match feature3dc; API unbundle omitted **2 lockfile copies per target**, whose remote bytes were not observed. UAT versions **20/22/20**, production **12/11/11**. UAT READY **`dpl_Au1pq11bkQki5z4bXKYNQhgjNRB7`** serves its actual alias at95; its four runtime JS/CSS assets match the fresh4d7 baseline and contain only the UAT backend. |
+| Real intake journeys | Per target: **3 connected-Chrome saves** (trial, school, society) plus **1 separate native anonymous consulting RPC** yielded **4 canonical rows/20 SMTP-acknowledged SENT jobs at attempt1**, including **4 to the confirmed recipient**. Trial used a literal Unicode line separator, the signed-in FranTest identity and successful body rendering; all three website forms reset/closed correctly. UAT trial tab initially loaded4d7 with identical runtime assets while the alias served95; school/society loaded95. Production public UI was921 with feature3dc backend. Register Chrome entry/8-error validation passed; fresh enrolment submission/terms acceptance and a fresh Google round trip were not performed. Enrolment save/email coverage is actual SQL/worker regression proof. |
+| Delivery and preservation | Both targets' **four canonical sender Gmail Sent copies** had the correct explicit To headers, saved content and target actions; the trial Unicode separator was visible. Consulting retained its reply-only action. No email link saved a decision. Recipient Inbox/Spam was not inspected. A normal UAT08:00 digest separately sent **4 jobs to existing admins only**; it is excluded from the20 intake jobs, and the added recipient received no digest. Old records/jobs, admin memberships, credentials, dispatch and billing/coaching settings remain preserved. No payment, approval, deletion or reply action. Labelled QA records remain saved. |
+| Evidence and final source | [Sanitized release record](../deployment/release-evidence/2026-12-15-all-form-notifications.json); detailed native/Chrome/Sent/CI evidence outside Git under `LetsAimIt-audit-2026-12-15/all-form-alerts/`. Recipient values and exact row/job/message identifiers stay outside Git. Final documentation-descendant/promotion SHA, CI, READY aliases and runtime fingerprints are recorded separately; those metadata builds do not imply repeated browser submissions. |

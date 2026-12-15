@@ -1,0 +1,160 @@
+{
+  "date": "2026-12-15",
+  "status": "Verified public-form routing, both native intake cohorts and both canonical sender Sent-copy checks; final publication metadata recorded separately",
+  "pullRequests": [
+    44
+  ],
+  "baseSource": "921bc1d9dd0c28d9b5073795ca00725d78b3170c",
+  "testedFeatureSource": "3dcf960d97f8d334a75228dfc217c4076bde9456",
+  "uatFeatureMergeSource": "95e26469ba88f16d684f0a4e4ad454f283229f6c",
+  "testedFeatureAndUatTree": "7db2c40b1e57935133c91c91cc4202879ac5bc53",
+  "scope": "All newly saved trial, enrolment, school, society and consulting forms notify existing admins plus enabled email-only recipients. Periodic digests and dashboard roles stay separate.",
+  "change": {
+    "migration": "20261215073458_all_public_form_notification_recipients.sql",
+    "migrationSha256": "56691f81bbe7c34900f225af8d016f540dce3a03bd9f344148873c1d8fe3976a",
+    "changedRoutingBodies": 3,
+    "tableCommentUpdates": 1,
+    "recipientSetting": "private.enquiry_notification_recipients",
+    "intakeKinds": [
+      "new_request",
+      "new_enquiry",
+      "consulting_enquiry"
+    ],
+    "effectiveIntakeRecipients": 5,
+    "periodicDigestRecipients": 4,
+    "recipientRowsInsertedOrCopied": 0,
+    "adminRoleGrants": 0,
+    "historicalBackfill": false,
+    "renderer": "Match the saved registration body Unicode character bounds and accepted separators, preserve HTML escaping and strict header/origin validation."
+  },
+  "automated": {
+    "nodeTests": 710,
+    "nodeFailures": 0,
+    "mountedBrowserChecks": 130,
+    "additionalScopeIsolation": 1,
+    "verifiedAssets": 68,
+    "indexingTests": 13,
+    "featurePushRun": 49490946002,
+    "featurePrRun": 49490952156,
+    "uatMergeRun": 49491836255,
+    "listedCiConclusions": "success",
+    "boundary": "Actual SQL plus existing worker tests cover five intake modes, dedupe, retries/conflicts/rejected attempts, revocation and unchanged history. Provider operations and hosted browser data boundaries are mocked."
+  },
+  "backend": {
+    "featureChecksPerTarget": 12,
+    "oldDataFingerprintGroupsPerTarget": 9,
+    "separateTargetReadbacksPassed": true,
+    "privateAclRoles": [
+      "PUBLIC",
+      "anon",
+      "authenticated",
+      "service_role"
+    ],
+    "privateAclTablePrivilegesPerRole": 7,
+    "privateAclColumnPrivilegesPerRole": 4,
+    "originalAdminCountPerTarget": 4,
+    "configuredRecipientRemainsNonAdmin": true,
+    "configurationSettingsAndOldRowsPreserved": true,
+    "affectedEdgeFunctions": [
+      "admin-notifications",
+      "billing-worker",
+      "coaching-worker"
+    ],
+    "returnedSourceConfigCopiesMatchedPerTarget": 25,
+    "apiOmittedLockfileCopiesPerTarget": 2,
+    "omittedRemoteLockfileBytesObserved": false,
+    "allThreeAffectedFunctionsActive": true,
+    "gatewayVerifyJwtRemainsFalse": true,
+    "uatAffectedFunctionVersions": [
+      20,
+      22,
+      20
+    ],
+    "productionAffectedFunctionVersions": [
+      12,
+      11,
+      11
+    ],
+    "existingCatalogCounts": {
+      "uat": {
+        "functions": 133,
+        "tables": 29
+      },
+      "production": {
+        "functions": 130,
+        "tables": 28
+      }
+    },
+    "catalogBoundary": "Preserve each target independently, including existing UAT-only Microsoft helpers/test table and the unrelated registration_fields_without_billing difference. No full cross-target catalog equality claim.",
+    "postChangeAdvisors": {
+      "level": "ERROR",
+      "bothExitCodes": 0,
+      "bothStdoutEmpty": true,
+      "interpretation": "No issues reported at the selected ERROR level; warning/info findings were not assessed."
+    }
+  },
+  "uat": {
+    "origin": "https://uat.letsaimit.com",
+    "deploymentDuringSchoolSocietyJourney": "dpl_Au1pq11bkQki5z4bXKYNQhgjNRB7",
+    "actualAliasSource": "95e26469ba88f16d684f0a4e4ad454f283229f6c",
+    "trialInitialTabSource": "4d7ecbd0d7a68fc2df505ce34737fd57758dc2e7",
+    "trialRuntimeAssetsIdentical": true,
+    "schoolSocietyTabSource": "95e26469ba88f16d684f0a4e4ad454f283229f6c",
+    "readyActualAliasAndOwnBackendVerified": true,
+    "fourRuntimeAssetsMatchFreshBase": true,
+    "connectedChromeSaves": 3,
+    "separateNativeAnonymousConsultingSaves": 1,
+    "canonicalSavedRows": 4,
+    "intakeJobsSentAtAttemptOne": 20,
+    "confirmedRecipientIntakeJobsSent": 4,
+    "literalUnicodeSeparatorSavedAndRendered": true,
+    "websiteResetAndAutoClosePassed": true,
+    "canonicalSenderSentCopiesMatched": 4,
+    "allFourExplicitToHeadersAndContentMatched": true,
+    "correctTargetActions": true,
+    "normalScheduledDigestJobsSeparateFromIntake": 4,
+    "scheduledDigestRecipientsExistingAdminsOnly": true,
+    "recipientInboxOrSpamInspected": false,
+    "trialUnicodeSeparatorVisibleInSenderCopy": true,
+    "schemaAppliedAt": "2026-12-15T07:50:31Z",
+    "independentReadbackAt": "2026-12-15T07:50:47Z"
+  },
+  "production": {
+    "origin": "https://letsaimit.com",
+    "publicUiSourceDuringActualJourney": "921bc1d9dd0c28d9b5073795ca00725d78b3170c",
+    "backendFeatureSource": "3dcf960d97f8d334a75228dfc217c4076bde9456",
+    "schemaAppliedAt": "2026-12-15T08:06:13Z",
+    "independentReadbackAt": "2026-12-15T08:06:45Z",
+    "connectedChromeSaves": 3,
+    "separateNativeAnonymousConsultingSaves": 1,
+    "canonicalSavedRows": 4,
+    "intakeJobsSentAtAttemptOne": 20,
+    "confirmedRecipientIntakeJobsSent": 4,
+    "literalUnicodeSeparatorSavedAndRendered": true,
+    "websiteResetAndAutoClosePassed": true,
+    "canonicalSenderSentCopiesMatched": 4,
+    "allFourExplicitToHeadersAndContentMatched": true,
+    "correctTargetActions": true,
+    "recipientInboxOrSpamInspected": false,
+    "trialUnicodeSeparatorVisibleInSenderCopy": true,
+    "newScheduledDigestJobsObserved": 0
+  },
+  "journeyLimits": [
+    "Register was opened through the shared website route and empty Review showed eight validation errors without saving or accepting terms. Fresh enrolment success is SQL/worker fixture proof, not a claimed new Chrome enrolment submission.",
+    "No fresh Google sign-in round trip, admin approval, payment, deletion or reply was performed.",
+    "Consulting was a separate consent-bound native anonymous RPC save; this coaching repository has no consulting frontend.",
+    "SENT means SMTP acknowledgement; canonical sender Sent copies do not establish receiving Inbox/Spam placement or future delivery.",
+    "Historical Google Forms deployments and manual WhatsApp/mailto links are separate channels outside the current saved website intake.",
+    "Four labelled QA intake rows per target remain saved. No old alert was backfilled or manually resent."
+  ],
+  "finalization": "Final documentation descendant and production promotion metadata, CI, READY actual aliases and unchanged runtime assets are recorded separately after publication; actual journey source labels remain as observed.",
+  "outsideRepositoryEvidenceDirectory": "LetsAimIt-audit-2026-12-15/all-form-alerts",
+  "allTemporaryChromeFormAndSenderTabsClosed": true,
+  "sourceInventory": {
+    "scope": "source-plan-only",
+    "migrations": 30,
+    "functions": 5,
+    "backendArtifactDigest": "b023c6792f356aede7ceb6161bbcd381f1bc10a486e2c06bb515a8e6ccda96ae",
+    "notProofOfAppliedHistoricalMigrations": true
+  }
+}
