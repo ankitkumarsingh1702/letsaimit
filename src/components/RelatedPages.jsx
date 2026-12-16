@@ -65,6 +65,20 @@ export const relatedPages = {
   privacy: [['/terms/', 'Terms of service'], ['/refunds/', 'Cancellations and refunds']],
   terms: [['/privacy/', 'Privacy policy'], ['/refunds/', 'Cancellations and refunds'], ['/programme/', 'Our programme']],
   refunds: [['/terms/', 'Terms of service'], ['/privacy/', 'Privacy policy'], ['/programme/', 'Our programme']],
+  'tool-activity-planner': [
+    ['/resources/kids-sports-safety-checklist/', 'Printable sports safety & warm-up checklist'],
+    ['/bengaluru/football-coaching/', 'Kids’ football coaching in Bangalore'],
+    ['/bengaluru/basketball-coaching/', 'Kids’ basketball coaching in Bangalore'],
+    ['/programme/', 'Book a free first session'],
+    ['/coach/', 'Meet Coach Dhiraj'],
+  ],
+  'resource-safety-checklist': [
+    ['/tools/kids-activity-planner/', 'Kids’ ball-size & WHO activity planner'],
+    ['/schools/', 'For Bengaluru schools'],
+    ['/societies/', 'For gated communities'],
+    ['/coach/', 'Meet Coach Dhiraj'],
+    ['/programme/', 'Book a free first session'],
+  ],
   ...Object.fromEntries(articles.map(article => [article.page, [
     ['/blogs/', 'All coaching guides'], ['/programme/', 'Our programme'], ['/coach/', 'Meet Coach Dhiraj'],
   ]])),
