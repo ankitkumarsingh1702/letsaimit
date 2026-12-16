@@ -74,6 +74,8 @@ function Footer() {
             <a href="/schools/">For schools</a>
             <a href="/events/">Events</a>
             <a href="/blogs/">Blogs</a>
+            <a href="/tools/kids-activity-planner/">Ball-size &amp; activity planner</a>
+            <a href="/resources/kids-sports-safety-checklist/">Safety &amp; warm-up checklist</a>
           </div>
           <div className="footer-col">
             <h2>Let’s talk</h2>

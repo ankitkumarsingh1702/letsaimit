@@ -120,6 +120,17 @@ export function BlogArticle({ article }) {
             </li>)}</ul>
           </section>}
 
+          <section className="blog-further-reading" aria-labelledby="coaching-in-bengaluru-title">
+            <h2 id="coaching-in-bengaluru-title">Start coaching in Bengaluru</h2>
+            <ul>
+              <li><a href="/programme/">Explore the LetsAimIt programme &amp; book a free first session<Arrow /></a></li>
+              <li><a href="/bengaluru/football-coaching/">Kids’ football coaching in Bangalore (US-licensed Coach Dhiraj)<Arrow /></a></li>
+              <li><a href="/bengaluru/basketball-coaching/">Kids’ basketball coaching &amp; classes in Bangalore<Arrow /></a></li>
+              <li><a href="/coach/">Meet Coach Dhiraj Mishra &amp; view 4 U.S. Soccer certificates<Arrow /></a></li>
+              <li><a href="/tools/kids-activity-planner/">Free kids’ ball-size, format &amp; WHO 60-min activity planner<Arrow /></a></li>
+            </ul>
+          </section>
+
           <a className="blog-back-pill" href="/blogs/">← Back to all guides</a>
         </div>
       </article>

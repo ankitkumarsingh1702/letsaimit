@@ -554,6 +554,7 @@ export function buildPageGraph(page, { origin = SITE_ORIGIN, datePublished, date
       description: "Silent stock footage of children practising football. Credit to Marsel Sharipov / Pexels.",
       thumbnailUrl: schemaImage("football-film-poster.jpg", origin, origin + "/#football-film-poster", "").url,
       contentUrl: origin + "/assets/" + media.videos["football-film.mp4"].src,
+      uploadDate: schemaDate("2026-10-25T19:32:43+05:30"),
       duration: "PT12S",
       width: 1280,
       height: 720,
