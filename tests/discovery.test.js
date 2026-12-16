@@ -146,7 +146,7 @@ test('the real public route inventory produces complete Markdown and keeps priva
   const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', logLevel: 'error' });
   try {
     const { PUBLIC_PAGES, render, buildPageGraph, isIndexablePage } = await vite.ssrLoadModule('/src/entry-server.jsx');
-    assert.equal(PUBLIC_PAGES.length, 47);
+    assert.equal(PUBLIC_PAGES.length, 51);
     assert.equal(PUBLIC_PAGES.some(page => /\/(?:admin|parent|coach-dashboard|sign-in|register|404)\//.test(page.path)), false);
     const documents = new Map();
     const pages = PUBLIC_PAGES.map(details => {
@@ -160,9 +160,9 @@ test('the real public route inventory produces complete Markdown and keeps priva
         markdownPath: markdownPath(details.path), indexable: isIndexablePage(details.page, origin) };
     });
     const discovery = buildDiscovery({ pages, documents, origin });
-    assert.equal(discovery.manifest.coverage.publicCount, 47);
-    assert.equal(discovery.manifest.coverage.indexableCount, 47);
-    assert.equal(discovery.markdownFiles.length, 47);
+    assert.equal(discovery.manifest.coverage.publicCount, 51);
+    assert.equal(discovery.manifest.coverage.indexableCount, 51);
+    assert.equal(discovery.markdownFiles.length, 51);
     for (const page of pages) {
       assert.match(page.markdown, /(?:^|\n)# /);
       assert.ok(discovery.full.includes(page.markdown.trim().replace(/^(#{1,5}) /gm, '##$1 ')));
@@ -223,7 +223,7 @@ test('the real public route inventory produces complete Markdown and keeps priva
       assert.doesNotMatch(page.markdown, /#1|Bengaluru.s best|rated 5|guaranteed results/i);
     }
     assert.doesNotMatch(discovery.full, /Sign in with Google|Keep exploring|Checking your Google account/);
-    assert.equal(discovery.aiCatalog.pages.length, 47);
+    assert.equal(discovery.aiCatalog.pages.length, 51);
     assert.equal(discovery.aiCatalog.pages.some(page => /\/(?:admin|parent|coach-dashboard|sign-in|register|404)\//.test(page.path)), false);
     assert.ok(discovery.llms.includes('Bangalore'));
     assert.ok(discovery.llms.includes('Sarjapur Road'));
@@ -249,6 +249,10 @@ test('the real public route inventory produces complete Markdown and keeps priva
       '/blogs/winter-and-holiday-football-camps-bangalore/',
       '/blogs/kids-football-coaching-electronic-city-dommasandra-bangalore/',
       '/blogs/screen-free-kids-sports-confidence-bangalore/',
+      '/blogs/personal-trainer-and-physical-training-for-kids-bangalore/',
+      '/blogs/healthy-weight-stamina-and-athletic-training-for-kids-bangalore/',
+      '/blogs/how-to-learn-basketball-for-beginners-and-kids-bangalore/',
+      '/blogs/how-to-play-football-basic-rules-for-beginners-and-kids/',
     ]) {
       const target = pages.find(page => page.path === slug);
       assert.ok(target, slug + ' must exist in public discovery');
