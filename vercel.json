@@ -141,6 +141,11 @@
       "permanent": true
     },
     {
+      "source": "/privacy-policy.html",
+      "destination": "/privacy/",
+      "permanent": true
+    },
+    {
       "source": "/terms-and-conditions",
       "destination": "/terms/",
       "permanent": true
@@ -151,12 +156,22 @@
       "permanent": true
     },
     {
+      "source": "/terms-and-conditions.html",
+      "destination": "/terms/",
+      "permanent": true
+    },
+    {
       "source": "/refund-policy",
       "destination": "/refunds/",
       "permanent": true
     },
     {
       "source": "/refund-policy/",
+      "destination": "/refunds/",
+      "permanent": true
+    },
+    {
+      "source": "/refund-policy.html",
       "destination": "/refunds/",
       "permanent": true
     },

@@ -53,6 +53,7 @@ test("both exact spellings of every legacy policy alias reach the canonical poli
   for (const [source, destination] of legacyAliases) {
     assertOneHop(source, destination);
     assertOneHop(source + "/", destination);
+    assertOneHop(source + ".html", destination);
   }
 });
 
