@@ -1,0 +1,322 @@
+/* Shared styles for LetsAimIt free parent/school utility & checklist pages,
+ * including clean single/two-page @media print output for schools and RWAs. */
+
+.tool-surface {
+  background: var(--bg-soft, #f6f8f5);
+  padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(3.5rem, 6vw, 5rem);
+}
+
+.tool-page {
+  max-width: 980px;
+}
+
+.tool-hero {
+  background: #fff;
+  border: 1px solid rgba(15, 36, 28, 0.1);
+  border-radius: 24px;
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  margin-bottom: 1.75rem;
+}
+
+.tool-eyebrow {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #1f5c43;
+  letter-spacing: 0.02em;
+  margin: 0 0 0.6rem;
+}
+
+.tool-hero h1 {
+  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+  line-height: 1.15;
+  margin: 0 0 0.9rem;
+  color: #10241c;
+}
+
+.tool-intro {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: #2d4239;
+  margin: 0 0 1.25rem;
+  max-width: 68ch;
+}
+
+.tool-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.tool-card {
+  background: #fff;
+  border: 1px solid rgba(15, 36, 28, 0.1);
+  border-radius: 20px;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  margin-bottom: 1.5rem;
+}
+
+.tool-card h2 {
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  line-height: 1.25;
+  margin: 0 0 0.85rem;
+  color: #10241c;
+}
+
+.tool-card h3 {
+  font-size: 1.125rem;
+  line-height: 1.35;
+  margin: 0 0 0.45rem;
+  color: #10241c;
+}
+
+.tool-card p {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #2d4239;
+  margin: 0 0 0.85rem;
+}
+
+.tool-controls {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.tool-control-group fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.tool-control-group legend {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #10241c;
+  margin-bottom: 0.6rem;
+}
+
+.tool-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tool-pill {
+  appearance: none;
+  border: 1px solid rgba(15, 36, 28, 0.18);
+  background: #fff;
+  color: #10241c;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.tool-pill[aria-pressed="true"] {
+  background: #10241c;
+  border-color: #10241c;
+  color: #d9f99d;
+}
+
+.tool-output-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.tool-stat-box {
+  background: #f5f8f3;
+  border: 1px solid rgba(15, 36, 28, 0.1);
+  border-radius: 16px;
+  padding: 1.1rem 1.2rem;
+}
+
+.tool-stat-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #1f5c43;
+  margin: 0 0 0.35rem;
+}
+
+.tool-stat-value {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #10241c;
+  margin: 0 0 0.35rem;
+}
+
+.tool-stat-note {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: #2d4239;
+  margin: 0;
+}
+
+.tool-meter-track {
+  height: 12px;
+  background: #e5ece3;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 0.65rem 0;
+}
+
+.tool-meter-fill {
+  height: 100%;
+  background: #1f5c43;
+  border-radius: 999px;
+  transition: width 0.2s ease;
+}
+
+.tool-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid rgba(15, 36, 28, 0.1);
+  border-radius: 14px;
+  margin: 1rem 0;
+}
+
+.tool-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.tool-table caption {
+  text-align: left;
+  padding: 0.8rem 1rem;
+  font-weight: 600;
+  color: #10241c;
+  background: #f5f8f3;
+  border-bottom: 1px solid rgba(15, 36, 28, 0.08);
+}
+
+.tool-table th,
+.tool-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid rgba(15, 36, 28, 0.08);
+}
+
+.tool-table thead th {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #1f5c43;
+  background: #fafcf9;
+}
+
+.tool-table tbody th {
+  font-weight: 600;
+  color: #10241c;
+  white-space: nowrap;
+}
+
+.tool-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.tool-checklist li {
+  position: relative;
+  padding-left: 1.75rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: #2d4239;
+}
+
+.tool-checklist li::before {
+  content: "☐";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #1f5c43;
+  font-weight: 700;
+}
+
+.tool-faq details {
+  border-top: 1px solid rgba(15, 36, 28, 0.1);
+  padding: 0.9rem 0;
+}
+
+.tool-faq details:last-child {
+  border-bottom: 1px solid rgba(15, 36, 28, 0.1);
+}
+
+.tool-faq summary {
+  font-weight: 600;
+  color: #10241c;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.tool-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.tool-faq details p {
+  margin: 0.65rem 0 0;
+}
+
+.tool-links-list {
+  display: grid;
+  gap: 0.55rem;
+  padding-left: 1.2rem;
+  margin: 0.5rem 0 0;
+}
+
+.tool-links-list a {
+  color: #154d38;
+  font-weight: 600;
+}
+
+.tool-print-footer {
+  display: none;
+}
+
+@media print {
+  header,
+  footer,
+  .related-pages,
+  .social-dock,
+  .analytics-consent,
+  .tool-no-print {
+    display: none !important;
+  }
+
+  .tool-surface {
+    background: #fff;
+    padding: 0;
+  }
+
+  .tool-hero,
+  .tool-card {
+    border: 1px solid #cbd5ce;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 0.85rem;
+    break-inside: avoid;
+  }
+
+  .tool-print-footer {
+    display: block;
+    font-size: 0.875rem;
+    color: #2d4239;
+    border-top: 1px solid #cbd5ce;
+    padding-top: 0.5rem;
+    margin-top: 1rem;
+  }
+}

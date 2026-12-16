@@ -1,5 +1,6 @@
 import media from "../data/media-manifest.json" with { type: "json" };
 import { programmeFaqs } from "../data/programmeFaqs.js";
+import { ACTIVITY_PLANNER_FAQS, SAFETY_CHECKLIST_FAQS } from "../data/toolPagesData.js";
 import { blogPosts } from "../features/blog/blog-posts.js";
 import { articles } from "../features/blog/articles.js";
 import { localPages } from "../features/locations/local-pages.js";
@@ -36,6 +37,22 @@ export const PAGE_META = {
     sources: ["src/features/locations/local-pages.js", "src/features/locations/LocalCoaching.jsx",
       ...(content.video ? ["src/data/youtubeShort.js", "src/components/YouTubeShortCard.jsx"] : [])],
   }])),
+  "tool-activity-planner": {
+    path: "/tools/kids-activity-planner/",
+    title: "Kids’ Ball Size, Format & WHO 60-Min Activity Planner (5–14)",
+    description: "Free interactive planner for ages 5–14: official football & basketball sizes, U.S. Soccer small-sided formats & WHO 60-min/day activity plan for Bangalore kids.",
+    indexable: true,
+    kind: "content",
+    sources: ["src/pages/KidsActivityPlanner.jsx", "src/data/toolPagesData.js"],
+  },
+  "resource-safety-checklist": {
+    path: "/resources/kids-sports-safety-checklist/",
+    title: "Bengaluru Kids’ Sports Safety, Heat & Warm-Up Checklist (5–14)",
+    description: "Printable kids’ sports safety & warm-up checklist for Bangalore parents, schools & RWAs: 8-min dynamic warm-up, heat/monsoon footwear & 5 coach-vetting checks.",
+    indexable: true,
+    kind: "content",
+    sources: ["src/pages/KidsSafetyChecklist.jsx", "src/data/toolPagesData.js"],
+  },
   privacy: { path: "/privacy/", title: "Privacy Policy for Parents & Guardians", description: "Read how LetsAimIt handles parent and child details, Google sign-in, payment records, photo consent and privacy requests for its community coaching programme.", indexable: true, kind: "policy" },
   terms: { path: "/terms/", title: "Sports Coaching Programme Terms for Parents", description: "Read LetsAimIt coaching terms for enrolment, free trials, monthly payments, safe participation, session changes and parent rights before joining the programme.", indexable: true, kind: "policy" },
   refunds: { path: "/refunds/", title: "Coaching Fees, Cancellations & Refund Policy", description: "Understand LetsAimIt fees, missed sessions, voluntary withdrawal, provider cancellations and payment errors. Read the refund policy and your consumer rights.", indexable: true, kind: "policy" },
@@ -75,6 +92,8 @@ const heroImages = {
   schools: ["Strategy-for-game-against-opponent.jpg", "Coach gives instructions to young football players"],
   events: ["ellegenza-match-action.jpg", "Children playing football at Ellegenza Match Day"],
   blogs: ["Coach_Goalie_conversation_before_the_game.jpg", "Coach Dhiraj talking with a young goalkeeper before a game in Frisco, Texas"],
+  "tool-activity-planner": ["editorial-practice-progress.png", "An original LetsAimIt illustration of youth activity, attendance and steady sports habits"],
+  "resource-safety-checklist": ["Initial_days_of_kids_training.jpg", "Children warming up together during Coach Dhiraj’s outdoor football session in Frisco, Texas"],
 };
 
 function schemaImage(filename, origin, id, caption) {
@@ -138,6 +157,8 @@ function speakableSelectorsFor(key, { article, local }) {
     schools: ["h1", ".sk-hero-intro"],
     events: ["h1", ".ev-intro"],
     blogs: ["h1", ".blog-bento-lead-copy"],
+    "tool-activity-planner": ["h1", ".tool-intro"],
+    "resource-safety-checklist": ["h1", ".tool-intro"],
     privacy: ["h1", ".legal-intro", ".legal-summary"],
     terms: ["h1", ".legal-intro", ".legal-summary"],
     refunds: ["h1", ".legal-intro", ".legal-summary"],
@@ -327,6 +348,50 @@ export function buildPageGraph(page, { origin = SITE_ORIGIN, datePublished, date
       isPartOf: { "@id": pageId },
       mainEntity: programmeFaqs.map(([question, answer]) => ({
         "@type": "Question",
+        name: question,
+        acceptedAnswer: { "@type": "Answer", text: answer },
+      })),
+    };
+    graph.push(faq);
+    webpage.hasPart = [{ "@id": faq["@id"] }];
+  }
+  if (key === "tool-activity-planner") {
+    const app = {
+      "@type": "WebApplication",
+      "@id": url + "#planner",
+      name: meta.title,
+      description: meta.description,
+      url,
+      applicationCategory: "EducationalApplication",
+      operatingSystem: "Any",
+      isAccessibleForFree: true,
+      inLanguage: "en-IN",
+      provider: { "@id": organizationId },
+      audience: { "@type": "PeopleAudience", suggestedMinAge: 5, suggestedMaxAge: 14 },
+    };
+    const faq = {
+      "@type": "FAQPage",
+      "@id": url + "#planner-faq",
+      isPartOf: { "@id": pageId },
+      mainEntity: ACTIVITY_PLANNER_FAQS.map(({ id, question, answer }) => ({
+        "@type": "Question",
+        "@id": url + "#" + id,
+        name: question,
+        acceptedAnswer: { "@type": "Answer", text: answer },
+      })),
+    };
+    graph.push(app, faq);
+    webpage.mainEntity = { "@id": app["@id"] };
+    webpage.hasPart = [{ "@id": faq["@id"] }];
+  }
+  if (key === "resource-safety-checklist") {
+    const faq = {
+      "@type": "FAQPage",
+      "@id": url + "#safety-faq",
+      isPartOf: { "@id": pageId },
+      mainEntity: SAFETY_CHECKLIST_FAQS.map(({ id, question, answer }) => ({
+        "@type": "Question",
+        "@id": url + "#" + id,
         name: question,
         acceptedAnswer: { "@type": "Answer", text: answer },
       })),

@@ -25,6 +25,8 @@ export const PAGE_CONTENT_SOURCES = {
     'src/features/blog/guides/football-positions-guide.js', 'src/features/blog/guides/basketball-shooting-guide.js',
     'src/features/blog/guides/choosing-guides.js', 'src/features/blog/guides/query-universe-guides.js',
     'src/features/blog/guides/learning-guides.js', 'src/features/blog/guides/community-guides.js'],
+  'tool-activity-planner': ['src/pages/KidsActivityPlanner.jsx', 'src/data/toolPagesData.js'],
+  'resource-safety-checklist': ['src/pages/KidsSafetyChecklist.jsx', 'src/data/toolPagesData.js'],
   privacy: ['src/pages/Legal.jsx'],
   terms: ['src/pages/Legal.jsx'],
   refunds: ['src/pages/Legal.jsx'],
@@ -338,7 +340,8 @@ export function buildDiscovery({ pages, documents, origin }) {
   const listItems = subset => subset.map(page => `- [${page.title}](${page.url}): ${page.description}`).join('\n');
   const localContent = pages.filter(page => page.kind === 'content' && page.path.startsWith('/bengaluru/'));
   const guideContent = pages.filter(page => page.kind === 'content' && page.path.startsWith('/blogs/') && page.path !== '/blogs/');
-  const coreContent = pages.filter(page => page.kind === 'content' && !page.path.startsWith('/bengaluru/') && !(page.path.startsWith('/blogs/') && page.path !== '/blogs/'));
+  const toolContent = pages.filter(page => page.kind === 'content' && (page.path.startsWith('/tools/') || page.path.startsWith('/resources/')));
+  const coreContent = pages.filter(page => page.kind === 'content' && !page.path.startsWith('/bengaluru/') && !page.path.startsWith('/tools/') && !page.path.startsWith('/resources/') && !(page.path.startsWith('/blogs/') && page.path !== '/blogs/'));
   const policyContent = pages.filter(page => page.kind === 'policy');
   const llms = [
     '# LetsAimIt',
@@ -358,6 +361,7 @@ export function buildDiscovery({ pages, documents, origin }) {
     '- **Official profiles**: Instagram (https://www.instagram.com/lets_aimit/), Coach Dhiraj on LinkedIn (https://www.linkedin.com/in/dhiraj-mishra-20274717/), Overview Short on YouTube (https://www.youtube.com/shorts/8_t31rp6bQ0)',
     '',
     ...(localContent.length ? ['## Bengaluru (Bangalore) coaching locations & sports', '', listItems(localContent), ''] : []),
+    ...(toolContent.length ? ['## Free parent tools & printable safety checklists', '', listItems(toolContent), ''] : []),
     ...(guideContent.length ? ['## Parent guides & academy comparisons', '', listItems(guideContent), ''] : []),
     ...(coreContent.length ? ['## Core programme & community pages', '', listItems(coreContent), ''] : []),
     ...(policyContent.length ? ['## Policies', '', listItems(policyContent), ''] : []),
