@@ -17,6 +17,10 @@ test("the public inventory is explicit and search permission belongs to producti
     "/", "/programme/", "/coach/", "/societies/", "/schools/",
     "/events/", "/blogs/",
     "/blogs/choosing-football-coaching-bengaluru/",
+    "/blogs/personal-trainer-and-physical-training-for-kids-bangalore/",
+    "/blogs/healthy-weight-stamina-and-athletic-training-for-kids-bangalore/",
+    "/blogs/how-to-learn-basketball-for-beginners-and-kids-bangalore/",
+    "/blogs/how-to-play-football-basic-rules-for-beginners-and-kids/",
     "/blogs/thank-you-bengaluru-sports-parents-gratitude/",
     "/blogs/winter-and-holiday-football-camps-bangalore/",
     "/blogs/kids-football-coaching-electronic-city-dommasandra-bangalore/",
@@ -114,7 +118,7 @@ test("FAQ and external reading references reflect visible content without claimi
 });
 
 test("local articles carry their complete public bodies and real publisher attribution", () => {
-  assert.equal(articles.length, 32);
+  assert.equal(articles.length, 36);
   for (const article of articles) {
     const meta = PAGE_META[article.page];
     assert.equal(meta.path, article.path);
@@ -195,6 +199,10 @@ test("all 10 search-query universe categories have truthful schema, FAQs and zer
     "blog-winter-and-holiday-football-camps-bangalore",
     "blog-kids-football-coaching-electronic-city-dommasandra-bangalore",
     "blog-screen-free-kids-sports-confidence-bangalore",
+    "blog-personal-trainer-and-physical-training-for-kids-bangalore",
+    "blog-healthy-weight-stamina-and-athletic-training-for-kids-bangalore",
+    "blog-how-to-learn-basketball-for-beginners-and-kids-bangalore",
+    "blog-how-to-play-football-basic-rules-for-beginners-and-kids",
   ];
   for (const page of queryGuides) {
     const graph = buildPageGraph(page, { origin })["@graph"];
