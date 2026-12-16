@@ -1,7 +1,7 @@
 // Current coaching locations and programme facts, not a list of citywide branches.
 // Society addresses describe the communities; session entrance/access is confirmed
 // with the coach. They are not LetsAimIt business-address or walk-in claims.
-import { BANGALORE_FOOTBALL_SHORT } from '../../data/youtubeShort.js';
+import { BANGALORE_FOOTBALL_SHORT, FOOTBALL_DRILLS_SHORT, SAFE_WARMUP_SHORT } from '../../data/youtubeShort.js';
 
 const paths = {
   city: '/bengaluru/',
@@ -234,6 +234,7 @@ export const localPages = [
     eyebrow: 'Basketball · Bengaluru (Bangalore) · Ages 5–14',
     intro: 'LetsAimIt offers community basketball coaching and fitness activities for children aged 5–14 in Bengaluru (Bangalore) at Nambiar Bellezea and Nambiar Ellegenza. Sessions run twice a week for 45–60 minutes—combining warm-up, skill practice and group play—with a confirmed free first session.',
     image: null,
+    video: SAFE_WARMUP_SHORT,
     facts: sessionFacts,
     table: {
       heading: 'LetsAimIt kids’ basketball coaching in Bangalore at a glance',
@@ -548,6 +549,7 @@ export const localPages = [
       alt: 'Children lined up happily for community football coaching with LetsAimIt in South-East Bengaluru',
       caption: 'Structured kids’ sports close to South-East Bengaluru families.',
     },
+    video: SAFE_WARMUP_SHORT,
     facts: sessionFacts,
     table: {
       heading: 'Electronic City corridor coaching summary',
@@ -637,6 +639,7 @@ export const localPages = [
       alt: 'Young girls and boys enjoying community football practice with LetsAimIt in Bengaluru',
       caption: 'Joyful, structured youth sport close to Chandapura and South-East Bengaluru.',
     },
+    video: FOOTBALL_DRILLS_SHORT,
     facts: sessionFacts,
     table: {
       heading: 'Chandapura & Muthanallur Circle coaching summary',

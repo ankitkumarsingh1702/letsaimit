@@ -417,6 +417,11 @@ export function buildDiscovery({ pages, documents, origin }) {
       instagram: 'https://www.instagram.com/lets_aimit/',
       coachLinkedIn: 'https://www.linkedin.com/in/dhiraj-mishra-20274717/',
       youtubeShort: 'https://www.youtube.com/shorts/8_t31rp6bQ0',
+      youtubeShorts: [
+        'https://www.youtube.com/shorts/8_t31rp6bQ0',
+        'https://www.youtube.com/shorts/iOrWo1d4b30',
+        'https://www.youtube.com/shorts/1WCfnjcqM8k',
+      ],
     },
     locations: ['Nambiar Bellezea, Narayanaghatta, Bengaluru 560099', 'Nambiar Ellegenza, Muthanallur Road, Gopasandra, off Sarjapur Road, Bengaluru'],
     pages: pages.map(({ path, url, title, description, kind, lastmod, markdownPath }) => ({ path, url, markdownUrl: origin + markdownPath, title, description, kind, lastmod })),
