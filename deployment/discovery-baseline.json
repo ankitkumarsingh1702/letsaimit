@@ -33,8 +33,8 @@
     },
     {
       "path": "/blogs/",
-      "contentHash": "449c7536df06e69d3966b56d3cc702295201b44a8a8a4e5fe40b8f11d074c345",
-      "lastmod": "2026-12-03T15:44:57+00:00"
+      "contentHash": "772d53638acc92c7a81289f6c48fcc075e563421b80fea646f2014c4f8f1e2a4",
+      "lastmod": "2026-12-16T17:16:53+00:00"
     },
     {
       "path": "/blogs/balancing-sport-and-school/",
@@ -137,6 +137,21 @@
       "lastmod": "2026-11-21T07:27:27+00:00"
     },
     {
+      "path": "/blogs/healthy-weight-stamina-and-athletic-training-for-kids-bangalore/",
+      "contentHash": "6ff39ffebd66cf0daa41126656afeafac8f17b0e8f60c7662ce1ed4c04b004d7",
+      "lastmod": "2026-12-16T17:16:53+00:00"
+    },
+    {
+      "path": "/blogs/how-to-learn-basketball-for-beginners-and-kids-bangalore/",
+      "contentHash": "3feb4555421597444e094850bc90443a3b2d20876c42e15ec6230a95d938affb",
+      "lastmod": "2026-12-16T17:16:53+00:00"
+    },
+    {
+      "path": "/blogs/how-to-play-football-basic-rules-for-beginners-and-kids/",
+      "contentHash": "68d1b4b7dae2f89ef5446cd1faf03259382a6d04fce905a034eb924d60aabc8b",
+      "lastmod": "2026-12-16T17:16:53+00:00"
+    },
+    {
       "path": "/blogs/kids-fitness-programmes-bangalore/",
       "contentHash": "947500400f422ff7776af786077d97574dbe0a68e1bdbed1a436f001ea614066",
       "lastmod": "2026-11-21T07:27:27+00:00"
@@ -160,6 +175,11 @@
       "path": "/blogs/letsaimit-parent-reviews-and-feedback/",
       "contentHash": "940b3bd1bea82e0ec1bec6613dfe80b3e968387a1bc5e366804d8d5893dd09e9",
       "lastmod": "2026-11-21T07:27:27+00:00"
+    },
+    {
+      "path": "/blogs/personal-trainer-and-physical-training-for-kids-bangalore/",
+      "contentHash": "49c592d1d65a4f8ea186859c66e5c255a96b93a9f0a3048bac054481e1a23ffc",
+      "lastmod": "2026-12-16T17:16:53+00:00"
     },
     {
       "path": "/blogs/questions-about-training-preparation/",

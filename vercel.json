@@ -299,6 +299,26 @@
       "source": "/blogs/screen-free-kids-sports-confidence-bangalore",
       "destination": "/blogs/screen-free-kids-sports-confidence-bangalore/",
       "permanent": true
+    },
+    {
+      "source": "/blogs/personal-trainer-and-physical-training-for-kids-bangalore",
+      "destination": "/blogs/personal-trainer-and-physical-training-for-kids-bangalore/",
+      "permanent": true
+    },
+    {
+      "source": "/blogs/healthy-weight-stamina-and-athletic-training-for-kids-bangalore",
+      "destination": "/blogs/healthy-weight-stamina-and-athletic-training-for-kids-bangalore/",
+      "permanent": true
+    },
+    {
+      "source": "/blogs/how-to-learn-basketball-for-beginners-and-kids-bangalore",
+      "destination": "/blogs/how-to-learn-basketball-for-beginners-and-kids-bangalore/",
+      "permanent": true
+    },
+    {
+      "source": "/blogs/how-to-play-football-basic-rules-for-beginners-and-kids",
+      "destination": "/blogs/how-to-play-football-basic-rules-for-beginners-and-kids/",
+      "permanent": true
     }
   ],
   "headers": [
