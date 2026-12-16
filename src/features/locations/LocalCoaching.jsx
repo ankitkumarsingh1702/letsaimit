@@ -11,7 +11,7 @@ export function LocalCoaching({ content }) {
       <ol>
         <li><a href="/">Home</a></li>
         {!isCity && <li><a href="/bengaluru/">Bengaluru coaching</a></li>}
-        <li aria-current="page">{isCity ? 'Bengaluru coaching' : content.society || content.sport}</li>
+        <li aria-current="page">{isCity ? 'Bengaluru coaching' : content.breadcrumb || content.society || content.sport}</li>
       </ol>
     </nav>
 
