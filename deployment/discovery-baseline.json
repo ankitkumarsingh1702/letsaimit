@@ -33,8 +33,8 @@
     },
     {
       "path": "/blogs/",
-      "contentHash": "a443a7a7c4a77fa4af4809f3d521f7a19cbc14d3668bbd830072eef81260f082",
-      "lastmod": "2026-12-16T21:02:19+00:00"
+      "contentHash": "edf30565e5fa727dd7bbe8efcb095ebc936dee3761b72391baffd5309363c8b2",
+      "lastmod": "2026-12-16T21:17:38+00:00"
     },
     {
       "path": "/blogs/balancing-sport-and-school/",
@@ -242,6 +242,11 @@
       "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
+      "path": "/resources/kids-sports-safety-checklist/",
+      "contentHash": "b6e65ff327a42fe6d3d91e3a4baf237198036c22189454b8fcfba848b1c18495",
+      "lastmod": "2026-12-16T21:17:38+00:00"
+    },
+    {
       "path": "/schools/",
       "contentHash": "bac57b9bc15992f34d1f19f7fb2ba25481665a6c5c532451ad815068e533da33",
       "lastmod": "2026-12-16T21:02:19+00:00"
@@ -255,6 +260,11 @@
       "path": "/terms/",
       "contentHash": "e882968aa2060dc49dc8e9fda947c5155f54921e27e5388e572b720364e9c4ae",
       "lastmod": "2026-12-16T21:02:19+00:00"
+    },
+    {
+      "path": "/tools/kids-activity-planner/",
+      "contentHash": "e6ba2f4dea08a9487dfc0dda09ae3b9947c24920265a2c7947428870a876bb9e",
+      "lastmod": "2026-12-16T21:17:38+00:00"
     }
   ]
 }
