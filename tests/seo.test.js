@@ -115,7 +115,7 @@ test("FAQ and external reading references reflect visible content without claimi
   const video = programme.find(node => hasType(node, "VideoObject"));
   assert.equal(video.duration, "PT12S");
   assert.match(video.creditText, /Marsel Sharipov/);
-  assert.ok(!Object.hasOwn(video, "uploadDate"));
+  assert.equal(video.uploadDate, "2026-10-25T19:32:43+05:30");
 });
 
 test("local articles carry their complete public bodies and real publisher attribution", () => {
