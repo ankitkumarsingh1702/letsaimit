@@ -50,6 +50,7 @@ test("the public inventory is explicit and search permission belongs to producti
     "/blogs/questions-about-training-preparation/", "/blogs/first-community-match/",
     "/bengaluru/", "/bengaluru/football-coaching/", "/bengaluru/basketball-coaching/",
     "/bengaluru/nambiar-bellezea/", "/bengaluru/nambiar-ellegenza/",
+    "/bengaluru/sarjapur-road-kids-sports-coaching/", "/bengaluru/electronic-city-kids-sports-coaching/", "/bengaluru/chandapura-kids-sports-coaching/",
     "/tools/kids-activity-planner/", "/resources/kids-sports-safety-checklist/",
     "/privacy/", "/terms/", "/refunds/",
   ]);
@@ -220,6 +221,9 @@ test("all 10 search-query universe categories have truthful schema, FAQs and zer
   assert.match(reviewsGuide.articleBody, /Muhammad \(Arfaraaz’s father\)/);
   assert.match(PAGE_META["local-ellegenza"].title, /Sarjapur Road/);
   assert.match(PAGE_META["local-bellezea"].title, /Chandapura/);
+  assert.match(PAGE_META["local-sarjapur-road"].title, /Sarjapur Road/);
+  assert.match(PAGE_META["local-electronic-city"].title, /Electronic City/);
+  assert.match(PAGE_META["local-chandapura"].title, /Chandapura/);
   assert.match(PAGE_META.societies.title, /Gated Communities/);
   assert.match(PAGE_META.schools.title, /School Football/);
   for (const videoPage of ["local-football", "blog-football-coaching-sarjapur-road-chandapura-bangalore"]) {
@@ -285,7 +289,7 @@ test("schema dates are supplied provenance and JSON-LD is safe inside an HTML sc
 });
 
 test("local coaching represents the two real societies as service areas without inventing branches or reputation", () => {
-  assert.equal(localPages.length, 5);
+  assert.equal(localPages.length, 8);
   const societies = ['Nambiar Bellezea', 'Nambiar Ellegenza'];
   for (const local of localPages) {
     const graph = buildPageGraph(local.page, { origin })['@graph'];

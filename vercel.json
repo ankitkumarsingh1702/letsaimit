@@ -91,6 +91,21 @@
       "permanent": true
     },
     {
+      "source": "/bengaluru/sarjapur-road-kids-sports-coaching",
+      "destination": "/bengaluru/sarjapur-road-kids-sports-coaching/",
+      "permanent": true
+    },
+    {
+      "source": "/bengaluru/electronic-city-kids-sports-coaching",
+      "destination": "/bengaluru/electronic-city-kids-sports-coaching/",
+      "permanent": true
+    },
+    {
+      "source": "/bengaluru/chandapura-kids-sports-coaching",
+      "destination": "/bengaluru/chandapura-kids-sports-coaching/",
+      "permanent": true
+    },
+    {
       "source": "/privacy",
       "destination": "/privacy/",
       "permanent": true
