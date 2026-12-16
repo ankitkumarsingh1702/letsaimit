@@ -1,5 +1,6 @@
 import media from "../data/media-manifest.json" with { type: "json" };
 import { programmeFaqs } from "../data/programmeFaqs.js";
+import { ACTIVITY_PLANNER_FAQS, SAFETY_CHECKLIST_FAQS } from "../data/toolPagesData.js";
 import { blogPosts } from "../features/blog/blog-posts.js";
 import { articles } from "../features/blog/articles.js";
 import { localPages } from "../features/locations/local-pages.js";
@@ -8,9 +9,9 @@ import { PUBLIC_BRAND } from "./publicBrand.js";
 export const SITE_ORIGIN = (import.meta.env?.VITE_SITE_ORIGIN || PUBLIC_BRAND.origin).replace(/\/$/, "");
 
 export const PAGE_META = {
-  home: { path: "/", title: "Football & Basketball for Kids in Bengaluru (Bangalore)", description: "LetsAimIt offers kids’ football, basketball and fitness coaching in Bengaluru (Bangalore) for ages 5–14 at Nambiar Ellegenza and Bellezea. First session free.", indexable: true, kind: "content" },
+  home: { path: "/", title: "Kids’ Football, Basketball & Fitness in Bangalore | Free Trial", description: "Community football, basketball & fitness coaching for kids (ages 5–14) near Sarjapur Rd & Chandapura, founded by US-licensed football coach Dhiraj. Free trial.", indexable: true, kind: "content" },
   programme: { path: "/programme/", title: "Kids’ Football & Basketball Coaching Programme", description: "Football, basketball and fitness for ages 5–14 in Bengaluru (Bangalore). Two 45–60 minute sessions each week at Nambiar Ellegenza and Bellezea. First session free.", indexable: true, kind: "content" },
-  coach: { path: "/coach/", title: "Dhiraj Mishra, Youth Football Coach in Bengaluru", description: "Meet Dhiraj, former head coach at Frisco Soccer Association, Texas, and founder of LetsAimIt in Bengaluru. Explore his coaching story and credentials.", indexable: true, kind: "content" },
+  coach: { path: "/coach/", title: "Dhiraj Mishra: US-Licensed Football Coach (Ex-Frisco, Texas)", description: "Meet Coach Dhiraj Mishra, former Frisco Soccer Association (Texas) Head Coach in Bengaluru. View his 4 U.S. Soccer certificates & book a free trial.", indexable: true, kind: "content" },
   societies: { path: "/societies/", title: "Football Coaching in Gated Communities in Bangalore", description: "Bring structured kids’ football, basketball and fitness coaching to your gated community or residential society in Bangalore (Bengaluru) with LetsAimIt.", indexable: true, kind: "content" },
   schools: { path: "/schools/", title: "School Football & PE Programme Consultancy in Bangalore", description: "LetsAimIt advises schools in Bangalore (Bengaluru) on PE curriculum, kids’ fitness assessments, coach development, school football and after-school sports.", indexable: true, kind: "content" },
   events: { path: "/events/", title: "Kids’ Football Events & Match Days in Bengaluru", description: "Community games, friendlies and tournaments with LetsAimIt in Bengaluru. See Ellegenza Match Day photos and ask about the next community match day. Dates and details will be shared once confirmed.", indexable: true, kind: "content" },
@@ -36,6 +37,22 @@ export const PAGE_META = {
     sources: ["src/features/locations/local-pages.js", "src/features/locations/LocalCoaching.jsx",
       ...(content.video ? ["src/data/youtubeShort.js", "src/components/YouTubeShortCard.jsx"] : [])],
   }])),
+  "tool-activity-planner": {
+    path: "/tools/kids-activity-planner/",
+    title: "Kids’ Ball Size, Format & WHO 60-Min Activity Planner (5–14)",
+    description: "Free interactive planner for ages 5–14: official football & basketball sizes, U.S. Soccer small-sided formats & WHO 60-min/day activity plan for Bangalore kids.",
+    indexable: true,
+    kind: "content",
+    sources: ["src/pages/KidsActivityPlanner.jsx", "src/data/toolPagesData.js"],
+  },
+  "resource-safety-checklist": {
+    path: "/resources/kids-sports-safety-checklist/",
+    title: "Bengaluru Kids’ Sports Safety, Heat & Warm-Up Checklist (5–14)",
+    description: "Printable kids’ sports safety & warm-up checklist for Bangalore parents, schools & RWAs: 8-min dynamic warm-up, heat/monsoon footwear & 5 coach-vetting checks.",
+    indexable: true,
+    kind: "content",
+    sources: ["src/pages/KidsSafetyChecklist.jsx", "src/data/toolPagesData.js"],
+  },
   privacy: { path: "/privacy/", title: "Privacy Policy for Parents & Guardians", description: "Read how LetsAimIt handles parent and child details, Google sign-in, payment records, photo consent and privacy requests for its community coaching programme.", indexable: true, kind: "policy" },
   terms: { path: "/terms/", title: "Sports Coaching Programme Terms for Parents", description: "Read LetsAimIt coaching terms for enrolment, free trials, monthly payments, safe participation, session changes and parent rights before joining the programme.", indexable: true, kind: "policy" },
   refunds: { path: "/refunds/", title: "Coaching Fees, Cancellations & Refund Policy", description: "Understand LetsAimIt fees, missed sessions, voluntary withdrawal, provider cancellations and payment errors. Read the refund policy and your consumer rights.", indexable: true, kind: "policy" },
@@ -75,6 +92,8 @@ const heroImages = {
   schools: ["Strategy-for-game-against-opponent.jpg", "Coach gives instructions to young football players"],
   events: ["ellegenza-match-action.jpg", "Children playing football at Ellegenza Match Day"],
   blogs: ["Coach_Goalie_conversation_before_the_game.jpg", "Coach Dhiraj talking with a young goalkeeper before a game in Frisco, Texas"],
+  "tool-activity-planner": ["editorial-practice-progress.png", "An original LetsAimIt illustration of youth activity, attendance and steady sports habits"],
+  "resource-safety-checklist": ["Initial_days_of_kids_training.jpg", "Children warming up together during Coach Dhiraj’s outdoor football session in Frisco, Texas"],
 };
 
 function schemaImage(filename, origin, id, caption) {
@@ -127,6 +146,26 @@ export function pageSocialMeta(page, { origin = SITE_ORIGIN, dateModified } = {}
   };
 }
 
+function speakableSelectorsFor(key, { article, local }) {
+  if (article) return ["h1", ".blog-article-description", ".blog-article-intro"];
+  if (local) return ["h1", ".local-intro"];
+  const map = {
+    home: ["h1", ".hero-intro-copy"],
+    programme: ["h1", ".pg-hero-copy p"],
+    coach: ["h1", ".co-intro", ".co-description", ".co-founder-copy"],
+    societies: ["h1", ".so-hero-copy p"],
+    schools: ["h1", ".sk-hero-intro"],
+    events: ["h1", ".ev-intro"],
+    blogs: ["h1", ".blog-bento-lead-copy"],
+    "tool-activity-planner": ["h1", ".tool-intro"],
+    "resource-safety-checklist": ["h1", ".tool-intro"],
+    privacy: ["h1", ".legal-intro", ".legal-summary"],
+    terms: ["h1", ".legal-intro", ".legal-summary"],
+    refunds: ["h1", ".legal-intro", ".legal-summary"],
+  };
+  return map[key] ?? ["h1"];
+}
+
 /** Public site facts only. Authenticated records are never inputs to this graph. */
 export function buildPageGraph(page, { origin = SITE_ORIGIN, datePublished, dateModified } = {}) {
   const base = new URL(origin);
@@ -144,6 +183,8 @@ export function buildPageGraph(page, { origin = SITE_ORIGIN, datePublished, date
   const pageId = url + "#webpage";
   const breadcrumbId = url + "#breadcrumb";
   const logo = schemaImage("logo.png", origin, origin + "/#logo", "LetsAimIt");
+  const usSoccerOrg = { "@type": "Organization", name: "U.S. Soccer Federation", url: "https://www.ussoccer.com/" };
+  const coachPhoto = schemaImage("Coach_Goalie_conversation_before_the_game.jpg", origin, origin + "/#coach-dhiraj-photo", "Coach Dhiraj talking with a young goalkeeper before a game in Frisco, Texas");
   const webpage = {
     "@type": key === "blogs" ? ["WebPage", "CollectionPage"] : key === "coach" ? ["WebPage", "AboutPage"] : "WebPage",
     "@id": pageId,
@@ -157,7 +198,7 @@ export function buildPageGraph(page, { origin = SITE_ORIGIN, datePublished, date
     ...(meta.indexable ? {
       speakable: {
         "@type": "SpeakableSpecification",
-        cssSelector: ["h1", ".local-intro", ".blog-article-intro", ".hero-intro-copy"],
+        cssSelector: speakableSelectorsFor(key, { article, local }),
       },
     } : {}),
     ...(article?.publishedAt || datePublished ? { datePublished: schemaDate(article?.publishedAt || datePublished) } : {}),
@@ -169,20 +210,42 @@ export function buildPageGraph(page, { origin = SITE_ORIGIN, datePublished, date
       "@id": organizationId,
       name: PUBLIC_BRAND.name,
       alternateName: "LetsAimIt Coaching",
+      slogan: "Sport, close to home.",
       url: origin + "/",
       logo: { "@id": logo["@id"] },
       description: "Community football, basketball and fitness coaching for children aged 5–14 at Nambiar Ellegenza and Nambiar Bellezea in Bengaluru (Bangalore).",
       founder: { "@id": personId },
+      foundingLocation: { "@type": "City", name: "Bengaluru", alternateName: "Bangalore" },
       telephone: "+918868886074",
-      contactPoint: {
-        "@type": "ContactPoint",
-        telephone: "+918868886074",
-        contactType: "customer service",
-        areaServed: "IN",
-        availableLanguage: "English",
-      },
+      contactPoint: [
+        {
+          "@type": "ContactPoint",
+          telephone: "+918868886074",
+          contactType: "customer service",
+          areaServed: "IN",
+          availableLanguage: "English",
+        },
+        {
+          "@type": "ContactPoint",
+          contactType: "customer service",
+          url: "https://wa.me/918868886074",
+          telephone: "+918868886074",
+          areaServed: "IN",
+          availableLanguage: "English",
+        },
+      ],
       address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressRegion: "Karnataka", addressCountry: "IN" },
-      areaServed: { "@type": "City", name: "Bengaluru", alternateName: "Bangalore", containedInPlace: { "@type": "Country", name: "India" } },
+      areaServed: {
+        "@type": "City",
+        name: "Bengaluru",
+        alternateName: "Bangalore",
+        containedInPlace: { "@type": "Country", name: "India" },
+        containsPlace: [
+          { "@type": "Place", name: "Nambiar Ellegenza, Muthanallur Road, Gopasandra, off Sarjapur Road, Bengaluru" },
+          { "@type": "Place", name: "Nambiar Bellezea, Narayanaghatta, Chandapura–Dommasandra Road, Bengaluru 560099" },
+        ],
+      },
+      publishingPrinciples: origin + "/terms/",
       knowsAbout: [
         "Children's football coaching",
         "Youth soccer coaching",
@@ -201,20 +264,31 @@ export function buildPageGraph(page, { origin = SITE_ORIGIN, datePublished, date
       "@type": "Person",
       "@id": personId,
       name: "Dhiraj Mishra",
+      alternateName: "Coach Dhiraj",
       url: origin + "/coach/",
-      jobTitle: "Youth football coach",
-      description: "Founder of LetsAimIt and former Head Coach at Frisco Soccer Association, Texas.",
+      image: coachPhoto.url,
+      jobTitle: "Founder & Youth Football Coach",
+      description: "Founder of LetsAimIt in Bengaluru and former Head Coach at Frisco Soccer Association, Texas. U.S. Soccer Grassroots 4v4, 9v9 and 11v11 licensed and Safe Soccer Cleared youth football coach.",
       worksFor: { "@id": organizationId },
+      alumniOf: {
+        "@type": "SportsOrganization",
+        name: "Frisco Soccer Association",
+        address: { "@type": "PostalAddress", addressLocality: "Frisco", addressRegion: "TX", addressCountry: "US" },
+      },
+      homeLocation: { "@type": "City", name: "Bengaluru", alternateName: "Bangalore" },
       knowsAbout: [
         "Youth football coaching",
-        "Grassroots soccer coaching",
-        "Children's sports coaching in Bengaluru",
+        "Grassroots soccer coaching (4v4, 9v9, 11v11)",
+        "Small-sided youth football games",
+        "Child-safe youth sports coaching (Safe Soccer)",
+        "Age-appropriate kids' physical fitness and warm-ups (ages 5–14)",
+        "Community sports coaching in Bengaluru",
       ],
       hasCredential: [
-        { "@type": "EducationalOccupationalCredential", name: "U.S. Soccer Grassroots 4v4 License" },
-        { "@type": "EducationalOccupationalCredential", name: "U.S. Soccer Grassroots 9v9 License" },
-        { "@type": "EducationalOccupationalCredential", name: "U.S. Soccer Grassroots 11v11 License" },
-        { "@type": "EducationalOccupationalCredential", name: "U.S. Soccer Safe Soccer Cleared Certificate" },
+        { "@type": "EducationalOccupationalCredential", name: "U.S. Soccer Grassroots 4v4 License", credentialCategory: "license", about: "Youth football coaching", recognizedBy: usSoccerOrg, url: origin + "/coach/" },
+        { "@type": "EducationalOccupationalCredential", name: "U.S. Soccer Grassroots 9v9 License", credentialCategory: "license", about: "Youth football coaching", recognizedBy: usSoccerOrg, url: origin + "/coach/" },
+        { "@type": "EducationalOccupationalCredential", name: "U.S. Soccer Grassroots 11v11 License", credentialCategory: "license", about: "Youth football coaching", recognizedBy: usSoccerOrg, url: origin + "/coach/" },
+        { "@type": "EducationalOccupationalCredential", name: "U.S. Soccer Safe Soccer Cleared Certificate", credentialCategory: "certificate", about: "Youth football coaching and child safety", recognizedBy: usSoccerOrg, validUntil: "2027-05-01", url: origin + "/coach/" },
       ],
       sameAs: [coachProfile],
     },
@@ -274,6 +348,50 @@ export function buildPageGraph(page, { origin = SITE_ORIGIN, datePublished, date
       isPartOf: { "@id": pageId },
       mainEntity: programmeFaqs.map(([question, answer]) => ({
         "@type": "Question",
+        name: question,
+        acceptedAnswer: { "@type": "Answer", text: answer },
+      })),
+    };
+    graph.push(faq);
+    webpage.hasPart = [{ "@id": faq["@id"] }];
+  }
+  if (key === "tool-activity-planner") {
+    const app = {
+      "@type": "WebApplication",
+      "@id": url + "#planner",
+      name: meta.title,
+      description: meta.description,
+      url,
+      applicationCategory: "EducationalApplication",
+      operatingSystem: "Any",
+      isAccessibleForFree: true,
+      inLanguage: "en-IN",
+      provider: { "@id": organizationId },
+      audience: { "@type": "PeopleAudience", suggestedMinAge: 5, suggestedMaxAge: 14 },
+    };
+    const faq = {
+      "@type": "FAQPage",
+      "@id": url + "#planner-faq",
+      isPartOf: { "@id": pageId },
+      mainEntity: ACTIVITY_PLANNER_FAQS.map(({ id, question, answer }) => ({
+        "@type": "Question",
+        "@id": url + "#" + id,
+        name: question,
+        acceptedAnswer: { "@type": "Answer", text: answer },
+      })),
+    };
+    graph.push(app, faq);
+    webpage.mainEntity = { "@id": app["@id"] };
+    webpage.hasPart = [{ "@id": faq["@id"] }];
+  }
+  if (key === "resource-safety-checklist") {
+    const faq = {
+      "@type": "FAQPage",
+      "@id": url + "#safety-faq",
+      isPartOf: { "@id": pageId },
+      mainEntity: SAFETY_CHECKLIST_FAQS.map(({ id, question, answer }) => ({
+        "@type": "Question",
+        "@id": url + "#" + id,
         name: question,
         acceptedAnswer: { "@type": "Answer", text: answer },
       })),
@@ -373,6 +491,9 @@ export function buildPageGraph(page, { origin = SITE_ORIGIN, datePublished, date
       articleSection: article.category,
       wordCount: body.split(/\s+/).filter(Boolean).length,
       inLanguage: "en-IN",
+      isAccessibleForFree: true,
+      about: { "@id": organizationId },
+      ...(body.includes("Dhiraj") ? { mentions: [{ "@id": personId }] } : {}),
       author: { "@id": organizationId },
       publisher: { "@id": organizationId },
       image: webpage.primaryImageOfPage,

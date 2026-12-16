@@ -50,6 +50,7 @@ test("the public inventory is explicit and search permission belongs to producti
     "/blogs/questions-about-training-preparation/", "/blogs/first-community-match/",
     "/bengaluru/", "/bengaluru/football-coaching/", "/bengaluru/basketball-coaching/",
     "/bengaluru/nambiar-bellezea/", "/bengaluru/nambiar-ellegenza/",
+    "/tools/kids-activity-planner/", "/resources/kids-sports-safety-checklist/",
     "/privacy/", "/terms/", "/refunds/",
   ]);
   for (const page of PUBLIC_PAGES) {

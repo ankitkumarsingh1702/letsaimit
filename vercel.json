@@ -319,6 +319,16 @@
       "source": "/blogs/how-to-play-football-basic-rules-for-beginners-and-kids",
       "destination": "/blogs/how-to-play-football-basic-rules-for-beginners-and-kids/",
       "permanent": true
+    },
+    {
+      "source": "/tools/kids-activity-planner",
+      "destination": "/tools/kids-activity-planner/",
+      "permanent": true
+    },
+    {
+      "source": "/resources/kids-sports-safety-checklist",
+      "destination": "/resources/kids-sports-safety-checklist/",
+      "permanent": true
     }
   ],
   "headers": [

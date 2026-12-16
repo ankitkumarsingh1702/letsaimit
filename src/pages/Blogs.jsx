@@ -126,7 +126,7 @@ export function Blogs() {
     <div className="blogs-page wrap">
       <header className="blog-hub-head">
         <h1 id="blogs-title">Coaching Guides &amp;<br />Parent Insights</h1>
-        <p className="blog-hub-subtitle">Practical football and basketball guides from the LetsAimIt team, alongside selected writing by <a href="/coach/">Coach Dhiraj Mishra</a> on LinkedIn.</p>
+        <p className="blog-hub-subtitle">Practical football and basketball guides from the LetsAimIt team, free <a href="/tools/kids-activity-planner/">ball-size &amp; activity planner</a> and <a href="/resources/kids-sports-safety-checklist/">printable safety checklist</a>, alongside selected writing by <a href="/coach/">Coach Dhiraj Mishra</a> on LinkedIn.</p>
       </header>
 
       <section className="blog-bento" aria-label="Featured coaching guides">

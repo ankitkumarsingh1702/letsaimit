@@ -10,6 +10,8 @@ import { localPages } from "./features/locations/local-pages.js";
 import { Societies } from "./pages/Societies.jsx";
 import SchoolsPage from "./features/schools/SchoolsPage.js";
 import EventsPage from "./features/events/EventsPage.js";
+import KidsActivityPlanner from "./pages/KidsActivityPlanner.jsx";
+import KidsSafetyChecklist from "./pages/KidsSafetyChecklist.jsx";
 import { useHashRoute } from "./hooks/useHashRoute.js";
 import { syncPageMeta } from "./lib/routes.js";
 import { Privacy, Terms, Refunds } from "./pages/Legal.jsx";
@@ -40,6 +42,8 @@ var pages = {
   societies: Societies,
   schools: SchoolsPage,
   events: EventsPage,
+  "tool-activity-planner": KidsActivityPlanner,
+  "resource-safety-checklist": KidsSafetyChecklist,
   privacy: Privacy,
   terms: Terms,
   refunds: Refunds,

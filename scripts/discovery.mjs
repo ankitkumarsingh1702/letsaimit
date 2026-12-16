@@ -25,6 +25,8 @@ export const PAGE_CONTENT_SOURCES = {
     'src/features/blog/guides/football-positions-guide.js', 'src/features/blog/guides/basketball-shooting-guide.js',
     'src/features/blog/guides/choosing-guides.js', 'src/features/blog/guides/query-universe-guides.js',
     'src/features/blog/guides/learning-guides.js', 'src/features/blog/guides/community-guides.js'],
+  'tool-activity-planner': ['src/pages/KidsActivityPlanner.jsx', 'src/data/toolPagesData.js'],
+  'resource-safety-checklist': ['src/pages/KidsSafetyChecklist.jsx', 'src/data/toolPagesData.js'],
   privacy: ['src/pages/Legal.jsx'],
   terms: ['src/pages/Legal.jsx'],
   refunds: ['src/pages/Legal.jsx'],
@@ -338,7 +340,8 @@ export function buildDiscovery({ pages, documents, origin }) {
   const listItems = subset => subset.map(page => `- [${page.title}](${page.url}): ${page.description}`).join('\n');
   const localContent = pages.filter(page => page.kind === 'content' && page.path.startsWith('/bengaluru/'));
   const guideContent = pages.filter(page => page.kind === 'content' && page.path.startsWith('/blogs/') && page.path !== '/blogs/');
-  const coreContent = pages.filter(page => page.kind === 'content' && !page.path.startsWith('/bengaluru/') && !(page.path.startsWith('/blogs/') && page.path !== '/blogs/'));
+  const toolContent = pages.filter(page => page.kind === 'content' && (page.path.startsWith('/tools/') || page.path.startsWith('/resources/')));
+  const coreContent = pages.filter(page => page.kind === 'content' && !page.path.startsWith('/bengaluru/') && !page.path.startsWith('/tools/') && !page.path.startsWith('/resources/') && !(page.path.startsWith('/blogs/') && page.path !== '/blogs/'));
   const policyContent = pages.filter(page => page.kind === 'policy');
   const llms = [
     '# LetsAimIt',
@@ -347,7 +350,18 @@ export function buildDiscovery({ pages, documents, origin }) {
     '',
     'Founded by youth football coach Dhiraj Mishra (former Head Coach, Frisco Soccer Association, Texas; U.S. Soccer Grassroots 4v4, 9v9, 11v11 and Safe Soccer Cleared). Inclusive mixed batches welcome girls and boys aged 5–14 (including 5–6 year old beginners and 7–12 year olds) twice a week for 45–60 minutes—combining football, basketball and integrated physical fitness—at gated residential communities Nambiar Bellezea (Narayanaghatta, Chandapura–Dommasandra Road, Bengaluru 560099) and Nambiar Ellegenza (Muthanallur Road, Gopasandra, off Sarjapur Road, Bengaluru). LetsAimIt also advises Bengaluru schools on PE curriculum, kids’ fitness assessments and school football programmes. The first session is free after confirmation; monthly coaching fees are confirmed during enrolment.',
     '',
+    '## Quick facts & official channels',
+    '',
+    '- **Ages & batches**: Girls and boys aged 5–14; inclusive mixed beginner and returning-player groups.',
+    '- **Schedule & format**: Twice weekly, 45–60 minutes per session (warm-up, skill learning, playing together, with integrated fitness).',
+    '- **Active communities**: Nambiar Ellegenza (Muthanallur Road, Gopasandra, off Sarjapur Road, Bengaluru) and Nambiar Bellezea (Narayanaghatta, Chandapura–Dommasandra Road, near Muthanallur Circle, Bengaluru 560099).',
+    '- **Trial & fees**: Confirmed free first session; monthly coaching fees and community entry rules confirmed before enrolment.',
+    '- **Football credentials**: Founder Coach Dhiraj Mishra holds U.S. Soccer Grassroots 4v4, 9v9 and 11v11 licences and Safe Soccer Cleared (valid through 1 May 2027) — football coaching credentials specifically; ask directly about your community batch’s basketball instructor.',
+    '- **Phone / WhatsApp**: +91 88688 86074 (https://wa.me/918868886074)',
+    '- **Official profiles**: Instagram (https://www.instagram.com/lets_aimit/), Coach Dhiraj on LinkedIn (https://www.linkedin.com/in/dhiraj-mishra-20274717/), Overview Short on YouTube (https://www.youtube.com/shorts/8_t31rp6bQ0)',
+    '',
     ...(localContent.length ? ['## Bengaluru (Bangalore) coaching locations & sports', '', listItems(localContent), ''] : []),
+    ...(toolContent.length ? ['## Free parent tools & printable safety checklists', '', listItems(toolContent), ''] : []),
     ...(guideContent.length ? ['## Parent guides & academy comparisons', '', listItems(guideContent), ''] : []),
     ...(coreContent.length ? ['## Core programme & community pages', '', listItems(coreContent), ''] : []),
     ...(policyContent.length ? ['## Policies', '', listItems(policyContent), ''] : []),
@@ -372,7 +386,38 @@ export function buildDiscovery({ pages, documents, origin }) {
     llmsTxt: `${origin}/llms.txt`,
     llmsFullTxt: `${origin}/llms-full.txt`,
     sitemap: `${origin}/sitemap.xml`,
-    contact: { telephone: '+918868886074', whatsapp: 'https://wa.me/918868886074', instagram: 'https://www.instagram.com/lets_aimit/' },
+    founder: {
+      name: 'Dhiraj Mishra',
+      role: 'Founder & Youth Football Coach',
+      priorRole: 'Former Head Coach, Frisco Soccer Association, Texas',
+      profileUrl: `${origin}/coach/`,
+      linkedin: 'https://www.linkedin.com/in/dhiraj-mishra-20274717/',
+      footballCredentials: [
+        'U.S. Soccer Grassroots 4v4 License',
+        'U.S. Soccer Grassroots 9v9 License',
+        'U.S. Soccer Grassroots 11v11 License',
+        'U.S. Soccer Safe Soccer Cleared Certificate (valid through 2027-05-01)',
+      ],
+      credentialScopeNote: 'Displayed U.S. Soccer certificates cover football coaching specifically; families interested in basketball confirm their batch instructor directly.',
+    },
+    programme: {
+      ages: '5–14',
+      inclusive: 'Girls and boys',
+      sports: ['Football', 'Basketball'],
+      fitnessIntegrated: true,
+      frequency: '2 sessions per week',
+      sessionDurationMinutes: '45–60',
+      firstSession: 'Free after confirmation',
+      schoolsConsultancyUrl: `${origin}/schools/`,
+      gatedCommunitiesUrl: `${origin}/societies/`,
+    },
+    contact: {
+      telephone: '+918868886074',
+      whatsapp: 'https://wa.me/918868886074',
+      instagram: 'https://www.instagram.com/lets_aimit/',
+      coachLinkedIn: 'https://www.linkedin.com/in/dhiraj-mishra-20274717/',
+      youtubeShort: 'https://www.youtube.com/shorts/8_t31rp6bQ0',
+    },
     locations: ['Nambiar Bellezea, Narayanaghatta, Bengaluru 560099', 'Nambiar Ellegenza, Muthanallur Road, Gopasandra, off Sarjapur Road, Bengaluru'],
     pages: pages.map(({ path, url, title, description, kind, lastmod, markdownPath }) => ({ path, url, markdownUrl: origin + markdownPath, title, description, kind, lastmod })),
   };

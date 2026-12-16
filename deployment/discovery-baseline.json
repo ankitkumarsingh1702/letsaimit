@@ -3,258 +3,268 @@
   "pages": [
     {
       "path": "/",
-      "contentHash": "32c7c289e1cfc682ca2df64a8c4a0906a3812ba6b00c0510ca3e1fd1efe3f4a6",
-      "lastmod": "2026-11-21T07:27:27+00:00"
+      "contentHash": "22b3079f4eae88b8ab375e30d2a25b4796c435cf1f862731482916d3655a725b",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/bengaluru/",
-      "contentHash": "81e87cf39f20826261c8bc386683d92a1450ea0edbf89551c4a9148c1cda390b",
-      "lastmod": "2026-11-21T07:27:27+00:00"
+      "contentHash": "c00d9b300b84defb4a46a9190b7df550681d3f71576234775eeb41037fcb66c4",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/bengaluru/basketball-coaching/",
-      "contentHash": "4f0ccfa99111ef5348a15447f6d2ba16aab64d67fff00f03b4225e5ddb5baa47",
-      "lastmod": "2026-11-21T07:27:27+00:00"
+      "contentHash": "4ce775f9782d6aa8dfee8a5355a38222ef03a1407ffa331ebfa62ed1dffa5b7f",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/bengaluru/football-coaching/",
-      "contentHash": "9b768e7c9f7a82ca33023e344b7a51e8d0e6ef7f431055c111a5f91cab4802a9",
-      "lastmod": "2026-11-21T13:44:04+00:00"
+      "contentHash": "f9befb2476b50e97c5f7e5bf1ef184e62c9e3765ba6f29345c6136a524f336b6",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/bengaluru/nambiar-bellezea/",
-      "contentHash": "b7fe4bed632a12d425d707e87b3979230a4453ce6a4686e614153b588af325a2",
-      "lastmod": "2026-11-21T07:27:27+00:00"
+      "contentHash": "8e1c71c046a83af907bad3a85d17e1952332cc0a141040b54ad924b42b1b6a24",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/bengaluru/nambiar-ellegenza/",
-      "contentHash": "e756be52993dd240eeb4ca301bb3b53989118332a1985c38fdab86f25a184366",
-      "lastmod": "2026-11-21T07:27:27+00:00"
+      "contentHash": "2cdc1eb64284e7e9ceb8008c47b31bc55b2c796e95d216edd269175640534448",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/blogs/",
-      "contentHash": "772d53638acc92c7a81289f6c48fcc075e563421b80fea646f2014c4f8f1e2a4",
-      "lastmod": "2026-12-16T17:16:53+00:00"
+      "contentHash": "edf30565e5fa727dd7bbe8efcb095ebc936dee3761b72391baffd5309363c8b2",
+      "lastmod": "2026-12-16T21:17:38+00:00"
     },
     {
       "path": "/blogs/balancing-sport-and-school/",
-      "contentHash": "8fb93d083b90a359ec2d5e7c46c0cef4f93a5acc00d95b33e70377adb37ceb07",
-      "lastmod": "2026-11-21T13:44:04+00:00"
+      "contentHash": "3205d2175b7d3e62f65af9d035e622a501a60673e6ad65c73d83214a51992ab8",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/blogs/basketball-coaching-sarjapur-road-chandapura-bangalore/",
-      "contentHash": "a4697649e73bd98fa4c2eac42256674513ffdc8c7359a9fcaff61cc0cff259dc",
-      "lastmod": "2026-11-21T13:44:04+00:00"
+      "contentHash": "e70235d3093c9a9f9c83b98a907692f1a212192969ec3413628d8699b9fd65da",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/blogs/basketball-shooting-drills-for-kids-bangalore/",
-      "contentHash": "9c3565815ee3e4d3bffabd784fa648794d8554be421f1d47180d5548022e5247",
-      "lastmod": "2026-12-03T15:44:57+00:00"
+      "contentHash": "8f37b98d4fcfed222de0cad6dcbe470a4d355185f7070a9b276e654175b5e79d",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/blogs/beginner-basketball-skills/",
-      "contentHash": "298675469ea2908fd6157dbad5e867258bd69e99809f22ebdcd1a3e0c314f2c8",
-      "lastmod": "2026-12-03T15:44:57+00:00"
+      "contentHash": "5f5dbb7f4b96ec30b4bf1b81ad92c94c197fe87b540d13c04e584b20025a816b",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/blogs/beginner-football-rules-and-skills/",
-      "contentHash": "47c61a8ee87d292d023f636858da736850cf0955b63f9f3ac02a4d495817b4cf",
-      "lastmod": "2026-12-03T15:44:57+00:00"
+      "contentHash": "8bfd2932659004351696a2be3974ddc62727d19256b3c8b740acfafe3d6e3084",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/blogs/choosing-basketball-coaching-bengaluru/",
-      "contentHash": "80da1caeb67cd30871d89efec3557f0852bffda45687fcc05d1dc260d677a9ae",
-      "lastmod": "2026-11-21T07:27:27+00:00"
+      "contentHash": "c59fabc51b4218f2439f8678b0a7227bf889269872ca1a84c6f5542457435e6c",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/blogs/choosing-football-coaching-bengaluru/",
-      "contentHash": "79145bbe8ee8e3a55e10044d7e8057240d1e98c2f3672fc183a7837f8af11487",
-      "lastmod": "2026-11-29T18:16:17+00:00"
+      "contentHash": "27a9b01a5f085da0671dbfe8f8b12e71ea3ddcc3c8f360dbd140190451e41cb5",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/blogs/encouragement-without-pressure/",
-      "contentHash": "9c36314145d675fa855462f5d5bd2edcaa8388fa8d2376f1340b756a4cc4dd4d",
-      "lastmod": "2026-11-21T07:27:27+00:00"
+      "contentHash": "9f1aa0e8615488593be6a51eb54c730b8f02cf2ed3153ba14ed299f225f7a18a",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/blogs/evening-and-weekend-sports-classes-bangalore/",
-      "contentHash": "76622a10b9ec87053f08ad2fadbcd2a6fa929e0273bfb3a702ad7624e980b335",
-      "lastmod": "2026-11-29T17:40:39+00:00"
+      "contentHash": "4a9222b257ae6fb0f202cbedb0942639210c5ca3dba90bfdee613c275356f389",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/blogs/first-basketball-session/",
-      "contentHash": "2e7255c40e47846d16cdab7a6d5ca439f5a80f2397b65557b9eb848c8382bafb",
-      "lastmod": "2026-11-21T07:27:27+00:00"
+      "contentHash": "b9b55f28a59496d3e9081a3e28ca36508658b6cf18087984c35d48a87ff90f4a",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/blogs/first-community-match/",
-      "contentHash": "60fe02d10428f1b6312a68df0078c1fe8044c38102d2edccac63c618b751cd66",
-      "lastmod": "2026-11-21T07:27:27+00:00"
+      "contentHash": "d8e27a66b02026bba95259bf2396dc3e387bb00541f56dd8e647bbd7d42a60f3",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/blogs/first-football-session/",
-      "contentHash": "6cea15eeb218cdf1ea626aad31cb597a6d57e67f765af3f1120251b6edab5024",
-      "lastmod": "2026-11-21T13:44:04+00:00"
+      "contentHash": "a77963740f03172fae4e37651074cf47f7552d90fe94c10374464fc90b091fbf",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/blogs/football-coaching-by-age-5-to-14-bangalore/",
-      "contentHash": "3e017674a724bed809a6bf57ef717b1a3e57e4dcaecc93a42120cdb577f284c3",
-      "lastmod": "2026-11-21T07:27:27+00:00"
+      "contentHash": "d8a96b9a4379bfb4371c9b8d65735e8f99cc2e4ae92b8a28ffcd27a9c95331be",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/blogs/football-coaching-fees-and-free-trial-bangalore/",
-      "contentHash": "c54ef9950a6f22041cb6f351ad78e16802b599d4eb0c8669bf15a64b97199956",
-      "lastmod": "2026-11-29T18:16:17+00:00"
+      "contentHash": "3544529a543bdb2b82ae95ab9810a02eaa1904d28e0543517e43458be3527e49",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/blogs/football-coaching-sarjapur-road-chandapura-bangalore/",
-      "contentHash": "9493322dcc7d9cee9ff7ecd2b1c43c341901444a573ad66d9e476ff2fb91d2ab",
-      "lastmod": "2026-11-21T13:44:04+00:00"
+      "contentHash": "d370a8898b490f8a1ef082b28d1be3534110eb18987607f31026d81cf6f51a88",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/blogs/football-dribbling-drills-for-kids/",
-      "contentHash": "0f1dface2e7945aae99d92e003c9414a63800299b246986cf0b1966bf509932a",
-      "lastmod": "2026-11-21T07:27:27+00:00"
+      "contentHash": "47c6dcbe6a522bc6e4a1a35382174ab6942c499ac6786ee0f255b95b0234e0ac",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/blogs/football-or-basketball-for-beginners/",
-      "contentHash": "2b80b421ad84f14ae640fd0164c00445efe3493935842b36a26a1195c781d13b",
-      "lastmod": "2026-11-21T07:27:27+00:00"
+      "contentHash": "93f5922a9534d2db0c35e65813a6e9f801ddb6288ac867d9cd1fb288ecc9182c",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/blogs/football-positions-for-kids-small-sided-games-bangalore/",
-      "contentHash": "532a6c90389187d8b98b56cae05dcbffb187163d07e618dc9ecd3e91e825d2d7",
-      "lastmod": "2026-12-03T15:44:57+00:00"
+      "contentHash": "2dde70d1e52081ea8fc9d62f5ceb3c3e75e7189ac03f1bfa7ba2db46cb17d46c",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/blogs/girls-basketball-coaching-bangalore/",
-      "contentHash": "7f69dc358be555a5d3ccc55987cf288eb202b035a79d39f454bcf9351e9e3a3a",
-      "lastmod": "2026-11-30T17:20:48+00:00"
+      "contentHash": "81dd72313941df02d38e767f44f37321589490926b3ec1e9d7bc7fc5c9e5497c",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/blogs/girls-football-coaching-bangalore/",
-      "contentHash": "f9b81bdda9328ebd125f548158e834b466837ec72ca426bffcbc5d6b8afceade",
-      "lastmod": "2026-11-21T07:27:27+00:00"
+      "contentHash": "e4b7653753fb60dec69458b98617ee0ecd9e299867efd6a2c818058f047f60cb",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/blogs/healthy-weight-stamina-and-athletic-training-for-kids-bangalore/",
-      "contentHash": "6ff39ffebd66cf0daa41126656afeafac8f17b0e8f60c7662ce1ed4c04b004d7",
-      "lastmod": "2026-12-16T17:16:53+00:00"
+      "contentHash": "d4ebc5bfd191be225bd5d8eb89ec3e5e4bb20cfd0557bfdb87e43070414f43be",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/blogs/how-to-learn-basketball-for-beginners-and-kids-bangalore/",
-      "contentHash": "3feb4555421597444e094850bc90443a3b2d20876c42e15ec6230a95d938affb",
-      "lastmod": "2026-12-16T17:16:53+00:00"
+      "contentHash": "b1fa74d3649c6166e0a08c0255f4129402d20795a9dfd1dda6542de1e7532858",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/blogs/how-to-play-football-basic-rules-for-beginners-and-kids/",
-      "contentHash": "68d1b4b7dae2f89ef5446cd1faf03259382a6d04fce905a034eb924d60aabc8b",
-      "lastmod": "2026-12-16T17:16:53+00:00"
+      "contentHash": "f1cd3396759e12d1477dfa298d921244a1cfc65a0c7976ed0492255b64b2c556",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/blogs/kids-fitness-programmes-bangalore/",
-      "contentHash": "947500400f422ff7776af786077d97574dbe0a68e1bdbed1a436f001ea614066",
-      "lastmod": "2026-11-21T07:27:27+00:00"
+      "contentHash": "cb20f7b3650ffffa81c804b65bfbbcad339be03efe9ebfbc1fca1f7eefb87218",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/blogs/kids-football-coaching-electronic-city-dommasandra-bangalore/",
-      "contentHash": "f2b065c6f9c7935b81b9d8c3c67f9f1270c14f901d8f76dd95f6a6f6295b48fe",
-      "lastmod": "2026-12-03T15:44:57+00:00"
+      "contentHash": "3fb0ee5874decc77b3b2b9adfe82065a050577d563f08b4b88cf8cfa11e65702",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/blogs/kids-football-kit-and-boots-guide-bangalore/",
-      "contentHash": "370aac968d0e6177c520e9a1c9fd5545e4d29cb5d726a8077e0019bec2b26dc8",
-      "lastmod": "2026-11-29T17:40:39+00:00"
+      "contentHash": "89dd1ab0ac763510ff2640c649cbcf26dc1b52795abec2802f918c71cdbeea81",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/blogs/kids-football-passing-and-first-touch-drills/",
-      "contentHash": "e34567eca6eb2b05f3ad02ce52b8cf16822c0eef618c155987272945a46df17e",
-      "lastmod": "2026-11-30T17:20:48+00:00"
+      "contentHash": "3c349216ba6e2a93774c29f11f92007ec8405ee85059d88f4c845379f00e40ea",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/blogs/letsaimit-parent-reviews-and-feedback/",
-      "contentHash": "940b3bd1bea82e0ec1bec6613dfe80b3e968387a1bc5e366804d8d5893dd09e9",
-      "lastmod": "2026-11-21T07:27:27+00:00"
+      "contentHash": "1fb8f5b2ed47a2da793d3a210d5b6150a667736ef6a1328ade319c5f1ac113ad",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/blogs/personal-trainer-and-physical-training-for-kids-bangalore/",
-      "contentHash": "49c592d1d65a4f8ea186859c66e5c255a96b93a9f0a3048bac054481e1a23ffc",
-      "lastmod": "2026-12-16T17:16:53+00:00"
+      "contentHash": "e65ddec3e872e86c1b60eb6f58133af790d09130690a065405869f781289ec52",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/blogs/questions-about-training-preparation/",
-      "contentHash": "f06ea24d60319b6745d3044ca0d145ef14ec5466f31e24e2474c8c56b3cd5818",
-      "lastmod": "2026-11-21T07:27:27+00:00"
+      "contentHash": "020ed49f3d83a0dc3ea825ca72656016a5a8999cb4a5b2afc05524d1c24fb9bb",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/blogs/screen-free-kids-sports-confidence-bangalore/",
-      "contentHash": "4cfc8ce60e8b719c90918465a0eaf581a09a3a5e3315d752c6658eaee3cdbfee",
-      "lastmod": "2026-12-03T15:44:57+00:00"
+      "contentHash": "050c4e951ea175cf78f9b040857753a1927ece15a9f33b698958ebd395493b53",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/blogs/society-sports-coaching-checklist/",
-      "contentHash": "bf6f6aecda6c37cb21a060470939a5661fd87f8df79392f5aed5647c99d1fad4",
-      "lastmod": "2026-11-21T07:27:27+00:00"
+      "contentHash": "dc986fff07840b617759449f1fdec911ead131a1675c0523358cd166e3e5e67a",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/blogs/thank-you-bengaluru-sports-parents-gratitude/",
-      "contentHash": "f9e18f976231faacfd42248f65d0beca9d95ddd4fee400af3d0e9f16a448fa46",
-      "lastmod": "2026-12-03T15:44:57+00:00"
+      "contentHash": "52d6c92518d32da92a0efbd2a1705ce9638ea0efe6cf3b6f82cad312e15bbbba",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/blogs/understanding-your-childs-practice-progress/",
-      "contentHash": "52fa60900d0cbf22a5b9037785b45664832947714d87d1092eda6c80e961fbb8",
-      "lastmod": "2026-11-21T07:27:27+00:00"
+      "contentHash": "56a2771a1974793945b90a0e9d14a9217e00b359446b4944a6605345f7c5dc4f",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/blogs/warm-up-and-injury-prevention-kids-football-bangalore/",
-      "contentHash": "1ec4dfa7700248c57a324b2b7635deb14d34b3d7a3a8aef87e54314439f4fcca",
-      "lastmod": "2026-11-29T18:16:17+00:00"
+      "contentHash": "459932552216878524839d0313010571193c2bf86a1b5b61110f3bf73a4a2b8e",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/blogs/winter-and-holiday-football-camps-bangalore/",
-      "contentHash": "f3316668bc50d83651afa86a53a548c78e358d1a18fe11168f9ab68d32df9471",
-      "lastmod": "2026-12-03T15:44:57+00:00"
+      "contentHash": "13f519af953838154dd714abb5b8798403b9c623454f9e8034c512da904c3ce9",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/coach/",
-      "contentHash": "c59412d639b756ab42635e13b15962571d238f15b3440b33ceef0cb26aa1c8ef",
-      "lastmod": "2026-11-21T07:27:27+00:00"
+      "contentHash": "c534ce2a22b73262c0cad8e4ec82dd58ff5139b4c5d1150235581df35cb0cc0e",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/events/",
-      "contentHash": "c1d80415507620ee77338dba690060159212d8f3726171a7187c4420c7bdefaf",
-      "lastmod": "2026-12-11T14:32:34+00:00"
+      "contentHash": "632817e1c425346404bc3146e67b047cc4827d1c80d2f102933fac61ada64e25",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/privacy/",
-      "contentHash": "0ed222ff263050b300e1b9d1f9465b3f1eedbda95b89d5b1cb256ead71f7d597",
-      "lastmod": "2026-12-11T17:25:47+00:00"
+      "contentHash": "b4431a9a35ef51a7749788c6d0f9612feb4c435f360f94969e251736e30dc68b",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/programme/",
-      "contentHash": "b9fff3d576988f863e5a6b533f4f0b4bf10af359feaba7ee73fb9cb9e33a5e36",
-      "lastmod": "2026-11-21T07:27:27+00:00"
+      "contentHash": "dafe9a8d8b25a6c2c5251a87e7fae11afb1f20e2d00a8a6f6cb8dd0005bff604",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/refunds/",
-      "contentHash": "8c70bf76ddc8327312ebd9595a33a807ed6d5dfb5da479ec7ff5df687689e0c3",
-      "lastmod": "2026-11-21T07:27:27+00:00"
+      "contentHash": "24bb814d6585d20866bf733b4e47ad5ad367ea8d76c0a433b828629b82677a6c",
+      "lastmod": "2026-12-16T21:02:19+00:00"
+    },
+    {
+      "path": "/resources/kids-sports-safety-checklist/",
+      "contentHash": "b6e65ff327a42fe6d3d91e3a4baf237198036c22189454b8fcfba848b1c18495",
+      "lastmod": "2026-12-16T21:17:38+00:00"
     },
     {
       "path": "/schools/",
-      "contentHash": "70f4447d4c089c46a7ad73817b6d5c6441a1581d8cd3bca54e6182c4df2424fe",
-      "lastmod": "2026-11-21T07:27:27+00:00"
+      "contentHash": "bac57b9bc15992f34d1f19f7fb2ba25481665a6c5c532451ad815068e533da33",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/societies/",
-      "contentHash": "089af2313546925f09659f988be8af3bb12bd3b9fb217f1c26071d0bd50ef148",
-      "lastmod": "2026-11-21T07:27:27+00:00"
+      "contentHash": "b4eef0a457e9e148ea4ff4f39d2b5a9daee8cd5769e5ecd7e82961e60b93a661",
+      "lastmod": "2026-12-16T21:02:19+00:00"
     },
     {
       "path": "/terms/",
-      "contentHash": "3627138f6a2b107a4e4fa4e057d80e978ab07992be9318d989431e563f173f68",
-      "lastmod": "2026-11-21T07:27:27+00:00"
+      "contentHash": "e882968aa2060dc49dc8e9fda947c5155f54921e27e5388e572b720364e9c4ae",
+      "lastmod": "2026-12-16T21:02:19+00:00"
+    },
+    {
+      "path": "/tools/kids-activity-planner/",
+      "contentHash": "e6ba2f4dea08a9487dfc0dda09ae3b9947c24920265a2c7947428870a876bb9e",
+      "lastmod": "2026-12-16T21:17:38+00:00"
     }
   ]
 }
