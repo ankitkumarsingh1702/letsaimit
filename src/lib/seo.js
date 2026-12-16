@@ -8,9 +8,9 @@ import { PUBLIC_BRAND } from "./publicBrand.js";
 export const SITE_ORIGIN = (import.meta.env?.VITE_SITE_ORIGIN || PUBLIC_BRAND.origin).replace(/\/$/, "");
 
 export const PAGE_META = {
-  home: { path: "/", title: "Football & Basketball for Kids in Bengaluru (Bangalore)", description: "LetsAimIt offers kids’ football, basketball and fitness coaching in Bengaluru (Bangalore) for ages 5–14 at Nambiar Ellegenza and Bellezea. First session free.", indexable: true, kind: "content" },
+  home: { path: "/", title: "Kids’ Football, Basketball & Fitness in Bangalore | Free Trial", description: "Community football, basketball & fitness coaching for kids (ages 5–14) near Sarjapur Rd & Chandapura, founded by US-licensed football coach Dhiraj. Free trial.", indexable: true, kind: "content" },
   programme: { path: "/programme/", title: "Kids’ Football & Basketball Coaching Programme", description: "Football, basketball and fitness for ages 5–14 in Bengaluru (Bangalore). Two 45–60 minute sessions each week at Nambiar Ellegenza and Bellezea. First session free.", indexable: true, kind: "content" },
-  coach: { path: "/coach/", title: "Dhiraj Mishra, Youth Football Coach in Bengaluru", description: "Meet Dhiraj, former head coach at Frisco Soccer Association, Texas, and founder of LetsAimIt in Bengaluru. Explore his coaching story and credentials.", indexable: true, kind: "content" },
+  coach: { path: "/coach/", title: "Dhiraj Mishra: US-Licensed Football Coach (Ex-Frisco, Texas)", description: "Meet Coach Dhiraj Mishra, former Frisco Soccer Association (Texas) Head Coach in Bengaluru. View his 4 U.S. Soccer certificates & book a free trial.", indexable: true, kind: "content" },
   societies: { path: "/societies/", title: "Football Coaching in Gated Communities in Bangalore", description: "Bring structured kids’ football, basketball and fitness coaching to your gated community or residential society in Bangalore (Bengaluru) with LetsAimIt.", indexable: true, kind: "content" },
   schools: { path: "/schools/", title: "School Football & PE Programme Consultancy in Bangalore", description: "LetsAimIt advises schools in Bangalore (Bengaluru) on PE curriculum, kids’ fitness assessments, coach development, school football and after-school sports.", indexable: true, kind: "content" },
   events: { path: "/events/", title: "Kids’ Football Events & Match Days in Bengaluru", description: "Community games, friendlies and tournaments with LetsAimIt in Bengaluru. See Ellegenza Match Day photos and ask about the next community match day. Dates and details will be shared once confirmed.", indexable: true, kind: "content" },
@@ -127,6 +127,24 @@ export function pageSocialMeta(page, { origin = SITE_ORIGIN, dateModified } = {}
   };
 }
 
+function speakableSelectorsFor(key, { article, local }) {
+  if (article) return ["h1", ".blog-article-description", ".blog-article-intro"];
+  if (local) return ["h1", ".local-intro"];
+  const map = {
+    home: ["h1", ".hero-intro-copy"],
+    programme: ["h1", ".pg-hero-copy p"],
+    coach: ["h1", ".co-intro", ".co-description", ".co-founder-copy"],
+    societies: ["h1", ".so-hero-copy p"],
+    schools: ["h1", ".sk-hero-intro"],
+    events: ["h1", ".ev-intro"],
+    blogs: ["h1", ".blog-bento-lead-copy"],
+    privacy: ["h1", ".legal-intro", ".legal-summary"],
+    terms: ["h1", ".legal-intro", ".legal-summary"],
+    refunds: ["h1", ".legal-intro", ".legal-summary"],
+  };
+  return map[key] ?? ["h1"];
+}
+
 /** Public site facts only. Authenticated records are never inputs to this graph. */
 export function buildPageGraph(page, { origin = SITE_ORIGIN, datePublished, dateModified } = {}) {
   const base = new URL(origin);
@@ -144,6 +162,8 @@ export function buildPageGraph(page, { origin = SITE_ORIGIN, datePublished, date
   const pageId = url + "#webpage";
   const breadcrumbId = url + "#breadcrumb";
   const logo = schemaImage("logo.png", origin, origin + "/#logo", "LetsAimIt");
+  const usSoccerOrg = { "@type": "Organization", name: "U.S. Soccer Federation", url: "https://www.ussoccer.com/" };
+  const coachPhoto = schemaImage("Coach_Goalie_conversation_before_the_game.jpg", origin, origin + "/#coach-dhiraj-photo", "Coach Dhiraj talking with a young goalkeeper before a game in Frisco, Texas");
   const webpage = {
     "@type": key === "blogs" ? ["WebPage", "CollectionPage"] : key === "coach" ? ["WebPage", "AboutPage"] : "WebPage",
     "@id": pageId,
@@ -157,7 +177,7 @@ export function buildPageGraph(page, { origin = SITE_ORIGIN, datePublished, date
     ...(meta.indexable ? {
       speakable: {
         "@type": "SpeakableSpecification",
-        cssSelector: ["h1", ".local-intro", ".blog-article-intro", ".hero-intro-copy"],
+        cssSelector: speakableSelectorsFor(key, { article, local }),
       },
     } : {}),
     ...(article?.publishedAt || datePublished ? { datePublished: schemaDate(article?.publishedAt || datePublished) } : {}),
@@ -169,20 +189,42 @@ export function buildPageGraph(page, { origin = SITE_ORIGIN, datePublished, date
       "@id": organizationId,
       name: PUBLIC_BRAND.name,
       alternateName: "LetsAimIt Coaching",
+      slogan: "Sport, close to home.",
       url: origin + "/",
       logo: { "@id": logo["@id"] },
       description: "Community football, basketball and fitness coaching for children aged 5–14 at Nambiar Ellegenza and Nambiar Bellezea in Bengaluru (Bangalore).",
       founder: { "@id": personId },
+      foundingLocation: { "@type": "City", name: "Bengaluru", alternateName: "Bangalore" },
       telephone: "+918868886074",
-      contactPoint: {
-        "@type": "ContactPoint",
-        telephone: "+918868886074",
-        contactType: "customer service",
-        areaServed: "IN",
-        availableLanguage: "English",
-      },
+      contactPoint: [
+        {
+          "@type": "ContactPoint",
+          telephone: "+918868886074",
+          contactType: "customer service",
+          areaServed: "IN",
+          availableLanguage: "English",
+        },
+        {
+          "@type": "ContactPoint",
+          contactType: "customer service",
+          url: "https://wa.me/918868886074",
+          telephone: "+918868886074",
+          areaServed: "IN",
+          availableLanguage: "English",
+        },
+      ],
       address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressRegion: "Karnataka", addressCountry: "IN" },
-      areaServed: { "@type": "City", name: "Bengaluru", alternateName: "Bangalore", containedInPlace: { "@type": "Country", name: "India" } },
+      areaServed: {
+        "@type": "City",
+        name: "Bengaluru",
+        alternateName: "Bangalore",
+        containedInPlace: { "@type": "Country", name: "India" },
+        containsPlace: [
+          { "@type": "Place", name: "Nambiar Ellegenza, Muthanallur Road, Gopasandra, off Sarjapur Road, Bengaluru" },
+          { "@type": "Place", name: "Nambiar Bellezea, Narayanaghatta, Chandapura–Dommasandra Road, Bengaluru 560099" },
+        ],
+      },
+      publishingPrinciples: origin + "/terms/",
       knowsAbout: [
         "Children's football coaching",
         "Youth soccer coaching",
@@ -201,20 +243,31 @@ export function buildPageGraph(page, { origin = SITE_ORIGIN, datePublished, date
       "@type": "Person",
       "@id": personId,
       name: "Dhiraj Mishra",
+      alternateName: "Coach Dhiraj",
       url: origin + "/coach/",
-      jobTitle: "Youth football coach",
-      description: "Founder of LetsAimIt and former Head Coach at Frisco Soccer Association, Texas.",
+      image: coachPhoto.url,
+      jobTitle: "Founder & Youth Football Coach",
+      description: "Founder of LetsAimIt in Bengaluru and former Head Coach at Frisco Soccer Association, Texas. U.S. Soccer Grassroots 4v4, 9v9 and 11v11 licensed and Safe Soccer Cleared youth football coach.",
       worksFor: { "@id": organizationId },
+      alumniOf: {
+        "@type": "SportsOrganization",
+        name: "Frisco Soccer Association",
+        address: { "@type": "PostalAddress", addressLocality: "Frisco", addressRegion: "TX", addressCountry: "US" },
+      },
+      homeLocation: { "@type": "City", name: "Bengaluru", alternateName: "Bangalore" },
       knowsAbout: [
         "Youth football coaching",
-        "Grassroots soccer coaching",
-        "Children's sports coaching in Bengaluru",
+        "Grassroots soccer coaching (4v4, 9v9, 11v11)",
+        "Small-sided youth football games",
+        "Child-safe youth sports coaching (Safe Soccer)",
+        "Age-appropriate kids' physical fitness and warm-ups (ages 5–14)",
+        "Community sports coaching in Bengaluru",
       ],
       hasCredential: [
-        { "@type": "EducationalOccupationalCredential", name: "U.S. Soccer Grassroots 4v4 License" },
-        { "@type": "EducationalOccupationalCredential", name: "U.S. Soccer Grassroots 9v9 License" },
-        { "@type": "EducationalOccupationalCredential", name: "U.S. Soccer Grassroots 11v11 License" },
-        { "@type": "EducationalOccupationalCredential", name: "U.S. Soccer Safe Soccer Cleared Certificate" },
+        { "@type": "EducationalOccupationalCredential", name: "U.S. Soccer Grassroots 4v4 License", credentialCategory: "license", about: "Youth football coaching", recognizedBy: usSoccerOrg, url: origin + "/coach/" },
+        { "@type": "EducationalOccupationalCredential", name: "U.S. Soccer Grassroots 9v9 License", credentialCategory: "license", about: "Youth football coaching", recognizedBy: usSoccerOrg, url: origin + "/coach/" },
+        { "@type": "EducationalOccupationalCredential", name: "U.S. Soccer Grassroots 11v11 License", credentialCategory: "license", about: "Youth football coaching", recognizedBy: usSoccerOrg, url: origin + "/coach/" },
+        { "@type": "EducationalOccupationalCredential", name: "U.S. Soccer Safe Soccer Cleared Certificate", credentialCategory: "certificate", about: "Youth football coaching and child safety", recognizedBy: usSoccerOrg, validUntil: "2027-05-01", url: origin + "/coach/" },
       ],
       sameAs: [coachProfile],
     },
@@ -373,6 +426,9 @@ export function buildPageGraph(page, { origin = SITE_ORIGIN, datePublished, date
       articleSection: article.category,
       wordCount: body.split(/\s+/).filter(Boolean).length,
       inLanguage: "en-IN",
+      isAccessibleForFree: true,
+      about: { "@id": organizationId },
+      ...(body.includes("Dhiraj") ? { mentions: [{ "@id": personId }] } : {}),
       author: { "@id": organizationId },
       publisher: { "@id": organizationId },
       image: webpage.primaryImageOfPage,

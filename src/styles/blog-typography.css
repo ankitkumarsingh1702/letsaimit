@@ -148,6 +148,15 @@ body[data-page^="blog-"] .blog-table-wrap {
   max-inline-size: 100%;
 }
 
+body[data-page^="blog-"] .blog-table {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+body[data-page^="blog-"] .blog-table th {
+  overflow-wrap: normal;
+}
+
 /* Article contact links scroll with the page instead of covering reading copy.
  * Match SocialDock's compact query so prerendered desktop HTML adds no row. */
 body[data-page^="blog-"] .social-dock[data-inline="true"] {
