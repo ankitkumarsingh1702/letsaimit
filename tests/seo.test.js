@@ -226,7 +226,7 @@ test("all 10 search-query universe categories have truthful schema, FAQs and zer
   assert.match(PAGE_META["local-chandapura"].title, /Chandapura/);
   assert.match(PAGE_META.societies.title, /Gated Communities/);
   assert.match(PAGE_META.schools.title, /School Football/);
-  for (const videoPage of ["local-football", "blog-football-coaching-sarjapur-road-chandapura-bangalore"]) {
+  for (const videoPage of ["local-football", "blog-football-coaching-sarjapur-road-chandapura-bangalore", "local-sarjapur-road"]) {
     const graph = buildPageGraph(videoPage, { origin })["@graph"];
     const video = graph.find(node => hasType(node, "VideoObject"));
     const webpage = graph.find(node => hasType(node, "WebPage"));
@@ -235,6 +235,24 @@ test("all 10 search-query universe categories have truthful schema, FAQs and zer
     assert.equal(video.embedUrl, "https://www.youtube.com/embed/8_t31rp6bQ0");
     assert.equal(video.duration, "PT34S");
     assert.equal(video.uploadDate, "2026-11-21T05:22:19-08:00");
+    assert.equal(video.thumbnailUrl.length, 2);
+    assert.equal(webpage.video["@id"], video["@id"]);
+  }
+  for (const [videoPage, id] of [
+    ["blog-football-dribbling-drills-for-kids", "iOrWo1d4b30"],
+    ["local-chandapura", "iOrWo1d4b30"],
+    ["blog-warm-up-and-injury-prevention-kids-football-bangalore", "1WCfnjcqM8k"],
+    ["local-basketball", "1WCfnjcqM8k"],
+    ["local-electronic-city", "1WCfnjcqM8k"],
+  ]) {
+    const graph = buildPageGraph(videoPage, { origin })["@graph"];
+    const video = graph.find(node => hasType(node, "VideoObject"));
+    const webpage = graph.find(node => hasType(node, "WebPage"));
+    assert.ok(video, videoPage + " must include VideoObject for the newly published YouTube Short");
+    assert.equal(video.contentUrl, `https://www.youtube.com/shorts/${id}`);
+    assert.equal(video.embedUrl, `https://www.youtube.com/embed/${id}`);
+    assert.equal(video.duration, "PT27S");
+    assert.equal(video.uploadDate, "2026-12-17T04:51:00+05:30");
     assert.equal(video.thumbnailUrl.length, 2);
     assert.equal(webpage.video["@id"], video["@id"]);
   }

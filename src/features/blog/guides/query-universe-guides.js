@@ -2,7 +2,7 @@
 // coverage across age groups, South-East Bengaluru localities, girls' football,
 // kids' fitness, beginner dribbling drills, and transparent parent feedback.
 import { PARENT_TESTIMONIALS } from '../../stories/testimonials.js';
-import { BANGALORE_FOOTBALL_SHORT } from '../../../data/youtubeShort.js';
+import { BANGALORE_FOOTBALL_SHORT, FOOTBALL_DRILLS_SHORT, SAFE_WARMUP_SHORT } from '../../../data/youtubeShort.js';
 
 export const queryUniverseGuides = [
   {
@@ -498,6 +498,7 @@ export const queryUniverseGuides = [
       alt: 'Young football players moving with the ball on a grass pitch',
       caption: 'Young football players practising ball control and movement in play.',
     },
+    video: FOOTBALL_DRILLS_SHORT,
     intro: 'Good football dribbling drills for kids teach a child to keep the ball close, use both feet and look up to notice space—not just sprint in a straight line. These illustrative beginner football training ideas help parents understand what children ages 5–14 learn at practice and how to support safe, playful touches at home. In LetsAimIt’s Bengaluru sessions at Nambiar Bellezea and Nambiar Ellegenza, the attending coach chooses the actual drills and progressions for each group.',
     sections: [
       {
@@ -986,6 +987,7 @@ export const queryUniverseGuides = [
       alt: 'Children warming up and running together during Coach Dhiraj’s youth football training in Frisco, Texas',
       caption: 'Dynamic group movement during Coach Dhiraj’s football sessions in Frisco, Texas.',
     },
+    video: SAFE_WARMUP_SHORT,
     intro: 'Safe kids’ football coaching in Bangalore (Bengaluru) starts long before the first shot on goal: a structured dynamic warm-up, steady water breaks, surface-matched footwear and realistic recovery between sessions protect growing knees and ankles far better than intense drills alone. At LetsAimIt (ages 5–14 at Nambiar Ellegenza and Nambiar Bellezea), every 45–60 minute session follows a clear three-part rhythm—warm up, learn a skill and play together—under U.S. Soccer Safe Soccer Cleared leadership.',
     sections: [
       {
