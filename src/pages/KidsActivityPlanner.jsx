@@ -48,7 +48,7 @@ export function KidsActivityPlanner() {
             <button type="button" className="btn btn-lime" data-action="trial" onClick={e => openForm('trial', e.currentTarget)}>
               Book a free first session
             </button>
-            <button type="button" className="btn btn-ghost" onClick={() => window.print()}>
+            <button type="button" className="btn btn-ghost" data-action="print" onClick={() => window.print()}>
               Print / Save plan
             </button>
             <a className="btn btn-ghost" href="/resources/kids-sports-safety-checklist/">

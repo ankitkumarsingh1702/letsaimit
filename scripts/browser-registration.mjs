@@ -94,7 +94,7 @@ const fixturePlugin = {
   },
   load(id) {
     if (id === "\0registration-fixture-supabase") return "export const getSupabaseClient=()=>window.registrationFixtureClient;";
-    if (id === "\0registration-fixture-analytics") return `export const analyticsConfigured=false; export const startAnalytics=()=>{}; export const installClickAnalytics=()=>()=>{};
+    if (id === "\0registration-fixture-analytics") return `export const analyticsConfigured=false; export const startAnalytics=()=>{}; export const installClickAnalytics=()=>()=>{}; export const trackPageView=()=>{};
       export function trackEvent(name) { if (name === 'lead_saved') { window.registrationFixture.analyticsSavedCalls = (window.registrationFixture.analyticsSavedCalls || 0) + 1; if (window.registrationFixtureConfig.analyticsThrow) throw new Error('synthetic analytics failure'); } }`;
     if (id === "/registration-fixture.mjs") return main;
   },
