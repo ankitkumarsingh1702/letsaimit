@@ -14,6 +14,7 @@ import KidsActivityPlanner from "./pages/KidsActivityPlanner.jsx";
 import KidsSafetyChecklist from "./pages/KidsSafetyChecklist.jsx";
 import { useHashRoute } from "./hooks/useHashRoute.js";
 import { syncPageMeta } from "./lib/routes.js";
+import { trackPageView } from "./lib/analytics.js";
 import { Privacy, Terms, Refunds } from "./pages/Legal.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import Admin from "./pages/Admin.jsx";
@@ -101,6 +102,7 @@ function App({ initialPage = "home" } = {}) {
     setRegistrationNotice(null);
     syncPageMeta(page);
     document.body.dataset.page = page;
+    trackPageView(page);
     window.scrollTo({
       top: 0,
       behavior: "instant",

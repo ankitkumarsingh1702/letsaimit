@@ -12,6 +12,13 @@ test("analytics page allowlist covers all public blog and local routes while exc
   const source = await readFile(new URL("../src/lib/analytics.js", import.meta.url), "utf8");
   assert.match(source, /import \{ PUBLIC_PAGES \} from "\.\/seo\.js";/);
   assert.match(source, /PUBLIC_PAGES\.map\(page => page\.page\)/);
+  assert.match(source, /export function trackPageView\(page\)/);
+  assert.match(source, /"page_view"/);
+  assert.match(source, /"video_play"/);
+  assert.match(source, /"planner_interact"/);
+  assert.match(source, /"checklist_print"/);
+  assert.match(source, /allow_google_signals: false/);
+  assert.match(source, /allow_ad_personalization_signals: false/);
   assert.doesNotMatch(source, /"admin"|"parent"|"coaching"|"signin"/);
 
   const allowed = new Set([...PUBLIC_PAGES.map(page => page.page), "register", "notfound"]);

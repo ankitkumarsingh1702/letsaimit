@@ -22,7 +22,7 @@ export function KidsSafetyChecklist() {
             A practical, print-ready field checklist for parents, school PE coordinators and residential society committees in Bengaluru (Bangalore)—covering an 8-minute dynamic warm-up, summer heat and monsoon court footwear checks, and 5 essential questions to ask before hiring any kids’ sports coach.
           </p>
           <div className="tool-hero-actions tool-no-print">
-            <button type="button" className="btn btn-lime" onClick={() => window.print()}>
+            <button type="button" className="btn btn-lime" data-action="print" onClick={() => window.print()}>
               Print / Save PDF checklist
             </button>
             <button type="button" className="btn btn-ghost" data-action="trial" onClick={e => openForm('trial', e.currentTarget)}>
