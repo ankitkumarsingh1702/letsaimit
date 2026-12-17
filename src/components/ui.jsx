@@ -31,6 +31,23 @@ function TrialButton({
 function RegisterLink({ className = "btn-lime" }) {
   return <a className={`btn ${className}`} href="/register/">Register your child<Arrow /></a>;
 }
+function SocietyButton({
+  className = "btn-lime",
+  children = "Enquire for your society",
+}) {
+  let { openForm } = useSiteActions();
+  return (
+    <button
+      type="button"
+      className={`btn ${className}`}
+      data-action="society"
+      onClick={(event) => openForm("society", event.currentTarget)}
+    >
+      {children}
+      <Arrow />
+    </button>
+  );
+}
 function ArrowLink({ href, className = "", children }) {
   return (
     <a className={`text-link ${className}`.trim()} href={href}>
@@ -39,4 +56,4 @@ function ArrowLink({ href, className = "", children }) {
     </a>
   );
 }
-export { Arrow, RegisterLink, TrialButton, ArrowLink };
+export { Arrow, RegisterLink, SocietyButton, TrialButton, ArrowLink };

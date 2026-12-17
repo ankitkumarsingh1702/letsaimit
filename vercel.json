@@ -106,6 +106,36 @@
       "permanent": true
     },
     {
+      "source": "/bengaluru/whitefield-kids-sports-coaching",
+      "destination": "/bengaluru/whitefield-kids-sports-coaching/",
+      "permanent": true
+    },
+    {
+      "source": "/bengaluru/hsr-bellandur-kids-sports-coaching",
+      "destination": "/bengaluru/hsr-bellandur-kids-sports-coaching/",
+      "permanent": true
+    },
+    {
+      "source": "/bengaluru/indiranagar-koramangala-kids-sports-coaching",
+      "destination": "/bengaluru/indiranagar-koramangala-kids-sports-coaching/",
+      "permanent": true
+    },
+    {
+      "source": "/bengaluru/jp-nagar-bannerghatta-kids-sports-coaching",
+      "destination": "/bengaluru/jp-nagar-bannerghatta-kids-sports-coaching/",
+      "permanent": true
+    },
+    {
+      "source": "/bengaluru/jayanagar-banashankari-kids-sports-coaching",
+      "destination": "/bengaluru/jayanagar-banashankari-kids-sports-coaching/",
+      "permanent": true
+    },
+    {
+      "source": "/bengaluru/hebbal-yelahanka-kids-sports-coaching",
+      "destination": "/bengaluru/hebbal-yelahanka-kids-sports-coaching/",
+      "permanent": true
+    },
+    {
       "source": "/privacy",
       "destination": "/privacy/",
       "permanent": true

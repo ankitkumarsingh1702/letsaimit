@@ -114,6 +114,24 @@ function Societies() {
               <li><a href="/bengaluru/nambiar-ellegenza/">Nambiar Ellegenza</a></li>
               <li><a href="/bengaluru/nambiar-bellezea/">Nambiar Bellezea</a></li>
             </ul>
+            <p className="so-community-count">
+              Open for new society batches across Bengaluru:
+            </p>
+            <ul
+              className="so-community-list"
+              role="list"
+              aria-label="Bengaluru society expansion corridors"
+            >
+              <li><a href="/bengaluru/sarjapur-road-kids-sports-coaching/">Sarjapur Road &amp; Dommasandra</a></li>
+              <li><a href="/bengaluru/whitefield-kids-sports-coaching/">Whitefield &amp; Varthur</a></li>
+              <li><a href="/bengaluru/hsr-bellandur-kids-sports-coaching/">HSR Layout, Bellandur &amp; Harlur</a></li>
+              <li><a href="/bengaluru/indiranagar-koramangala-kids-sports-coaching/">Indiranagar &amp; Koramangala</a></li>
+              <li><a href="/bengaluru/electronic-city-kids-sports-coaching/">Electronic City &amp; Neeladri Road</a></li>
+              <li><a href="/bengaluru/chandapura-kids-sports-coaching/">Chandapura &amp; Muthanallur Circle</a></li>
+              <li><a href="/bengaluru/jp-nagar-bannerghatta-kids-sports-coaching/">JP Nagar &amp; Bannerghatta Road</a></li>
+              <li><a href="/bengaluru/jayanagar-banashankari-kids-sports-coaching/">Jayanagar &amp; Kanakapura Road</a></li>
+              <li><a href="/bengaluru/hebbal-yelahanka-kids-sports-coaching/">Hebbal &amp; Yelahanka</a></li>
+            </ul>
             <a className="text-link" href="/programme/">
               {"Explore the programme "}
               <Arrow />

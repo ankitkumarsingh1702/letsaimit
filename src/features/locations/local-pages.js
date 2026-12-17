@@ -2,6 +2,7 @@
 // Society addresses describe the communities; session entrance/access is confirmed
 // with the coach. They are not LetsAimIt business-address or walk-in claims.
 import { BANGALORE_FOOTBALL_SHORT, FOOTBALL_DRILLS_SHORT, SAFE_WARMUP_SHORT } from '../../data/youtubeShort.js';
+import { bengaluruExpansionCorridors, CORRIDOR_PATHS } from './bengaluru-corridors.js';
 
 const paths = {
   city: '/bengaluru/',
@@ -12,6 +13,7 @@ const paths = {
   sarjapurRoad: '/bengaluru/sarjapur-road-kids-sports-coaching/',
   electronicCity: '/bengaluru/electronic-city-kids-sports-coaching/',
   chandapura: '/bengaluru/chandapura-kids-sports-coaching/',
+  ...CORRIDOR_PATHS,
 };
 
 const sessionFacts = [
@@ -109,6 +111,12 @@ export const localPages = [
       { path: paths.sarjapurRoad, label: 'Sarjapur Road, Dommasandra & Gopasandra kids’ sports coaching' },
       { path: paths.electronicCity, label: 'Electronic City & Neeladri Road kids’ sports coaching' },
       { path: paths.chandapura, label: 'Chandapura, Narayanaghatta & Muthanallur Circle kids’ sports coaching' },
+      { path: paths.whitefield, label: 'Whitefield, Varthur & Brookefield gated-society coaching' },
+      { path: paths.hsrBellandur, label: 'HSR Layout, Bellandur & Harlur kids’ sports coaching' },
+      { path: paths.indiranagarKoramangala, label: 'Indiranagar & Koramangala society & school coaching' },
+      { path: paths.jpNagarBannerghatta, label: 'JP Nagar & Bannerghatta Road kids’ sports coaching' },
+      { path: paths.jayanagarBanashankari, label: 'Jayanagar, Banashankari & Kanakapura Road coaching' },
+      { path: paths.hebbalYelahanka, label: 'Hebbal, Yelahanka & North Bengaluru society coaching' },
       { path: paths.football, label: 'Kids’ football coaching in Bangalore' },
       { path: paths.basketball, label: 'Kids’ basketball coaching in Bangalore' },
       { path: '/coach/', label: 'Meet Coach Dhiraj' },
@@ -211,6 +219,12 @@ export const localPages = [
       { path: paths.sarjapurRoad, label: 'Sarjapur Road & Dommasandra kids’ coaching corridor' },
       { path: paths.electronicCity, label: 'Electronic City & Neeladri Road kids’ coaching corridor' },
       { path: paths.chandapura, label: 'Chandapura & Muthanallur Circle kids’ coaching corridor' },
+      { path: paths.whitefield, label: 'Whitefield & Varthur kids’ football society batches' },
+      { path: paths.hsrBellandur, label: 'HSR Layout, Bellandur & Harlur kids’ football corridor' },
+      { path: paths.indiranagarKoramangala, label: 'Indiranagar & Koramangala kids’ football society batches' },
+      { path: paths.jpNagarBannerghatta, label: 'JP Nagar & Bannerghatta Road kids’ football corridor' },
+      { path: paths.jayanagarBanashankari, label: 'Jayanagar & Kanakapura Road kids’ football corridor' },
+      { path: paths.hebbalYelahanka, label: 'Hebbal & Yelahanka North Bengaluru society batches' },
       { path: '/blogs/first-football-session/', label: 'A parent’s guide to the first football session' },
       { path: '/blogs/kids-football-kit-and-boots-guide-bangalore/', label: 'Kids’ football boots, shin guards & kit guide' },
       { path: '/blogs/football-coaching-fees-and-free-trial-bangalore/', label: 'Kids’ football coaching fees & free trial in Bangalore' },
@@ -714,4 +728,5 @@ export const localPages = [
       { path: paths.city, label: 'All Bengaluru coaching locations' },
     ],
   },
+  ...bengaluruExpansionCorridors,
 ];

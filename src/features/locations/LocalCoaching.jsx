@@ -1,4 +1,4 @@
-import { Arrow, RegisterLink, TrialButton } from '../../components/ui.jsx';
+import { Arrow, RegisterLink, SocietyButton, TrialButton } from '../../components/ui.jsx';
 import { YouTubeShortCard } from '../../components/YouTubeShortCard.jsx';
 import { mediaProps } from '../../lib/media.js';
 import './locations.css';
@@ -21,8 +21,17 @@ export function LocalCoaching({ content }) {
         <h1>{content.heading}</h1>
         <p className="local-intro">{content.intro}</p>
         <div className="local-actions">
-          <TrialButton />
-          <RegisterLink className="local-register-link" />
+          {content.expansion ? (
+            <>
+              <SocietyButton />
+              <TrialButton className="local-register-link" />
+            </>
+          ) : (
+            <>
+              <TrialButton />
+              <RegisterLink className="local-register-link" />
+            </>
+          )}
         </div>
       </div>
       {content.image && <figure className="local-hero-image">
@@ -51,6 +60,11 @@ export function LocalCoaching({ content }) {
         <a href={content.location.sourceUrl} target="_blank" rel="noopener noreferrer">{content.location.sourceLabel}<Arrow up /><span className="local-sr-only"> · opens in a new tab</span></a>
       </div>
     </section>}
+
+    {content.quickAnswer && <aside className="local-quick-answer" aria-label="Quick answer">
+      <p className="local-eyebrow">Quick answer</p>
+      <p>{content.quickAnswer}</p>
+    </aside>}
 
     <div className="local-reading">
       {content.table && <section className="local-section local-table-section" aria-labelledby="local-table-title">
@@ -92,10 +106,10 @@ export function LocalCoaching({ content }) {
 
     <section className="local-next" aria-labelledby="local-next-title">
       <div>
-        <h2 id="local-next-title">Ready to try a session?</h2>
-        <p>Choose your sport and community. We’ll confirm the session details with you.</p>
+        <h2 id="local-next-title">{content.expansion ? 'Ready to start coaching in your community?' : 'Ready to try a session?'}</h2>
+        <p>{content.expansion ? 'Share your society location and child age group, or request a free first session at our active Bengaluru hubs.' : 'Choose your sport and community. We’ll confirm the session details with you.'}</p>
       </div>
-      <TrialButton />
+      {content.expansion ? <SocietyButton /> : <TrialButton />}
     </section>
   </div>;
 }
