@@ -30,7 +30,7 @@ const server = await createServer({ root, cacheDir, configFile: false, appType: 
     },
     async load(id) {
       if (id === '\0home-null-provider') return 'export const getSupabaseClient=()=>null;';
-      if (id === '\0home-no-analytics') return 'export const analyticsConfigured=false; export const installClickAnalytics=()=>()=>{}; export const startAnalytics=()=>{};';
+      if (id === '\0home-no-analytics') return 'export const analyticsConfigured=false; export const installClickAnalytics=()=>()=>{}; export const startAnalytics=()=>{}; export const trackPageView=()=>{};';
       if (baseline && id === join(root, 'src/main.jsx')) return (await readFile(id, 'utf8')).replace(/^import\s+["']\.\/styles\/(?:type-scale|home-typography|blog-typography|registration-typography)\.css["'];?\s*$/gm, '');
     },
     configureServer(vite) { vite.middlewares.use(async (req, res, next) => {
