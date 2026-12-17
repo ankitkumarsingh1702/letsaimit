@@ -36,6 +36,8 @@
 .local-venue-links { display: flex; flex-direction: column; justify-content: center; gap: 12px; min-width: 0; }
 .local-venue-links a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding-block: 8px; font-size: var(--type-action); line-height: var(--line-action); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .local-venue-links .arrow-icon { width: 18px; height: 18px; flex: 0 0 18px; }
+.local-quick-answer { margin-block-start: 36px; padding: 24px 28px; border-radius: 16px; border: 1px solid var(--line); background: var(--soft); }
+.local-quick-answer p:last-child { margin-block-start: 10px; max-width: 72ch; font-size: var(--type-body); line-height: var(--line-body); font-weight: 600; color: var(--green); }
 .local-reading { max-width: 72ch; margin-inline: auto; margin-block-start: 56px; font-size: var(--type-body); line-height: var(--line-body); font-weight: 400; text-align: left; letter-spacing: 0; word-spacing: normal; }
 .local-section + .local-section { margin-block-start: 44px; }
 .local-page .local-section h2, .local-page .local-faq h2 { margin-block-end: 20px; font-size: var(--type-editorial-h2); line-height: var(--line-editorial-h2); font-weight: 700; }

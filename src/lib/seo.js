@@ -34,7 +34,7 @@ export const PAGE_META = {
     description: content.description,
     indexable: true,
     kind: "content",
-    sources: ["src/features/locations/local-pages.js", "src/features/locations/LocalCoaching.jsx",
+    sources: ["src/features/locations/local-pages.js", "src/features/locations/bengaluru-corridors.js", "src/features/locations/LocalCoaching.jsx",
       ...(content.video ? ["src/data/youtubeShort.js", "src/components/YouTubeShortCard.jsx"] : [])],
   }])),
   "tool-activity-planner": {
@@ -148,7 +148,7 @@ export function pageSocialMeta(page, { origin = SITE_ORIGIN, dateModified } = {}
 
 function speakableSelectorsFor(key, { article, local }) {
   if (article) return ["h1", ".blog-article-description", ".blog-article-intro"];
-  if (local) return ["h1", ".local-intro"];
+  if (local) return local.quickAnswer ? ["h1", ".local-intro", ".local-quick-answer"] : ["h1", ".local-intro"];
   const map = {
     home: ["h1", ".hero-intro-copy"],
     programme: ["h1", ".pg-hero-copy p"],
