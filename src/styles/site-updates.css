@@ -5,6 +5,9 @@
 .analytics-consent > div { display:flex; justify-content:flex-end; align-items:center; gap:20px; margin-top:12px; }
 .analytics-consent a { text-decoration:underline; }
 .analytics-consent button { min-height:44px; }
+.analytics-consent[data-inline="true"] { position:static; width:min(740px, 100% - 32px); margin:0 auto 32px; box-shadow:none; }
+.analytics-consent[data-inline="true"] > div { flex-wrap:wrap; }
+.analytics-consent[data-inline="true"] button { max-width:100%; }
 .fm-consent { display:flex; gap:12px; align-items:flex-start; font-family:var(--font-body); font-size:var(--type-caption); line-height:var(--line-caption); font-weight:400; letter-spacing:0; margin:4px 0 8px; }
 .fm-consent input { flex:none; width:20px; height:20px; accent-color:#143e35; margin-top:2px; }
 .fm-consent a { text-decoration:underline; }

@@ -94,7 +94,9 @@ const fixturePlugin = {
   },
   load(id) {
     if (id === "\0registration-fixture-supabase") return "export const getSupabaseClient=()=>window.registrationFixtureClient;";
-    if (id === "\0registration-fixture-analytics") return `export const analyticsConfigured=false; export const startAnalytics=()=>{}; export const installClickAnalytics=()=>()=>{}; export const trackPageView=()=>{};
+    if (id === "\0registration-fixture-analytics") return `export const analyticsConfigured=window.registrationFixtureConfig.analyticsConfigured === true;
+      export const startAnalytics=()=>{ window.registrationFixture.analyticsStarts=(window.registrationFixture.analyticsStarts || 0)+1; };
+      export const installClickAnalytics=()=>()=>{}; export const trackPageView=()=>{};
       export function trackEvent(name) { if (name === 'lead_saved') { window.registrationFixture.analyticsSavedCalls = (window.registrationFixture.analyticsSavedCalls || 0) + 1; if (window.registrationFixtureConfig.analyticsThrow) throw new Error('synthetic analytics failure'); } }`;
     if (id === "/registration-fixture.mjs") return main;
   },
@@ -256,6 +258,73 @@ try {
     assert.equal(geometry.title.weight,'700','registration title retains a declared heading weight');
     if (artifactDirectory) await writeFile(join(artifactDirectory,`registration-typography-${modal?'trial':'enrol'}-${width}-${scale*100}-${stage}.json`),JSON.stringify(geometry,null,2));
   }
+  async function assertUncoveredRegistrationAction(page, name) {
+    await page.evaluate(async () => {
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    });
+    const geometry = await page.locator('.fm-primary').evaluate(button => {
+      const box = element => { const r = element.getBoundingClientRect(); return { left:r.left, right:r.right, top:r.top, bottom:r.bottom }; };
+      const action = box(button), preference = box(document.querySelector('.analytics-consent'));
+      return { action, preference, overlaps: action.left < preference.right && action.right > preference.left && action.top < preference.bottom && action.bottom > preference.top,
+        viewport: document.documentElement.clientWidth, documentWidth: document.documentElement.scrollWidth };
+    });
+    assert.equal(geometry.overlaps,false,'unselected analytics preferences never cover the registration action: '+JSON.stringify(geometry));
+    assert.ok(geometry.documentWidth <= geometry.viewport + 1,'analytics preferences fit enlarged/mobile registration');
+    await page.locator('.fm-primary').scrollIntoViewIfNeeded();
+    const clickable = await page.locator('.fm-primary').evaluate(button => {
+      const r = button.getBoundingClientRect();
+      return [.15,.5,.85].every(fraction => button.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height * fraction)));
+    });
+    assert.equal(clickable,true,'the native registration action receives pointer input without an analytics choice');
+    assert.equal(await page.evaluate(()=>registrationFixture.analyticsStarts || 0),0,'analytics remain off before an affirmative choice');
+    assert.equal(await page.evaluate(()=>localStorage.getItem('letsaimit-analytics-consent-v1')),null,'registration does not choose analytics for the parent');
+    if (artifactDirectory) {
+      await writeFile(join(artifactDirectory,name+'.json'),JSON.stringify(geometry,null,2));
+      await page.screenshot({path:join(artifactDirectory,name+'.png'),animations:'disabled'});
+    }
+  }
+  for (const viewport of [{width:1440,height:900},{width:390,height:844},{width:1440,height:900,scale:2},{width:320,height:780,scale:2}]) {
+    const scale = viewport.scale || 1;
+    await scenario(`first-visit analytics leaves registration usable ${viewport.width}px ${scale*100}%`,{signedIn:true,analyticsConfigured:true,viewport:{width:viewport.width,height:viewport.height},mobile:viewport.width<700},async(page,origin)=>{
+      await page.goto(origin+'/register/');
+      await page.getByRole('complementary',{name:'Analytics preference'}).waitFor();
+      await preferredText(page,scale);
+      await assertUncoveredRegistrationAction(page,`analytics-register-${viewport.width}-${scale*100}-details`);
+      await page.getByRole('button',{name:'Review registration',exact:true}).click();
+      await page.waitForFunction(()=>document.activeElement?.id==='fm-enroll-childName');
+      assert.equal(await page.evaluate(()=>registrationFixture.count()),0,'invalid details never submit');
+      for (const [field,value] of Object.entries({childName:'Fixture child',address:'Fixture address',parentName:'Fixture parent',email:'parent@example.test',phone:'9876543210'})) await page.locator('#fm-enroll-'+field).fill(value);
+      for (const [field,value] of Object.entries({age:'9',sport:'Basketball',community:'Nambiar Ellegenza'})) await page.locator('#fm-enroll-'+field).selectOption(value);
+      await page.getByRole('button',{name:'Review registration',exact:true}).click();
+      await page.getByRole('heading',{name:'Review registration',exact:true}).waitFor();
+      await page.locator('#fm-enroll-billingConsent').waitFor();
+      await assertUncoveredRegistrationAction(page,`analytics-register-${viewport.width}-${scale*100}-review`);
+      for (const field of ['consent','terms','billingConsent']) assert.equal(await page.locator('#fm-enroll-'+field).isChecked(),false);
+      await page.getByRole('button',{name:'Send registration',exact:true}).click();
+      await page.waitForFunction(()=>document.activeElement?.id==='fm-enroll-consent');
+      assert.equal(await page.evaluate(()=>registrationFixture.count()),0,'unchecked registration consents never submit');
+      assert.equal(await page.evaluate(()=>registrationFixture.analyticsStarts || 0),0,'details/review/validation never activate analytics');
+      assert.equal(await page.locator('.analytics-consent').count(),1,'the optional analytics choice remains available');
+    });
+  }
+  await scenario('first-visit analytics keeps public placement and explicit opt-in choices',{signedIn:false,analyticsConfigured:true},async(page,origin)=>{
+    await page.goto(origin+'/programme/');
+    await page.locator('.analytics-consent').waitFor();
+    assert.equal(await page.locator('.analytics-consent').evaluate(element=>getComputedStyle(element).position),'fixed','public-page placement stays unchanged');
+    assert.equal(await page.evaluate(()=>registrationFixture.analyticsStarts || 0),0);
+    await page.getByRole('button',{name:'No thanks',exact:true}).click();
+    assert.equal(await page.locator('.analytics-consent').count(),0);
+    assert.equal(await page.evaluate(()=>registrationFixture.analyticsStarts || 0),0,'declining does not activate analytics');
+    await page.reload();
+    assert.equal(await page.evaluate(()=>localStorage.getItem('letsaimit-analytics-consent-v1')),'no');
+    assert.equal(await page.locator('.analytics-consent').count(),0,'the declined preference is retained');
+    await page.evaluate(()=>localStorage.removeItem('letsaimit-analytics-consent-v1'));
+    await page.reload();
+    await page.getByRole('button',{name:'Allow analytics',exact:true}).click();
+    assert.equal(await page.evaluate(()=>registrationFixture.analyticsStarts || 0),1,'only affirmative consent activates analytics');
+    assert.equal(await page.evaluate(()=>localStorage.getItem('letsaimit-analytics-consent-v1')),'yes');
+  });
   for (const viewport of [{width:360,height:780},{width:390,height:844},{width:768,height:1024},{width:1440,height:900},{width:320,height:780,scale:2},{width:1440,height:900,scale:2}]) {
     const scale = viewport.scale || 1;
     await scenario(`typography trial ${viewport.width}px ${scale*100}% keeps consent and failures readable, then resets on receipt`,{signedIn:true,saveMode:'failure',viewport:{width:viewport.width,height:viewport.height},mobile:viewport.width<768},async(page,origin)=>{
