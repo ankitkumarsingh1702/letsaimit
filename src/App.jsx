@@ -172,7 +172,7 @@ function App({ initialPage = "home" } = {}) {
       />}
       <RegistrationNotice notice={registrationNotice} onDismiss={dismissRegistrationNotice} />
       <MediaDialog certificate={certificate} onClose={closeCertificate} />
-      <AnalyticsConsent inline={page === "register"} /></>}
+      {!workspace && page !== "signin" && <AnalyticsConsent key={page} inline={page === "register"} />}</>}
     </SiteActionsProvider>
     </AdminAuthProvider>
   );
