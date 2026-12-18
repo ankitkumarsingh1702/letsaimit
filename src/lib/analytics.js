@@ -1,4 +1,6 @@
-import { PUBLIC_PAGES } from "./seo.js";
+import { PUBLIC_PAGES, PAGE_META } from "./seo.js";
+import { readRoute } from "./routes.js";
+import { approvedAttribution } from "./analyticsAttribution.js";
 
 const ALLOWED_EVENTS = new Set([
   "page_view",
@@ -16,44 +18,85 @@ const ALLOWED_EVENTS = new Set([
 const ALLOWED_PAGES = new Set([...PUBLIC_PAGES.map(page => page.page), "register", "notfound"]);
 const GA_ID = import.meta.env?.VITE_GA4_ID || "";
 let analyticsReady = false;
+let consentGiven = false;
+let acquisition = null;
 let lastTrackedPage = null;
 export const analyticsConfigured = /^G-[A-Z0-9]+$/.test(GA_ID) && import.meta.env?.VITE_GA4_MANUAL_EVENTS_ONLY_CONFIRMED === "true";
-export function startAnalytics() {
-  if (!analyticsConfigured || analyticsReady || navigator.globalPrivacyControl) return;
+
+function savedChoice() {
+  try { return localStorage.getItem("letsaimit-analytics-consent-v1"); }
+  catch { return null; }
+}
+
+function currentPage() {
+  const key = readRoute(window.location);
+  return ALLOWED_PAGES.has(key) ? key : null;
+}
+
+function trackingPage() {
+  const page = currentPage();
+  const allowed = analyticsConfigured && analyticsReady && consentGiven && page
+    && !navigator.globalPrivacyControl && savedChoice() !== "no";
+  if (analyticsConfigured) window[`ga-disable-${GA_ID}`] = !allowed;
+  if (!allowed) lastTrackedPage = null;
+  return allowed ? page : null;
+}
+
+function pageMetadata(page) {
+  return {
+    ...acquisition,
+    page_location: window.location.origin + PAGE_META[page].path,
+    page_title: `${PAGE_META[page].title} — LetsAimIt`,
+  };
+}
+
+export function startAnalytics({ consent = false } = {}) {
+  if (!analyticsConfigured) return;
+  if (navigator.globalPrivacyControl || !currentPage()
+    || (!consent && !consentGiven && savedChoice() !== "yes")) {
+    window[`ga-disable-${GA_ID}`] = true;
+    return;
+  }
+  if (analyticsReady) { trackPageView(); return; }
+  consentGiven = true;
+  // Consent-time, in-memory acquisition only; no pre-consent storage or capture.
+  acquisition = approvedAttribution(window.location.href, document.referrer);
   analyticsReady = true;
+  const page = trackingPage();
+  if (!page) return;
   window.dataLayer ||= [];
   window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag("consent", "default", {
+    analytics_storage: "granted", ad_storage: "denied",
+    ad_user_data: "denied", ad_personalization: "denied",
+  });
   window.gtag("js", new Date());
   window.gtag("config", GA_ID, {
     send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false,
-    page_location: window.location.origin + window.location.pathname, page_referrer: "",
+    ...pageMetadata(page),
   });
   const script = document.createElement("script");
   script.async = true;
   script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`;
   document.head.appendChild(script);
-  trackPageView(document.body?.dataset?.page);
+  trackPageView();
 }
 export function trackPageView(page) {
-  if (!analyticsReady) return;
-  const key = ALLOWED_PAGES.has(page) ? page : document.body?.dataset?.page;
-  if (!ALLOWED_PAGES.has(key)) return;
-  const pathname = window.location.pathname || "/";
-  const visitKey = `${key}:${pathname}`;
-  if (lastTrackedPage === visitKey) return;
-  lastTrackedPage = visitKey;
-  // Send only allowlisted public route metadata — never query strings, private paths, or PII.
+  const key = trackingPage();
+  if (!key || (page !== undefined && page !== key) || lastTrackedPage === key) return;
+  lastTrackedPage = key;
+  const metadata = pageMetadata(key);
+  // Update automatic engagement metadata too, without exposing the current raw URL/title.
+  window.gtag("set", metadata);
   window.gtag("event", "page_view", {
     page_name: key,
-    page_location: window.location.origin + pathname,
-    page_title: document.title || "LetsAimIt",
-    page_referrer: "",
+    ...metadata,
   });
 }
 export function trackEvent(name, { page, kind } = {}) {
-  if (!analyticsReady || !ALLOWED_EVENTS.has(name) || name === "page_view") return;
-  const safePage = ALLOWED_PAGES.has(page) ? page : document.body.dataset.page;
-  const meta = { page_name: ALLOWED_PAGES.has(safePage) ? safePage : "notfound" };
+  const safePage = trackingPage();
+  if (!safePage || !ALLOWED_EVENTS.has(name) || name === "page_view") return;
+  const meta = { page_name: safePage };
   if (["trial", "enrol", "society", "school"].includes(kind)) meta.form_kind = kind;
   // Never send field values, parent/child details, full URLs or WhatsApp message text.
   window.gtag("event", name, meta);

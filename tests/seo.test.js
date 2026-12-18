@@ -343,6 +343,33 @@ test("local coaching represents the two real societies as service areas without 
   }
 });
 
+test("basketball search snippets answer parent intent while retaining real venues, fee confirmation and credential scope", () => {
+  const basketball = localPages.find(local => local.page === "local-basketball");
+  const meta = PAGE_META[basketball.page];
+  assert.match(meta.title, /^Basketball Coaching for Kids in Bangalore/);
+  assert.match(meta.title, /Free Trial/);
+  assert.ok(meta.title.length <= 55, "front-load the relevant intent before the appended public brand");
+  assert.ok(meta.description.length <= 160, "keep the parent decision summary concise");
+  for (const value of [/5–14/, /Sarjapur Road/, /Chandapura/, /Beginners/, /free trial/]) assert.match(meta.description, value);
+  assert.match(basketball.intro, /Nambiar Ellegenza \(off Sarjapur Road\)/);
+  assert.match(basketball.intro, /Nambiar Bellezea \(near Chandapura\)/);
+  assert.match(basketball.intro, /confirm the batch timing, community access and meeting point/);
+
+  const graph = buildPageGraph(basketball.page, { origin })["@graph"];
+  const service = graph.find(node => hasType(node, "Service"));
+  const faq = graph.find(node => hasType(node, "FAQPage"));
+  assert.equal(service.name, basketball.heading);
+  assert.equal(service.description, meta.description);
+  assert.deepEqual(service.audience, { "@type": "PeopleAudience", suggestedMinAge: 5, suggestedMaxAge: 14 });
+  assert.deepEqual(service.areaServed.map(ref => graph.find(node => node["@id"] === ref["@id"]).name).sort(), ["Nambiar Bellezea", "Nambiar Ellegenza"]);
+  assert.deepEqual(faq.mainEntity.map(item => [item.name, item.acceptedAnswer.text]), basketball.faq.map(item => [item.question, item.answer]));
+  assert.match(faq.mainEntity.find(item => /fees/i.test(item.name)).acceptedAnswer.text, /confirmed before paid enrolment/);
+  assert.match(faq.mainEntity.find(item => /outside the society/i.test(item.name)).acceptedAnswer.text, /access must be confirmed/);
+  assert.match(basketball.sections.flatMap(section => section.paragraphs).join(" "), /U\.S\. Soccer licences cover football coaching specifically/);
+  assert.ok(!Object.hasOwn(service, "offers"));
+  assert.doesNotMatch(JSON.stringify(basketball), /guaranteed|#1|best basketball|certified basketball|₹\s*\d/i);
+});
+
 test("client navigation replaces page schema and metadata without carrying another page's dates", () => {
   const previousDocument = globalThis.document;
   const nodes = new Map();
