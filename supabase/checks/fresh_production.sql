@@ -18,7 +18,8 @@ declare production_ref text:=current_setting('letsaimit.production_ref',true);
     'private.billing_webhook_events','private.billing_approval_quotes','private.billing_price_changes','private.billing_month_summaries',
     'private.account_deletions','private.account_deletion_registrations',
     'private.coaching_assignments','private.coaching_attendance','private.coaching_feedback','private.coaching_settings','private.coaching_email_tickets',
-    'private.coaching_practice','private.parent_attendance_email_outbox','private.billing_admin_invoice_changes'];
+    'private.coaching_practice','private.parent_attendance_email_outbox','private.billing_admin_invoice_changes',
+    'private.analytics_monitor_settings','private.analytics_monitor_runs','private.analytics_monitor_snapshots','private.analytics_monitor_reports'];
   service_rpcs text[]:=array['public.enqueue_admin_notification_digests()','public.claim_admin_notification()',
     'public.prepare_admin_notification(uuid,uuid)','public.begin_admin_notification_send(uuid,uuid)','public.finish_admin_notification(uuid,uuid,text,text)',
     'public.enqueue_billing_work()','public.claim_billing_job()','public.prepare_billing_job(uuid,uuid)',
@@ -30,7 +31,10 @@ declare production_ref text:=current_setting('letsaimit.production_ref',true);
     'public.enqueue_coaching_attendance()','public.claim_coaching_email()','public.claim_coaching_email_for_modes(text[])','public.prepare_coaching_email(uuid,uuid)',
     'public.set_coaching_email_token(uuid,uuid,text)','public.begin_coaching_email_send(uuid,uuid)','public.finish_coaching_email(uuid,uuid,text,text)',
     'public.read_coaching_email_attendance(uuid,text)','public.save_coaching_email_attendance(uuid,text,jsonb)',
-    'public.claim_parent_attendance_email()','public.finish_parent_attendance_email(uuid,uuid,text)'];
+    'public.claim_parent_attendance_email()','public.finish_parent_attendance_email(uuid,uuid,text)',
+    'public.claim_analytics_monitor()','public.finish_analytics_monitor(uuid,uuid,jsonb,jsonb,text)',
+    'public.claim_analytics_monitor_report()','public.prepare_analytics_monitor_report(uuid,uuid)',
+    'public.begin_analytics_monitor_report_send(uuid,uuid)','public.finish_analytics_monitor_report(uuid,uuid,text,text)'];
   authenticated_rpcs text[]:=array['public.is_admin()','public.submit_registration(jsonb)','public.list_my_registrations()',
     'public.save_enquiry_follow_up(uuid,text,text,text,bigint,uuid)',
     'public.review_registration(uuid,text,bigint)','public.review_registration(uuid,text,bigint,integer)',
@@ -44,7 +48,8 @@ declare production_ref text:=current_setting('letsaimit.production_ref',true);
     'public.save_coaching_practice(uuid,uuid,text,integer,integer,integer)',
     'public.list_coaching_practice(uuid,text,date,date,timestamptz,uuid)',
     'public.create_student_payment_invoice(uuid,integer,date,text,uuid)',
-    'public.adjust_student_payment_invoice(uuid,uuid,integer,integer,text,uuid)'];
+    'public.adjust_student_payment_invoice(uuid,uuid,integer,integer,text,uuid)',
+    'public.list_analytics_monitor_reports()'];
 begin
   if production_ref is null or production_ref!~'^[a-z0-9]{20}$'
     or uat_ref is null or uat_ref!~'^[a-z0-9]{20}$' or production_ref=uat_ref then
@@ -66,7 +71,7 @@ begin
       or has_any_column_privilege('authenticated',relation,'SELECT,INSERT,UPDATE,REFERENCES')) then
       raise exception 'FRESH_BACKEND_PRIVATE_GRANT: %',name;
     end if;
-    if name<>all(array['public.allowed_admins','private.notification_settings','private.billing_settings','private.coaching_settings']) then
+    if name<>all(array['public.allowed_admins','private.notification_settings','private.billing_settings','private.coaching_settings','private.analytics_monitor_settings']) then
       execute format('select count(*) from %s',relation) into n;
       if n<>0 then raise exception 'FRESH_BACKEND_APP_DATA_PRESENT: %',name;end if;
     end if;
@@ -103,8 +108,23 @@ begin
     or (select count(*) from private.coaching_settings)<>1
     or (select email_enabled from private.coaching_settings where id) is distinct from false
     or (select manual_email_enabled from private.coaching_settings where id) is distinct from false
-    or (select parent_attendance_email_enabled from private.coaching_settings where id) is distinct from false then
+    or (select parent_attendance_email_enabled from private.coaching_settings where id) is distinct from false
+    or (select count(*) from private.analytics_monitor_settings)<>1
+    or (select enabled from private.analytics_monitor_settings where id) is distinct from false
+    or (select delivery_enabled from private.analytics_monitor_settings where id) is distinct from false then
     raise exception 'FRESH_BACKEND_DISPATCH_MUST_STAY_DISABLED';
+  end if;
+  foreach column_name in array array['enabled','delivery_enabled'] loop
+    if not exists(select 1 from pg_attribute a join pg_attrdef d on d.adrelid=a.attrelid and d.adnum=a.attnum
+      where a.attrelid='private.analytics_monitor_settings'::regclass and a.attname=column_name
+        and a.atttypid='boolean'::regtype and a.attnotnull and not a.attisdropped
+        and pg_get_expr(d.adbin,d.adrelid)='false') then
+      raise exception 'FRESH_BACKEND_ANALYTICS_CONFIGURATION_REQUIRED';
+    end if;
+  end loop;
+  if not exists(select 1 from private.analytics_monitor_settings where id
+    and monitor_start=date '2026-12-19' and monitor_end=date '2027-01-01' and hard_stop=date '2027-01-05') then
+    raise exception 'FRESH_BACKEND_ANALYTICS_CONFIGURATION_REQUIRED';
   end if;
   if (select late_fee_paise from private.billing_settings where id) is distinct from 0
     or (select late_fees_enabled from private.billing_settings where id) is distinct from false
@@ -183,6 +203,14 @@ begin
     if routine is null or not has_function_privilege('authenticated',routine,'EXECUTE')
       or has_function_privilege('anon',routine,'EXECUTE') then raise exception 'FRESH_BACKEND_AUTHENTICATED_RPC_GRANT: %',name;end if;
   end loop;
+  routine:=to_regprocedure('public.list_analytics_monitor_reports()');
+  if routine is null or has_function_privilege('service_role',routine,'EXECUTE')
+    or not exists(select 1 from pg_proc where oid=routine and prosecdef
+      and position('private.is_allowed_admin()' in prosrc)>0
+      and position('public.allowed_admins' in prosrc)>0
+      and position('auth.jwt()' in prosrc)>0 and position('is_owner' in prosrc)>0) then
+    raise exception 'FRESH_BACKEND_ANALYTICS_HISTORY_REQUIRED';
+  end if;
   foreach name in array array['public.registration_health()','public.get_billing_terms()','public.submit_enquiry(jsonb)','public.submit_consulting_enquiry(jsonb)'] loop
     routine:=to_regprocedure(name);
     if routine is null or not has_function_privilege('anon',routine,'EXECUTE')
@@ -199,7 +227,8 @@ begin
     'public.read_coaching_email_attendance(uuid,text)',
     'public.get_coaching_attendance_email_status()',
     'public.list_coaching_students(date,text)','public.list_coaching_student_profile(uuid,text)',
-    'public.list_coaching_practice(uuid,text,date,date,timestamptz,uuid)'] loop
+    'public.list_coaching_practice(uuid,text,date,date,timestamptz,uuid)',
+    'public.list_analytics_monitor_reports()'] loop
     routine:=to_regprocedure(name);
     if routine is null or (select provolatile from pg_proc where oid=routine)<>'s' then raise exception 'FRESH_BACKEND_READ_RPC_VOLATILITY: %',name;end if;
   end loop;
@@ -231,6 +260,14 @@ begin
       using '* * * * *','select private.wake_'||name||'_worker();';
     if n<>1 then raise exception 'FRESH_BACKEND_CRON_MISSING_OR_DUPLICATED: %',name;end if;
   end loop;
+  for intake in select * from (values
+    ('30 3,5,7 * * *','select private.wake_analytics_monitor_worker();'),
+    ('0 4 * * *','select private.prune_analytics_monitor();')
+  ) expected(schedule,command) loop
+    execute 'select count(*) from cron.job where active and schedule=$1 and command=$2' into n
+      using intake.schedule,intake.command;
+    if n<>1 then raise exception 'FRESH_BACKEND_ANALYTICS_CRON_MISSING_OR_DUPLICATED';end if;
+  end loop;
   foreach name in array array['notification','billing'] loop
     execute 'select count(*)=1 and bool_and(decrypted_secret=$2) from vault.decrypted_secrets where name=$1' into valid
       using 'letsaimit_'||name||'_worker_url','https://'||production_ref||'.supabase.co/functions/v1/'||case when name='notification' then 'admin-notifications' else 'billing-worker' end;
@@ -261,7 +298,9 @@ select ns.nspname as schema,p.proname,pg_get_function_identity_arguments(p.oid) 
       'enqueue_coaching_attendance','claim_coaching_email','claim_coaching_email_for_modes','prepare_coaching_email','set_coaching_email_token','begin_coaching_email_send','finish_coaching_email',
       'read_coaching_email_attendance','save_coaching_email_attendance','get_coaching_attendance_email_status','send_coaching_attendance_now',
       'list_coaching_students','list_coaching_student_profile','save_coaching_practice','list_coaching_practice',
-      'claim_parent_attendance_email','finish_parent_attendance_email','create_student_payment_invoice','adjust_student_payment_invoice'))
+      'claim_parent_attendance_email','finish_parent_attendance_email','create_student_payment_invoice','adjust_student_payment_invoice',
+      'claim_analytics_monitor','finish_analytics_monitor','claim_analytics_monitor_report','prepare_analytics_monitor_report',
+      'begin_analytics_monitor_report_send','finish_analytics_monitor_report','list_analytics_monitor_reports'))
   order by ns.nspname,p.proname,arguments;
 select ns.nspname as schema,c.relname,p.polname,p.polcmd,p.polroles,
   encode(sha256(convert_to(coalesce(pg_get_expr(p.polqual,p.polrelid),'')||'|'||coalesce(pg_get_expr(p.polwithcheck,p.polrelid),''),'UTF8')),'hex') as policy_sha256
