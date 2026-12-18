@@ -67,6 +67,19 @@ Post-release checks distinguish browser payloads/ingestion, processed GA4 source
 reports, and actual customer activity. Processing can lag. Neither a synthetic
 QA event nor registering a key-event name establishes a real lead or sale.
 
+Global safe metadata and `send_page_view: false` are queued before `gtag('js')`,
+as well as in the stream configuration. This prevents an SDK initialisation
+pageview preceding the manual event with the browser's unfiltered URL.
+
+For an isolated real-SDK transport check, download the current script from
+Google's official `gtag/js?id=G-59G8BK3LH9` endpoint to a private local file, then
+run `npm run test:analytics:browser` with `REAL_GA_SDK_FIXTURE` set to that file
+and `ANALYTICS_CASE_FILTER='real SDK'`. The SDK is served locally and **all
+collection requests are intercepted before network**. The test checks complete
+query/body fields, exactly one initial pageview, campaign/referrer preservation
+and exclusion of synthetic private values. It never records client/session IDs
+in artifacts. The default CI fixture stays offline and uses a fake measurement ID.
+
 References: [Google configuration](https://developers.google.com/analytics/devguides/collection/ga4/reference/config),
 [campaign attribution](https://support.google.com/analytics/answer/11242841),
 [disabling collection](https://developers.google.com/tag-platform/security/guides/privacy).
