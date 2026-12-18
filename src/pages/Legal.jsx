@@ -159,6 +159,8 @@ function Privacy() {
           Optional Google Analytics runs only after you choose to allow it and
           respects Global Privacy Control. We measure public-page visits, selected
           actions, recognised referring platforms and predefined campaign labels.
+          Google Analytics may use analytics cookies and browser or device
+          information for these measurements.
           We do not send raw URL query strings, referring-page paths, enquiry text,
           names, email addresses, phone numbers, addresses, notes or children’s
           details in our analytics events. Private dashboards are excluded and
