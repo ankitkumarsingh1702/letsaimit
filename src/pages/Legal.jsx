@@ -156,11 +156,16 @@ function Privacy() {
       </PolicySection>
       <PolicySection title="Website analytics">
         <p>
-          Usage analytics are off until configured. Where offered, they run only
-          after you choose to allow them. Enquiry text, names, email addresses,
-          phone numbers, addresses, notes and children’s details are excluded
-          from our analytics events. You can
-          decline analytics and still use every form.
+          Optional Google Analytics runs only after you choose to allow it and
+          respects Global Privacy Control. We measure public-page visits, selected
+          actions, recognised referring platforms and predefined campaign labels.
+          Google Analytics may use analytics cookies and browser or device
+          information for these measurements.
+          We do not send raw URL query strings, referring-page paths, enquiry text,
+          names, email addresses, phone numbers, addresses, notes or children’s
+          details in our analytics events. Private dashboards are excluded and
+          advertising personalisation is off. You can decline analytics and still
+          use every form.
         </p>
       </PolicySection>
       <PolicySection title="Keeping it safe">
