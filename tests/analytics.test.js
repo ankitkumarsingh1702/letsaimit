@@ -102,6 +102,11 @@ test("runtime collection requires affirmative consent, eligible current route an
   const consent = app.calls().find(call => call[0] === "consent")[2];
   assert.equal(consent.analytics_storage, "granted");
   for (const key of ["ad_storage", "ad_user_data", "ad_personalization"]) assert.equal(consent[key], "denied");
+  const defaults = app.calls().findIndex(call => call[0] === "set");
+  const initialise = app.calls().findIndex(call => call[0] === "js");
+  assert.ok(defaults >= 0 && defaults < initialise, "safe defaults precede SDK initialisation and its automatic events");
+  assert.equal(app.calls()[defaults][1].send_page_view, false);
+  assert.equal(app.calls()[defaults][1].page_location, "https://letsaimit.com/bengaluru/basketball-coaching/");
   assert.equal(app.calls().filter(call => call[0] === "event" && call[1] === "page_view").length, 1);
 });
 

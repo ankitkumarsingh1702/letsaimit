@@ -70,6 +70,11 @@ export function startAnalytics({ consent = false } = {}) {
     analytics_storage: "granted", ad_storage: "denied",
     ad_user_data: "denied", ad_personalization: "denied",
   });
+  // Global defaults must precede SDK initialisation, including any automatic hit.
+  window.gtag("set", {
+    send_page_view: false, allow_google_signals: false,
+    allow_ad_personalization_signals: false, ...pageMetadata(page),
+  });
   window.gtag("js", new Date());
   window.gtag("config", GA_ID, {
     send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false,
