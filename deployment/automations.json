@@ -228,13 +228,14 @@
         "11:00",
         "13:00"
       ],
-      "timezone": "Asia/Kolkata",
+      "timezone": "UTC",
+      "displayTimezone": "Asia/Kolkata",
       "source": "supabase/functions/analytics-monitor/index.ts",
       "migration": "supabase/migrations/20261218191451_analytics_monitor.sql",
       "dispatchSetting": "private.analytics_monitor_settings.enabled",
       "mailDispatchSetting": "private.analytics_monitor_settings.delivery_enabled",
       "transport": "gmailSmtp",
-      "recipientAuthority": "Exact configured current owner only, checked immediately before send",
+      "recipientAuthority": "All current approved application admins; membership rechecked at prepare and immediately before send",
       "settings": [
         "ANALYTICS_MONITOR_CRON_SECRET",
         "GOOGLE_MONITOR_SERVICE_ACCOUNT_JSON",
@@ -263,6 +264,8 @@
       ],
       "hardStop": "2027-01-05",
       "retentionDays": 90,
+      "retentionCronJob": "letsaimit-analytics-monitor-retention",
+      "retentionCronSchedule": "0 4 * * *",
       "delivery": "Private durable reports; production weekly email goes to all current approved application admins only after its verified delivery gate is enabled. UAT dispatch stays paused.",
       "privacy": "Aggregate-only native provider reports; no browser cookies, raw query strings, search-query dimensions, visitor identifiers, form fields, or synthetic daily traffic. No AI calls.",
       "followUpMigrations": [
