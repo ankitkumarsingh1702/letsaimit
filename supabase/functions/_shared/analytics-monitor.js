@@ -263,8 +263,9 @@ function issueList(gsc, ga4) {
     issues.push("ga4_unavailable");
     if (["data_loss", "sampled", "thresholded"].includes(ga4.code)) issues.push("ga4_data_quality");
   } else {
-    if (!ga4.rows.length) issues.push("ga4_no_observations");
-    if (ga4.rows.some(row => row.campaign !== "seo-attribution-check" && ["(direct)", "(not set)", "other"].includes(row.source))) issues.push("ga4_unattributed_sessions");
+    const observationRows = ga4.rows.filter(row => row.date >= MONITOR.start && row.date <= MONITOR.end);
+    if (!observationRows.length) issues.push("ga4_no_observations");
+    if (observationRows.some(row => row.campaign !== "seo-attribution-check" && ["(direct)", "(not set)", "other"].includes(row.source))) issues.push("ga4_unattributed_sessions");
     issues.push("ga4_lagged_provisional");
   }
   return issues;

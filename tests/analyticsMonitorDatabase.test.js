@@ -140,6 +140,40 @@ test('cloud analytics database protects aggregate state, bounded retries, report
     assert.equal(await service('begin_analytics_monitor_report_send',{p_id:id,p_lease_token:job.leaseToken}),false);assert.equal((await state(id)).state,'pending');
     assert.equal((await db.query('select content from private.analytics_monitor_reports where id=$1',[id])).rows[0].content.kind,'weekly');
   });
+  await t.test('crash after claim but before SMTP authorization recovers with a fresh lease and blocks the old worker',async()=>{
+    const id=await seedReport();await enableMail();const first=await service('claim_analytics_monitor_report');
+    assert.equal((await state(id)).state,'processing');
+    await db.query("update private.analytics_monitor_reports set lease_until='2026-12-26T03:59Z' where id=$1",[id]);
+    const recovered=await service('claim_analytics_monitor_report');assert.equal(recovered.id,id);assert.equal(recovered.attempt,2);assert.notEqual(recovered.leaseToken,first.leaseToken);
+    assert.equal(await service('prepare_analytics_monitor_report',{p_id:id,p_lease_token:first.leaseToken}),null);
+    assert.equal(await service('begin_analytics_monitor_report_send',{p_id:id,p_lease_token:first.leaseToken}),false);
+    assert.equal(await service('finish_analytics_monitor_report',{p_id:id,p_lease_token:first.leaseToken,p_outcome:'not_sent'}),false);
+    assert.equal((await service('prepare_analytics_monitor_report',{p_id:id,p_lease_token:recovered.leaseToken})).recipientEmail,owner.email);
+    assert.equal(await service('begin_analytics_monitor_report_send',{p_id:id,p_lease_token:recovered.leaseToken}),true);
+    assert.equal(await service('finish_analytics_monitor_report',{p_id:id,p_lease_token:recovered.leaseToken,p_outcome:'sent'}),true);
+    assert.equal((await state(id)).state,'sent');
+  });
+  await t.test('delivery pause retains expired pre-send work pending with no active lease',async()=>{
+    const id=await seedReport();await enableMail();const first=await service('claim_analytics_monitor_report');
+    await db.exec('update private.analytics_monitor_settings set delivery_enabled=false');
+    await db.query("update private.analytics_monitor_reports set lease_until='2026-12-26T03:59Z' where id=$1",[id]);
+    assert.equal(await service('claim_analytics_monitor_report'),null);
+    const paused=(await db.query('select state,attempts,lease_token,lease_until from private.analytics_monitor_reports where id=$1',[id])).rows[0];
+    assert.deepEqual(paused,{state:'pending',attempts:1,lease_token:null,lease_until:null});
+    assert.equal(await service('begin_analytics_monitor_report_send',{p_id:id,p_lease_token:first.leaseToken}),false);
+    await enableMail();const recovered=await service('claim_analytics_monitor_report');assert.equal(recovered.id,id);assert.equal(recovered.attempt,2);assert.notEqual(recovered.leaseToken,first.leaseToken);
+  });
+  await t.test('repeated pre-SMTP crashes stop after three claims as proven-unsent failure',async()=>{
+    const id=await seedReport();await enableMail();let job=await service('claim_analytics_monitor_report');const leases=[];
+    for(let attempt=1;attempt<=3;attempt++){
+      assert.equal(job.attempt,attempt);leases.push(job.leaseToken);
+      await db.query("update private.analytics_monitor_reports set lease_until='2026-12-26T03:59Z' where id=$1",[id]);
+      job=await service('claim_analytics_monitor_report');
+    }
+    assert.equal(job,null);const row=await state(id);assert.equal(row.state,'failed');assert.equal(row.attempts,3);assert.equal(row.failure_code,'lease_expired');assert.equal(row.sent_at,null);
+    for(const leaseToken of leases)assert.equal(await service('begin_analytics_monitor_report_send',{p_id:id,p_lease_token:leaseToken}),false);
+    assert.equal(await service('claim_analytics_monitor_report'),null);
+  });
   await t.test('unknown SMTP outcome and expired send leases are quarantined, never automatically resent',async()=>{
     for(const mode of ['unconfirmed','lease-expired']){
       const id=await seedReport();await enableMail();const job=await service('claim_analytics_monitor_report');assert.equal(await service('begin_analytics_monitor_report_send',{p_id:id,p_lease_token:job.leaseToken}),true);

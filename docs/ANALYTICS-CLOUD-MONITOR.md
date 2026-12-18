@@ -57,7 +57,9 @@ not include email-only enquiry recipients. Gmail uses the existing SMTP465/TLS
 sender. UAT email dispatch remains disabled. Production delivery is enabled only
 after its separately verified setup and the requested notice before mail.
 SMTP acknowledgement uncertainty is retained as `unconfirmed`, never blindly
-resent. No sent test email or customer conversion is a deployment prerequisite.
+resent. A crash before SMTP authorization retries with a fresh lease, within the
+three-attempt cap; an expired authorized send remains quarantined. No sent test
+email or customer conversion is a deployment prerequisite.
 
 Supabase has no direct API for posting these reports into the current ChatGPT
 conversation. Private Edge storage alone does not constitute report delivery.
@@ -78,9 +80,10 @@ not prove data access: verify actual read-only report responses on each target.
 
 The migration creates private RLS-protected state, service-only RPCs and a
 current-owner-only history RPC. Anonymous and ordinary authenticated users have
-no table/worker access. Collection and delivery default disabled. Apply only this
-new migration to targets with the historically verified migration baseline; do
-not replay their old manually applied migrations.
+no table/worker access. Collection and delivery default disabled. Apply the new
+monitor migration and its processing-recovery follow-up to targets with the
+historically verified migration baseline; do not replay their old manually
+applied migrations.
 
 A successful Cron row proves enqueue only. Cloud verification must correlate a
 real scheduled wake, pg_net response, Edge terminal result, persisted provider

@@ -263,8 +263,11 @@
       ],
       "hardStop": "2027-01-05",
       "retentionDays": 90,
-      "delivery": "Private durable reports; production owner-email dispatch requires separately configured gate. UAT dispatch stays paused.",
-      "privacy": "Aggregate-only native provider reports; no browser cookies, raw query strings, search-query dimensions, visitor identifiers, form fields, or synthetic daily traffic. No AI calls."
+      "delivery": "Private durable reports; production weekly email goes to all current approved application admins only after its verified delivery gate is enabled. UAT dispatch stays paused.",
+      "privacy": "Aggregate-only native provider reports; no browser cookies, raw query strings, search-query dimensions, visitor identifiers, form fields, or synthetic daily traffic. No AI calls.",
+      "followUpMigrations": [
+        "supabase/migrations/20261218194253_analytics_monitor_processing_recovery.sql"
+      ]
     }
   }
 }

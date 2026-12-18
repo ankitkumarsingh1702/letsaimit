@@ -245,3 +245,29 @@ test("GA4 repeated native rows are rejected rather than double-counted", async (
   const { result } = await snapshot({ analytics: gaPayload([row, row]) });
   assert.equal(result.ga4.code, "invalid_response"); assert.equal(result.ga4.rows.length, 0);
 });
+
+test("baseline Direct does not flag current attribution when observation sessions are organic", async () => {
+  const { result } = await snapshot({ analytics: gaPayload([
+    ga("2026-12-10", "(direct)", "(none)", "(direct)", 4, 2),
+    ga("2026-12-19", "google", "organic", "(organic)", 2, 1),
+  ]) });
+  assert.equal(result.ga4.rows.length, 2, "baseline remains available for context");
+  assert.equal(result.ga4.nonQaSessions, 2);
+  assert.equal(result.issues.includes("ga4_unattributed_sessions"), false);
+  assert.equal(result.issues.includes("ga4_no_observations"), false);
+});
+
+test("baseline-only GA4 data still reports no current observations; current Direct is informational", async () => {
+  const baseline = ga("2026-12-10", "(direct)", "(none)", "(direct)", 4, 2);
+  const { result } = await snapshot({ analytics: gaPayload([baseline]) });
+  assert.equal(result.ga4.rows.length, 1);
+  assert.equal(result.ga4.nonQaSessions, 0);
+  assert.ok(result.issues.includes("ga4_no_observations"));
+  assert.equal(result.issues.includes("ga4_unattributed_sessions"), false);
+  const current = (await snapshot({ analytics: gaPayload([baseline, ga("2026-12-19", "(direct)", "(none)", "(direct)")]) })).result;
+  assert.ok(current.issues.includes("ga4_unattributed_sessions"));
+  assert.equal(current.issues.includes("ga4_no_observations"), false);
+  const report = buildMonitorReport(current, { reportDate: "2026-12-26", origin: "https://letsaimit.com" });
+  assert.match(report.text, /historical Direct traffic cannot be reconstructed/);
+  assert.doesNotMatch(report.text, /Direct.*(?:broken|defect|failure)/i);
+});
