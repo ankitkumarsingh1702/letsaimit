@@ -109,6 +109,6 @@ export async function buildBackendParity({root=ROOT,target='all',targets}={}){
     ...Object.values(emailAutomations.transports.attendanceAmp.settings),
   ];
   return {schemaVersion:1,scope:'source-plan-only',backendArtifactDigest,...artifacts,emailAutomations,otherAutomations,
-    requiredBackendSecrets:{operatorProvided:[...mailSettings,'RAZORPAY_KEY_ID','RAZORPAY_KEY_SECRET','RAZORPAY_WEBHOOK_SECRET'].sort(),runtimeProvided:['SUPABASE_SERVICE_ROLE_KEY','SUPABASE_URL']},
+    requiredBackendSecrets:{operatorProvided:[...mailSettings,'RAZORPAY_KEY_ID','RAZORPAY_KEY_SECRET','RAZORPAY_WEBHOOK_SECRET','ANALYTICS_MONITOR_CRON_SECRET','GOOGLE_MONITOR_SERVICE_ACCOUNT_JSON'].sort(),runtimeProvided:['SUPABASE_SERVICE_ROLE_KEY','SUPABASE_URL']},
     targets:(target==='all'?TARGETS:[target]).map(name=>targetPlan(name,targets,backendArtifactDigest))};
 }
