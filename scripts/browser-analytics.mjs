@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -12,7 +12,9 @@ import { PAGE_META } from "../src/lib/seo.js";
 // Google's script are replaced. These cases never open an operator profile or
 // send a Google Analytics hit, registration, email or provider request.
 const root = fileURLToPath(new URL("../", import.meta.url));
-const measurementId = "G-TEST123456";
+const realSdkPath = process.env.REAL_GA_SDK_FIXTURE;
+const realSdk = realSdkPath ? await readFile(realSdkPath, "utf8") : null;
+const measurementId = realSdk ? "G-59G8BK3LH9" : "G-TEST123456";
 const consentKey = "letsaimit-analytics-consent-v1";
 const artifacts = process.env.BROWSER_ARTIFACT_DIR;
 const cacheDir = await mkdtemp(join(tmpdir(), "letsaimit-analytics-"));
@@ -56,12 +58,23 @@ try {
     if (process.env.ANALYTICS_CASE_FILTER && !name.includes(process.env.ANALYTICS_CASE_FILTER)) return;
     const viewport = config.viewport || { width: 1440, height: 900 };
     const context = await browser.newContext({ viewport, isMobile: viewport.width < 700, hasTouch: viewport.width < 700, reducedMotion: "reduce" });
-    const scripts = [], external = [], mutations = [], errors = [];
+    const scripts = [], external = [], mutations = [], errors = [], collections = [];
     await context.route("**/*", route => {
       const request = route.request(), url = new URL(request.url());
       if (url.origin === "https://www.googletagmanager.com" && url.pathname === "/gtag/js" && url.searchParams.get("id") === measurementId) {
         scripts.push(url.href);
-        return route.fulfill({ contentType: "application/javascript", body: "window.analyticsFixtureScriptLoaded=true;" });
+        return route.fulfill({ contentType: "application/javascript", body: (realSdk || "") + ";window.analyticsFixtureScriptLoaded=true;" });
+      }
+      if (realSdk && url.origin !== origin && /\/(?:g\/|ccm\/)?collect(?:\?|$)/.test(url.pathname)) {
+        const query = url.searchParams, body = request.postData() || "";
+        // Retain complete synthetic transport only in memory for assertions.
+        // Never print or write SDK-generated client/session identifiers.
+        for (const line of body.split("\n")) {
+          const fields = new URLSearchParams(query);
+          for (const [key, value] of new URLSearchParams(line)) fields.append(key, value);
+          collections.push(fields);
+        }
+        return route.fulfill({ status: 204, headers: { "Access-Control-Allow-Origin": "*" }, body: "" });
       }
       if (url.origin !== origin) { external.push(url.origin + url.pathname); return route.abort(); }
       if (!["GET", "HEAD"].includes(request.method())) { mutations.push(request.method() + " " + url.pathname); return route.abort(); }
@@ -76,11 +89,11 @@ try {
     page.setDefaultTimeout(10000);
     page.on("pageerror", error => errors.push(error.message));
     try {
-      await run({ page, context, scripts, origin });
+      await run({ page, context, scripts, origin, collections });
       assert.deepEqual(errors, [], name + ": no browser runtime errors");
       assert.deepEqual(mutations, [], name + ": no provider or form mutations");
       assert.equal(external.filter(url => /google-analytics\.com|analytics\.google\.com|supabase/i.test(url)).length, 0, name + ": no real analytics/backend request attempted");
-      results.push({ name, passed: true, syntheticGoogleScriptRequests: scripts.length, blockedExternalAssets: external.length });
+      results.push({ name, passed: true, syntheticGoogleScriptRequests: scripts.length, interceptedCollectionEvents: collections.length, blockedExternalAssets: external.length });
       console.log("PASS analytics: " + name);
     } catch (error) {
       if (artifacts) await page.screenshot({ path: join(artifacts, "analytics-failure.png"), fullPage: true });
@@ -120,6 +133,47 @@ try {
   function assertNoCampaign(data) {
     for (const value of [...configurations(data), ...views(data)]) {
       assert.equal(Object.keys(value).some(key => key.startsWith("campaign_")), false, "unknown campaign never becomes analytics metadata");
+    }
+  }
+
+  if (realSdk) {
+    for (const [name, query, campaignExpected] of [
+      ["approved campaign", "?utm_source=whatsapp&utm_medium=social&utm_campaign=basketball-free-trial&utm_content=discarded-qa&utm_term=discarded-qa&email=parent%40example.test#discarded-qa", true],
+      ["PII campaign", "?utm_source=parent%40example.test&utm_medium=social&utm_campaign=discarded-qa&utm_content=discarded-qa&utm_term=discarded-qa&token=discarded-qa", false],
+    ]) {
+      await scenario("real SDK " + name + " emits one canonical page view", { referrer: "https://www.google.com/search?q=discarded-qa&email=parent%40example.test" }, async ({ page, scripts, collections }) => {
+        await visit(page, "/bengaluru/basketball-coaching/" + query, "local-basketball");
+        await assertOff(page, scripts);
+        await allow(page);
+        await page.waitForFunction(() => window.analyticsFixtureScriptLoaded === true);
+        await page.waitForTimeout(2000);
+        assert.equal(scripts.length, 1, "one local-served SDK instance");
+        const pageViews = collections.filter(fields => fields.get("en") === "page_view");
+        console.log("INFO real SDK: " + name + ", intercepted page_view count " + pageViews.length);
+        assert.equal(pageViews.length, 1, "actual SDK must emit exactly one initial manual page_view");
+        for (const fields of collections) {
+          const complete = JSON.stringify([...fields]);
+          assert.equal(/discarded-qa|parent@|example\.test|utm_content|utm_term|\?email|token=/i.test(complete), false, "complete collect query/body excludes unapproved synthetic details");
+          if (fields.has("dl")) assertCanonical({ page_location: fields.get("dl") }, "/bengaluru/basketball-coaching/");
+          if (fields.get("dr")) {
+            const referrer = new URL(fields.get("dr"));
+            assert.equal(referrer.origin, "https://www.google.com");
+            assert.equal(referrer.pathname, "/");
+            assert.equal(referrer.search, "");
+            assert.equal(referrer.hash, "");
+          }
+        }
+        const fields = pageViews[0];
+        if (campaignExpected) {
+          assert.equal(fields.get("cs"), "whatsapp");
+          assert.equal(fields.get("cm"), "social");
+          assert.equal(fields.get("cn"), "basketball-free-trial");
+        } else {
+          for (const key of ["cs", "cm", "cn"]) assert.equal(fields.has(key), false, "unknown source/campaign is discarded by actual SDK transport");
+        }
+        assert.equal(fields.get("npa"), "1", "ads personalisation remains disabled");
+        assert.equal(fields.get("gcs"), "G101", "analytics consent is granted while ad storage remains denied");
+      });
     }
   }
 
