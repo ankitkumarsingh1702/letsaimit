@@ -1,6 +1,6 @@
 import * as React from "react";
 import { analyticsConfigured, installClickAnalytics, startAnalytics } from "../lib/analytics.js";
-export default function AnalyticsConsent() {
+export default function AnalyticsConsent({ inline = false }) {
   const [show, setShow] = React.useState(false);
   React.useEffect(() => {
     const cleanup = installClickAnalytics();
@@ -17,7 +17,7 @@ export default function AnalyticsConsent() {
     setShow(false);
   }
   if (!show) return null;
-  return <aside className="analytics-consent" aria-label="Analytics preference">
+  return <aside className="analytics-consent" data-inline={inline || undefined} aria-label="Analytics preference">
     <p>Help us improve? Allow usage analytics without form details. <a href="/privacy/">Privacy</a></p>
     <div><button type="button" onClick={() => choose(false)}>No thanks</button><button type="button" className="btn btn-lime" onClick={() => choose(true)}>Allow analytics</button></div>
   </aside>;
