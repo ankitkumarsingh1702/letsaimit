@@ -19,3 +19,7 @@ verify_jwt = false
 [functions.coaching-worker]
 # Scheduler uses a private bearer; Gmail saves use expiring, recipient-scoped tickets.
 verify_jwt = false
+
+[functions.analytics-monitor]
+# Dedicated backend bearer; provider IDs, dates and recipients are never request inputs.
+verify_jwt = false
