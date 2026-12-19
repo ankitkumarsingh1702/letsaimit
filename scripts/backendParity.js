@@ -66,6 +66,8 @@ function targetPlan(target,targets,backendArtifactDigest){
   const supabase=validRef?`https://${project}.supabase.co`:null;
   return {target,branch:item.branch??null,origin:item.origin??null,supabaseProjectRef:project,status,code,backendArtifactDigest,
     expectedUrls:{supabase,oauthCallback:supabase?`${supabase}/auth/v1/callback`:null,admin:typeof item.origin==='string'?`${item.origin}/admin/`:null},
+    // This separately consented owner grant is optional and must never be copied to UAT.
+    optionalBackendSecrets:{operatorProvided:target==='production'?['GOOGLE_MONITOR_GSC_OWNER_OAUTH_JSON']:[]},
     appliedBackend:'not_verified',liveJourney:'not_verified'};
 }
 

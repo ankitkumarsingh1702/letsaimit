@@ -12,7 +12,7 @@ const job = { id: 'synthetic-run', leaseToken: 'synthetic-lease', settings };
 
 test('authorization fails before any provider, database or mail call and logs no input', async () => {
   let calls = 0; const logs = [];
-  const handler = createAnalyticsMonitorHandler({ secret, origin, rpc: () => calls++, acquireToken: () => calls++, sendEmail: () => calls++, log: value => logs.push(value) });
+  const handler = createAnalyticsMonitorHandler({ secret, origin, rpc: () => calls++, acquireToken: () => calls++, acquireGscToken: () => calls++, sendEmail: () => calls++, log: value => logs.push(value) });
   const res = await handler(new Request('https://example.invalid', { method: 'POST', headers: { authorization: 'Bearer private-input-never-log' }, body: '{"recipient":"private@example.invalid"}' }));
   assert.equal(res.status, 401); assert.equal(calls, 0); assert.doesNotMatch(JSON.stringify(logs), /private-input|private@example|Bearer/);
   assert.equal((await handler(new Request('https://example.invalid'))).status, 405);
@@ -21,7 +21,7 @@ test('authorization fails before any provider, database or mail call and logs no
 test('server-derived scope ignores caller dates/recipients, persists before delivery and permits paused mail', async () => {
   const calls = []; const logs = []; let providerCalls = 0, mailChecks = 0;
   const handler = createAnalyticsMonitorHandler({ secret, origin, clock: () => Date.parse('2026-12-26T03:30:00Z'),
-    acquireToken: async () => 'synthetic-access-token', collect: async args => { providerCalls++; assert.equal(args.accessToken, 'synthetic-access-token'); return structuredClone(summary); },
+    acquireToken: async () => 'synthetic-access-token', collect: async args => { providerCalls++; assert.equal(args.accessToken, 'synthetic-access-token'); assert.equal(args.gscAccessToken, args.accessToken); return structuredClone(summary); },
     schedule: () => ({ localDate: '2026-12-26', dueReports: [{ reportKey: 'weekly-2026-12-26', reportDate: '2026-12-26' }], finalEligible: false }),
     inspectPublic: async () => ({ status: 'ok' }), buildReport: () => content,
     assertMailReady: () => { mailChecks++; }, sendEmail: () => assert.fail('paused queue must not send'), log: value => logs.push(value),
@@ -40,6 +40,55 @@ test('Google auth failure records a fixed retry reason, never the raw provider e
   const res = await handler(request()); assert.equal(res.status, 503);
   assert.equal(calls.find(([name]) => name === 'finish_analytics_monitor')[1].p_failure_code, 'provider_unavailable');
   assert.doesNotMatch(JSON.stringify(calls) + await res.text(), /private-token-at-provider/);
+});
+
+test('optional GSC acquisition keeps the GA4 service account and ignores caller-supplied credentials', async () => {
+  const calls = [], logs = []; let ownerAcquisitions = 0, collections = 0;
+  const handler = createAnalyticsMonitorHandler({ secret, origin,
+    acquireToken: async () => 'synthetic-ga4-sa', acquireGscToken: async original => {
+      ownerAcquisitions++; assert.equal(original, 'synthetic-ga4-sa'); return 'synthetic-gsc-owner';
+    }, collect: async args => {
+      collections++; assert.equal(args.accessToken, 'synthetic-ga4-sa'); assert.equal(args.gscAccessToken, 'synthetic-gsc-owner');
+      return structuredClone(summary);
+    }, schedule: () => ({ dueReports: [], finalEligible: false }), inspectPublic: async () => ({ status: 'ok' }),
+    rpc: async (name, body) => { calls.push([name, body]); return name === 'claim_analytics_monitor' ? job : name === 'finish_analytics_monitor' ? true : null; },
+    sendEmail: () => assert.fail('no report due'), log: value => logs.push(value) });
+  const res = await handler(request('{"accessToken":"caller-token","gscAccessToken":"caller-gsc-token","credential":"caller-refresh"}'));
+  assert.equal(res.status, 200); assert.equal(ownerAcquisitions, 1); assert.equal(collections, 1);
+  assert.equal(calls.find(([name]) => name === 'finish_analytics_monitor')[1].p_failure_code, '');
+  assert.doesNotMatch(JSON.stringify([calls, logs]) + await res.text(), /synthetic-ga4-sa|synthetic-gsc-owner|caller-token|caller-gsc-token|caller-refresh/);
+});
+
+test('present GSC auth failure persists the existing retry outcome without fallback, report creation or mail', async () => {
+  const calls = [], logs = []; let ga4Acquisitions = 0, gscAcquisitions = 0;
+  const handler = createAnalyticsMonitorHandler({ secret, origin,
+    acquireToken: async () => { ga4Acquisitions++; return 'synthetic-ga4-sa'; },
+    acquireGscToken: async () => { gscAcquisitions++; throw new Error('google_auth_unavailable'); },
+    collect: () => assert.fail('present failed GSC credential must not fall back to the service-account token'),
+    inspectPublic: () => assert.fail('no successful collection'), buildReport: () => assert.fail('no snapshot means no new report'),
+    rpc: async (name, body) => { calls.push([name, body]); return name === 'claim_analytics_monitor' ? job : name === 'finish_analytics_monitor' ? true : null; },
+    sendEmail: () => assert.fail('no queued report'), log: value => logs.push(value) });
+  const res = await handler(request()); assert.equal(res.status, 503);
+  assert.equal(ga4Acquisitions, 1); assert.equal(gscAcquisitions, 1);
+  const saved = calls.find(([name]) => name === 'finish_analytics_monitor')[1];
+  assert.equal(saved.p_failure_code, 'google_auth_unavailable'); assert.equal(saved.p_snapshot, null); assert.deepEqual(saved.p_reports, []);
+  const body = await res.json(); assert.equal(body.error, 'google_auth_unavailable'); assert.equal(body.collected, 0); assert.equal(body.sent, 0);
+  assert.doesNotMatch(JSON.stringify([calls, logs, body]), /synthetic-ga4-sa|Bearer|refresh_token/);
+});
+
+test('an explicit GSC credential provider returning no usable token cannot trigger the core default identity', async () => {
+  for (const invalid of [undefined, null, '', 'private token', 'x'.repeat(8193)]) {
+    const calls = [];
+    const handler = createAnalyticsMonitorHandler({ secret, origin,
+      acquireToken: async () => 'synthetic-ga4-sa', acquireGscToken: async () => invalid,
+      collect: () => assert.fail('failed explicit token acquisition must not activate default-token compatibility'),
+      rpc: async (name, body) => { calls.push([name, body]); return name === 'claim_analytics_monitor' ? job : name === 'finish_analytics_monitor' ? true : null; },
+      sendEmail: () => assert.fail('no queued report') });
+    const response = await handler(request()); assert.equal(response.status, 503);
+    const saved = calls.find(([name]) => name === 'finish_analytics_monitor')[1];
+    assert.equal(saved.p_failure_code, 'google_auth_unavailable'); assert.equal(saved.p_snapshot, null); assert.deepEqual(saved.p_reports, []);
+    assert.doesNotMatch(await response.text(), /synthetic-ga4-sa|private token/);
+  }
 });
 
 test('a final collection can drain delivery independently and SMTP timeouts stay unconfirmed', async () => {

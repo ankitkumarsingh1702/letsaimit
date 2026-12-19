@@ -272,17 +272,16 @@ function issueList(gsc, ga4) {
 }
 
 /** Two GSC aggregate reads and one bounded/paginated GA4 aggregate report. */
-export async function collectAnalytics({ accessToken, fetchFn = fetch, now = Date.now() } = {}) {
+export async function collectAnalytics({ accessToken, gscAccessToken = accessToken, fetchFn = fetch, now = Date.now() } = {}) {
   const when = instant(now), schedule = monitorSchedule(when);
-  const code = !schedule.active ? "outside_window" : typeof accessToken !== "string" || !accessToken || accessToken.length > 8192 || /\s/.test(accessToken) ? "not_configured" : null;
-  let gsc, ga4;
-  if (code) { gsc = unavailable("gsc", schedule, code); ga4 = unavailable("ga4", schedule, code); }
-  else {
-    [gsc, ga4] = await Promise.all([
-      collectGsc(fetchFn, accessToken, schedule).catch(error => unavailable("gsc", schedule, PROVIDER_CODES.includes(error.code) ? error.code : "request_failed")),
-      collectGa4(fetchFn, accessToken, schedule).catch(error => unavailable("ga4", schedule, PROVIDER_CODES.includes(error.code) ? error.code : "request_failed")),
-    ]);
-  }
+  const tokenCode = token => !schedule.active ? "outside_window" : typeof token !== "string" || !token || token.length > 8192 || /\s/.test(token) ? "not_configured" : null;
+  const gscCode = tokenCode(gscAccessToken), ga4Code = tokenCode(accessToken);
+  let [gsc, ga4] = await Promise.all([
+    gscCode ? unavailable("gsc", schedule, gscCode)
+      : collectGsc(fetchFn, gscAccessToken, schedule).catch(error => unavailable("gsc", schedule, PROVIDER_CODES.includes(error.code) ? error.code : "request_failed")),
+    ga4Code ? unavailable("ga4", schedule, ga4Code)
+      : collectGa4(fetchFn, accessToken, schedule).catch(error => unavailable("ga4", schedule, PROVIDER_CODES.includes(error.code) ? error.code : "request_failed")),
+  ]);
   let snapshot = { schemaVersion: 1, observedAt: when.toISOString(), observationDate: schedule.localDate, gsc, ga4, issues: issueList(gsc, ga4) };
   if (new TextEncoder().encode(JSON.stringify(snapshot)).byteLength > 32768) {
     gsc = unavailable("gsc", schedule, "result_limit"); ga4 = unavailable("ga4", schedule, "result_limit");

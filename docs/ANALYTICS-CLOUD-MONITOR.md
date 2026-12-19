@@ -11,11 +11,13 @@ at 05:30 and 07:30 UTC. A private daily lease limits collection to three attempt
 and skips repeated successful collection. The request body cannot select URLs,
 Google properties, dates, recipients or report content.
 
-The Edge Function authenticates a dedicated target-specific bearer, obtains a
-short-lived token using that target's dedicated Google service account, and uses
-only `analytics.readonly` and `webmasters.readonly`. It reads property 570594835
-and Search Console `sc-domain:letsaimit.com`, with the exact basketball canonical
-page filter. Customer Google sign-in retains its existing basic identity scopes.
+The Edge Function authenticates a dedicated target-specific bearer. GA4 always
+uses that target's dedicated Google service account with `analytics.readonly`.
+GSC uses the same account with `webmasters.readonly` unless the separately
+approved production-only owner connection is configured. It reads property
+570594835 and Search Console `sc-domain:letsaimit.com`, with the exact basketball
+canonical page filter. Customer Google sign-in and its basic identity scopes
+remain unchanged.
 
 The native retrievals are an exact-page GSC daily report, a bounded property-date
 freshness probe, and a GA4 daily session-attribution report. The second GSC query
@@ -78,6 +80,47 @@ Viewer and Search Console restricted reporting access through the provider's
 normal permission boundary. Enabling APIs and receiving a successful token do
 not prove data access: verify actual read-only report responses on each target.
 
+### Optional production GSC owner connection
+
+The user approved a private owner OAuth connection after Search Console rejected
+the service-account address. This approval covers a separate Web OAuth client in
+the existing `letsaimit-prod-20261119` project, a one-time localhost callback,
+offline GSC read-only access and basic identity to verify the consenting owner.
+On 19 December, Google consent, signed owner/client/scope verification, a fresh
+offline refresh and actual fixed-property report reads succeeded. The production
+Edge secret was saved with a matching native SHA256 readback. Live scheduled
+activation is recorded separately in the parity ledger. The customer Google
+client, callbacks and Supabase sign-in settings are unchanged.
+
+Only production may configure `GOOGLE_MONITOR_GSC_OWNER_OAUTH_JSON`. This is a
+private JSON secret with exactly `type`, `target_origin`, `client_id`,
+`client_secret`, `refresh_token`, `owner_email`, `owner_sub` and `scopes`.
+`type` is `authorized_user`, `target_origin` is `https://letsaimit.com`, and the
+scope set is exactly `https://www.googleapis.com/auth/webmasters.readonly`,
+`openid` and `https://www.googleapis.com/auth/userinfo.email`. Provisioning must
+verify Google's signed identity, exact client audience, verified approved-owner
+email/subject, granted scopes and an actual GSC read after a fresh token refresh.
+Brand verification does not establish approval for a newly requested scope.
+The consent project's publishing status must be checked: External Testing
+refresh credentials for non-basic scopes expire after seven days. The default
+OAuth Playground credential is unsuitable because it is revoked after 24 hours.
+
+An absent setting preserves the service-account GSC path. A present empty,
+malformed, wrong-target or unusable credential fails closed with the fixed
+`google_auth_unavailable` retry outcome; it never silently falls back. Runtime
+refresh uses only Google's fixed `https://oauth2.googleapis.com/token` endpoint.
+The resulting token goes only to the existing two fixed GSC aggregate reads;
+every GA4 report page keeps the service-account token. No daily userinfo call or
+additional product processing stage is introduced.
+
+The owner grant can cover all Search Console properties accessible to that
+account, although this worker queries only LetsAimIt. Store it only in the
+production Edge secret, separate from the service-account credential; do not
+copy it to UAT, customer Auth, browser settings or database/Vault state. Keep all
+credential values and private source paths out of Git and operational logs.
+Plan revocation/removal after final reconciliation: the 5 January external-wake
+hard stop does not itself revoke or delete an OAuth credential.
+
 The migration creates private RLS-protected state, service-only RPCs and a
 current-owner-only history RPC. Anonymous and ordinary authenticated users have
 no table/worker access. Collection and delivery default disabled. Apply the new
@@ -85,9 +128,11 @@ monitor migration and its processing-recovery follow-up to targets with the
 historically verified migration baseline; do not replay their old manually
 applied migrations.
 
-A successful Cron row proves enqueue only. Cloud verification must correlate a
-real scheduled wake, pg_net response, Edge terminal result, persisted provider
-snapshot and protected report access. Record actual source, deployed function
+A successful Cron row proves that its SQL command completed; a disabled or
+already-successful helper can skip HTTP enqueue entirely. Cloud verification
+must correlate a real scheduled wake, queued pg_net request ID and matching
+response, Edge terminal result, persisted provider snapshot and protected report
+access. Record actual source, deployed function
 version, configuration and remaining gaps in `docs/RELEASE-PARITY.md`.
 
 Three daily wakes over 18 days are at most 54 Edge invocations; successful-day

@@ -67,6 +67,7 @@ test("cloud retrieval uses fixed properties, exact canonical page and native agg
   assert.equal(analytics.body.dimensionFilter.filter.stringFilter.matchType, "EXACT");
   assert.equal(analytics.body.dateRanges[0].endDate, "2026-12-22");
   assert.ok(calls.every(call => call.options.redirect === "error" && call.options.signal instanceof AbortSignal));
+  assert.ok(calls.every(call => call.options.headers.Authorization === "Bearer private-token"), "omitting the optional GSC token preserves the original service-account requests");
   assert.doesNotMatch(JSON.stringify(calls.map(call => call.body)), /userId|clientId|queryString|landingPagePlusQueryString|pageLocation|"query"|"city"/);
 });
 
@@ -145,6 +146,21 @@ test("missing token and stopped monitoring perform no provider calls", async () 
   assert.equal(stopped.gsc.code, "outside_window"); assert.equal(calls, 0);
 });
 
+test("explicit invalid GSC tokens never fall back to the GA4 identity or disable valid GA4 retrieval", async () => {
+  for (const gscAccessToken of [null, "", "private token", {}, "x".repeat(8193)]) {
+    const stub = provider();
+    const result = await collectAnalytics({ accessToken: "synthetic-ga4-only", gscAccessToken, fetchFn: stub.fetchFn, now: NOW });
+    assert.equal(result.gsc.code, "not_configured"); assert.equal(result.ga4.status, "ok");
+    assert.equal(stub.calls.length, 1); assert.match(stub.calls[0].url, /^https:\/\/analyticsdata[.]googleapis[.]com\//);
+    assert.equal(stub.calls[0].options.headers.Authorization, "Bearer synthetic-ga4-only");
+    assert.doesNotMatch(JSON.stringify(result), /synthetic-ga4-only|private token/);
+  }
+  const stub = provider();
+  const result = await collectAnalytics({ accessToken: null, gscAccessToken: "synthetic-gsc-only", fetchFn: stub.fetchFn, now: NOW });
+  assert.equal(result.gsc.status, "ok"); assert.equal(result.ga4.code, "not_configured");
+  assert.equal(stub.calls.length, 2); assert.ok(stub.calls.every(call => call.options.headers.Authorization === "Bearer synthetic-gsc-only"));
+});
+
 test("timeouts, throttling, malformed and oversized provider responses have bounded fixed diagnostics", async () => {
   for (const [change, code] of [
     [() => { throw new DOMException("private body", "TimeoutError"); }, "request_failed"],
@@ -185,9 +201,15 @@ test("bounded GA4 pagination retains all native rows before deterministic normal
     const rows = call.body.offset === "0" ? many : [ga("2026-12-20", "google", "organic", "(organic)", 2, 1)];
     return new Response(JSON.stringify(gaPayload(rows, { rowCount: 1001 })));
   } });
-  const result = await collectAnalytics({ accessToken: "token", fetchFn: stub.fetchFn, now: NOW });
+  const result = await collectAnalytics({ accessToken: "synthetic-ga4-sa", gscAccessToken: "synthetic-gsc-owner", fetchFn: stub.fetchFn, now: NOW });
   assert.equal(result.ga4.status, "ok"); assert.equal(result.ga4.rows.length, 2);
   assert.equal(result.ga4.nonQaSessions, 1002); assert.equal(stub.calls.length, 4);
+  const gscCalls = stub.calls.filter(call => !call.url.includes("analyticsdata"));
+  const ga4Calls = stub.calls.filter(call => call.url.includes("analyticsdata"));
+  assert.equal(gscCalls.length, 2); assert.equal(ga4Calls.length, 2);
+  assert.ok(gscCalls.every(call => call.options.headers.Authorization === "Bearer synthetic-gsc-owner"));
+  assert.ok(ga4Calls.every(call => call.options.headers.Authorization === "Bearer synthetic-ga4-sa"), "every native GA4 page retains the service-account token");
+  assert.doesNotMatch(JSON.stringify(result), /synthetic-ga4-sa|synthetic-gsc-owner/);
   assert.ok(new TextEncoder().encode(JSON.stringify(result)).byteLength <= 32768);
 });
 

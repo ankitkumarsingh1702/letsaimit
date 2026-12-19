@@ -241,6 +241,9 @@
         "GOOGLE_MONITOR_SERVICE_ACCOUNT_JSON",
         "ADMIN_DASHBOARD_ORIGIN"
       ],
+      "optionalProductionSettings": [
+        "GOOGLE_MONITOR_GSC_OWNER_OAUTH_JSON"
+      ],
       "vaultEntries": [
         "letsaimit_analytics_monitor_url",
         "letsaimit_analytics_monitor_secret"
@@ -249,6 +252,23 @@
         "analytics.readonly",
         "webmasters.readonly"
       ],
+      "gscOwnerConnection": {
+        "target": "production",
+        "credentialSetting": "GOOGLE_MONITOR_GSC_OWNER_OAUTH_JSON",
+        "googleProjectId": "letsaimit-prod-20261119",
+        "oauthClientType": "Web application",
+        "scopes": [
+          "https://www.googleapis.com/auth/webmasters.readonly",
+          "openid",
+          "https://www.googleapis.com/auth/userinfo.email"
+        ],
+        "provisioning": "Explicitly approved private owner connection; one-time localhost callback, signed owner/client/scope verification and fresh-refresh actual GSC read before private save. Consent, signed identity, exact scopes, offline refresh and actual GSC read verified on 19 December; production secret digest matched. Scheduled activation evidence is recorded separately in the parity ledger.",
+        "whenAbsent": "GSC retains the target-specific service-account token",
+        "whenPresentInvalid": "Fail closed with google_auth_unavailable and the existing bounded retry; never fall back silently",
+        "runtime": "Fixed native Google token refresh; owner token only for the two existing fixed GSC reads. GA4 keeps its service-account token; customer sign-in is unchanged. No daily userinfo or additional product stage.",
+        "accessBoundary": "Owner read-only scope can cover all account-accessible Search Console properties; worker queries only the fixed LetsAimIt property. Production-only secret, never copied to UAT.",
+        "lifecycle": "Verify In production audience and actual scope/consent status; no Testing seven-day or default Playground 24-hour credential. Revoke/remove after final reconciliation; collection hard stop does not delete OAuth credentials."
+      },
       "providerTargets": {
         "ga4Property": "570594835",
         "gscProperty": "sc-domain:letsaimit.com",

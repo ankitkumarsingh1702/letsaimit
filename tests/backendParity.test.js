@@ -33,6 +33,7 @@ test('one deterministic source inventory prepares both targets without claiming 
   }
   assert.equal(plan.emailAutomations.transports[plan.emailAutomations.targets.uat.transactionalTransport].settings.from,'SMTP_FROM_EMAIL');
   assert.ok(plan.requiredBackendSecrets.operatorProvided.includes(plan.emailAutomations.transports.attendanceAmp.settings.providerReady));
+  assert.ok(!plan.requiredBackendSecrets.operatorProvided.includes('GOOGLE_MONITOR_GSC_OWNER_OAUTH_JSON'));
   const healthCron=JSON.parse(await readFile(new URL('../deployment/uat-health/vercel.json',import.meta.url),'utf8')).crons[0];
   assert.equal(plan.otherAutomations.uatDatabaseHealth.route,healthCron.path);
   assert.equal(plan.otherAutomations.uatDatabaseHealth.cronSchedule,healthCron.schedule);
@@ -44,7 +45,12 @@ test('one deterministic source inventory prepares both targets without claiming 
   assert.ok(plan.targets.every(x=>x.backendArtifactDigest===plan.backendArtifactDigest&&x.appliedBackend==='not_verified'&&x.liveJourney==='not_verified'));
   assert.equal(plan.targets[1].expectedUrls.supabase,null);assert.equal(plan.targets[1].expectedUrls.oauthCallback,null);
   assert.equal((await buildBackendParity({root,targets,target:'uat'})).backendArtifactDigest,plan.backendArtifactDigest);
-  assert.deepEqual((await buildBackendParity({root,targets,target:'production'})).targets.map(x=>x.target),['production']);
+  const uatOnly=await buildBackendParity({root,targets,target:'uat'}),productionOnly=await buildBackendParity({root,targets,target:'production'});
+  assert.deepEqual(productionOnly.targets.map(x=>x.target),['production']);
+  assert.deepEqual(plan.targets[0].optionalBackendSecrets,{operatorProvided:[]});
+  assert.deepEqual(plan.targets[1].optionalBackendSecrets,{operatorProvided:['GOOGLE_MONITOR_GSC_OWNER_OAUTH_JSON']});
+  assert.deepEqual(uatOnly.targets[0].optionalBackendSecrets,plan.targets[0].optionalBackendSecrets);
+  assert.deepEqual(productionOnly.targets[0].optionalBackendSecrets,plan.targets[1].optionalBackendSecrets);
 });
 
 test('migration, imported module and gateway configuration changes alter the source fingerprint',async t=>{
@@ -90,7 +96,7 @@ test('relative imports cannot make the planner read outside backend source',asyn
 test('CLI emits JSON only, never reads secret env values, and leaves source files unchanged',async()=>{
   const script=fileURLToPath(new URL('../scripts/backend-parity.mjs',import.meta.url));
   const file=new URL('../deployment/release-targets.json',import.meta.url),before=await readFile(file,'utf8');
-  const result=spawnSync(process.execPath,[script,'--target','all'],{env:{...process.env,SMTP_PASSWORD:'private_smtp_test_marker',RAZORPAY_KEY_SECRET:'private_razorpay_test_marker'},encoding:'utf8'});
+  const result=spawnSync(process.execPath,[script,'--target','all'],{env:{...process.env,SMTP_PASSWORD:'private_smtp_test_marker',RAZORPAY_KEY_SECRET:'private_razorpay_test_marker',GOOGLE_MONITOR_GSC_OWNER_OAUTH_JSON:'private_gsc_owner_test_marker'},encoding:'utf8'});
   assert.equal(result.status,0);const plan=JSON.parse(result.stdout);assert.equal(plan.targets.length,2);assert.equal(result.stderr,'');
   const configuredTargets=JSON.parse(before);
   assert.notEqual(configuredTargets.production.supabaseProjectRef,configuredTargets.uat.supabaseProjectRef);
@@ -105,7 +111,7 @@ test('CLI emits JSON only, never reads secret env values, and leaves source file
     assert.equal(item.appliedBackend,'not_verified');assert.equal(item.liveJourney,'not_verified');
   }
   assert.ok(plan.requiredBackendSecrets.operatorProvided.includes('RAZORPAY_KEY_SECRET'));
-  assert.doesNotMatch(result.stdout,/private_smtp_test_marker|private_razorpay_test_marker/);
+  assert.doesNotMatch(result.stdout,/private_smtp_test_marker|private_razorpay_test_marker|private_gsc_owner_test_marker/);
   assert.equal(await readFile(file,'utf8'),before);
   const invalid=spawnSync(process.execPath,[script,'--target','other'],{encoding:'utf8'});assert.equal(invalid.status,1);assert.equal(JSON.parse(invalid.stderr).code,'PARITY_TARGET_INVALID');
 });

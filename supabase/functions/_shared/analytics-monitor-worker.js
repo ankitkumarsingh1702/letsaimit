@@ -61,9 +61,10 @@ export async function inspectMonitorPublicPage({ origin, fetchFn = fetch }) {
 
 /** Backend-only, fixed scope. Bodies cannot select properties, dates or recipients. */
 export function createAnalyticsMonitorHandler({ secret, origin, rpc, acquireToken, sendEmail,
+  acquireGscToken = accessToken => accessToken,
   assertReady = () => {}, assertMailReady = () => {}, fetchFn = fetch,
   collect = collectAnalytics, buildReport = buildMonitorReport, schedule = monitorSchedule,
-  inspectPublic = inspectMonitorPublicPage, clock = Date.now, log = () => {} }) {
+  inspectPublic = inspectMonitorPublicPage, clock = Date.now, log = _entry => {} }) {
   return async request => {
     const supplied = request.headers.get('x-letsaimit-correlation');
     const correlation = /^[0-9a-f-]{36}$/i.test(supplied || '') ? supplied : crypto.randomUUID();
@@ -81,7 +82,9 @@ export function createAnalyticsMonitorHandler({ secret, origin, rpc, acquireToke
         try {
           if (job.settings?.targetOrigin !== origin) throw new Error('configuration_error');
           const token = await acquireToken();
-          snapshot = await collect({ accessToken: token, fetchFn, now: new Date(clock()) });
+          const gscToken = await acquireGscToken(token);
+          if (typeof gscToken !== 'string' || !gscToken || gscToken.length > 8192 || /\s/.test(gscToken)) throw new Error('google_auth_unavailable');
+          snapshot = await collect({ accessToken: token, gscAccessToken: gscToken, fetchFn, now: new Date(clock()) });
           snapshot.health = await inspectPublic({ origin, fetchFn });
           counts.collected = 1;
           counts.providersOk = Number(snapshot.gsc?.status === 'ok') + Number(snapshot.ga4?.status === 'ok');
