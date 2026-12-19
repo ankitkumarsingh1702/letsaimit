@@ -65,8 +65,11 @@ email or customer conversion is a deployment prerequisite.
 
 Supabase has no direct API for posting these reports into the current ChatGPT
 conversation. Private Edge storage alone does not constitute report delivery.
-The existing desktop monitor remains active until cloud collection, scheduled
-execution, durable state and delivery readiness are independently verified.
+Production collection and weekly dispatch were enabled on 19 December after
+a real scheduled run returned both providers OK and saved its private snapshot.
+The duplicate desktop monitor was then deleted; checks no longer depend on the
+Mac. The first weekly report is due 26 December. This activation did not send a
+test email or establish future SMTP acceptance/inbox delivery.
 
 ## Target configuration and verification
 
