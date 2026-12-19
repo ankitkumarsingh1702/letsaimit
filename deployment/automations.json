@@ -38,7 +38,10 @@
       "requiresGoogleSenderApproval": true
     }
   },
-  "sharedFunctionSettings": ["NOTIFICATION_CRON_SECRET", "ADMIN_DASHBOARD_ORIGIN"],
+  "sharedFunctionSettings": [
+    "NOTIFICATION_CRON_SECRET",
+    "ADMIN_DASHBOARD_ORIGIN"
+  ],
   "automations": {
     "registrationAndActivity": {
       "worker": "admin-notifications",
@@ -63,8 +66,20 @@
       "cronJob": "letsaimit-billing-worker",
       "cronSchedule": "* * * * *",
       "dispatchSetting": "private.billing_settings.enabled",
-      "parentEmails": ["Invoices", "Updated invoices", "Reminders", "Receipts", "Refunds", "Fee changes"],
-      "reminderSlotsIst": ["09:00", "12:00", "15:00", "18:00"],
+      "parentEmails": [
+        "Invoices",
+        "Updated invoices",
+        "Reminders",
+        "Receipts",
+        "Refunds",
+        "Fee changes"
+      ],
+      "reminderSlotsIst": [
+        "09:00",
+        "12:00",
+        "15:00",
+        "18:00"
+      ],
       "adminSummary": "Last day of the month, from 18:00 IST"
     },
     "attendance": {
@@ -83,7 +98,11 @@
       "recipients": "One email per current approved admin per session date",
       "maxRosterSize": 100,
       "ticketLifetimeHours": 48,
-      "actions": ["Present", "Absent", "No session"],
+      "actions": [
+        "Present",
+        "Absent",
+        "No session"
+      ],
       "parentNotifications": {
         "transport": "gmailSmtp",
         "dispatchSetting": "private.coaching_settings.parent_attendance_email_enabled",
@@ -100,8 +119,14 @@
       "trigger": "Confirmed account deletion request",
       "cronJob": "letsaimit-account-deletions",
       "cronSchedule": "* * * * *",
-      "settings": ["ADMIN_DASHBOARD_ORIGIN", "NOTIFICATION_CRON_SECRET"],
-      "vaultEntries": ["letsaimit_notification_worker_url", "letsaimit_notification_worker_secret"],
+      "settings": [
+        "ADMIN_DASHBOARD_ORIGIN",
+        "NOTIFICATION_CRON_SECRET"
+      ],
+      "vaultEntries": [
+        "letsaimit_notification_worker_url",
+        "letsaimit_notification_worker_secret"
+      ],
       "source": "supabase/migrations/20261110190347_account_deletion.sql"
     },
     "uatDatabaseHealth": {
@@ -112,14 +137,20 @@
       "rpc": "registration_health",
       "cronSchedule": "0 6 */3 * *",
       "timezone": "UTC",
-      "settings": ["CRON_SECRET", "SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY"],
+      "settings": [
+        "CRON_SECRET",
+        "SUPABASE_URL",
+        "SUPABASE_PUBLISHABLE_KEY"
+      ],
       "source": "deployment/uat-health/vercel.json"
     },
     "razorpayEvents": {
       "platform": "Supabase",
       "worker": "razorpay-webhook",
       "trigger": "Signed Razorpay invoice, payment or refund event",
-      "settings": ["RAZORPAY_WEBHOOK_SECRET"],
+      "settings": [
+        "RAZORPAY_WEBHOOK_SECRET"
+      ],
       "source": "supabase/functions/razorpay-webhook/index.ts"
     },
     "societyAndSchoolEnquiries": {
@@ -185,6 +216,80 @@
         "Robots and sitemap agreement",
         "Public IndexNow host verification",
         "Provider credentials and eligibility"
+      ]
+    },
+    "analyticsCloudMonitor": {
+      "platform": "Supabase Cron and Edge Functions",
+      "worker": "analytics-monitor",
+      "cronJob": "letsaimit-analytics-monitor",
+      "cronSchedule": "30 3,5,7 * * *",
+      "dailyCheckIst": "09:00",
+      "boundedRecoveryIst": [
+        "11:00",
+        "13:00"
+      ],
+      "timezone": "UTC",
+      "displayTimezone": "Asia/Kolkata",
+      "source": "supabase/functions/analytics-monitor/index.ts",
+      "migration": "supabase/migrations/20261218191451_analytics_monitor.sql",
+      "dispatchSetting": "private.analytics_monitor_settings.enabled",
+      "mailDispatchSetting": "private.analytics_monitor_settings.delivery_enabled",
+      "transport": "gmailSmtp",
+      "recipientAuthority": "All current approved application admins; membership rechecked at prepare and immediately before send",
+      "settings": [
+        "ANALYTICS_MONITOR_CRON_SECRET",
+        "GOOGLE_MONITOR_SERVICE_ACCOUNT_JSON",
+        "ADMIN_DASHBOARD_ORIGIN"
+      ],
+      "optionalProductionSettings": [
+        "GOOGLE_MONITOR_GSC_OWNER_OAUTH_JSON"
+      ],
+      "vaultEntries": [
+        "letsaimit_analytics_monitor_url",
+        "letsaimit_analytics_monitor_secret"
+      ],
+      "providerScope": [
+        "analytics.readonly",
+        "webmasters.readonly"
+      ],
+      "gscOwnerConnection": {
+        "target": "production",
+        "credentialSetting": "GOOGLE_MONITOR_GSC_OWNER_OAUTH_JSON",
+        "googleProjectId": "letsaimit-prod-20261119",
+        "oauthClientType": "Web application",
+        "scopes": [
+          "https://www.googleapis.com/auth/webmasters.readonly",
+          "openid",
+          "https://www.googleapis.com/auth/userinfo.email"
+        ],
+        "provisioning": "Explicitly approved private owner connection; one-time localhost callback, signed owner/client/scope verification and fresh-refresh actual GSC read before private save. Consent, signed identity, exact scopes, offline refresh and actual GSC read verified on 19 December; production secret digest matched. Scheduled activation evidence is recorded separately in the parity ledger.",
+        "whenAbsent": "GSC retains the target-specific service-account token",
+        "whenPresentInvalid": "Fail closed with google_auth_unavailable and the existing bounded retry; never fall back silently",
+        "runtime": "Fixed native Google token refresh; owner token only for the two existing fixed GSC reads. GA4 keeps its service-account token; customer sign-in is unchanged. No daily userinfo or additional product stage.",
+        "accessBoundary": "Owner read-only scope can cover all account-accessible Search Console properties; worker queries only the fixed LetsAimIt property. Production-only secret, never copied to UAT.",
+        "lifecycle": "Verify In production audience and actual scope/consent status; no Testing seven-day or default Playground 24-hour credential. Revoke/remove after final reconciliation; collection hard stop does not delete OAuth credentials."
+      },
+      "providerTargets": {
+        "ga4Property": "570594835",
+        "gscProperty": "sc-domain:letsaimit.com",
+        "canonicalPage": "https://letsaimit.com/bengaluru/basketball-coaching/"
+      },
+      "observationWindow": [
+        "2026-12-19",
+        "2027-01-01"
+      ],
+      "weeklyReports": [
+        "2026-12-26",
+        "2027-01-02"
+      ],
+      "hardStop": "2027-01-05",
+      "retentionDays": 90,
+      "retentionCronJob": "letsaimit-analytics-monitor-retention",
+      "retentionCronSchedule": "0 4 * * *",
+      "delivery": "Private durable reports; production weekly email goes to all current approved application admins only after its verified delivery gate is enabled. UAT dispatch stays paused.",
+      "privacy": "Aggregate-only native provider reports; no browser cookies, raw query strings, search-query dimensions, visitor identifiers, form fields, or synthetic daily traffic. No AI calls.",
+      "followUpMigrations": [
+        "supabase/migrations/20261218194253_analytics_monitor_processing_recovery.sql"
       ]
     }
   }

@@ -66,6 +66,8 @@ function targetPlan(target,targets,backendArtifactDigest){
   const supabase=validRef?`https://${project}.supabase.co`:null;
   return {target,branch:item.branch??null,origin:item.origin??null,supabaseProjectRef:project,status,code,backendArtifactDigest,
     expectedUrls:{supabase,oauthCallback:supabase?`${supabase}/auth/v1/callback`:null,admin:typeof item.origin==='string'?`${item.origin}/admin/`:null},
+    // This separately consented owner grant is optional and must never be copied to UAT.
+    optionalBackendSecrets:{operatorProvided:target==='production'?['GOOGLE_MONITOR_GSC_OWNER_OAUTH_JSON']:[]},
     appliedBackend:'not_verified',liveJourney:'not_verified'};
 }
 
@@ -109,6 +111,6 @@ export async function buildBackendParity({root=ROOT,target='all',targets}={}){
     ...Object.values(emailAutomations.transports.attendanceAmp.settings),
   ];
   return {schemaVersion:1,scope:'source-plan-only',backendArtifactDigest,...artifacts,emailAutomations,otherAutomations,
-    requiredBackendSecrets:{operatorProvided:[...mailSettings,'RAZORPAY_KEY_ID','RAZORPAY_KEY_SECRET','RAZORPAY_WEBHOOK_SECRET'].sort(),runtimeProvided:['SUPABASE_SERVICE_ROLE_KEY','SUPABASE_URL']},
+    requiredBackendSecrets:{operatorProvided:[...mailSettings,'RAZORPAY_KEY_ID','RAZORPAY_KEY_SECRET','RAZORPAY_WEBHOOK_SECRET','ANALYTICS_MONITOR_CRON_SECRET','GOOGLE_MONITOR_SERVICE_ACCOUNT_JSON'].sort(),runtimeProvided:['SUPABASE_SERVICE_ROLE_KEY','SUPABASE_URL']},
     targets:(target==='all'?TARGETS:[target]).map(name=>targetPlan(name,targets,backendArtifactDigest))};
 }
