@@ -322,5 +322,7 @@ test("baseline-only GA4 data still reports no current observations; current Dire
   assert.equal(current.issues.includes("ga4_no_observations"), false);
   const report = buildMonitorReport(current, { reportDate: "2026-12-26", origin: "https://letsaimit.com" });
   assert.match(report.text, /historical Direct traffic cannot be reconstructed/);
+  assert.match(report.text, /20 December 2026.*description.*title was retained/);
+  assert.match(report.text, /not an isolated title experiment/);
   assert.doesNotMatch(report.text, /Direct.*(?:broken|defect|failure)/i);
 });

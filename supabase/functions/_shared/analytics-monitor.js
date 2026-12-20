@@ -340,6 +340,7 @@ export function buildMonitorReport(snapshot, { reportDate, origin, kind = "weekl
     `Observation window: ${MONITOR.start}–${MONITOR.end}. Search Console dates use America/Los_Angeles.`,
     periodLine("Current observation", observation), periodLine("Comparable pre-release window", comparableBaseline),
     periodLine("Full pre-release baseline", baseline),
+    "Observation note: on 20 December 2026 the basketball description, parent decision copy and fitness-article trial links changed; the basketball title was retained. This is an observational comparison with multiple changes, not an isolated title experiment.",
     "Historical context only (19 Nov–16 Dec): 1 click / 336 impressions / displayed CTR 0.3% / average position 8.9.",
     snapshot.ga4.status === "ok"
       ? `GA4 observation-window basketball landing sessions ${MONITOR.start}–${gaEnd} (${snapshot.ga4.timezone}): ${nonQaSessions} non-QA. Counts are lagged and provisional; non-QA is not proof of real customers. Direct, (not set) and other attribution remain unverified. Sessions do not establish enquiries, registrations or customers. Privacy-merged user bucket counts are lower bounds and are not summed as unique people.`

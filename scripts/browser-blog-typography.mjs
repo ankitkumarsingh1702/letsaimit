@@ -30,7 +30,7 @@ const server=await createServer({root,cacheDir,configFile:false,appType:'custom'
   resolveId(id){if(id.endsWith('/lib/supabase.js')||id==='./supabase.js')return '\0blog-null-provider';if(id.endsWith('/lib/analytics.js'))return '\0blog-no-analytics';},
   async load(id){
     if(id==='\0blog-null-provider')return 'export const getSupabaseClient=()=>null;';
-    if(id==='\0blog-no-analytics')return 'export const analyticsConfigured=false;export const installClickAnalytics=()=>()=>{};export const startAnalytics=()=>{};export const trackPageView=()=>{};';
+    if(id==='\0blog-no-analytics')return 'export const analyticsConfigured=false;export const installClickAnalytics=()=>()=>{};export const startAnalytics=()=>{};export const declineAnalytics=()=>{};export const trackPageView=()=>{};';
     if(baseline&&id===join(root,'src/main.jsx'))return(await readFile(id,'utf8')).replace(/^import\s+["']\.\/styles\/(?:type-scale|home-typography|blog-typography|registration-typography)\.css["'];?\s*$/gm,'');
   },
   configureServer(vite){vite.middlewares.use(async(req,res,next)=>{const path=new URL(req.url,'http://fixture.invalid').pathname;if(!['/','/blogs/','/register/','/coach/'].includes(path)&&!path.startsWith('/blogs/'))return next();res.setHeader('Content-Type','text/html');res.end(await vite.transformIndexHtml(req.url,'<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>Home and Blog typography regression</title></head><body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body></html>'));});},
