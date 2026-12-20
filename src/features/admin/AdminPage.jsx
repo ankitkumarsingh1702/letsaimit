@@ -6,6 +6,7 @@ import { useAdminAuth } from "../../context/AdminAuth.jsx";
 import SignIn from "../../pages/SignIn.jsx";
 import RequestDetail from "./RequestDetail.jsx";
 import AdminOverview from "./AdminOverview.jsx";
+import ParentCampaignLinks from "./ParentCampaignLinks.jsx";
 import { useAdminRegister } from "./useAdminRegister.js";
 import { filterRows, paginateRows, deriveSummary, formatIST, formatAge, periodForPreset, defaultFilters, buildRegisterCsv, STATUS_OPTIONS, REGISTER_TABLES, registerTables, registerTableFor, validateAdminInvite } from "./admin-model.js";
 import "./admin.css";
@@ -387,6 +388,7 @@ export function AuthorizedAdmin({ auth }) {
         {error && <div className="adm-notice adm-notice-error" role="alert"><p>{error}{hasLoaded && ` Showing the last saved snapshot from ${formatIST(lastSynced)} IST.`}</p><button className="adm-text-button" type="button" onClick={refresh}>Retry</button></div>}
         {auth.error && <div className="adm-notice" role="status">{auth.error}</div>}
         {view === "billing" ? <BillingPanel key={auth.user.id} auth={auth} admin onOpenRequest={openRequest} /> : !hasLoaded ? <div className="adm-card adm-empty" role="status"><h2>{loading ? "Loading saved requests…" : "Register not loaded"}</h2>{!loading && <p>Saved requests and team details will appear when the connection is restored.</p>}</div> : view === "overview" ? <AdminOverview rows={overviewRows} summary={summary} members={members} auth={uiAuth} onOpen={openRequest} onViewRegister={viewRegister} onTeam={() => changeView("team")} Icon={AdminIcon} Avatar={Avatar} StatusBadge={StatusBadge} /> : view === "register" ? <Register rows={tables[table]} filtered={filtered} pagination={pagination} table={table} tableCounts={{ enrol: filteredTables.enrol.length, trial: filteredTables.trial.length }} onTable={changeTable} filters={filters} setFilter={setFilter} resetFilters={resetFilters} onOpen={openRequest} onExport={() => exportCsv(filters, tables[table])} canExport={!exporting} assignees={assignees} datePreset={datePreset} onDatePreset={setPeriod} /> : <Team members={members} user={auth.user} onInvite={inviteMember} onRemove={removeMember} />}
+        {view === "overview" && <ParentCampaignLinks key={auth.user.id} checkAccess={auth.checkAccess} />}
         <footer className="adm-footer">{hasLoaded ? <><span>Counts include all saved requests, including any test submissions.</span><span>{periodLabel} · Synced {formatIST(lastSynced, "time")} IST</span></> : <><span>Waiting for the saved register.</span><span>Asia/Kolkata</span></>}</footer>
         </>}
       </div>

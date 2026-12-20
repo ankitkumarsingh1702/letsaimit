@@ -24,11 +24,11 @@ export function LocalCoaching({ content }) {
           {content.expansion ? (
             <>
               <SocietyButton />
-              <TrialButton className="local-register-link" />
+              <TrialButton className="local-register-link" sport={content.sport} context="local-hero">{content.trialLabel}</TrialButton>
             </>
           ) : (
             <>
-              <TrialButton />
+              <TrialButton sport={content.sport} context="local-hero">{content.trialLabel}</TrialButton>
               <RegisterLink className="local-register-link" />
             </>
           )}
@@ -61,8 +61,8 @@ export function LocalCoaching({ content }) {
       </div>
     </section>}
 
-    {content.quickAnswer && <aside className="local-quick-answer" aria-label="Quick answer">
-      <p className="local-eyebrow">Quick answer</p>
+    {content.quickAnswer && <aside className="local-quick-answer" aria-label={content.quickAnswerLabel || 'Quick answer'}>
+      <p className="local-eyebrow">{content.quickAnswerLabel || 'Quick answer'}</p>
       <p>{content.quickAnswer}</p>
     </aside>}
 
@@ -106,10 +106,10 @@ export function LocalCoaching({ content }) {
 
     <section className="local-next" aria-labelledby="local-next-title">
       <div>
-        <h2 id="local-next-title">{content.expansion ? 'Ready to start coaching in your community?' : 'Ready to try a session?'}</h2>
-        <p>{content.expansion ? 'Share your society location and child age group, or request a free first session at our active Bengaluru hubs.' : 'Choose your sport and community. We’ll confirm the session details with you.'}</p>
+        <h2 id="local-next-title">{content.nextStep?.heading || (content.expansion ? 'Ready to start coaching in your community?' : 'Ready to try a session?')}</h2>
+        <p>{content.nextStep?.description || (content.expansion ? 'Share your society location and child age group, or request a free first session at our active Bengaluru hubs.' : 'Choose your sport and community. We’ll confirm the session details with you.')}</p>
       </div>
-      {content.expansion ? <SocietyButton /> : <TrialButton />}
+      {content.expansion ? <SocietyButton /> : <TrialButton sport={content.sport} context="local-footer">{content.trialLabel}</TrialButton>}
     </section>
   </div>;
 }

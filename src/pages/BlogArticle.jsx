@@ -1,4 +1,4 @@
-import { Arrow } from '../components/ui.jsx';
+import { Arrow, TrialButton } from '../components/ui.jsx';
 import { YouTubeShortCard } from '../components/YouTubeShortCard.jsx';
 import { asset } from '../lib/assets.js';
 import { mediaProps } from '../lib/media.js';
@@ -72,6 +72,13 @@ export function BlogArticle({ article }) {
 
         <div className="blog-article-body">
           <p className="blog-article-intro">{article.intro}</p>
+
+          {article.coachingCta && <aside className="blog-further-reading" aria-labelledby="article-coaching-title">
+            <h2 id="article-coaching-title">{article.coachingCta.heading}</h2>
+            <p>{article.coachingCta.description}</p>
+            <ul><li><a href={article.coachingCta.path}>{article.coachingCta.linkLabel}<Arrow /></a></li></ul>
+            <TrialButton sport={article.coachingCta.sport} context={article.coachingCta.context}>{article.coachingCta.trialLabel}</TrialButton>
+          </aside>}
 
           <nav className="blog-article-contents" aria-label="On this page">
             <p>In this guide</p>

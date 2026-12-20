@@ -12,6 +12,7 @@ import React from "react";
 import { createRoot } from "react-dom/client";
 import App from "/src/App.jsx";
 import { createRegistrationDraft, storeRegistrationDraft, storeTrialSubmissionIntent } from "/src/features/registration/registrationDraft.js";
+import { ACQUISITION_SESSION_KEY, rememberConsentedAcquisition, withdrawAcquisitionConsent } from "/src/lib/parentAcquisition.js";
 import "/src/styles/site.css";
 import "/src/styles/responsive-footer.css";
 import "/src/features/schools/schools.css";
@@ -30,17 +31,30 @@ const values = {...createRegistrationDraft(), parentName:"Fixture parent", email
 if (!sessionStorage.getItem("fixture.initialized")) {
   sessionStorage.setItem("fixture.initialized", "true");
   sessionStorage.setItem("fixture.user", config.signedIn ? "parent-a" : "");
+  if (config.acquisition) {
+    localStorage.setItem("letsaimit-analytics-consent-v1","yes");
+    rememberConsentedAcquisition({href:"https://letsaimit.com/bengaluru/basketball-coaching/?utm_source=whatsapp&utm_medium=social&utm_campaign=basketball-free-trial",consent:true});
+  }
+  if (config.draftSourceConsent) values.acquisitionConsent=true;
+  if (config.draftSport) values.sport=config.draftSport;
   if (config.draft || config.intent) storeRegistrationDraft("trial", values);
   if (config.intent) storeTrialSubmissionIntent(values,"6af6ab40-f11e-4825-b3fd-99304de950ed");
 }
 const listeners = new Set();
 const callback = new URL(location.href).searchParams.has("code");
+if (callback && config.expireAcquisitionOnCallback) {
+  const entry=JSON.parse(sessionStorage.getItem(ACQUISITION_SESSION_KEY)||"null");
+  if(entry){entry.createdAt=Date.now()-30*60*1000-1000;entry.expiresAt=entry.createdAt+30*60*1000;sessionStorage.setItem(ACQUISITION_SESSION_KEY,JSON.stringify(entry));}
+}
+if (callback && config.withdrawAcquisitionOnCallback) {
+  localStorage.setItem("letsaimit-analytics-consent-v1","no");withdrawAcquisitionConsent();
+}
 let releaseIdentity;
 const identityReady = callback ? new Promise(resolve => {releaseIdentity=resolve;}) : Promise.resolve();
 let eventScheduled = false;
 const emit = event => { const user=identity(sessionStorage.getItem("fixture.user")); for (const listener of [...listeners]) listener(event,user ? {user} : null); };
 window.registrationFixture = {
-  saveMode: config.saveMode || "success", ids:JSON.parse(sessionStorage.getItem("fixture.ids") || "[]"),
+  saveMode: config.saveMode || "success", ids:JSON.parse(sessionStorage.getItem("fixture.ids") || "[]"),payloads:[],
   user: () => sessionStorage.getItem("fixture.user"),
   count: () => Number(sessionStorage.getItem("fixture.saveCount") || 0),
   switchUser(id) { sessionStorage.setItem("fixture.user",id); emit("SIGNED_IN"); },
@@ -62,6 +76,7 @@ window.registrationFixtureClient = {
     if (name === "is_admin" || name === "has_coaching_assignments") return Promise.resolve({data:false});
     if (name === "get_billing_terms") return Promise.resolve({data:{enabled:true,pricing_model:"custom_quote",default_amount_paise:600000,due_day:5,late_fees_enabled:false,version:"billing-2026-12-11-"+"a".repeat(64)}});
     if (name === "submit_registration") {
+      fixture.payloads.push(structuredClone(args.payload));
       const actor=fixture.user(); const id=args.payload.metadata.submissionId;
       fixture.ids.push(id);
       sessionStorage.setItem("fixture.ids",JSON.stringify(fixture.ids));
@@ -90,19 +105,29 @@ const fixturePlugin = {
   resolveId(id) {
     if (id.endsWith("/lib/supabase.js") || id === "./supabase.js") return "\0registration-fixture-supabase";
     if (id.endsWith("/lib/analytics.js") || id === "./analytics.js") return "\0registration-fixture-analytics";
+    if (id.endsWith("/lib/parentAcquisition.js") || id === "./parentAcquisition.js") return "\0registration-fixture-acquisition";
     if (id === "/registration-fixture.mjs") return id;
   },
   load(id) {
     if (id === "\0registration-fixture-supabase") return "export const getSupabaseClient=()=>window.registrationFixtureClient;";
+    if (id === "\0registration-fixture-acquisition") return `
+      export * from '/src/lib/parentAcquisition.js?registration-fixture-source';
+      import {readConsentedAcquisition as read,acquisitionForSubmission as submit,acquisitionOriginAllowed as allowed} from '/src/lib/parentAcquisition.js?registration-fixture-source';
+      // Run the real privacy/TTL/allowlist helper against an approved-origin fixture.
+      // Only the origin boundary is adapted for localhost; all network is blocked.
+      export const readConsentedAcquisition=options=>read({...options,origin:'https://letsaimit.com'});
+      export const acquisitionForSubmission=(candidate,consent,options)=>submit(candidate,consent,{...options,origin:'https://letsaimit.com'});
+      export const acquisitionOriginAllowed=origin=>origin===window.location.origin ? Boolean(window.registrationFixtureConfig.analyticsConfigured||window.registrationFixtureConfig.acquisition) : allowed(origin);`;
     if (id === "\0registration-fixture-analytics") return `export const analyticsConfigured=window.registrationFixtureConfig.analyticsConfigured === true;
       export const startAnalytics=()=>{ window.registrationFixture.analyticsStarts=(window.registrationFixture.analyticsStarts || 0)+1; };
+      export const declineAnalytics=()=>{};
       export const installClickAnalytics=()=>()=>{}; export const trackPageView=()=>{};
       export function trackEvent(name) { if (name === 'lead_saved') { window.registrationFixture.analyticsSavedCalls = (window.registrationFixture.analyticsSavedCalls || 0) + 1; if (window.registrationFixtureConfig.analyticsThrow) throw new Error('synthetic analytics failure'); } }`;
     if (id === "/registration-fixture.mjs") return main;
   },
   configureServer(server) {
     server.middlewares.use((request,response,next) => {
-      if (!["/programme/","/societies/","/register/","/parent/","/admin/"].includes(new URL(request.url,"http://fixture.invalid").pathname)) return next();
+      if (!["/programme/","/societies/","/register/","/parent/","/admin/","/bengaluru/basketball-coaching/"].includes(new URL(request.url,"http://fixture.invalid").pathname)) return next();
       response.setHeader("Content-Type","text/html");
       response.end('<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>Registration browser regression</title></head><body><div id="root"></div><script type="module" src="/registration-fixture.mjs"></script></body></html>');
     });
@@ -156,7 +181,7 @@ try {
     }
     assert.equal(geometry.overlap,false,"contact heading text clears the close button: "+JSON.stringify(geometry));
   }
-  async function beginTrial(page,origin,signedIn=false) {
+  async function beginTrial(page,origin,signedIn=false,{acquisitionConsent=false}={}) {
     await page.goto(origin+"/programme/");
     await page.getByRole("button",{name:"Try a free session",exact:true}).first().click();
     await page.locator("#fm-trial-parentName").fill("Fixture parent");
@@ -166,6 +191,7 @@ try {
     await page.locator("#fm-trial-community").selectOption("Nambiar Ellegenza");
     await page.locator("#fm-trial-sport").selectOption("Basketball");
     await page.locator("#fm-trial-consent").check();
+    if (acquisitionConsent) await page.locator("#fm-trial-acquisitionConsent").check();
     if (artifactDirectory) await page.screenshot({path:join(artifactDirectory,`trial-before-google-${page.viewportSize().width}.png`),animations:"disabled"});
     await page.getByRole("button",{name:signedIn ? "Send trial request" : "Continue with Google and send",exact:true}).click();
   }
@@ -387,6 +413,59 @@ try {
     assert.equal(await page.locator('#fm-trial-consent').isChecked(),false);
     assert.equal(await page.evaluate(()=>registrationFixture.ids[0]===registrationFixture.ids[1]),true,'return failure retains the authorized submission identity');
     assert.equal(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('fixture.rows')).length),1,'retry has one confirmed local row');
+  });
+  for (const viewport of [{width:390,height:844},{width:1440,height:900}]) await scenario(`acquisition basketball CTA prefills a new trial and keeps optional consent unchecked ${viewport.width}px`,{signedIn:true,acquisition:true,viewport,mobile:viewport.width<700},async(page,origin)=>{
+    await page.goto(origin+'/bengaluru/basketball-coaching/');
+    await page.locator('button[data-action="trial"]').first().click();
+    await page.locator('#fm-trial-acquisitionConsent').waitFor();
+    assert.equal(await page.locator('#fm-trial-sport').inputValue(),'Basketball');
+    assert.equal(await page.locator('#fm-trial-acquisitionConsent').isChecked(),false);
+    assert.equal(await page.locator('#fm-trial-acquisitionConsent').getAttribute('required'),null);
+    assert.equal(await page.locator('#fm-trial-consent').isChecked(),false);
+    await page.locator('#fm-trial-acquisitionConsent').scrollIntoViewIfNeeded();
+    const size=await page.locator('#contact-dialog[open]').evaluate(element=>({overflow:element.scrollWidth-element.clientWidth,page:document.documentElement.scrollWidth-innerWidth}));
+    assert.ok(size.overflow<=1&&size.page<=1,'optional consent fits the actual modal');
+    await page.locator('#fm-trial-acquisitionConsent').check();
+    await page.evaluate(()=>registrationFixture.switchUser('parent-b'));
+    await page.waitForFunction(()=>document.body.textContent.includes('parent-b@example.test'));
+    assert.equal(await page.locator('#fm-trial-acquisitionConsent').isChecked(),false,'account switches do not reuse source consent');
+    assert.equal(await page.evaluate(()=>registrationFixture.count()),0);
+  });
+  await scenario('acquisition basketball CTA preserves a restored sport and never restores optional source consent',{signedIn:true,acquisition:true,draft:true,draftSourceConsent:true,draftSport:'Football'},async(page,origin)=>{
+    await page.goto(origin+'/bengaluru/basketball-coaching/');await page.locator('button[data-action="trial"]').first().click();
+    await page.locator('#fm-trial-acquisitionConsent').waitFor();
+    assert.equal(await page.locator('#fm-trial-sport').inputValue(),'Football');
+    assert.equal(await page.locator('#fm-trial-acquisitionConsent').isChecked(),false);
+    assert.equal(await page.evaluate(()=>registrationFixture.count()),0);
+  });
+  await scenario('acquisition remains optional when a genuine trial saves without source consent',{signedIn:true,acquisition:true},async(page,origin)=>{
+    await beginTrial(page,origin,true);await savedAndClosed(page);
+    const metadata=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('fixture.rows'))[0].metadata);
+    assert.equal(metadata.acquisition,undefined);assert.equal(metadata.acquisitionConsent,undefined);
+    assert.equal(metadata.guardianConsent,true);
+  });
+  await scenario('acquisition explicit consent survives Google only to the existing private saved receipt',{signedIn:false,acquisition:true},async(page,origin)=>{
+    await beginTrial(page,origin,false,{acquisitionConsent:true});await savedAndClosed(page);
+    assert.equal(new URL(page.url()).pathname,'/parent/');
+    const metadata=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('fixture.rows'))[0].metadata);
+    assert.deepEqual(metadata.acquisition,{source:'whatsapp',medium:'social',campaign:'basketball-free-trial',consentVersion:'2026-12-20'});
+    assert.equal(metadata.acquisitionConsent,true);assert.equal(metadata.guardianConsent,true);
+    assert.equal(await page.locator('script[src*="googletagmanager"]').count(),0,'the fixture sends no Google traffic');
+  });
+  for (const boundary of ['expireAcquisitionOnCallback','withdrawAcquisitionOnCallback']) await scenario(`acquisition ${boundary} omits optional labels without blocking the authorized trial`,{signedIn:false,acquisition:true,[boundary]:true},async(page,origin)=>{
+    await beginTrial(page,origin,false,{acquisitionConsent:true});await savedAndClosed(page);
+    const metadata=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('fixture.rows'))[0].metadata);
+    assert.equal(metadata.acquisition,undefined);assert.equal(metadata.acquisitionConsent,undefined);assert.equal(metadata.guardianConsent,true);
+  });
+  await scenario('acquisition source toggle after ACK loss preserves the same receipt retry identity',{signedIn:true,acquisition:true,saveMode:'lost_ack'},async(page,origin)=>{
+    await beginTrial(page,origin,true,{acquisitionConsent:true});await page.locator('.fm-save-error').waitFor();
+    await page.locator('#fm-trial-acquisitionConsent').uncheck();
+    await page.getByRole('button',{name:'Try again',exact:true}).click();
+    await page.waitForFunction(()=>registrationFixture.count()===2&&!document.querySelector('#contact-dialog').open);
+    const result=await page.evaluate(()=>({ids:registrationFixture.ids,rows:JSON.parse(sessionStorage.getItem('fixture.rows')),payloads:registrationFixture.payloads}));
+    assert.equal(result.ids[0],result.ids[1]);assert.equal(result.rows.length,1);
+    assert.equal(result.rows[0].metadata.acquisitionConsent,true,'first committed source remains immutable');
+    assert.equal(result.payloads[1].metadata.acquisition,undefined,'unchecked retry sends no fresh marketing context');
   });
   await scenario("a confirmed Google-return trial closes and resets even when the analytics observer throws",{signedIn:false,analyticsThrow:true},async(page,origin)=>{
     await beginTrial(page,origin); await savedAndClosed(page);

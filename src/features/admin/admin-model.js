@@ -1,3 +1,4 @@
+import { normalizeAcquisition } from '../../lib/parentAcquisition.js';
 
 /** Pure presentation helpers for saved, server-authorised registration records. */
 export const TIMEZONE = 'Asia/Kolkata';
@@ -14,6 +15,16 @@ export const REGISTER_TABLES = [
 ];
 export const ADMIN_NOTE_LIMIT = 2000;
 export const ASSIGNEE_LIMIT = 254;
+
+function sharedCampaignLabel(meta) {
+  const acquisition = meta.acquisitionConsent === true ? normalizeAcquisition(meta.acquisition) : null;
+  const channel = { google: 'Google', bing: 'Bing', facebook: 'Facebook', instagram: 'Instagram', youtube: 'YouTube',
+    whatsapp: 'WhatsApp', newsletter: 'Newsletter', letsaimit: 'LetsAimIt' }[acquisition?.source];
+  const campaign = { 'basketball-free-trial': 'Basketball first session', 'football-free-trial': 'Football first session',
+    'parent-onboarding': 'Programme first session', 'society-coaching': 'Society coaching', 'school-coaching': 'School coaching',
+    'seo-attribution-check': 'QA/testing' }[acquisition?.campaign];
+  return channel && campaign ? `${channel} · ${campaign}` : 'Not shared';
+}
 
 export function formatAge(age) {
   if (age === 'other') return 'Under 5 or over 14';
@@ -215,6 +226,7 @@ const CSV_COLUMNS = [
   ['review_decision', (row) => row.reviewDecision],
   ['reviewed_at_utc', (row) => row.reviewedAt],
   ['reviewed_by', (row) => row.reviewedBy],
+  ['shared_campaign', (row) => row.acquisitionLabel || 'Not shared'],
 ];
 export const CSV_HEADERS = CSV_COLUMNS.map(([header]) => header);
 
@@ -253,6 +265,7 @@ export function toAdminRequest(record) {
     formType: meta.formType || 'trial', parentName: record.full_name || '', childName: meta.childName || '',
     email, phone, phoneCountry: meta.phoneCountry || '', age: meta.age || '',
     community: meta.community || '', sport: meta.sport || 'Not sure', address: meta.address || '', parentNote: meta.note || '',
+    acquisitionLabel: sharedCampaignLabel(meta),
     consent: { guardianConsent: meta.guardianConsent === true, termsAccepted: meta.termsAccepted === true, consentVersion: meta.consentVersion || '', termsVersion: meta.termsVersion || '' },
     billing: { consentGiven: meta.billingConsent === true, pricingModel: meta.billingPricingMode === 'custom_quote' ? 'custom_quote' : 'legacy', termsVersion: meta.billingTermsVersion || '' },
     status: record.status || 'new', assignee: record.assignee || '', adminNotes: record.notes || '', revision: Number(record.revision),

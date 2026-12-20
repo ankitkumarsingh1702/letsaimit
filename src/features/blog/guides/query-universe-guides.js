@@ -412,6 +412,15 @@ export const queryUniverseGuides = [
       caption: 'Outdoor movement and warm-ups during Coach Dhiraj’s youth coaching sessions in Frisco, Texas.',
     },
     intro: 'Parents searching for kids’ fitness classes in Bangalore or physical fitness programs for children often want consistent outdoor movement that kids genuinely enjoy—not repetitive adult gym routines. LetsAimIt builds age-appropriate physical fitness directly into twice-weekly 45–60 minute football and basketball sessions for ages 5–14 at Nambiar Bellezea and Nambiar Ellegenza in Bengaluru, combining dynamic warm-ups, sprints, bodyweight exercises, balance work and team play.',
+    coachingCta: {
+      heading: 'Could basketball suit your child?',
+      description: 'Fitness is part of our football and basketball sessions. If your child would like to try basketball, explore the two Bengaluru communities and request a free first session. Confirm the group, basketball instructor, timing and community entry before you travel; the monthly fee is agreed before paid enrolment.',
+      path: '/bengaluru/basketball-coaching/',
+      linkLabel: 'Explore basketball classes near Sarjapur Road & Chandapura',
+      trialLabel: 'Request a free basketball trial',
+      sport: 'Basketball',
+      context: 'fitness-article',
+    },
     sections: [
       {
         id: 'sport-based-fitness-for-kids',
@@ -476,6 +485,7 @@ export const queryUniverseGuides = [
       },
     ],
     reading: [
+      { label: 'Basketball coaching for ages 5–14: communities, beginners and a confirmed free trial', url: '/bengaluru/basketball-coaching/' },
       { label: 'Explore the LetsAimIt coaching programme', url: '/programme/' },
       { label: 'Reading your child’s attendance and practice progress', url: '/blogs/understanding-your-childs-practice-progress/' },
       { label: 'Active Bengaluru coaching locations and free trials', url: '/bengaluru/' },

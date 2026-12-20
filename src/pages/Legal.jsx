@@ -167,6 +167,17 @@ function Privacy() {
           advertising personalisation is off. You can decline analytics and still
           use every form.
         </p>
+        <p>
+          If you allow analytics, a predefined campaign label may stay in this
+          browser tab for up to 30 minutes so a visit through Google sign-in can
+          keep its traffic source. We keep only the approved source, medium and
+          campaign labels, never the full link. You can separately choose to
+          save that label privately with your enquiry; this optional choice is
+          unchecked by default and is not required to request a session. Your
+          form answers and this private request record are not sent to Google
+          Analytics. A campaign label describes a shared link, not a verified
+          parent or customer.
+        </p>
       </PolicySection>
       <PolicySection title="Keeping it safe">
         <p>

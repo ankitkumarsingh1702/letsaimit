@@ -207,7 +207,10 @@ async function collectGa4(fetchFn, token, schedule) {
   const start = schedule.queryStart, end = schedule.ga4QueryEnd;
   const body = { dimensions: DIMENSIONS.map(name => ({ name })), metrics: METRICS.map(name => ({ name })),
     dateRanges: [{ startDate: start, endDate: end }],
-    dimensionFilter: { filter: { fieldName: "landingPage", stringFilter: { matchType: "EXACT", value: MONITOR.path, caseSensitive: true } } },
+    dimensionFilter: { andGroup: { expressions: [
+      { filter: { fieldName: "landingPage", stringFilter: { matchType: "EXACT", value: MONITOR.path, caseSensitive: true } } },
+      { filter: { fieldName: "hostName", stringFilter: { matchType: "EXACT", value: new URL(MONITOR.page).hostname, caseSensitive: true } } },
+    ] } },
     orderBys: DIMENSIONS.map(dimensionName => ({ dimension: { dimensionName }, desc: false })),
     limit: String(PAGE_SIZE), keepEmptyRows: false, returnPropertyQuota: false };
   const url = `https://analyticsdata.googleapis.com/v1beta/properties/${MONITOR.propertyId}:runReport`;
@@ -337,15 +340,20 @@ export function buildMonitorReport(snapshot, { reportDate, origin, kind = "weekl
     `Observation window: ${MONITOR.start}–${MONITOR.end}. Search Console dates use America/Los_Angeles.`,
     periodLine("Current observation", observation), periodLine("Comparable pre-release window", comparableBaseline),
     periodLine("Full pre-release baseline", baseline),
+    "Observation note: on 20 December 2026 the basketball description, parent decision copy and fitness-article trial links changed; the basketball title was retained. This is an observational comparison with multiple changes, not an isolated title experiment.",
     "Historical context only (19 Nov–16 Dec): 1 click / 336 impressions / displayed CTR 0.3% / average position 8.9.",
     snapshot.ga4.status === "ok"
-      ? `GA4 observation-window basketball landing sessions ${MONITOR.start}–${gaEnd} (${snapshot.ga4.timezone}): ${nonQaSessions} non-QA / ${qaSessions} synthetic QA. Counts are lagged and provisional; non-QA is not proof of real customers. Privacy-merged user bucket counts are lower bounds and are not summed as unique people.`
+      ? `GA4 observation-window basketball landing sessions ${MONITOR.start}–${gaEnd} (${snapshot.ga4.timezone}): ${nonQaSessions} non-QA. Counts are lagged and provisional; non-QA is not proof of real customers. Direct, (not set) and other attribution remain unverified. Sessions do not establish enquiries, registrations or customers. Privacy-merged user bucket counts are lower bounds and are not summed as unique people.`
       : `GA4 attribution data unavailable (${snapshot.ga4.code}); unavailable data is not zero traffic.`,
+    ...(snapshot.ga4.status === "ok" ? [
+      `Synthetic QA/testing sessions: ${qaSessions} (seo-attribution-check), reported separately and excluded from non-QA counts. Only explicitly tagged QA is identified; untagged testing may remain in non-QA.`,
+      ...(!gaRows.length ? ["No observation-window GA4 rows are available in this lagged query; this does not establish zero visitors or customers."] : []),
+    ] : []),
     `Coverage: ${complete ? "GSC observation window finalized; GA4 remains provisional" : "incomplete or provider data unavailable"}.`,
     `Checks: ${issues.length ? issues.join(", ") : "no reported issues"}.`,
     ...(health ? [`Public page checks: ${health.code}; basketball HTTP ${health.basketballStatus}; canonical ${health.canonicalMatches ? "matches" : "unconfirmed"}; robots ${health.robotsAllowed ? "allowed" : "unconfirmed"}; sitemap ${health.sitemapContains ? "contains page" : "unconfirmed"}.`] : []),
     "CTR is total clicks divided by total impressions. Average position is impression-weighted. Low volume, query mix, position, weekday and reporting lag prevent a causal CTR-uplift claim.",
-    "Aggregate, consented analytics only. Synthetic QA is separated; historical Direct traffic cannot be reconstructed. No visitor identifiers, search queries or form details are included.",
+    "Aggregate, consented analytics only. Synthetic QA is separated; historical Direct traffic cannot be reconstructed. Previously stored snapshots remain as collected and are not retroactively cleaned by hostname filtering or QA tags. No visitor identifiers, search queries or form details are included.",
     `Owner workspace: ${origin}/admin/`,
   ];
   return { subject: `LetsAimIt basketball ${kind === "final" ? "final" : "weekly"} report — ${reportDate}`,
