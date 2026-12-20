@@ -361,6 +361,35 @@ try {
     assert.deepEqual(await commands(page), resumed, "repeated approval is idempotent");
   });
 
+  await scenario("cross-tab Privacy withdrawal immediately stops the other loaded tag", { consent: "yes" }, async ({ page, context, scripts, origin }) => {
+    await visit(page, "/programme/" + campaign, "programme");
+    await page.waitForFunction(() => window.analyticsFixtureScriptLoaded === true);
+    const other = await context.newPage(), otherErrors = [];
+    pageOrigins.set(other, origin); other.on("pageerror", error => otherErrors.push(error.message));
+    await visit(other, "/bengaluru/basketball-coaching/?utm_source=instagram&utm_medium=social&utm_campaign=basketball-free-trial", "local-basketball");
+    await other.waitForFunction(() => window.analyticsFixtureScriptLoaded === true);
+    assert.equal(scripts.length, 2, "each tab has its own already-loaded local tag");
+    const firstSession = JSON.parse(await page.evaluate(key => sessionStorage.getItem(key), ACQUISITION_SESSION_KEY));
+    const otherSession = JSON.parse(await other.evaluate(key => sessionStorage.getItem(key), ACQUISITION_SESSION_KEY));
+    assert.equal(firstSession.campaign.source, "whatsapp"); assert.equal(otherSession.campaign.source, "instagram");
+    assert.equal(await other.evaluate(id => window["ga-disable-" + id], measurementId), false);
+    const otherBefore = await commands(other);
+
+    await navigate(page, "/privacy/", "privacy");
+    const preference = page.getByRole("complementary", { name: "Analytics preference", exact: true });
+    await preference.getByRole("status").filter({ hasText: "Analytics preference: allowed" }).waitFor();
+    await preference.getByRole("button", { name: "No thanks", exact: true }).click();
+    await other.waitForFunction(({ id, key }) => window["ga-disable-" + id] === true && sessionStorage.getItem(key) === null,
+      { id: measurementId, key: ACQUISITION_SESSION_KEY });
+    assert.equal(await page.evaluate(key => sessionStorage.getItem(key), ACQUISITION_SESSION_KEY), null);
+    assert.equal(await other.evaluate(key => localStorage.getItem(key), consentKey), "no");
+    assert.deepEqual(await commands(other), otherBefore, "the storage event alone pauses the second tag without emitting a hit");
+    await other.locator(".local-hero").getByRole("button", { name: "Request a free basketball trial", exact: true }).click();
+    await other.getByRole("dialog").waitFor();
+    assert.deepEqual(await commands(other), otherBefore, "later second-tab interactions cannot resume analytics");
+    assert.equal(scripts.length, 2); assert.deepEqual(otherErrors, []);
+  });
+
   for (const [placement, path, key, selector] of [
     ["local-hero", "/bengaluru/basketball-coaching/", "local-basketball", ".local-hero"],
     ["local-footer", "/bengaluru/basketball-coaching/", "local-basketball", ".local-next"],

@@ -5,7 +5,15 @@ export default function AnalyticsConsent({ inline = false, manage = false }) {
   const [show, setShow] = React.useState(false);
   const [choice, setChoice] = React.useState(null);
   React.useEffect(() => {
-    const cleanup = installClickAnalytics();
+    const removeClicks = installClickAnalytics();
+    function preferenceChanged(event) {
+      if (event.key !== "letsaimit-analytics-consent-v1" || event.newValue !== "no") return;
+      declineAnalytics();
+      setChoice("no");
+      setShow(false);
+    }
+    window.addEventListener("storage", preferenceChanged);
+    const cleanup = () => { removeClicks(); window.removeEventListener("storage", preferenceChanged); };
     if (!acquisitionOriginAllowed(window.location.origin) || navigator.globalPrivacyControl) {
       if (navigator.globalPrivacyControl) withdrawAcquisitionConsent();
       return cleanup;
