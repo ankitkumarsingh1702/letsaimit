@@ -1,17 +1,19 @@
 import { trackEvent } from "./analytics.js";
 import { getSupabaseClient } from "./supabase.js";
 import { submitEnquiry } from "./publicEnquiry.js";
+import { acquisitionForSubmission, normalizeAcquisition } from "./parentAcquisition.js";
 export { submitEnquiry, ENQUIRY_CONSENT_VERSION } from "./publicEnquiry.js";
 export const CONSENT_VERSION = "2026-11-05";
 export const PARENT_CONSENT_VERSION = "2026-11-09";
 export function newSubmissionId() { return crypto.randomUUID(); }
 
 /** Parent registration stays in the site; only a saved database receipt succeeds. */
-export async function saveRegistration(formType, data, consent, submissionId) {
-  return submitRegistration({ formType, data, consent, submissionId }, { client: getSupabaseClient() });
+export async function saveRegistration(formType, data, consent, submissionId, { acquisition } = {}) {
+  const approved = acquisitionForSubmission(acquisition, consent?.acquisition);
+  return submitRegistration({ formType, data, consent, submissionId, acquisition: approved }, { client: getSupabaseClient() });
 }
 
-export async function submitRegistration({ formType, data, consent, submissionId }, {
+export async function submitRegistration({ formType, data, consent, submissionId, acquisition }, {
   client, timeoutMs = 25000, onSaved = kind => trackEvent("lead_saved", { kind }),
 } = {}) {
   if (!client) {
@@ -20,10 +22,15 @@ export async function submitRegistration({ formType, data, consent, submissionId
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), timeoutMs);
   try {
+    const source = consent?.acquisition === true ? normalizeAcquisition(acquisition) : null;
+    // Marketing context has a separate explicit caller contract. Form data may
+    // never smuggle it into a request, and analytics receives only the form kind.
+    const { acquisition: _untrustedSource, acquisitionConsent: _untrustedConsent, ...registrationData } = data;
     const { data: receipt, error } = await client.rpc("submit_registration", { payload: {
         full_name: data.parentName, email: data.email, phone: data.phone,
-        metadata: { ...data, submissionId, formType, guardianConsent: consent.agreed === true && consent.guardian === true,
-          termsAccepted: consent.terms === true, termsVersion: consent.terms ? CONSENT_VERSION : "", consentVersion: PARENT_CONSENT_VERSION },
+        metadata: { ...registrationData, submissionId, formType, guardianConsent: consent.agreed === true && consent.guardian === true,
+          termsAccepted: consent.terms === true, termsVersion: consent.terms ? CONSENT_VERSION : "", consentVersion: PARENT_CONSENT_VERSION,
+          ...(source ? { acquisitionConsent: true, acquisition: source } : {}) },
       } }).abortSignal(controller.signal);
     if (controller.signal.aborted) throw new DOMException("Aborted", "AbortError");
     if (error) {

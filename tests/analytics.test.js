@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import { runInNewContext } from "node:vm";
 import { PUBLIC_PAGES, PAGE_META } from "../src/lib/seo.js";
 import { readRoute } from "../src/lib/routes.js";
-import { approvedAttribution, ANALYTICS_CAMPAIGNS } from "../src/lib/analyticsAttribution.js";
+import { approvedAttribution, approvedCampaign, ANALYTICS_CAMPAIGNS } from "../src/lib/analyticsAttribution.js";
 
 test("analytics page allowlist covers all public blog and local routes while excluding private pages and PII", async () => {
   for (const page of PUBLIC_PAGES) {
@@ -71,22 +71,38 @@ test("approved attribution preserves known search origins and finite campaign la
   assert.deepEqual(approvedAttribution("not a url", "https://www.google.com/"), { page_referrer: "" });
 });
 
-async function runtime({ href = "https://letsaimit.com/bengaluru/basketball-coaching/", choice = null, gpc = false, referrer = "https://www.google.com/search?q=private" } = {}) {
+async function runtime({ href = "https://letsaimit.com/bengaluru/basketball-coaching/", choice = null, gpc = false, referrer = "https://www.google.com/search?q=private", measurementId = "G-TEST123456" } = {}) {
   const scripts = [];
   const storage = new Map(choice == null ? [] : [["letsaimit-analytics-consent-v1", choice]]);
-  const window = { location: new URL(href) };
+  const session = new Map();
+  const sessionStorage = { getItem: key => session.get(key) ?? null, setItem: (key, value) => session.set(key, value), removeItem: key => session.delete(key) };
+  const window = { location: new URL(href), sessionStorage };
   const document = { referrer, head: { appendChild: script => scripts.push(script) }, createElement: () => ({}), body: { dataset: { page: readRoute(window.location) } } };
   const navigator = { globalPrivacyControl: gpc };
+  const acquisitionSource = (await readFile(new URL("../src/lib/parentAcquisition.js", import.meta.url), "utf8"))
+    .replace(/^import .*;\n/gm, "").replace(/export /g, "");
   const source = (await readFile(new URL("../src/lib/analytics.js", import.meta.url), "utf8"))
     .replace(/^import .*;\n/gm, "")
-    .replaceAll("import.meta.env", '({VITE_GA4_ID:"G-TEST123456",VITE_GA4_MANUAL_EVENTS_ONLY_CONFIRMED:"true"})')
+    .replaceAll("import.meta.env", JSON.stringify({ VITE_GA4_ID: measurementId, VITE_GA4_MANUAL_EVENTS_ONLY_CONFIRMED: "true" }))
     .replace(/export /g, "");
-  const api = runInNewContext(`(function(){${source};return {startAnalytics,trackPageView,trackEvent};})()`, {
-    PUBLIC_PAGES, PAGE_META, readRoute, approvedAttribution, window, document, navigator,
-    localStorage: { getItem: key => storage.get(key) ?? null }, Date,
+  const api = runInNewContext(`(function(){${acquisitionSource};${source};return {startAnalytics,declineAnalytics,trackPageView,trackEvent,readConsentedAcquisition,ACQUISITION_SESSION_KEY};})()`, {
+    PUBLIC_PAGES, PAGE_META, readRoute, approvedAttribution, approvedCampaign, window, document, navigator,
+    localStorage: { getItem: key => storage.get(key) ?? null }, Date, URL, URLSearchParams,
   });
-  return { ...api, window, navigator, scripts, storage, calls: () => (window.dataLayer || []).map(args => Array.from(args)) };
+  return { ...api, window, navigator, scripts, storage, session, calls: () => (window.dataLayer || []).map(args => Array.from(args)) };
 }
+
+test("real GA4 ID never initializes outside the exact production origin", async () => {
+  for (const origin of ["https://uat.letsaimit.com", "https://letsaimit-preview.vercel.app", "http://localhost:4173", "http://127.0.0.1:4173", "https://letsaimit.com.evil.test", "http://letsaimit.com"]) {
+    const app = await runtime({ choice: "yes", href: origin + "/programme/?utm_source=whatsapp&utm_medium=social&utm_campaign=basketball-free-trial", measurementId: "G-59G8BK3LH9" });
+    app.startAnalytics({ consent: true }); app.trackPageView("programme"); app.trackEvent("free_trial_click", { context: "local-hero" });
+    assert.equal(app.scripts.length, 0, origin); assert.deepEqual(app.calls(), [], origin);
+    assert.equal(app.window.gtag, undefined, origin); assert.equal(app.window["ga-disable-G-59G8BK3LH9"], true, origin);
+    assert.equal(app.session.size, origin === "https://uat.letsaimit.com" ? 1 : 0, "only the approved UAT origin may retain separately consented first-party campaign context");
+  }
+  const app = await runtime({ choice: "yes", measurementId: "G-59G8BK3LH9" });
+  app.startAnalytics(); assert.equal(app.scripts.length, 1);
+});
 
 test("runtime collection requires affirmative consent, eligible current route and no GPC", async () => {
   for (const options of [{}, { choice: "no" }, { choice: "yes", gpc: true }, { choice: "yes", href: "https://letsaimit.com/parent/?email=parent@example.com" }, { choice: "yes", href: "https://letsaimit.com/sign-in/?token=secret" }]) {
@@ -153,5 +169,51 @@ test("runtime pauses the loaded tag on private routes/GPC and resumes consented 
   app.navigator.globalPrivacyControl = false;
   app.storage.set("letsaimit-analytics-consent-v1", "no");
   app.trackEvent("whatsapp_click");
+  assert.equal(app.calls().length, count);
+});
+
+test("decline and GPC withdraw actual consented acquisition storage and suppress later commands", async () => {
+  for (const privacy of ["decline", "gpc"]) {
+    const app = await runtime({ choice: "yes", href: "https://letsaimit.com/programme/?utm_source=whatsapp&utm_medium=social&utm_campaign=parent-onboarding&email=parent@example.test" });
+    app.startAnalytics();
+    assert.equal(app.session.size, 1);
+    assert.equal(app.readConsentedAcquisition().source, "whatsapp");
+    assert.doesNotMatch([...app.session.values()].join(), /parent@|example.test|utm_|email=/);
+    const count = app.calls().length;
+    if (privacy === "decline") { app.storage.set("letsaimit-analytics-consent-v1", "no"); app.declineAnalytics(); }
+    else { app.navigator.globalPrivacyControl = true; app.startAnalytics(); }
+    assert.equal(app.session.size, 0, privacy); assert.equal(app.readConsentedAcquisition(), null);
+    app.trackPageView("programme"); app.trackEvent("free_trial_click", { context: "fitness-article" });
+    assert.equal(app.calls().length, count); assert.equal(app.window["ga-disable-G-TEST123456"], true);
+  }
+});
+
+test("CTA measurement accepts only bounded placement and form labels", async () => {
+  const app = await runtime({ choice: "yes" }); app.startAnalytics();
+  for (const context of ["local-hero", "local-footer", "fitness-article"]) {
+    app.trackEvent("free_trial_click", { kind: "trial", context });
+    const meta = app.calls().at(-1)[2];
+    assert.equal(meta.cta_placement, context); assert.equal(meta.form_kind, "trial");
+    assert.deepEqual(Object.keys(meta).sort(), ["cta_placement", "form_kind", "page_name"]);
+  }
+  for (const context of ["parent@example.test", "https://private.test/?child=name", "fitness-article-private", "", null]) {
+    app.trackEvent("free_trial_click", { kind: "private-child-name", context });
+    assert.deepEqual(Object.keys(app.calls().at(-1)[2]), ["page_name"]);
+  }
+  assert.doesNotMatch(JSON.stringify(app.calls()), /parent@|private.test|private-child-name|fitness-article-private/);
+});
+
+test("reallowing after withdrawal resumes the existing tag without a second configuration or duplicate view", async () => {
+  const app = await runtime({ choice: "yes" }); app.startAnalytics();
+  app.storage.set("letsaimit-analytics-consent-v1", "no"); app.declineAnalytics();
+  const before = app.calls().length;
+  app.window.location = new URL("https://letsaimit.com/privacy/"); app.trackPageView("privacy");
+  assert.equal(app.calls().length, before);
+  app.storage.set("letsaimit-analytics-consent-v1", "yes"); app.startAnalytics({ consent: true });
+  assert.equal(app.window["ga-disable-G-TEST123456"], false);
+  assert.equal(app.scripts.length, 1); assert.equal(app.calls().filter(call => call[0] === "config").length, 1);
+  assert.equal(app.calls().filter(call => call[0] === "event" && call[1] === "page_view").length, 2);
+  assert.equal(app.calls().at(-1)[2].page_location, "https://letsaimit.com/privacy/");
+  const count = app.calls().length; app.startAnalytics({ consent: true });
   assert.equal(app.calls().length, count);
 });

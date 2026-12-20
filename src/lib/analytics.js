@@ -1,6 +1,7 @@
 import { PUBLIC_PAGES, PAGE_META } from "./seo.js";
 import { readRoute } from "./routes.js";
 import { approvedAttribution } from "./analyticsAttribution.js";
+import { acquisitionOriginAllowed, googleAnalyticsOriginAllowed, rememberConsentedAcquisition, readConsentedAcquisition, withdrawAcquisitionConsent } from "./parentAcquisition.js";
 
 const ALLOWED_EVENTS = new Set([
   "page_view",
@@ -21,6 +22,7 @@ let analyticsReady = false;
 let consentGiven = false;
 let acquisition = null;
 let lastTrackedPage = null;
+let campaignCaptureAttempted = false;
 export const analyticsConfigured = /^G-[A-Z0-9]+$/.test(GA_ID) && import.meta.env?.VITE_GA4_MANUAL_EVENTS_ONLY_CONFIRMED === "true";
 
 function savedChoice() {
@@ -36,6 +38,7 @@ function currentPage() {
 function trackingPage() {
   const page = currentPage();
   const allowed = analyticsConfigured && analyticsReady && consentGiven && page
+    && googleAnalyticsOriginAllowed(window.location.origin)
     && !navigator.globalPrivacyControl && savedChoice() !== "no";
   if (analyticsConfigured) window[`ga-disable-${GA_ID}`] = !allowed;
   if (!allowed) lastTrackedPage = null;
@@ -51,16 +54,25 @@ function pageMetadata(page) {
 }
 
 export function startAnalytics({ consent = false } = {}) {
-  if (!analyticsConfigured) return;
   if (navigator.globalPrivacyControl || !currentPage()
+    || !acquisitionOriginAllowed(window.location.origin)
     || (!consent && !consentGiven && savedChoice() !== "yes")) {
-    window[`ga-disable-${GA_ID}`] = true;
+    if (analyticsConfigured) window[`ga-disable-${GA_ID}`] = true;
+    if (navigator.globalPrivacyControl || savedChoice() === "no") withdrawAcquisitionConsent();
     return;
   }
-  if (analyticsReady) { trackPageView(); return; }
+  if (!campaignCaptureAttempted) {
+    rememberConsentedAcquisition({ href: window.location.href, consent: true });
+    campaignCaptureAttempted = true;
+  }
+  if (!analyticsConfigured || !googleAnalyticsOriginAllowed(window.location.origin)) return;
   consentGiven = true;
-  // Consent-time, in-memory acquisition only; no pre-consent storage or capture.
+  if (analyticsReady) { trackPageView(); return; }
+  // Only finite consent-time labels may survive sign-in; never raw URL data.
   acquisition = approvedAttribution(window.location.href, document.referrer);
+  const carried = readConsentedAcquisition();
+  if (!acquisition.campaign_source && carried) acquisition = { ...acquisition,
+    campaign_source: carried.source, campaign_medium: carried.medium, campaign_name: carried.campaign };
   analyticsReady = true;
   const page = trackingPage();
   if (!page) return;
@@ -86,6 +98,13 @@ export function startAnalytics({ consent = false } = {}) {
   document.head.appendChild(script);
   trackPageView();
 }
+export function declineAnalytics() {
+  consentGiven = false;
+  campaignCaptureAttempted = false;
+  lastTrackedPage = null;
+  withdrawAcquisitionConsent();
+  if (analyticsConfigured) window[`ga-disable-${GA_ID}`] = true;
+}
 export function trackPageView(page) {
   const key = trackingPage();
   if (!key || (page !== undefined && page !== key) || lastTrackedPage === key) return;
@@ -98,11 +117,12 @@ export function trackPageView(page) {
     ...metadata,
   });
 }
-export function trackEvent(name, { page, kind } = {}) {
+export function trackEvent(name, { page, kind, context } = {}) {
   const safePage = trackingPage();
   if (!safePage || !ALLOWED_EVENTS.has(name) || name === "page_view") return;
   const meta = { page_name: safePage };
   if (["trial", "enrol", "society", "school"].includes(kind)) meta.form_kind = kind;
+  if (["local-hero", "local-footer", "fitness-article"].includes(context)) meta.cta_placement = context;
   // Never send field values, parent/child details, full URLs or WhatsApp message text.
   window.gtag("event", name, meta);
 }
@@ -114,7 +134,7 @@ export function installClickAnalytics() {
     const href = target.getAttribute("href") || "";
     if (href.startsWith("tel:")) trackEvent("call_click");
     else if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(href)) trackEvent("whatsapp_click");
-    else if (action === "trial") trackEvent("free_trial_click");
+    else if (action === "trial") trackEvent("free_trial_click", { context: target.dataset.ctaContext });
     else if (action === "enroll" || action === "enrol") trackEvent("enrol_click");
     else if (action === "society") trackEvent("society_enquiry_click");
     else if (action === "school") trackEvent("school_enquiry_click");

@@ -14,6 +14,8 @@ function Arrow({ up = false }) {
 function TrialButton({
   className = "btn-lime",
   children = "Request a free trial",
+  sport,
+  context,
 }) {
   let { openForm } = useSiteActions();
   return (
@@ -21,7 +23,8 @@ function TrialButton({
       type="button"
       className={`btn ${className}`}
       data-action="trial"
-      onClick={(event) => openForm("trial", event.currentTarget)}
+      data-cta-context={["local-hero", "local-footer", "fitness-article"].includes(context) ? context : undefined}
+      onClick={(event) => openForm("trial", event.currentTarget, { sport })}
     >
       {children}
       <Arrow />
@@ -29,7 +32,7 @@ function TrialButton({
   );
 }
 function RegisterLink({ className = "btn-lime" }) {
-  return <a className={`btn ${className}`} href="/register/">Register your child<Arrow /></a>;
+  return <a className={`btn ${className}`} data-action="enrol" href="/register/">Register your child<Arrow /></a>;
 }
 function SocietyButton({
   className = "btn-lime",

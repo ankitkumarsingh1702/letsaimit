@@ -7,6 +7,7 @@ import { createServer } from "vite";
 import react from "@vitejs/plugin-react";
 import { chromium } from "playwright";
 import { PAGE_META } from "../src/lib/seo.js";
+import { ACQUISITION_MAX_AGE_MS, ACQUISITION_SESSION_KEY } from "../src/lib/parentAcquisition.js";
 
 // Real App, consent controls, analytics module and CSS; only the backend and
 // Google's script are replaced. These cases never open an operator profile or
@@ -47,25 +48,30 @@ const server = await createServer({
 });
 
 const results = [];
+const pageOrigins = new WeakMap();
 let browser;
 try {
   await server.listen();
-  const origin = `http://127.0.0.1:${server.httpServer.address().port}`;
+  const localOrigin = `http://127.0.0.1:${server.httpServer.address().port}`;
+  // Exercise the production guard without relaxing it: every request on this
+  // virtual browser origin is served by local Vite, never the live website.
+  const origin = "https://letsaimit.com";
   const channel = process.env.PLAYWRIGHT_CHANNEL === undefined ? "chrome" : process.env.PLAYWRIGHT_CHANNEL;
   browser = await chromium.launch({ headless: true, ...(channel ? { channel } : {}) });
 
   async function scenario(name, config, run) {
     if (process.env.ANALYTICS_CASE_FILTER && !name.includes(process.env.ANALYTICS_CASE_FILTER)) return;
     const viewport = config.viewport || { width: 1440, height: 900 };
-    const context = await browser.newContext({ viewport, isMobile: viewport.width < 700, hasTouch: viewport.width < 700, reducedMotion: "reduce" });
+    const virtualOrigin = config.origin || origin;
+    const context = await browser.newContext({ viewport, isMobile: viewport.width < 700, hasTouch: viewport.width < 700, reducedMotion: "reduce", serviceWorkers: "block" });
     const scripts = [], external = [], mutations = [], errors = [], collections = [];
-    await context.route("**/*", route => {
+    await context.route("**/*", async route => {
       const request = route.request(), url = new URL(request.url());
       if (url.origin === "https://www.googletagmanager.com" && url.pathname === "/gtag/js" && url.searchParams.get("id") === measurementId) {
         scripts.push(url.href);
         return route.fulfill({ contentType: "application/javascript", body: (realSdk || "") + ";window.analyticsFixtureScriptLoaded=true;" });
       }
-      if (realSdk && url.origin !== origin && /\/(?:g\/|ccm\/)?collect(?:\?|$)/.test(url.pathname)) {
+      if (realSdk && url.origin !== virtualOrigin && /\/(?:g\/|ccm\/)?collect(?:\?|$)/.test(url.pathname)) {
         const query = url.searchParams, body = request.postData() || "";
         // Retain complete synthetic transport only in memory for assertions.
         // Never print or write SDK-generated client/session identifiers.
@@ -76,9 +82,10 @@ try {
         }
         return route.fulfill({ status: 204, headers: { "Access-Control-Allow-Origin": "*" }, body: "" });
       }
-      if (url.origin !== origin) { external.push(url.origin + url.pathname); return route.abort(); }
+      if (url.origin !== virtualOrigin) { external.push(url.origin + url.pathname); return route.abort(); }
       if (!["GET", "HEAD"].includes(request.method())) { mutations.push(request.method() + " " + url.pathname); return route.abort(); }
-      return route.continue();
+      const response = await route.fetch({ url: localOrigin + url.pathname + url.search, maxRedirects: 0 });
+      return route.fulfill({ response });
     });
     await context.addInitScript(({ consent, gpc, referrer, key }) => {
       if (consent) localStorage.setItem(key, consent);
@@ -86,10 +93,11 @@ try {
       Object.defineProperty(document, "referrer", { configurable: true, get: () => referrer || "" });
     }, { ...config, key: consentKey });
     const page = await context.newPage();
+    pageOrigins.set(page, virtualOrigin);
     page.setDefaultTimeout(10000);
     page.on("pageerror", error => errors.push(error.message));
     try {
-      await run({ page, context, scripts, origin, collections });
+      await run({ page, context, scripts, origin: virtualOrigin, collections });
       assert.deepEqual(errors, [], name + ": no browser runtime errors");
       assert.deepEqual(mutations, [], name + ": no provider or form mutations");
       assert.equal(external.filter(url => /google-analytics\.com|analytics\.google\.com|supabase/i.test(url)).length, 0, name + ": no real analytics/backend request attempted");
@@ -102,7 +110,7 @@ try {
   }
 
   async function visit(page, path, key) {
-    await page.goto(origin + path, { waitUntil: "networkidle" });
+    await page.goto(pageOrigins.get(page) + path, { waitUntil: "networkidle" });
     await page.locator(`body[data-page="${key}"]`).waitFor();
   }
   async function navigate(page, path, key) {
@@ -196,6 +204,16 @@ try {
     await assertOff(page, scripts);
     assert.equal(await page.getByRole("button", { name: "Allow analytics", exact: true }).count(), 0);
   });
+  for (const otherOrigin of ["https://uat.letsaimit.com", "https://letsaimit-preview.vercel.app", "http://localhost:4173"]) {
+    await scenario("origin guard blocks Google on " + new URL(otherOrigin).hostname, { consent: "yes", origin: otherOrigin }, async ({ page, scripts }) => {
+      await visit(page, "/programme/?utm_source=whatsapp&utm_medium=social&utm_campaign=parent-onboarding", "programme");
+      await assertOff(page, scripts);
+      assert.equal(await page.evaluate(() => typeof window.gtag), "undefined");
+      const saved = await page.evaluate(key => sessionStorage.getItem(key), ACQUISITION_SESSION_KEY);
+      if (otherOrigin === "https://uat.letsaimit.com") assert.equal(JSON.parse(saved).campaign.source, "whatsapp", "approved staging first-party context is independent of Google collection");
+      else assert.equal(saved, null, "preview/local cannot capture production campaign context");
+    });
+  }
   for (const key of ["parent", "coaching", "admin", "signin"]) {
     await scenario("private " + key + " never initializes", { consent: "yes" }, async ({ page, scripts }) => {
       await visit(page, `${PAGE_META[key].path}?email=parent%40example.test&token=private-fixture`, key);
@@ -279,6 +297,87 @@ try {
     assert.doesNotMatch(JSON.stringify(data), /accounts\.google|private-fixture|token=/);
   });
 
+  await scenario("consented campaign survives a simulated OAuth return without extending its lifetime", { consent: "yes", referrer: "https://accounts.google.com/o/oauth2?code=private-fixture" }, async ({ page, scripts }) => {
+    await visit(page, "/bengaluru/basketball-coaching/" + campaign + "&email=parent%40example.test", "local-basketball");
+    await page.waitForFunction(() => window.analyticsFixtureScriptLoaded === true);
+    const initial = JSON.parse(await page.evaluate(key => sessionStorage.getItem(key), ACQUISITION_SESSION_KEY));
+    assert.equal(initial.expiresAt - initial.createdAt, ACQUISITION_MAX_AGE_MS);
+    assert.deepEqual(Object.keys(initial.campaign).sort(), ["campaign", "consentVersion", "medium", "source"]);
+    assert.equal(initial.campaign.source, "whatsapp");
+    assert.doesNotMatch(JSON.stringify(initial), /parent@|example.test|utm_|email=|code=/);
+
+    await visit(page, "/parent/?code=private-fixture&state=private-fixture", "parent");
+    assert.equal(scripts.length, 1, "private return does not load another Google script");
+    assert.deepEqual(await commands(page), []);
+    await visit(page, "/programme/", "programme");
+    await page.waitForFunction(() => window.analyticsFixtureScriptLoaded === true);
+    let data = await commands(page);
+    assert.equal(configurations(data)[0].campaign_source, "whatsapp");
+    assert.equal(configurations(data)[0].campaign_name, "basketball-free-trial");
+    assert.equal(configurations(data)[0].page_referrer, "");
+    assertCanonical(configurations(data)[0], "/programme/");
+    const carried = JSON.parse(await page.evaluate(key => sessionStorage.getItem(key), ACQUISITION_SESSION_KEY));
+    assert.equal(carried.createdAt, initial.createdAt); assert.equal(carried.expiresAt, initial.expiresAt, "clean navigation and reads never renew the30-minute grant");
+    const expired = await page.evaluate(async expiresAt => {
+      const acquisition = await import('/src/lib/parentAcquisition.js');
+      return acquisition.readConsentedAcquisition({ now: expiresAt });
+    }, initial.expiresAt);
+    assert.equal(expired, null);
+    assert.equal(await page.evaluate(key => sessionStorage.getItem(key), ACQUISITION_SESSION_KEY), null);
+    await visit(page, "/bengaluru/basketball-coaching/", "local-basketball");
+    await page.waitForFunction(() => window.analyticsFixtureScriptLoaded === true);
+    data = await commands(page); assertNoCampaign(data);
+    assert.doesNotMatch(JSON.stringify(data), /parent@|example.test|accounts\.google|private-fixture|code=|state=/);
+  });
+
+  await scenario("Privacy controls withdraw and reallow without another Google script", { consent: "yes" }, async ({ page, scripts }) => {
+    await visit(page, "/programme/" + campaign, "programme");
+    await page.waitForFunction(() => window.analyticsFixtureScriptLoaded === true);
+    assert.ok(await page.evaluate(key => sessionStorage.getItem(key), ACQUISITION_SESSION_KEY));
+    await navigate(page, "/privacy/", "privacy");
+    const preference = page.getByRole("complementary", { name: "Analytics preference", exact: true });
+    await preference.getByRole("status").filter({ hasText: "Analytics preference: allowed" }).waitFor();
+    const before = await commands(page);
+    await preference.getByRole("button", { name: "No thanks", exact: true }).click();
+    await preference.getByRole("status").filter({ hasText: "Analytics preference: declined" }).waitFor();
+    assert.equal(await page.evaluate(key => localStorage.getItem(key), consentKey), "no");
+    assert.equal(await page.evaluate(key => sessionStorage.getItem(key), ACQUISITION_SESSION_KEY), null);
+    assert.equal(await page.evaluate(id => window["ga-disable-" + id], measurementId), true);
+    assert.deepEqual(await commands(page), before);
+    await navigate(page, "/programme/", "programme");
+    assert.deepEqual(await commands(page), before, "returning to a public page cannot resume a withdrawn choice");
+    await navigate(page, "/privacy/", "privacy");
+    await preference.getByRole("status").filter({ hasText: "Analytics preference: declined" }).waitFor();
+    await preference.getByRole("button", { name: "Allow analytics", exact: true }).click();
+    await preference.getByRole("status").filter({ hasText: "Analytics preference: allowed" }).waitFor();
+    const resumed = await commands(page);
+    assert.equal(await page.evaluate(key => localStorage.getItem(key), consentKey), "yes");
+    assert.equal(await page.evaluate(id => window["ga-disable-" + id], measurementId), false);
+    assert.equal(scripts.length, 1); assert.equal(configurations(resumed).length, 1);
+    assert.equal(views(resumed).length, views(before).length + 1, "reallow resumes one canonical view on the current page");
+    assertCanonical(views(resumed).at(-1), "/privacy/");
+    assert.equal(await page.evaluate(key => sessionStorage.getItem(key), ACQUISITION_SESSION_KEY), null, "a clean privacy page does not recreate a withdrawn campaign");
+    await preference.getByRole("button", { name: "Allow analytics", exact: true }).click();
+    assert.deepEqual(await commands(page), resumed, "repeated approval is idempotent");
+  });
+
+  for (const [placement, path, key, selector] of [
+    ["local-hero", "/bengaluru/basketball-coaching/", "local-basketball", ".local-hero"],
+    ["local-footer", "/bengaluru/basketball-coaching/", "local-basketball", ".local-next"],
+    ["fitness-article", "/blogs/kids-fitness-programmes-bangalore/", "blog-kids-fitness-programmes-bangalore", '[aria-labelledby="article-coaching-title"]'],
+  ]) {
+    await scenario("real basketball trial CTA retains safe placement " + placement, {}, async ({ page }) => {
+      await visit(page, path, key); await allow(page);
+      await page.locator(selector).getByRole("button", { name: "Request a free basketball trial", exact: true }).click();
+      const dialog = page.getByRole("dialog"); await dialog.waitFor();
+      assert.equal(await dialog.getByLabel("Sport", { exact: true }).inputValue(), "Basketball");
+      const clicks = (await commands(page)).filter(item => item[0] === "event" && item[1] === "free_trial_click");
+      assert.equal(clicks.length, 1); assert.equal(clicks[0][2].cta_placement, placement);
+      assert.deepEqual(Object.keys(clicks[0][2]).sort(), ["cta_placement", "page_name"]);
+      assert.equal((await commands(page)).some(item => item[0] === "event" && item[1] === "lead_saved"), false, "opening a trial is not a submitted enquiry");
+    });
+  }
+
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
     await scenario("basketball presentation " + viewport.width + "px", { viewport }, async ({ page, scripts }) => {
       await visit(page, "/bengaluru/basketball-coaching/", "local-basketball");
@@ -290,6 +389,17 @@ try {
       assert.ok(geometry.scrollWidth <= geometry.width + 1, "basketball page has no horizontal overflow");
       await assertOff(page, scripts);
       if (artifacts) await page.screenshot({ path: join(artifacts, `basketball-${viewport.width}.png`), fullPage: true, animations: "disabled" });
+    });
+    await scenario("fitness trial presentation " + viewport.width + "px", { viewport }, async ({ page, scripts }) => {
+      await visit(page, "/blogs/kids-fitness-programmes-bangalore/", "blog-kids-fitness-programmes-bangalore");
+      const card = page.getByRole("complementary").filter({ has: page.locator("#article-coaching-title") });
+      await card.getByRole("heading", { name: "Could basketball suit your child?", exact: true }).waitFor();
+      assert.equal(await card.getByRole("link").getAttribute("href"), "/bengaluru/basketball-coaching/");
+      assert.equal(await card.getByRole("button", { name: "Request a free basketball trial", exact: true }).count(), 1);
+      const geometry = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth }));
+      assert.ok(geometry.scrollWidth <= geometry.width + 1, "fitness contextual trial has no horizontal overflow");
+      await assertOff(page, scripts);
+      if (artifacts) await page.screenshot({ path: join(artifacts, `fitness-trial-${viewport.width}.png`), fullPage: true, animations: "disabled" });
     });
   }
   if (artifacts) await writeFile(join(artifacts, "analytics-browser-results.json"), JSON.stringify(results, null, 2));

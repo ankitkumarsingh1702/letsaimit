@@ -11,7 +11,7 @@ declare production_ref text:=current_setting('letsaimit.production_ref',true);
   owner_email text:=lower(btrim(current_setting('letsaimit.approved_owner_email',true)));
   coach_email text:=lower(btrim(current_setting('letsaimit.approved_coach_email',true)));
   name text;column_name text;relation regclass;routine regprocedure;
-  rls boolean;n bigint;valid boolean;intake record;
+  rls boolean;n bigint;valid boolean;intake record;acquisition_probe jsonb;normalized_probe jsonb;
   tables text[]:=array['public.allowed_admins','public.registrations','public.enquiries','public.consulting_enquiries',
     'private.notification_settings','private.notification_digest_windows','private.notification_activity','private.admin_notification_outbox','private.enquiry_notification_recipients',
     'private.billing_settings','private.billing_accounts','private.billing_invoices','private.billing_ledger','private.billing_jobs',
@@ -221,6 +221,22 @@ begin
     and (has_function_privilege('anon',p.oid,'EXECUTE')
       or (p.proname<>'is_allowed_admin' and has_function_privilege('authenticated',p.oid,'EXECUTE')))) then
     raise exception 'FRESH_BACKEND_PRIVATE_FUNCTION_GRANT';
+  end if;
+  -- Pure normalization probes verify the optional consent contract without
+  -- inserting a customer/test row, sending analytics or creating notifications.
+  acquisition_probe:=jsonb_build_object('full_name','Acceptance probe','email','probe@example.invalid','phone','+12025550123',
+    'metadata',jsonb_build_object('submissionId','00000000-0000-4000-8000-000000000033','formType','trial',
+      'age','9','community','Synthetic community','sport','Basketball','phoneCountry','US',
+      'guardianConsent',true,'consentVersion','2026-11-09','acquisitionConsent',true,
+      'acquisition',jsonb_build_object('source','whatsapp','medium','social','campaign','basketball-free-trial','consentVersion','2026-12-20')));
+  normalized_probe:=private.registration_fields_without_billing(acquisition_probe);
+  if normalized_probe->'metadata'->'acquisition' is distinct from acquisition_probe->'metadata'->'acquisition'
+    or normalized_probe->'metadata'->'acquisitionConsent' is distinct from 'true'::jsonb then
+    raise exception 'FRESH_BACKEND_REGISTRATION_ACQUISITION_REQUIRED';
+  end if;
+  normalized_probe:=private.registration_fields_without_billing(jsonb_set(acquisition_probe,'{metadata,acquisitionConsent}','false'::jsonb));
+  if (normalized_probe->'metadata') ?| array['acquisition','acquisitionConsent'] then
+    raise exception 'FRESH_BACKEND_REGISTRATION_ACQUISITION_CONSENT_REQUIRED';
   end if;
   foreach name in array array['private.require_google_user()','public.list_my_registrations()','public.list_my_billing()',
     'public.list_my_tracker()','public.list_staff_tracker(date)','public.list_staff_tracker(date,text)','public.has_coaching_assignments()',

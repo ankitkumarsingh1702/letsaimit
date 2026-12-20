@@ -8,6 +8,7 @@ import CountryCombobox from "./CountryCombobox.jsx";
 import { useAdminAuth } from "../../context/AdminAuth.jsx";
 import { storeRegistrationDraft, readRegistrationDraft, storeRegistrationRetry, matchingRegistrationRetryId, storeTrialSubmissionIntent, readTrialSubmissionIntent, clearTrialSubmissionIntent, clearRegistrationDraft, clearRegistrationDrafts, shouldClearBoundRegistration, canConfirmRegistrationReceipt } from "./registrationDraft.js";
 import { fetchBillingTerms } from "../billing/billingData.js";
+import { acquisitionForSubmission, readConsentedAcquisition } from "../../lib/parentAcquisition.js";
 import "./registration.css";
 
 export function QuotedBillingPolicy() {
@@ -35,7 +36,7 @@ export function completeVerifiedRegistrationSave({ receipt, submittedUserId, ver
   return true;
 }
 
-export default function ParentRegistration({ mode, active, onSaved, onStageChange, onBusyChange, Arrow }) {
+export default function ParentRegistration({ mode, active, initialSport, onSaved, onStageChange, onBusyChange, Arrow }) {
   const auth = useAdminAuth();
   const isEnrol = mode === "enroll";
   const googleUserId = auth.user?.isGoogle ? auth.user.id : null;
@@ -55,6 +56,8 @@ export default function ParentRegistration({ mode, active, onSaved, onStageChang
   const [saveError, setSaveError] = useState("");
   const saveErrorRef = useRef(null);
   const [restored, setRestored] = useState(false);
+  const [acquisitionContext, setAcquisitionContext] = useState(null);
+  const acquisitionContextRef = useRef(null);
   const submissionId = useRef(null);
   const submissionUserId = useRef(null);
   const pending = useRef(false);
@@ -86,12 +89,15 @@ export default function ParentRegistration({ mode, active, onSaved, onStageChang
         setReview(isEnrol);
         submissionId.current = null;
         submissionUserId.current = null;
+      } else if (!isEnrol && !getValues("sport") && REGISTRATION_SPORTS.includes(initialSport)) {
+        setValue("sport", initialSport);
       }
+      setValue("acquisitionConsent", false);
       setStatus(pending.current ? "saving" : "idle");
       setSaveError("");
     }
     return () => { activeRef.current = false; requestGeneration.current += 1; };
-  }, [active, isEnrol, mode, reset, resumeEnrol, googleUserId]);
+  }, [active, isEnrol, mode, reset, resumeEnrol, googleUserId, initialSport, getValues, setValue]);
   useLayoutEffect(() => {
     if (shouldClearBoundRegistration(boundAccount.current, googleUserId)) {
       reset(createRegistrationDraft()); clearRegistrationDrafts(); setRestored(false); setReview(false);
@@ -100,8 +106,24 @@ export default function ParentRegistration({ mode, active, onSaved, onStageChang
     requestGeneration.current += 1;
     submissionId.current = null; submissionUserId.current = null;
     setStatus("idle"); setSaveError("");
-    setValue("consent", false); setValue("terms", false); setValue("billingConsent", false);
+    setValue("consent", false); setValue("terms", false); setValue("billingConsent", false); setValue("acquisitionConsent", false);
   }, [googleUserId, reset, setValue]);
+  useEffect(() => {
+    if (!active) { acquisitionContextRef.current = null; setAcquisitionContext(null); return; }
+    function refreshAcquisition() {
+      const next = readConsentedAcquisition();
+      if (JSON.stringify(next) === JSON.stringify(acquisitionContextRef.current)) return;
+      acquisitionContextRef.current = next;
+      setAcquisitionContext(next);
+      setValue("acquisitionConsent", false);
+    }
+    refreshAcquisition();
+    // Only an open form checks its short-lived tab label. No provider/GA request.
+    const timer = window.setInterval(refreshAcquisition, 1000);
+    window.addEventListener("focus", refreshAcquisition);
+    window.addEventListener("storage", refreshAcquisition);
+    return () => { window.clearInterval(timer); window.removeEventListener("focus", refreshAcquisition); window.removeEventListener("storage", refreshAcquisition); };
+  }, [active, googleUserId, setValue]);
   useLayoutEffect(() => {
     if (active && isEnrol) onStageChange?.(reviewing ? "review" : "details");
   }, [active, isEnrol, onStageChange, reviewing]);
@@ -140,7 +162,10 @@ export default function ParentRegistration({ mode, active, onSaved, onStageChang
     </div>{errorMessage(name)}</div>;
   }
 
-  async function submit(values, authorizedIntent = null) {
+  async function submit(values, intentOrEvent = null) {
+    // react-hook-form's ordinary second argument is a DOM event. Only the
+    // internally verified trial-intent shape may carry OAuth send consent.
+    const authorizedIntent = intentOrEvent?.mode === "trial" && typeof intentOrEvent.submissionId === "string" ? intentOrEvent : null;
     if (!active || pending.current) return;
     if (isEnrol && !reviewing && googleUserId) {
       if (restored) storeRegistrationDraft(mode, values, undefined, undefined, googleUserId);
@@ -170,14 +195,15 @@ export default function ParentRegistration({ mode, active, onSaved, onStageChang
         if (auth.user?.isGoogle) throw new Error("Your Google account changed. Sign in again before sending.");
         if (!storeRegistrationDraft(mode, values)) throw new Error("Your browser could not keep these answers for sign-in. Allow this site's session storage and try again.");
         const intentId = submissionId.current ||= newSubmissionId();
-        if (!storeTrialSubmissionIntent(values, intentId)) throw new Error("Your browser could not keep your send confirmation. Please try again.");
+        const acquisition = acquisitionForSubmission(acquisitionContextRef.current, values.acquisitionConsent);
+        if (!storeTrialSubmissionIntent(values, intentId, undefined, undefined, { acquisition })) throw new Error("Your browser could not keep your send confirmation. Please try again.");
         setStatus("signing_in");
         openingGoogle = true;
         await auth.signIn("/parent/?resume=trial", { trialSubmissionId: intentId });
         return;
       }
       if (!auth.user?.isGoogle || auth.user.id !== actor.id) {
-        setValue("consent", false); setValue("terms", false); setValue("billingConsent", false);
+        setValue("consent", false); setValue("terms", false); setValue("billingConsent", false); setValue("acquisitionConsent", false);
         setSaveError("Check the Google account shown below and confirm consent again before sending.");
         setStatus("idle");
         return;
@@ -187,7 +213,9 @@ export default function ParentRegistration({ mode, active, onSaved, onStageChang
       const id = submissionId.current ||= matchingRegistrationRetryId(mode, actor.id, data) || newSubmissionId();
       storeRegistrationRetry(mode, values, { userId: actor.id, submissionId: id, data });
       setStatus("saving");
-      const receipt = await saveRegistration(isEnrol ? "enrol" : "trial", data, { agreed: true, guardian: true, terms: isEnrol }, id);
+      const acquisition = acquisitionForSubmission(authorizedIntent?.acquisition || acquisitionContextRef.current,
+        values.acquisitionConsent === true && (!authorizedIntent || authorizedIntent.acquisitionConsent === true));
+      const receipt = await saveRegistration(isEnrol ? "enrol" : "trial", data, { agreed: true, guardian: true, terms: isEnrol, acquisition: Boolean(acquisition) }, id, { acquisition });
       const currentActor = await auth.verifyGoogleUser();
       if (!currentActor || currentActor.id !== actor.id) throw new Error("Your Google account changed. Check the account and submit again.");
       completeVerifiedRegistrationSave({ receipt, submittedUserId: actor.id, verifiedUser: currentActor, generation, currentGeneration: requestGeneration.current, active: activeRef.current,
@@ -285,7 +313,8 @@ export default function ParentRegistration({ mode, active, onSaved, onStageChang
       if (pending.current || !currentIntent || currentIntent.submissionId !== intent.submissionId) return;
       attemptedIntent.current = intent.submissionId;
       submissionId.current = intent.submissionId; submissionUserId.current = googleUserId;
-      const authorizedValues = { ...currentIntent.values, consent: true };
+      const acquisition = acquisitionForSubmission(currentIntent.acquisition, currentIntent.acquisitionConsent);
+      const authorizedValues = { ...currentIntent.values, consent: true, acquisitionConsent: Boolean(acquisition) };
       reset(authorizedValues);
       void submit(authorizedValues, currentIntent);
     }, 0);
@@ -299,7 +328,10 @@ export default function ParentRegistration({ mode, active, onSaved, onStageChang
   const details = reviewing ? getValues() : null;
 
   return <form className="fm-form registration-form" data-form-mode={mode} hidden={!active}
-    noValidate onSubmit={handleSubmit(submit, focusInvalid)} onChange={event => { if (event.target.name) markEdited(); }}>
+    noValidate onSubmit={handleSubmit(submit, focusInvalid)} onChange={event => {
+      if (event.target.name === "acquisitionConsent") clearTrialSubmissionIntent();
+      else if (event.target.name) markEdited();
+    }}>
     <fieldset className="fm-fieldset" disabled={!active || busy || isEnrol && authBusy}>
       {isEnrol ? <div className="registration-detail-groups" hidden={reviewing}>
         <section aria-labelledby={fieldId("child-details")}>
@@ -340,6 +372,10 @@ export default function ParentRegistration({ mode, active, onSaved, onStageChang
           {googleUserId && <p className="fm-handoff-note">Signed in as <strong>{auth.user.email}</strong></p>}
         </>}
         {(!isEnrol || reviewing) && guardianConsent}
+        {(!isEnrol || reviewing) && acquisitionContext && <div className="sk-consent"><label className="fm-consent" htmlFor={fieldId("acquisitionConsent")}>
+          <input id={fieldId("acquisitionConsent")} type="checkbox" {...register("acquisitionConsent")} />
+          <span>Optional: save this campaign label privately with my request to help LetsAimIt understand how parents find us. My request details are not sent to Google.</span>
+        </label></div>}
         {reviewing && <>
           <div className="registration-terms"><label className="fm-consent" htmlFor={fieldId("terms")}>
             <input id={fieldId("terms")} type="checkbox" {...register("terms")} required aria-invalid={errors.terms ? true : undefined} aria-describedby={`${fieldId("terms")}-error`} />

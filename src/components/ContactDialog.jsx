@@ -156,7 +156,7 @@ function completeSocietySubmission({ saved, handoffUrl, onReset, onClose, onNoti
   return true;
 }
 
-function ContactDialog({ kind, onClose, onRegistrationSaved }) {
+function ContactDialog({ kind, initialSport, onClose, onRegistrationSaved }) {
   const dialogRef = React.useRef(null);
   const headingRef = React.useRef(null);
   const fieldRefs = React.useRef({});
@@ -323,7 +323,7 @@ function ContactDialog({ kind, onClose, onRegistrationSaved }) {
           <h3 ref={headingRef} className="fm-main-heading" tabIndex={-1}>{mode === "society" ? (societyStep === 1 ? "Your society" : "Your contact details") : "Session details"}</h3>
           {isParent && <p className="fm-intro">We’ll contact you to confirm a time.</p>}
         </div>
-        <ParentRegistration mode="trial" active={kind === "trial"} onSaved={completeParentRegistration} onBusyChange={reportParentBusy} Arrow={FormArrow} />
+        <ParentRegistration mode="trial" initialSport={initialSport} active={kind === "trial"} onSaved={completeParentRegistration} onBusyChange={reportParentBusy} Arrow={FormArrow} />
         {!isParent &&<form className="fm-form" data-form-mode={mode} noValidate onSubmit={handleSubmit}>
           <fieldset className="fm-fieldset" disabled={status === "saving"}>
             <div className="fm-fields">

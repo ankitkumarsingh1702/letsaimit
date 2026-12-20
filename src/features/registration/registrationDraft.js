@@ -1,9 +1,10 @@
 import { AsYouType, getCountries, getCountryCallingCode, Metadata, parsePhoneNumberFromString } from "libphonenumber-js/max";
 import { CONSENT_VERSION, PARENT_CONSENT_VERSION } from "../../lib/leadCapture.js";
 import { parseRegistration } from "../../lib/registrationSchema.js";
+import { normalizeAcquisition } from "../../lib/parentAcquisition.js";
 
 export function createRegistrationDraft() {
-  return { childName: "", parentName: "", phone: "", phoneCountry: "IN", age: "", community: "", otherCommunity: "", sport: "", email: "", address: "", note: "", consent: false, terms: false, billingConsent: false, billingTermsVersion: "" };
+  return { childName: "", parentName: "", phone: "", phoneCountry: "IN", age: "", community: "", otherCommunity: "", sport: "", email: "", address: "", note: "", consent: false, terms: false, billingConsent: false, billingTermsVersion: "", acquisitionConsent: false };
 }
 
 const DRAFT_AGE_MS = 30 * 60 * 1000;
@@ -24,7 +25,7 @@ function boundedDraft(values) {
   if (!getCountries().includes(clean.phoneCountry)) return null;
   // Draft answers never authorize a send. The separate explicit trial intent
   // carries its original affirmative consent through the verified Google return.
-  clean.consent = false; clean.terms = false; clean.billingConsent = false; clean.billingTermsVersion = "";
+  clean.consent = false; clean.terms = false; clean.billingConsent = false; clean.billingTermsVersion = ""; clean.acquisitionConsent = false;
   return clean;
 }
 
@@ -108,13 +109,15 @@ export function matchingRegistrationRetryId(mode, userId, data, storage = draftS
 }
 
 /** A trial send is authorized by the explicit consent + Google-and-send action, not by a restored draft. */
-export function storeTrialSubmissionIntent(values, submissionId, storage = draftStorage(), now = Date.now()) {
+export function storeTrialSubmissionIntent(values, submissionId, storage = draftStorage(), now = Date.now(), { acquisition } = {}) {
   const draft = boundedDraft(values);
   if (!storage || !draft || values.consent !== true || !UUID.test(submissionId) || !Number.isFinite(now)) return false;
   try {
     parseRegistration("trial", draft);
+    const source = values.acquisitionConsent === true ? normalizeAcquisition(acquisition) : null;
     storage.setItem(TRIAL_INTENT_KEY, JSON.stringify({ mode: "trial", createdAt: now, expiresAt: now + DRAFT_AGE_MS,
-      consentVersion: PARENT_CONSENT_VERSION, guardianConsent: true, submissionId, userId: null, values: draft }));
+      consentVersion: PARENT_CONSENT_VERSION, guardianConsent: true, submissionId, userId: null, values: draft,
+      ...(source ? { acquisitionConsent: true, acquisition: source } : {}) }));
     return true;
   } catch { return false; }
 }
@@ -136,8 +139,10 @@ function trialSubmissionIntent(storage, now) {
       clearTrialSubmissionIntent(storage); return null;
     }
     parseRegistration("trial", values);
+    const source = entry.acquisitionConsent === true ? normalizeAcquisition(entry.acquisition) : null;
     return { mode: "trial", createdAt: entry.createdAt, expiresAt: entry.expiresAt,
-      consentVersion: PARENT_CONSENT_VERSION, guardianConsent: true, submissionId: entry.submissionId, userId: entry.userId, values };
+      consentVersion: PARENT_CONSENT_VERSION, guardianConsent: true, submissionId: entry.submissionId, userId: entry.userId, values,
+      ...(source ? { acquisitionConsent: true, acquisition: source } : {}) };
   } catch { clearTrialSubmissionIntent(storage); return null; }
 }
 

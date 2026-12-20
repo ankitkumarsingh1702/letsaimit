@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { authorizeTrialSubmissionIntent, clearRegistrationDraft, clearRegistrationDrafts, createRegistrationDraft, filterPhoneCountries, hasAwaitingTrialSubmissionIntent, matchingRegistrationRetryId, nationalPhoneLimit, readRegistrationDraft, readTrialSubmissionIntent, sanitizePhoneInput, storeRegistrationDraft, storeRegistrationRetry, storeTrialSubmissionIntent } from "../src/features/registration/registrationDraft.js";
 import { parseRegistration } from "../src/lib/registrationSchema.js";
 import { firstInvalidRegistrationField, parentRegistrationResolver } from "../src/features/registration/registrationResolver.js";
+import { acquisitionForSubmission, rememberConsentedAcquisition, withdrawAcquisitionConsent } from "../src/lib/parentAcquisition.js";
 
 const complete = { ...createRegistrationDraft(), parentName: "Asha", email: "asha@example.com", phone: "9876543210", age: "8", sport: "Football", community: "Nambiar Ellegenza", consent: true };
 const submissionId = "15b47060-105c-4b70-b734-3a6f00d1df26";
@@ -63,6 +64,52 @@ test("an ordinary trial draft survives repeated resume reads without granting se
   assert.equal(authorizeTrialSubmissionIntent("parent-a", storage, 1400), false, "Google alone cannot authorize a saved draft");
   clearRegistrationDraft("trial", storage);
   assert.equal(readRegistrationDraft("trial", storage, 1500), null);
+});
+
+test("ordinary and uncertain drafts never restore optional acquisition consent or context", () => {
+  const storage = tabStorage();
+  const values = { ...complete, acquisitionConsent: true, acquisition: { source: "private" } };
+  storeRegistrationDraft("trial", values, storage, 1000);
+  let restored = readRegistrationDraft("trial", storage, 1100);
+  assert.equal(restored.acquisitionConsent, false); assert.equal(restored.acquisition, undefined);
+  storeRegistrationRetry("trial", values, { userId: "parent-a", submissionId, data: parseRegistration("trial", values) }, storage, 1200);
+  restored = readRegistrationDraft("trial", storage, 1300, "parent-a");
+  assert.equal(restored.acquisitionConsent, false); assert.equal(restored.acquisition, undefined);
+  assert.equal(matchingRegistrationRetryId("trial", "parent-a", parseRegistration("trial", { ...values, acquisitionConsent: false }), storage, 1300), submissionId);
+});
+
+test("only the explicit optional consent can accompany a Google-bound trial intent and live permission is rechecked", () => {
+  const campaign = { source: "whatsapp", medium: "social", campaign: "basketball-free-trial", consentVersion: "2026-12-20" };
+  for (const optionalConsent of [false, true]) {
+    const storage = tabStorage();
+    rememberConsentedAcquisition({ href: "https://letsaimit.com/?utm_source=whatsapp&utm_medium=social&utm_campaign=basketball-free-trial", consent: true, storage, now: 500, gpc: false });
+    assert.equal(storeTrialSubmissionIntent({ ...complete, acquisitionConsent: optionalConsent }, submissionId, storage, 1000, { acquisition: campaign }), true);
+    authorizeTrialSubmissionIntent("parent-a", storage, 1100);
+    const intent = readTrialSubmissionIntent("parent-a", storage, 1200);
+    assert.equal(intent.guardianConsent, true); assert.equal(intent.values.acquisitionConsent, false);
+    assert.deepEqual(intent.acquisition, optionalConsent ? campaign : undefined);
+    const options = { storage, now: 1200, origin: "https://letsaimit.com", choice: "yes", gpc: false };
+    assert.deepEqual(acquisitionForSubmission(intent.acquisition, intent.acquisitionConsent, options), optionalConsent ? campaign : null);
+    assert.equal(acquisitionForSubmission(intent.acquisition, intent.acquisitionConsent, { ...options, gpc: true }), null);
+    withdrawAcquisitionConsent(storage);
+    assert.equal(acquisitionForSubmission(intent.acquisition, intent.acquisitionConsent, { ...options, choice: "no" }), null);
+    assert.equal(readTrialSubmissionIntent("parent-a", storage, 1300).guardianConsent, true, "optional withdrawal does not invent or invalidate business send authority");
+  }
+});
+
+test("expired campaign or malformed source does not invalidate an otherwise authorized contact intent", () => {
+  const storage = tabStorage();
+  const campaign = rememberConsentedAcquisition({ href: "https://letsaimit.com/?utm_source=instagram&utm_medium=social&utm_campaign=basketball-free-trial", consent: true, storage, now: 500, gpc: false });
+  storeTrialSubmissionIntent({ ...complete, acquisitionConsent: true }, submissionId, storage, 1000, { acquisition: campaign });
+  authorizeTrialSubmissionIntent("parent-a", storage, 1100);
+  const now = 500 + 30 * 60 * 1000;
+  const intent = readTrialSubmissionIntent("parent-a", storage, now);
+  assert.equal(intent.guardianConsent, true);
+  assert.equal(acquisitionForSubmission(intent.acquisition, intent.acquisitionConsent, { storage, now, origin: "https://letsaimit.com", choice: "yes", gpc: false }), null);
+  const key = "letsaimit.parent.trial-intent.v1";
+  storage.setItem(key, JSON.stringify({ ...JSON.parse(storage.getItem(key)), acquisition: { ...campaign, url: "https://private.invalid/child" } }));
+  const malformed = readTrialSubmissionIntent("parent-a", storage, now + 1);
+  assert.equal(malformed.guardianConsent, true); assert.equal(malformed.acquisition, undefined); assert.equal(malformed.acquisitionConsent, undefined);
 });
 
 test("only an explicit valid trial send intent bound by verified OAuth can resume with the same submission id", () => {

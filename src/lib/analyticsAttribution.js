@@ -34,6 +34,10 @@ export const ANALYTICS_CAMPAIGNS = Object.freeze([
 ]);
 const CAMPAIGNS = new Set(ANALYTICS_CAMPAIGNS);
 
+export function approvedCampaign(source, medium, campaign) {
+  return SOURCE_MEDIA.get(source)?.has(medium) === true && CAMPAIGNS.has(campaign);
+}
+
 /** Call only after consent. The result contains constants, never raw inputs. */
 export function approvedAttribution(href, referrer = "") {
   const result = { page_referrer: "" };
@@ -53,7 +57,7 @@ export function approvedAttribution(href, referrer = "") {
   const values = keys.map(key => landing.searchParams.getAll(key));
   if (!values.every(items => items.length === 1)) return result;
   const [source, medium, campaign] = values.map(items => items[0]);
-  if (SOURCE_MEDIA.get(source)?.has(medium) && CAMPAIGNS.has(campaign)) {
+  if (approvedCampaign(source, medium, campaign)) {
     result.campaign_source = source;
     result.campaign_medium = medium;
     result.campaign_name = campaign;
