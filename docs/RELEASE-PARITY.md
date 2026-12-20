@@ -4,17 +4,20 @@ This ledger records evidence, not permission to deploy. It is project-local.
 The default **merge and deploy** target is UAT. Production work requires the
 explicit **merge and deploy to prod** instruction.
 
-Latest verified application source: `5ee0b9e7edcc8dc3548c5276c27bf546f4f04487`
-(Home, Blog and parent-registration typography; identical application tree to
-UAT `f11e109e38249a8ed7c1e50c077b6c40417c72bf`). The 13 December entry below
-records both live deployments and their Chrome verification. Documentation-only
-descendants may carry that same tested application. Manual live-payment testing
-remains reserved for the user. Earlier tables remain dated evidence.
+Latest verified application source: `03392de15fa0544d522c68cecec78f868539e922`
+(parent acquisition, optional campaign consent and production/QA reporting).
+UAT `640984f21e861c2e20b7705dfa2d35f47e103817` and production
+`eb1eb505024754fe804e8d5526f6667becfa1023` carry the identical tested tree
+`2e5ca1e55785bb7bdd8c5b284b5a5ad6c5af36bb`. The 20 December entry below
+records backend, deployment, native Chrome and discovery evidence.
+Documentation-only descendants may carry that same tested application.
+Manual live-payment testing remains reserved for the user. Earlier tables
+remain dated evidence.
 
-The subsequent 13 December runtime audit found recurring billing failures on
-both targets. Registration/admin SMTP receipts are healthy, but deployment
-parity does not establish all automations are working. The audit entry below
-records the failure and the separate, not-yet-deployed registration fix.
+Historical context: the 13 December runtime audit found recurring billing
+failures on both targets while registration/admin SMTP receipts were healthy.
+The dated entry below records that failure and the registration fix's status
+at that time; deployment parity alone does not establish automation health.
 
 Latest verified UAT workflow source: `f22e83265d612da094234699a4834f7248b2ef67`
 (project-local parity workflow and release checks; no additional product UI change).
@@ -1629,3 +1632,27 @@ separate channels, not newly saved website submissions.
 | Current metrics and privacy | Exact-page baseline4–17Dec is235 impressions,0clicks,0%CTR, average position9.1447, all14days finalized. GSC finalized through18Dec; the new observation window has no finalized coverage yet. GA4's conservative query through15Dec succeeds with0aggregate rows and remains provisional; it is not a current visitor/customer count. No uplift or reconstructed historical attribution is claimed. Consent, GPC, private-route suppression and customer OAuth stay intact; aggregates only, no raw queries/visitor IDs, extra AI or added reporting service. |
 | Website verification | UAT READY `dpl_Ajyutn32gmnXA7dXNoqEgnqDohiT` serves the tested merge. Home/basketball/privacyHTTP200, exact UAT canonicals/noindex, empty staging sitemap; served bundles contain UAT backend only and no production GA ID. Production READY `dpl_He3jacFs67j5kiW5nHgiWDCfn83s` serves `d080f150dbce238c9ef0314be83531369d272627` at `letsaimit.com`/`www.letsaimit.com`. Static smoke at17:34:25UTC: all three pagesHTTP200, exact production canonicals/indexing controls, valid62-URL production sitemap, production backend/GAID only and no UAT references. No JavaScript or analytics events executed. |
 | Evidence | Sanitized scheduled proof, delivery activation, source comparisons, idempotency, source plan and live target HTTP artifacts are retained in the outside-repository audit directory. Historical prepared/OFF entries above describe their capture times and are superseded by this activation record. Private credential values and original private source paths remain outside Git. |
+
+## 20 December 2026 — Parent Acquisition and Consented Campaign Reporting
+
+| Item | Verified evidence |
+| --- | --- |
+| Authorized scope | Production after UAT; user selected **website and dashboard links only**. No WhatsApp messages, Instagram edits, new paid service, wider OAuth scope, real payment or test email. |
+| Tested source | Implementation `03392de15fa0544d522c68cecec78f868539e922`; [PR #69](https://github.com/ankitkumarsingh1702/letsaimit/pull/69) merged to UAT `640984f21e861c2e20b7705dfa2d35f47e103817`; [PR #70](https://github.com/ankitkumarsingh1702/letsaimit/pull/70) promoted to production `eb1eb505024754fe804e8d5526f6667becfa1023`. All three trees equal `2e5ca1e55785bb7bdd8c5b284b5a5ad6c5af36bb`; no independent production implementation. Both PRs passed all six checks. One promotion runner failed during dependency installation on an external Microsoft repository HTTP 403; its clean retry passed without changing checks or signature verification. |
+| Automated verification | 813 Node tests, complete GitHub browser suites, 45 mounted registration cases, 28 analytics cases including actual cross-tab withdrawal, two intercepted real-SDK privacy cases, desktop/mobile admin controls, Home/Blog typography, build, all 68 assets and 13 indexing tests. Earlier full local browser attempt found two stale mocked export lists; both fixtures were corrected and verified before final green CI. No live Google Analytics hits or registration records were generated by these fixtures. |
+| Parent flow | Basketball description and decision copy improved; current title retained. Fitness article links directly to basketball/trial. New trials preselect sport without overwriting restored answers. Separate optional source consent is unchecked in ordinary drafts/account changes; an explicit Google-and-send intent may carry its original consent only while the finite tab context and permission remain valid. Context expires after 30 minutes; ordinary reads do not renew it. Private dashboards stay excluded from GA4. Confirmed database receipts count saved enquiries; clicks remain intent. |
+| Admin flow | Private dashboard has four copy-only WhatsApp/Instagram invitation presets; current admin access is rechecked before clipboard use. Saved request details and CSV show a normalized, explicitly shared campaign label or **Not shared**. Labels identify links, not verified parents/customers. No historical backfill. |
+| Forward database change | Only `20261220113237_registration_acquisition_metadata.sql`, SHA256 `6ae26bfeb95bbb2f2ee44aef984bfc4a2256ddd9adbd7fde2cf6a956fdf3af8b`, applied: UAT **11:52:59 UTC**, production **12:10:35 UTC**. No migration-history fabrication or legacy replay. Both targets independently returned exact source-body hashes: private normalizer `2f301c8c73f8188d47841e42f3ee8d164423a7418077927317bd268a54a6615c`; public save `42d208ae0d0a6808943701c0698806f39310a8eb9f06b8ffe31fc6db7c4daa3a`. Original source context survives same-owner duplicate/race retries; legacy requests stay unlabelled. |
+| Database preservation | Authenticated-only public submit; PUBLIC/anon/service direct execution denied, private normalizer denied to browser/service callers. Owners, security modes, empty search paths, unrelated functions, table definitions/RLS/ACLs and settings preserved. UAT retains its 33 existing RLS tables, including the historical reset marker; production retains 32/32. All tracked row counts unchanged within each apply transaction. Separate UAT reads saw only background billing-job growth; production preflight→final counts unchanged. No new business rows or configuration DML. |
+| Edge functions | UAT analytics-monitor **v5**, production **v6 ACTIVE**; all 11 readable native-downloaded source/config files match the same tested source, including exact production-host filter, explicit QA separation and 20 December intervention note. Native download omits `deno.lock`; deployed lock parity is not claimed. Pinned Deno 2.9.6 frozen check passed. Other five function metadata/versions unchanged. Dedicated bearer guard retained; no worker invocation, Google/SMTP calls or credential changes for deployment validation. |
+| Monitoring gates | Production **ON/ON**, UAT **OFF/OFF**; all existing production Cron command/schedule hashes and other email/billing/attendance gates preserved. Production final readback at 12:14:35 UTC showed 2 runs / 2 snapshots / 0 reports. Existing daily 09:00 IST with 11:00/13:00 recovery, weekly 26 December / 2 January all-current-admin reports, 19 December–1 January window, 5 January hard stop and 90-day retention remain. Mac-off operation is unchanged. Existing credentials and sender remain in their original provider settings. |
+| GA4 owner UI | Exact personal account `ankitkumarsingh97593@gmail.com`, property 570594835 **LetsAimIt** verified. Unmarked six intent events (`call_click`, `enrol_click`, `free_trial_click`, `school_enquiry_click`, `society_enquiry_click`, `whatsapp_click`) as Key Events, then reloaded and verified. Event collection remains; `lead_saved` plus existing default `purchase`/`qualify_lead`/`close_convert_lead` retained. Private OAuth autosaves intentionally send no GA4 event, so GA4 key-event totals are not the enquiry register. |
+| Website targets | UAT READY `dpl_CjiSH73CH6eP4jr8rsmND3wssmce`; production READY `dpl_JCMigky2vheRN2uoEDjRFdNUac9M`. Each target passed 61/61 HTTP gates across 12 fixed GETs: Home/basketball/fitness/privacy HTTP 200, target canonical/robots, 62-page manifest, matching schema/Markdown and coherent single bundle. UAT noindex/empty sitemap/UAT backend / no GA ID. Production indexable/exact 62-URL sitemap/production backend + GA ID/no UAT references. |
+| Native Chrome journey | UAT actual basketball modal preselection, optional source checkbox `checked:false`/`required:false`, no Google SDK after UAT consent, existing authorized Google-authenticated admin access, four presets and readonly message verified. Temporary UAT analytics consent withdrawn afterward. Production private dashboard invitation controls/readonly message verified with no Google tag and no observed app-console errors. No clipboard write, live saved enquiry or new Google round trip; OAuth/save/error/retry journeys use mounted mocked-provider evidence. |
+| Discovery | Retained production manifest live-verified for all 62 URLs. Existing durable IndexNow receipt state reused: **3 changed URLs accepted, 59 unchanged, 0 pending**. Script lacked a Google write token and returned exit 2 for that independent operation; it is not a scripted Google-success receipt. Native Search Console personal owner then submitted the same production sitemap: **Sitemap submitted successfully**, table **20 December 2026 / Success / 62 discovered pages**. Manual receipt recorded separately. Ordinary coaching pages remain 0 eligible for Google's job/livestream Indexing API. Notifications do not prove indexing, ranking or CTR uplift. |
+| Evidence and limits | Private receipts under `LetsAimIt-audit-2026-12-20/parent-acquisition/` include both backend summaries, HTTP receipts, native browser/GA4/sitemap receipts, PR checks and indexing result. [Parent acquisition operations](PARENT-ACQUISITION.md) records the consent, source-label and observation contract. Explicit QA is separate; historical untagged testing remains unverified. Changes on 20 December are an intervention within the observation window, not an isolated title experiment. No traffic/customer/CTR improvement is claimed from deployment alone. |
+
+Final deterministic source inventory: **33 migrations / 6 functions**, backend artifact
+SHA256 `4bef7598d7640d63b9b4dbbd45a3c6fbf7debf9ed397aa7bde4e4d67597f3cc5`.
+This is source inventory; independent target evidence above establishes the
+specific live changes and preserves target-specific credentials and data.
