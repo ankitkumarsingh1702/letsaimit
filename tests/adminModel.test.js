@@ -46,6 +46,42 @@ test("live model maps canonical saved data and consent without trusting metadata
   assert.equal(toAdminRequest({ ...source, phone: "javascript:bad", email: "bad?body=private@example.com" }).links.email, null);
 });
 
+test("shared campaigns require explicit saved consent and a strict finite acquisition value", () => {
+  const acquisition = { source: "whatsapp", medium: "social", campaign: "basketball-free-trial", consentVersion: "2026-12-20" };
+  const source = record();
+  const saved = metadata => toAdminRequest({ ...source, metadata: { ...source.metadata, ...metadata } });
+  const shared = saved({ acquisitionConsent: true, acquisition });
+  assert.equal(shared.acquisitionLabel, "WhatsApp · Basketball first session");
+  assert.equal(saved({ acquisitionConsent: true, acquisition: { ...acquisition, source: "instagram", campaign: "parent-onboarding" } }).acquisitionLabel, "Instagram · Programme first session");
+  for (const [source, medium, campaign, label] of [
+    ["google", "organic", "football-free-trial", "Google · Football first session"],
+    ["bing", "cpc", "school-coaching", "Bing · School coaching"],
+    ["facebook", "paid_social", "society-coaching", "Facebook · Society coaching"],
+    ["youtube", "referral", "parent-onboarding", "YouTube · Programme first session"],
+    ["newsletter", "email", "basketball-free-trial", "Newsletter · Basketball first session"],
+    ["letsaimit", "referral", "seo-attribution-check", "LetsAimIt · QA/testing"],
+  ]) {
+    const row = saved({ acquisitionConsent: true, acquisition: { ...acquisition, source, medium, campaign } });
+    assert.equal(row.acquisitionLabel, label);
+    assert.ok(buildRegisterCsv([row]).text.includes(label));
+  }
+  for (const metadata of [{}, { acquisition }, { acquisitionConsent: false, acquisition },
+    { acquisitionConsent: "true", acquisition },
+    { acquisitionConsent: true, acquisition: { ...acquisition, source: "private@example.invalid" } },
+    { acquisitionConsent: true, acquisition: { ...acquisition, consentVersion: "old" } },
+    { acquisitionConsent: true, acquisition: { ...acquisition, privateDetail: "private-campaign-value" } },
+  ]) {
+    const row = saved(metadata);
+    assert.equal(row.acquisitionLabel, "Not shared");
+    assert.doesNotMatch(JSON.stringify(row), /private@example.invalid|private-campaign-value/);
+    assert.doesNotMatch(buildRegisterCsv([row]).text, /"Direct"|private@example.invalid|private-campaign-value/);
+  }
+  const csv = buildRegisterCsv([shared]);
+  assert.match(csv.text, /"shared_campaign"/);
+  assert.match(csv.text, /"WhatsApp · Basketball first session"/);
+  assert.doesNotMatch(csv.text, /utm_source|basketball-free-trial/);
+});
+
 test("IST windows are runtime-based and use a half-open next-midnight boundary", () => {
   const period = periodForPreset("today", "2026-12-01T19:00:00Z");
   assert.deepEqual(period, { dateField: "created", startInclusiveUtc: "2026-12-01T18:30:00.000Z", endExclusiveUtc: "2026-12-02T18:30:00.000Z" });

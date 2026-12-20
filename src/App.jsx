@@ -64,12 +64,14 @@ function App({ initialPage = "home" } = {}) {
   let formOpenerRef = React.useRef(null);
   let mediaOpenerRef = React.useRef(null);
   let [formKind, setFormKind] = React.useState(null);
+  let [formContext, setFormContext] = React.useState(null);
   let [certificate, setCertificate] = React.useState(null);
   let [registrationNotice, setRegistrationNotice] = React.useState(null);
-  let openForm = React.useCallback((kind, openerElement) => {
+  let openForm = React.useCallback((kind, openerElement, context) => {
     if (formKinds.has(kind)) {
       formOpenerRef.current = openerElement ?? document.activeElement;
       setRegistrationNotice(null);
+      setFormContext(kind === "trial" && ["Basketball", "Football", "Not sure"].includes(context?.sport) ? { sport: context.sport } : null);
       setFormKind(kind);
     }
   }, []);
@@ -84,7 +86,7 @@ function App({ initialPage = "home" } = {}) {
       });
     }
   }, []);
-  let closeForm = React.useCallback(() => setFormKind(null), []);
+  let closeForm = React.useCallback(() => { setFormKind(null); setFormContext(null); }, []);
   let dismissRegistrationNotice = React.useCallback(() => setRegistrationNotice(null), []);
   let closeCertificate = React.useCallback(() => setCertificate(null), []);
   let actions = React.useMemo(
@@ -98,6 +100,7 @@ function App({ initialPage = "home" } = {}) {
     formOpenerRef.current = null;
     mediaOpenerRef.current = null;
     setFormKind(null);
+    setFormContext(null);
     setCertificate(null);
     setRegistrationNotice(null);
     syncPageMeta(page);
@@ -167,12 +170,13 @@ function App({ initialPage = "home" } = {}) {
       {page !== "admin" && <>
       {page !== "register" && <ContactDialog
         kind={formKind}
+        initialSport={formContext?.sport}
         onClose={closeForm}
         onRegistrationSaved={setRegistrationNotice}
       />}
       <RegistrationNotice notice={registrationNotice} onDismiss={dismissRegistrationNotice} />
       <MediaDialog certificate={certificate} onClose={closeCertificate} />
-      {!workspace && page !== "signin" && <AnalyticsConsent key={page} inline={page === "register"} />}</>}
+      {!workspace && page !== "signin" && <AnalyticsConsent key={page} inline={page === "register" || page === "privacy"} manage={page === "privacy"} />}</>}
     </SiteActionsProvider>
     </AdminAuthProvider>
   );

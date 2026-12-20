@@ -382,6 +382,7 @@ export default function RequestDetail({
                 <Fact label="Community">{row.community}</Fact>
                 <Fact label="Phone">{row.phone}</Fact>
                 <Fact label="Email">{row.email}</Fact>
+                <Fact label="Shared campaign" wide>{row.acquisitionLabel || "Not shared"}</Fact>
               </dl>
 
               <div className="adm-detail-contact">

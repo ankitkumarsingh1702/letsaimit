@@ -62,9 +62,10 @@ test("cloud retrieval uses fixed properties, exact canonical page and native agg
   const analytics = calls.find(call => call.url.includes("analyticsdata"));
   assert.equal(analytics.url, "https://analyticsdata.googleapis.com/v1beta/properties/570594835:runReport");
   assert.deepEqual(analytics.body.dimensions.map(value => value.name), ["date", "sessionSource", "sessionMedium", "sessionCampaignName"]);
-  assert.equal(analytics.body.dimensionFilter.filter.fieldName, "landingPage");
-  assert.equal(analytics.body.dimensionFilter.filter.stringFilter.value, MONITOR.path);
-  assert.equal(analytics.body.dimensionFilter.filter.stringFilter.matchType, "EXACT");
+  assert.deepEqual(analytics.body.dimensionFilter, { andGroup: { expressions: [
+    { filter: { fieldName: "landingPage", stringFilter: { matchType: "EXACT", value: MONITOR.path, caseSensitive: true } } },
+    { filter: { fieldName: "hostName", stringFilter: { matchType: "EXACT", value: "letsaimit.com", caseSensitive: true } } },
+  ] } });
   assert.equal(analytics.body.dateRanges[0].endDate, "2026-12-22");
   assert.ok(calls.every(call => call.options.redirect === "error" && call.options.signal instanceof AbortSignal));
   assert.ok(calls.every(call => call.options.headers.Authorization === "Bearer private-token"), "omitting the optional GSC token preserves the original service-account requests");
@@ -98,6 +99,9 @@ test("empty property response never fabricates a finalized zero-traffic window",
   assert.ok(result.issues.includes("gsc_no_final_data")); assert.ok(result.issues.includes("ga4_no_observations"));
   const report = buildMonitorReport(result, { reportDate: "2026-12-26", origin: "https://letsaimit.com" });
   assert.match(report.text, /no confirmed finalized coverage/); assert.match(report.text, /not proof of real customers/);
+  assert.match(report.text, /No observation-window GA4 rows are available/);
+  assert.match(report.text, /does not establish zero visitors or customers/);
+  assert.match(report.text, /Synthetic QA\/testing sessions: 0/);
   assert.equal(report.summary.gsc.observation.coveredDays, 0);
   assert.equal(report.complete, false);
 });
@@ -125,7 +129,13 @@ test("privacy projection merges arbitrary provider dimensions to finite buckets,
   assert.doesNotMatch(JSON.stringify(result), /parent@|medical@|private\.invalid|child name|private medium|private campaign|email=secret/);
   const report = buildMonitorReport(result, { reportDate: "2026-12-26", origin: "https://letsaimit.com" });
   assert.doesNotMatch(JSON.stringify(report), /parent@|medical@|private\.invalid|private campaign/);
-  assert.match(report.text, /9 non-QA \/ 1 synthetic QA/);
+  assert.equal(report.summary.ga4.nonQaSessions, 9); assert.equal(report.summary.ga4.qaSessions, 1);
+  assert.match(report.text, /9 non-QA\./);
+  assert.match(report.text, /Synthetic QA\/testing sessions: 1 .*excluded from non-QA counts/);
+  assert.match(report.text, /untagged testing may remain in non-QA/);
+  assert.match(report.text, /Previously stored snapshots remain as collected/);
+  assert.match(report.text, /Direct, \(not set\) and other attribution remain unverified/);
+  assert.match(report.text, /Sessions do not establish enquiries, registrations or customers/);
 });
 
 test("provider authorization failures never expose the body or turn missing data into valid zeros", async () => {
@@ -194,22 +204,43 @@ test("GA4 data loss, sampling, thresholding and unknown timezone do not masquera
   }
 });
 
-test("bounded GA4 pagination retains all native rows before deterministic normalization", async () => {
-  const many = Array.from({ length: 1000 }, (_, index) => ga("2026-12-19", `unknown-${index}`, "referral", "(referral)", 1, 1));
+test("native hostname filtering stays on every GA4 page and retains zero, unknown and separate QA totals", async () => {
+  const native = [
+    ...Array.from({ length: 1000 }, (_, index) => ({ host: "letsaimit.com", landingPage: MONITOR.path, row: ga("2026-12-19", `unknown-${index}`, "referral", "(referral)", 1, 1) })),
+    { host: "letsaimit.com", landingPage: MONITOR.path, row: ga("2026-12-20", "letsaimit", "referral", "seo-attribution-check", 4, 1) },
+    { host: "letsaimit.com", landingPage: MONITOR.path, row: ga("2026-12-20", "(direct)", "(none)", "(direct)", 3, 1) },
+    { host: "letsaimit.com", landingPage: MONITOR.path, row: ga("2026-12-20", "google", "organic", "(organic)", 0, 0) },
+    { host: "uat.letsaimit.com", landingPage: MONITOR.path, row: ga("2026-12-20", "letsaimit", "referral", "seo-attribution-check", 999, 1) },
+    { host: "letsaimit-preview.vercel.app", landingPage: MONITOR.path, row: ga("2026-12-20", "(direct)", "(none)", "(direct)", 888, 1) },
+    { host: "letsaimit.com", landingPage: "/bengaluru/football-coaching/", row: ga("2026-12-20", "google", "organic", "(organic)", 777, 1) },
+  ];
   const stub = provider({ change: call => {
     if (!call.url.includes("analyticsdata")) return null;
-    const rows = call.body.offset === "0" ? many : [ga("2026-12-20", "google", "organic", "(organic)", 2, 1)];
-    return new Response(JSON.stringify(gaPayload(rows, { rowCount: 1001 })));
+    const filters = call.body.dimensionFilter.andGroup.expressions.map(item => item.filter);
+    assert.deepEqual(filters.map(filter => filter.fieldName), ["landingPage", "hostName"]);
+    assert.ok(filters.every(filter => filter.stringFilter.matchType === "EXACT" && filter.stringFilter.caseSensitive === true));
+    assert.equal(filters[0].stringFilter.value, MONITOR.path); assert.equal(filters[1].stringFilter.value, "letsaimit.com");
+    const selected = native.filter(item => item.landingPage === filters[0].stringFilter.value && item.host === filters[1].stringFilter.value);
+    const offset = Number(call.body.offset), rows = selected.slice(offset, offset + Number(call.body.limit)).map(item => item.row);
+    return new Response(JSON.stringify(gaPayload(rows, { rowCount: selected.length })));
   } });
   const result = await collectAnalytics({ accessToken: "synthetic-ga4-sa", gscAccessToken: "synthetic-gsc-owner", fetchFn: stub.fetchFn, now: NOW });
-  assert.equal(result.ga4.status, "ok"); assert.equal(result.ga4.rows.length, 2);
-  assert.equal(result.ga4.nonQaSessions, 1002); assert.equal(stub.calls.length, 4);
+  assert.equal(result.ga4.status, "ok"); assert.equal(result.ga4.rows.length, 4);
+  assert.equal(result.ga4.nonQaSessions, 1003); assert.equal(result.ga4.qaSessions, 4); assert.equal(stub.calls.length, 4);
+  assert.equal(result.ga4.rows.find(row => row.source === "other").sessions, 1000);
+  assert.deepEqual(result.ga4.rows.find(row => row.source === "google"), { date: "2026-12-20", source: "google", medium: "organic", campaign: "(organic)", sessions: 0, users: 0 });
   const gscCalls = stub.calls.filter(call => !call.url.includes("analyticsdata"));
   const ga4Calls = stub.calls.filter(call => call.url.includes("analyticsdata"));
   assert.equal(gscCalls.length, 2); assert.equal(ga4Calls.length, 2);
   assert.ok(gscCalls.every(call => call.options.headers.Authorization === "Bearer synthetic-gsc-owner"));
   assert.ok(ga4Calls.every(call => call.options.headers.Authorization === "Bearer synthetic-ga4-sa"), "every native GA4 page retains the service-account token");
-  assert.doesNotMatch(JSON.stringify(result), /synthetic-ga4-sa|synthetic-gsc-owner/);
+  assert.deepEqual(ga4Calls.map(call => call.body.offset), ["0", "1000"]);
+  assert.deepEqual(ga4Calls[0].body.dimensionFilter, ga4Calls[1].body.dimensionFilter);
+  assert.doesNotMatch(JSON.stringify(result), /synthetic-ga4-sa|synthetic-gsc-owner|unknown-\d+|uat\.letsaimit|preview\.vercel/);
+  const report = buildMonitorReport(result, { reportDate: "2026-12-26", origin: "https://letsaimit.com" });
+  assert.equal(report.summary.ga4.nonQaSessions, 1003); assert.equal(report.summary.ga4.qaSessions, 4);
+  assert.match(report.text, /Synthetic QA\/testing sessions: 4 .*excluded from non-QA counts/);
+  assert.match(report.text, /not proof of real customers/);
   assert.ok(new TextEncoder().encode(JSON.stringify(result)).byteLength <= 32768);
 });
 
@@ -291,5 +322,7 @@ test("baseline-only GA4 data still reports no current observations; current Dire
   assert.equal(current.issues.includes("ga4_no_observations"), false);
   const report = buildMonitorReport(current, { reportDate: "2026-12-26", origin: "https://letsaimit.com" });
   assert.match(report.text, /historical Direct traffic cannot be reconstructed/);
+  assert.match(report.text, /20 December 2026.*description.*title was retained/);
+  assert.match(report.text, /not an isolated title experiment/);
   assert.doesNotMatch(report.text, /Direct.*(?:broken|defect|failure)/i);
 });

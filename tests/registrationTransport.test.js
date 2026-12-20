@@ -43,6 +43,47 @@ test('parent data is sent to the submission RPC and a durable receipt is awaited
   assert.deepEqual(saved, ['trial']);
 });
 
+test('approved optional acquisition travels only to the native save metadata, never the saved-event observer', async () => {
+  const acquisition = { source: 'instagram', medium: 'social', campaign: 'basketball-free-trial', consentVersion: '2026-12-20' };
+  const events = [];
+  const result = await submitRegistration({ ...request, acquisition, consent: { ...request.consent, acquisition: true } }, {
+    client: client(async (_, { payload }) => {
+      assert.deepEqual(payload.metadata.acquisition, acquisition);
+      assert.equal(payload.metadata.acquisitionConsent, true);
+      assert.equal(payload.metadata.guardianConsent, true);
+      return response(receipt);
+    }), onSaved: (...args) => events.push(args),
+  });
+  assert.deepEqual(result, receipt); assert.deepEqual(events, [['trial']]);
+  assert.doesNotMatch(JSON.stringify(events), /source|campaign|parent@example|phone|Test parent/);
+});
+
+test('absent or malformed optional source never blocks a save and form data cannot smuggle marketing consent', async () => {
+  const valid = { source: 'whatsapp', medium: 'social', campaign: 'basketball-free-trial', consentVersion: '2026-12-20' };
+  for (const acquisition of [undefined, null, {}, { ...valid, source: 'parent@example.test' }, { ...valid, url: 'https://private.invalid/' }]) {
+    const value = { ...request, acquisition, consent: { ...request.consent, acquisition: true }, data: { ...request.data, acquisition: valid, acquisitionConsent: true } };
+    const result = await submitRegistration(value, {
+      client: client(async (_, { payload }) => {
+        assert.equal(payload.metadata.acquisition, undefined); assert.equal(payload.metadata.acquisitionConsent, undefined);
+        return response(receipt);
+      }), onSaved: () => {},
+    });
+    assert.deepEqual(result, receipt);
+  }
+});
+
+test('a valid acquisition option alone cannot manufacture separate source-with-request consent', async () => {
+  const acquisition = { source: 'whatsapp', medium: 'social', campaign: 'basketball-free-trial', consentVersion: '2026-12-20' };
+  for (const optionalConsent of [undefined, false, 'true', 1]) {
+    await submitRegistration({ ...request, acquisition, consent: { ...request.consent, acquisition: optionalConsent } }, {
+      client: client(async (_, { payload }) => {
+        assert.equal(payload.metadata.acquisition, undefined); assert.equal(payload.metadata.acquisitionConsent, undefined);
+        return response(receipt);
+      }), onSaved: () => {},
+    });
+  }
+});
+
 test('a throwing saved-event observer cannot undo a matching confirmed registration receipt', async () => {
   const events = [];
   const result = await submitRegistration(request, {
