@@ -2,6 +2,7 @@ import { PUBLIC_PAGES, PAGE_META } from "./seo.js";
 import { readRoute } from "./routes.js";
 import { approvedAttribution } from "./analyticsAttribution.js";
 import { acquisitionOriginAllowed, googleAnalyticsOriginAllowed, rememberConsentedAcquisition, readConsentedAcquisition, withdrawAcquisitionConsent } from "./parentAcquisition.js";
+import { rememberConsentedBlogAttribution, withdrawBlogAttributionConsent } from "./blogAttribution.js";
 
 const ALLOWED_EVENTS = new Set([
   "page_view",
@@ -58,13 +59,14 @@ export function startAnalytics({ consent = false } = {}) {
     || !acquisitionOriginAllowed(window.location.origin)
     || (!consent && !consentGiven && savedChoice() !== "yes")) {
     if (analyticsConfigured) window[`ga-disable-${GA_ID}`] = true;
-    if (navigator.globalPrivacyControl || savedChoice() === "no") withdrawAcquisitionConsent();
+    if (navigator.globalPrivacyControl || savedChoice() === "no") { withdrawAcquisitionConsent(); withdrawBlogAttributionConsent(); }
     return;
   }
   if (!campaignCaptureAttempted) {
     rememberConsentedAcquisition({ href: window.location.href, consent: true });
     campaignCaptureAttempted = true;
   }
+  rememberConsentedBlogAttribution({ href: window.location.href, consent: true });
   if (!analyticsConfigured || !googleAnalyticsOriginAllowed(window.location.origin)) return;
   consentGiven = true;
   if (analyticsReady) { trackPageView(); return; }
@@ -103,6 +105,7 @@ export function declineAnalytics() {
   campaignCaptureAttempted = false;
   lastTrackedPage = null;
   withdrawAcquisitionConsent();
+  withdrawBlogAttributionConsent();
   if (analyticsConfigured) window[`ga-disable-${GA_ID}`] = true;
 }
 export function trackPageView(page) {

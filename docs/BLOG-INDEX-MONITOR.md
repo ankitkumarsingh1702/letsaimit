@@ -31,6 +31,11 @@ queues one completion mail per current admin. Daily collection then stops while
 completion delivery can still drain. This is an observation at that time, not a
 promise of permanent indexing, rankings or business uplift.
 
+When [ongoing growth reporting](BLOG-GROWTH-MONITOR.md) is enabled, its enriched
+Saturday message replaces the indexing-only weekly message through the same
+outbox and current-admin delivery checks. Indexing completion stops only index
+inspection; growth collection and its weekly report continue independently.
+
 Reports have stable Message-IDs and per-recipient leases. Proven-unsent attempts
 retry at most three times; an uncertain SMTP outcome is quarantined rather than
 automatically resent. A still-unsent overlapping weekly report is superseded by

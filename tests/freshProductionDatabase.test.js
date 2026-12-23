@@ -27,8 +27,8 @@ test('fresh production acceptance checks the complete migration set without enab
     for(const [,name] of source.matchAll(/create table\s+([\w.]+)/gi))createdTables.push(name);
     await db.exec(source);
   }
-  assert.equal(files.length,34);
-  assert.equal(createdTables.length,36);
+  assert.equal(files.length,35);
+  assert.equal(createdTables.length,39);
   for(const table of createdTables)assert.ok(acceptance.includes("'"+table+"'"),'Acceptance covers '+table);
   const bootstrap=await readFile(new URL('../supabase/bootstrap-owner.sql',import.meta.url),'utf8');
   await db.exec(bootstrap.replace('REPLACE_WITH_OWNER_GMAIL',ownerEmail));
@@ -64,7 +64,7 @@ test('fresh production acceptance checks the complete migration set without enab
       [{enabled:false,delivery_enabled:false}]);
     assert.deepEqual((await db.query('select enabled,delivery_enabled from private.blog_index_monitor_settings')).rows,
       [{enabled:false,delivery_enabled:false}]);
-    for(const table of createdTables.filter(name=>!['public.allowed_admins','private.notification_settings','private.billing_settings','private.coaching_settings','private.analytics_monitor_settings','private.blog_index_monitor_settings'].includes(name))){
+    for(const table of createdTables.filter(name=>!['public.allowed_admins','private.notification_settings','private.billing_settings','private.coaching_settings','private.analytics_monitor_settings','private.blog_index_monitor_settings','private.blog_growth_monitor_settings'].includes(name))){
       assert.equal((await db.query('select count(*)::int n from '+table)).rows[0].n,0);
     }
   });
@@ -105,7 +105,8 @@ test('fresh production acceptance checks the complete migration set without enab
   });
   await t.test('cloud analytics tables and worker RPCs are included in fresh private boundaries',async()=>{
     for(const table of ['analytics_monitor_settings','analytics_monitor_runs','analytics_monitor_snapshots','analytics_monitor_reports',
-      'blog_index_monitor_settings','blog_index_monitor_runs','blog_index_monitor_snapshots','blog_index_monitor_reports']){
+      'blog_index_monitor_settings','blog_index_monitor_runs','blog_index_monitor_snapshots','blog_index_monitor_reports',
+      'blog_growth_monitor_settings','blog_growth_monitor_runs','blog_growth_monitor_snapshots']){
       await db.exec(`alter table private.${table} disable row level security`);
       await expectFailure('FRESH_BACKEND_RLS_MISSING');
       await db.exec(`alter table private.${table} enable row level security`);
@@ -118,7 +119,9 @@ test('fresh production acceptance checks the complete migration set without enab
       'begin_analytics_monitor_report_send(uuid,uuid)','finish_analytics_monitor_report(uuid,uuid,text,text)',
       'claim_blog_index_monitor()','finish_blog_index_monitor(uuid,uuid,jsonb,jsonb,jsonb,text)',
       'claim_blog_index_monitor_report()','prepare_blog_index_monitor_report(uuid,uuid)',
-      'begin_blog_index_monitor_report_send(uuid,uuid)','finish_blog_index_monitor_report(uuid,uuid,text,text)']){
+      'begin_blog_index_monitor_report_send(uuid,uuid)','finish_blog_index_monitor_report(uuid,uuid,text,text)',
+      'claim_blog_growth_monitor()','finish_blog_growth_monitor(uuid,uuid,jsonb,jsonb,text)',
+      'get_blog_growth_enquiry_metrics(timestamptz,timestamptz)']){
       for(const role of ['anon','authenticated']){
         await db.exec(`grant execute on function public.${signature} to ${role}`);
         await expectFailure('FRESH_BACKEND_SERVICE_RPC_GRANT');

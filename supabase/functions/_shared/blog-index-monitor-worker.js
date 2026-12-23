@@ -29,6 +29,42 @@ function validContent(content) {
     && !/[\r\n\u0000]/.test(content.subject);
 }
 
+
+/** Shared current-admin outbox, including reports produced after indexing completes. */
+export async function drainBlogMonitorReports({rpc, sendEmail, assertMailReady, counts, withinBudget}) {
+  // Delivery has its own SQL leases and can drain after collection has completed.
+  for (let index = 0; index < 8 && withinBudget(); index += 1) {
+    const report = await rpc('claim_blog_index_monitor_report', {});
+    if (!report) break;
+    let outcome = 'not_sent', accepted = false, sendStarted = false;
+    try {
+      const ready = await rpc('prepare_blog_index_monitor_report', {p_id: report.id, p_lease_token: report.leaseToken});
+      if (!ready) { counts.skipped += 1; continue; }
+      await assertMailReady();
+      if (!isSingleMailbox(ready.recipientEmail) || !validContent(ready.content)) throw new Error('invalid_report');
+      if (!withinBudget()) throw new Error('time_budget_exhausted');
+      // This SQL transition rechecks CURRENT admin membership immediately before SMTP.
+      if (await rpc('begin_blog_index_monitor_report_send', {p_id: report.id, p_lease_token: report.leaseToken}) !== true) throw new Error('send_not_authorized');
+      if (!withinBudget()) throw new Error('time_budget_exhausted');
+      sendStarted = true; outcome = 'unconfirmed';
+      const result = await sendEmail({recipientEmail: ready.recipientEmail, ...ready.content, messageId: `<blog-index-${report.id}@letsaimit.com>`});
+      if (result?.accepted !== true) { if (result?.accepted === false) outcome = 'not_sent'; throw new Error('transport_failure'); }
+      accepted = true;
+      if (await rpc('finish_blog_index_monitor_report', {p_id: report.id, p_lease_token: report.leaseToken, p_outcome: 'sent', p_failure_code: ''}) === true) counts.sent += 1;
+      else counts.unconfirmed += 1;
+    } catch (error) {
+      if (!sendStarted) outcome = 'not_sent';
+      if (!accepted) counts.failed += 1;
+      if (!accepted && outcome === 'unconfirmed' && isDefiniteSmtpRejection(error)) outcome = 'not_sent';
+      try {
+        const saved = await rpc('finish_blog_index_monitor_report', {p_id: report.id, p_lease_token: report.leaseToken,
+          p_outcome: outcome, p_failure_code: outcome === 'unconfirmed' ? 'delivery_unconfirmed' : 'transport_failure'});
+        if (saved !== true || outcome === 'unconfirmed') counts.unconfirmed += 1;
+      } catch { counts.unconfirmed += 1; }
+    }
+  }
+}
+
 /** One fixed cohort. Caller bodies never select a URL, credential, recipient or date. */
 export function createBlogIndexMonitorHandler({secret, origin, rpc, acquireGscToken, sendEmail,
   assertReady = () => {}, assertMailReady = () => {}, fetchFn = fetch,
@@ -86,37 +122,7 @@ export function createBlogIndexMonitorHandler({secret, origin, rpc, acquireGscTo
         if (failure) { counts.failed += 1; status = 503; code = failure; }
       } else counts.skipped += 1;
 
-      // Delivery has its own SQL leases and can drain after collection has completed.
-      for (let index = 0; index < 8 && withinBudget(); index += 1) {
-        const report = await rpc('claim_blog_index_monitor_report', {});
-        if (!report) break;
-        let outcome = 'not_sent', accepted = false, sendStarted = false;
-        try {
-          const ready = await rpc('prepare_blog_index_monitor_report', {p_id: report.id, p_lease_token: report.leaseToken});
-          if (!ready) { counts.skipped += 1; continue; }
-          await assertMailReady();
-          if (!isSingleMailbox(ready.recipientEmail) || !validContent(ready.content)) throw new Error('invalid_report');
-          if (!withinBudget()) throw new Error('time_budget_exhausted');
-          // This SQL transition rechecks CURRENT admin membership immediately before SMTP.
-          if (await rpc('begin_blog_index_monitor_report_send', {p_id: report.id, p_lease_token: report.leaseToken}) !== true) throw new Error('send_not_authorized');
-          if (!withinBudget()) throw new Error('time_budget_exhausted');
-          sendStarted = true; outcome = 'unconfirmed';
-          const result = await sendEmail({recipientEmail: ready.recipientEmail, ...ready.content, messageId: `<blog-index-${report.id}@letsaimit.com>`});
-          if (result?.accepted !== true) { if (result?.accepted === false) outcome = 'not_sent'; throw new Error('transport_failure'); }
-          accepted = true;
-          if (await rpc('finish_blog_index_monitor_report', {p_id: report.id, p_lease_token: report.leaseToken, p_outcome: 'sent', p_failure_code: ''}) === true) counts.sent += 1;
-          else counts.unconfirmed += 1;
-        } catch (error) {
-          if (!sendStarted) outcome = 'not_sent';
-          if (!accepted) counts.failed += 1;
-          if (!accepted && outcome === 'unconfirmed' && isDefiniteSmtpRejection(error)) outcome = 'not_sent';
-          try {
-            const saved = await rpc('finish_blog_index_monitor_report', {p_id: report.id, p_lease_token: report.leaseToken,
-              p_outcome: outcome, p_failure_code: outcome === 'unconfirmed' ? 'delivery_unconfirmed' : 'transport_failure'});
-            if (saved !== true || outcome === 'unconfirmed') counts.unconfirmed += 1;
-          } catch { counts.unconfirmed += 1; }
-        }
-      }
+      await drainBlogMonitorReports({rpc, sendEmail, assertMailReady, counts, withinBudget});
       return response(status, {ok: status === 200, ...(code === 'ok' ? {} : {error: code}), ...counts}, correlation);
     } catch {
       status = 503; code = 'worker_unavailable';
@@ -127,3 +133,5 @@ export function createBlogIndexMonitorHandler({secret, origin, rpc, acquireGscTo
     }
   };
 }
+
+export { authorized as blogMonitorAuthorized, response as blogMonitorResponse, safeDate as validBlogMonitorDate, tokenUsable as validReportingToken };
