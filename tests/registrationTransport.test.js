@@ -12,6 +12,32 @@ const receipt = { ok: true, id: 'abcdefghijklmno', submissionId: request.submiss
 const response = result => ({ data: result, error: null });
 const client = action => ({ rpc: (name, payload) => ({ abortSignal: signal => action(name, payload, signal) }) });
 
+test('an explicitly shared guide is independent of campaign context and analytics receives only the form kind', async () => {
+  const blogAttribution = {path:'/blogs/balance-coordination-games-kids/',consentVersion:'2026-12-23'};
+  const events = [];
+  await submitRegistration({...request, blogAttribution, consent:{...request.consent,acquisition:true}}, {
+    client:client(async(name,{payload})=>{assert.equal(name,'submit_registration');assert.deepEqual(payload.metadata.blogAttribution,blogAttribution);assert.equal(payload.metadata.acquisition,undefined);assert.equal(payload.metadata.acquisitionConsent,true);return response(receipt);}),
+    onSaved: (...args) => events.push(args),
+  });
+  assert.deepEqual(events,[['trial']]);
+});
+
+test('guide context is omitted without separate consent and untrusted form fields cannot smuggle it', async () => {
+  const valid = {path:'/blogs/balance-coordination-games-kids/',consentVersion:'2026-12-23'};
+  for(const optional of [valid,{...valid,email:'private@example.test'},{...valid,path:'/parent/'},undefined]) {
+    await submitRegistration({...request,blogAttribution:optional,data:{...request.data,blogAttribution:valid,acquisitionConsent:true}}, {
+      client:client(async(_,{payload})=>{assert.equal(payload.metadata.blogAttribution,undefined);assert.equal(payload.metadata.acquisitionConsent,undefined);return response(receipt);}),onSaved:()=>{},
+    });
+  }
+});
+
+test('malformed guide labels do not block a saved request or erase an independently valid campaign', async () => {
+  const acquisition={source:'whatsapp',medium:'social',campaign:'basketball-free-trial',consentVersion:'2026-12-20'};
+  await submitRegistration({...request,consent:{...request.consent,acquisition:true},acquisition,blogAttribution:{path:'/parent/',consentVersion:'2026-12-23'}}, {
+    client:client(async(_,{payload})=>{assert.equal(payload.metadata.blogAttribution,undefined);assert.deepEqual(payload.metadata.acquisition,acquisition);assert.equal(payload.metadata.acquisitionConsent,true);return response(receipt);}),onSaved:()=>{},
+  });
+});
+
 test('billing terms changes require renewed consent without exposing raw provider errors', async () => {
   await assert.rejects(submitRegistration(request, {
     client: client(async () => ({ error: { code: 'PT412', message: 'sensitive internal detail' } })), onSaved: () => assert.fail('must not count a save'),

@@ -81,11 +81,13 @@ async function runtime({ href = "https://letsaimit.com/bengaluru/basketball-coac
   const navigator = { globalPrivacyControl: gpc };
   const acquisitionSource = (await readFile(new URL("../src/lib/parentAcquisition.js", import.meta.url), "utf8"))
     .replace(/^import .*;\n/gm, "").replace(/export /g, "");
+  const blogSource = (await readFile(new URL("../src/lib/blogAttribution.js", import.meta.url), "utf8"))
+    .replace(/^import .*;\n/gm, "").replace(/export /g, "");
   const source = (await readFile(new URL("../src/lib/analytics.js", import.meta.url), "utf8"))
     .replace(/^import .*;\n/gm, "")
     .replaceAll("import.meta.env", JSON.stringify({ VITE_GA4_ID: measurementId, VITE_GA4_MANUAL_EVENTS_ONLY_CONFIRMED: "true" }))
     .replace(/export /g, "");
-  const api = runInNewContext(`(function(){${acquisitionSource};${source};return {startAnalytics,declineAnalytics,trackPageView,trackEvent,readConsentedAcquisition,ACQUISITION_SESSION_KEY};})()`, {
+  const api = runInNewContext(`(function(){${acquisitionSource};const {rememberConsentedBlogAttribution,withdrawBlogAttributionConsent,readConsentedBlogAttribution,BLOG_ATTRIBUTION_SESSION_KEY}=(function(){${blogSource};return {rememberConsentedBlogAttribution,withdrawBlogAttributionConsent,readConsentedBlogAttribution,BLOG_ATTRIBUTION_SESSION_KEY};})();${source};return {startAnalytics,declineAnalytics,trackPageView,trackEvent,readConsentedAcquisition,ACQUISITION_SESSION_KEY,readConsentedBlogAttribution,BLOG_ATTRIBUTION_SESSION_KEY};})()`, {
     PUBLIC_PAGES, PAGE_META, readRoute, approvedAttribution, approvedCampaign, window, document, navigator,
     localStorage: { getItem: key => storage.get(key) ?? null }, Date, URL, URLSearchParams,
   });
@@ -201,6 +203,25 @@ test("CTA measurement accepts only bounded placement and form labels", async () 
     assert.deepEqual(Object.keys(app.calls().at(-1)[2]), ["page_name"]);
   }
   assert.doesNotMatch(JSON.stringify(app.calls()), /parent@|private.test|private-child-name|fitness-article-private/);
+});
+
+test("guide context follows real analytics permission and withdrawal without adding request metadata to Google", async () => {
+  const path = "/blogs/balance-coordination-games-kids/";
+  for (const privacy of ["decline", "gpc"]) {
+    const app = await runtime({choice:"yes",href:`https://letsaimit.com${path}?utm_source=whatsapp&utm_medium=social&utm_campaign=parent-onboarding&email=parent@example.test#secret`});
+    app.startAnalytics();
+    assert.equal(app.readConsentedBlogAttribution()?.path,path);
+    assert.equal(app.session.size,2);
+    assert.doesNotMatch([...app.session.values()].join(),/parent@|example.test|email=|secret|utm_/);
+    const data=JSON.stringify(app.calls());
+    assert.doesNotMatch(data,/blogAttribution|consentVersion|guardianConsent|acquisitionConsent|parent@|example.test|secret/);
+    app.window.location=new URL("https://letsaimit.com/parent/?code=secret");
+    const before=app.calls().length;app.startAnalytics();app.trackEvent("lead_saved",{kind:"trial"});
+    assert.equal(app.calls().length,before);assert.equal(app.readConsentedBlogAttribution()?.path,path);
+    if(privacy==="decline"){app.storage.set("letsaimit-analytics-consent-v1","no");app.declineAnalytics();}
+    else{app.navigator.globalPrivacyControl=true;app.startAnalytics();}
+    assert.equal(app.session.size,0);assert.equal(app.readConsentedBlogAttribution(),null);
+  }
 });
 
 test("reallowing after withdrawal resumes the existing tag without a second configuration or duplicate view", async () => {

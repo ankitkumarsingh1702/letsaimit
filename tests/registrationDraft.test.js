@@ -4,13 +4,46 @@ import { authorizeTrialSubmissionIntent, clearRegistrationDraft, clearRegistrati
 import { parseRegistration } from "../src/lib/registrationSchema.js";
 import { firstInvalidRegistrationField, parentRegistrationResolver } from "../src/features/registration/registrationResolver.js";
 import { acquisitionForSubmission, rememberConsentedAcquisition, withdrawAcquisitionConsent } from "../src/lib/parentAcquisition.js";
+import { BLOG_ATTRIBUTION_PATHS, BLOG_ATTRIBUTION_CONSENT_VERSION, BLOG_ATTRIBUTION_MAX_AGE_MS, rememberConsentedBlogAttribution, blogAttributionForSubmission } from "../src/lib/blogAttribution.js";
 
 const complete = { ...createRegistrationDraft(), parentName: "Asha", email: "asha@example.com", phone: "9876543210", age: "8", sport: "Football", community: "Nambiar Ellegenza", consent: true };
 const submissionId = "15b47060-105c-4b70-b734-3a6f00d1df26";
+const guideSource = { path: BLOG_ATTRIBUTION_PATHS[0], consentVersion: BLOG_ATTRIBUTION_CONSENT_VERSION };
 function tabStorage() {
   const entries = new Map();
   return { entries, getItem: key => entries.get(key), setItem: (key, value) => entries.set(key, value), removeItem: key => entries.delete(key) };
 }
+
+test("ordinary drafts never restore guide attribution or its separate source consent", () => {
+  const storage = tabStorage();
+  storeRegistrationDraft("trial", { ...complete, acquisitionConsent: true, blogAttribution: guideSource }, storage, 1000);
+  const restored = readRegistrationDraft("trial", storage, 1100);
+  assert.equal(restored.acquisitionConsent, false); assert.equal(restored.blogAttribution, undefined);
+});
+
+test("explicit trial intent can carry only its original consented guide and TTL withdrawal never invalidates the contact intent", () => {
+  const storage = tabStorage();
+  rememberConsentedBlogAttribution({ href: "https://letsaimit.com" + guideSource.path, consent: true, storage, now: 1000, gpc: false });
+  storeTrialSubmissionIntent({ ...complete, acquisitionConsent: true }, submissionId, storage, 1000, { blogAttribution: guideSource });
+  authorizeTrialSubmissionIntent("parent-a", storage, 1100);
+  const intent = readTrialSubmissionIntent("parent-a", storage, 1200);
+  const options = { storage, now: 1200, origin: "https://letsaimit.com", choice: "yes", gpc: false };
+  assert.deepEqual(intent.blogAttribution, guideSource); assert.equal(intent.acquisition, undefined);
+  assert.equal(intent.acquisitionConsent, true); assert.equal(intent.values.acquisitionConsent, false);
+  assert.deepEqual(blogAttributionForSubmission(intent.blogAttribution, intent.acquisitionConsent, options), guideSource);
+  assert.equal(blogAttributionForSubmission(intent.blogAttribution, intent.acquisitionConsent, { ...options, now: 1000 + BLOG_ATTRIBUTION_MAX_AGE_MS }), null);
+  assert.equal(readTrialSubmissionIntent("parent-a", storage, 1300).guardianConsent, true);
+});
+
+test("malformed or absent optional guide metadata never manufactures consent or blocks the original trial intent", () => {
+  for (const blogAttribution of [undefined, { ...guideSource, privateUrl: "https://private.invalid" }, { ...guideSource, path: "/parent/" }]) {
+    const storage = tabStorage();
+    assert.equal(storeTrialSubmissionIntent({ ...complete, acquisitionConsent: true }, submissionId, storage, 1000, { blogAttribution }), true);
+    authorizeTrialSubmissionIntent("parent-a", storage, 1100);
+    const intent = readTrialSubmissionIntent("parent-a", storage, 1200);
+    assert.equal(intent.guardianConsent, true); assert.equal(intent.blogAttribution, undefined); assert.equal(intent.acquisitionConsent, undefined);
+  }
+});
 
 test("uncertain registration retries survive refresh for the same actor and identical canonical request only", () => {
   for (const mode of ["trial", "enroll"]) {

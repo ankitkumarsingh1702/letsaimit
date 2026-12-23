@@ -2,6 +2,7 @@ import { AsYouType, getCountries, getCountryCallingCode, Metadata, parsePhoneNum
 import { CONSENT_VERSION, PARENT_CONSENT_VERSION } from "../../lib/leadCapture.js";
 import { parseRegistration } from "../../lib/registrationSchema.js";
 import { normalizeAcquisition } from "../../lib/parentAcquisition.js";
+import { normalizeBlogAttribution } from "../../lib/blogAttribution.js";
 
 export function createRegistrationDraft() {
   return { childName: "", parentName: "", phone: "", phoneCountry: "IN", age: "", community: "", otherCommunity: "", sport: "", email: "", address: "", note: "", consent: false, terms: false, billingConsent: false, billingTermsVersion: "", acquisitionConsent: false };
@@ -109,15 +110,16 @@ export function matchingRegistrationRetryId(mode, userId, data, storage = draftS
 }
 
 /** A trial send is authorized by the explicit consent + Google-and-send action, not by a restored draft. */
-export function storeTrialSubmissionIntent(values, submissionId, storage = draftStorage(), now = Date.now(), { acquisition } = {}) {
+export function storeTrialSubmissionIntent(values, submissionId, storage = draftStorage(), now = Date.now(), { acquisition, blogAttribution } = {}) {
   const draft = boundedDraft(values);
   if (!storage || !draft || values.consent !== true || !UUID.test(submissionId) || !Number.isFinite(now)) return false;
   try {
     parseRegistration("trial", draft);
     const source = values.acquisitionConsent === true ? normalizeAcquisition(acquisition) : null;
+    const blog = values.acquisitionConsent === true ? normalizeBlogAttribution(blogAttribution) : null;
     storage.setItem(TRIAL_INTENT_KEY, JSON.stringify({ mode: "trial", createdAt: now, expiresAt: now + DRAFT_AGE_MS,
       consentVersion: PARENT_CONSENT_VERSION, guardianConsent: true, submissionId, userId: null, values: draft,
-      ...(source ? { acquisitionConsent: true, acquisition: source } : {}) }));
+      ...(source || blog ? { acquisitionConsent: true, ...(source ? { acquisition: source } : {}), ...(blog ? { blogAttribution: blog } : {}) } : {}) }));
     return true;
   } catch { return false; }
 }
@@ -140,9 +142,10 @@ function trialSubmissionIntent(storage, now) {
     }
     parseRegistration("trial", values);
     const source = entry.acquisitionConsent === true ? normalizeAcquisition(entry.acquisition) : null;
+    const blog = entry.acquisitionConsent === true ? normalizeBlogAttribution(entry.blogAttribution) : null;
     return { mode: "trial", createdAt: entry.createdAt, expiresAt: entry.expiresAt,
       consentVersion: PARENT_CONSENT_VERSION, guardianConsent: true, submissionId: entry.submissionId, userId: entry.userId, values,
-      ...(source ? { acquisitionConsent: true, acquisition: source } : {}) };
+      ...(source || blog ? { acquisitionConsent: true, ...(source ? { acquisition: source } : {}), ...(blog ? { blogAttribution: blog } : {}) } : {}) };
   } catch { clearTrialSubmissionIntent(storage); return null; }
 }
 

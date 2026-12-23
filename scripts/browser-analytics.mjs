@@ -8,6 +8,7 @@ import react from "@vitejs/plugin-react";
 import { chromium } from "playwright";
 import { PAGE_META } from "../src/lib/seo.js";
 import { ACQUISITION_MAX_AGE_MS, ACQUISITION_SESSION_KEY } from "../src/lib/parentAcquisition.js";
+import { BLOG_ATTRIBUTION_MAX_AGE_MS, BLOG_ATTRIBUTION_PATHS, BLOG_ATTRIBUTION_SESSION_KEY } from "../src/lib/blogAttribution.js";
 
 // Real App, consent controls, analytics module and CSS; only the backend and
 // Google's script are replaced. These cases never open an operator profile or
@@ -190,6 +191,46 @@ try {
     await page.getByRole("button", { name: "Allow analytics", exact: true }).waitFor();
     await assertOff(page, scripts);
     assert.equal(await page.evaluate(key => localStorage.getItem(key), consentKey), null);
+  });
+  for (const viewport of [{width:390,height:844},{width:1440,height:900}]) await scenario("first guide context needs analytics permission and keeps its original OAuth lifetime " + viewport.width + "px", {viewport}, async ({page,scripts}) => {
+    const path=BLOG_ATTRIBUTION_PATHS[0], second=BLOG_ATTRIBUTION_PATHS[1];
+    await visit(page,path+"?email=parent%40example.test#private-fixture","blog-balance-coordination-games-kids");
+    await assertOff(page,scripts);assert.equal(await page.evaluate(key=>sessionStorage.getItem(key),BLOG_ATTRIBUTION_SESSION_KEY),null);
+    await allow(page);
+    const initial=JSON.parse(await page.evaluate(key=>sessionStorage.getItem(key),BLOG_ATTRIBUTION_SESSION_KEY));
+    assert.deepEqual(initial.attribution,{path,consentVersion:"2026-12-23"});
+    assert.equal(initial.expiresAt-initial.createdAt,BLOG_ATTRIBUTION_MAX_AGE_MS);
+    assert.doesNotMatch(JSON.stringify(initial),/parent@|example.test|private-fixture|email=|utm_/);
+    await navigate(page,second,"blog-running-stopping-games-for-kids");
+    assert.deepEqual(JSON.parse(await page.evaluate(key=>sessionStorage.getItem(key),BLOG_ATTRIBUTION_SESSION_KEY)),initial,"another guide cannot replace or renew the first label");
+    await visit(page,"/parent/?code=private-fixture&state=private-fixture","parent");
+    assert.deepEqual(await commands(page),[],"private OAuth return creates no Google commands");
+    assert.deepEqual(JSON.parse(await page.evaluate(key=>sessionStorage.getItem(key),BLOG_ATTRIBUTION_SESSION_KEY)),initial);
+    const expired=await page.evaluate(async expiresAt=>(await import('/src/lib/blogAttribution.js')).readConsentedBlogAttribution({now:expiresAt}),initial.expiresAt);
+    assert.equal(expired,null);assert.equal(await page.evaluate(key=>sessionStorage.getItem(key),BLOG_ATTRIBUTION_SESSION_KEY),null);
+  });
+  await scenario("approved QA campaign never captures a guide label", {consent:"yes"}, async ({page}) => {
+    await visit(page,BLOG_ATTRIBUTION_PATHS[0]+"?utm_source=letsaimit&utm_medium=referral&utm_campaign=seo-attribution-check","blog-balance-coordination-games-kids");
+    await page.waitForFunction(()=>window.analyticsFixtureScriptLoaded===true);
+    assert.equal(await page.evaluate(key=>sessionStorage.getItem(key),BLOG_ATTRIBUTION_SESSION_KEY),null);
+    await navigate(page,BLOG_ATTRIBUTION_PATHS[1],"blog-running-stopping-games-for-kids");
+    assert.equal(await page.evaluate(key=>sessionStorage.getItem(key),BLOG_ATTRIBUTION_SESSION_KEY),null,"retained approved QA campaign remains excluded on clean navigation");
+  });
+  await scenario("cross-tab Privacy withdrawal clears guide context without sending request metadata to Google", {consent:"yes"}, async ({page,context,origin}) => {
+    await visit(page,BLOG_ATTRIBUTION_PATHS[0],"blog-balance-coordination-games-kids");
+    await page.waitForFunction(()=>window.analyticsFixtureScriptLoaded===true);
+    const other=await context.newPage();pageOrigins.set(other,origin);
+    await visit(other,BLOG_ATTRIBUTION_PATHS[1],"blog-running-stopping-games-for-kids");
+    await other.waitForFunction(()=>window.analyticsFixtureScriptLoaded===true);
+    assert.ok(await other.evaluate(key=>sessionStorage.getItem(key),BLOG_ATTRIBUTION_SESSION_KEY));
+    const before=await commands(other);
+    assert.doesNotMatch(JSON.stringify(before),/blogAttribution|consentVersion|acquisitionConsent|guardianConsent/);
+    await navigate(page,"/privacy/","privacy");
+    await page.getByRole("complementary",{name:"Analytics preference",exact:true}).getByRole("button",{name:"No thanks",exact:true}).click();
+    await other.waitForFunction(({key,id})=>sessionStorage.getItem(key)===null&&window["ga-disable-"+id]===true,{key:BLOG_ATTRIBUTION_SESSION_KEY,id:measurementId});
+    assert.equal(await page.evaluate(key=>sessionStorage.getItem(key),BLOG_ATTRIBUTION_SESSION_KEY),null);
+    assert.deepEqual(await commands(other),before);
+    await other.close();
   });
   await scenario("decline survives reload without analytics", {}, async ({ page, scripts }) => {
     await visit(page, "/programme/", "programme");
