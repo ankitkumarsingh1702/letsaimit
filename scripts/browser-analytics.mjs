@@ -423,7 +423,8 @@ try {
       await visit(page, "/blogs/kids-fitness-programmes-bangalore/", "blog-kids-fitness-programmes-bangalore");
       const card = page.getByRole("complementary").filter({ has: page.locator("#article-coaching-title") });
       await card.getByRole("heading", { name: "Could basketball suit your child?", exact: true }).waitFor();
-      assert.equal(await card.getByRole("link").getAttribute("href"), "/bengaluru/basketball-coaching/");
+      assert.equal(await card.getByRole("link", { name: /^Explore basketball classes/ }).getAttribute("href"), "/bengaluru/basketball-coaching/");
+      assert.equal(await card.getByRole("link", { name: "Call about a first session", exact: true }).getAttribute("href"), "tel:+918868886074");
       assert.equal(await card.getByRole("button", { name: "Request a free basketball trial", exact: true }).count(), 1);
       const geometry = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth }));
       assert.ok(geometry.scrollWidth <= geometry.width + 1, "fitness contextual trial has no horizontal overflow");
