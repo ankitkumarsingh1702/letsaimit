@@ -100,6 +100,8 @@ export const queryUniverseGuides = [
       },
     ],
     reading: [
+      { label: 'Short family football games for a five-year-old', url: '/blogs/football-games-five-year-olds-at-home/' },
+      { label: 'Cooperative football turns for five-year-olds', url: '/blogs/football-turn-taking-games-five-year-olds/' },
       { label: 'Kids’ football coaching in Bangalore (Bengaluru)', url: '/bengaluru/football-coaching/' },
       { label: 'Football dribbling drills and beginner training for kids', url: '/blogs/football-dribbling-drills-for-kids/' },
       { label: 'Your child’s first football session: a parent’s guide', url: '/blogs/first-football-session/' },
@@ -418,6 +420,7 @@ export const queryUniverseGuides = [
       path: '/bengaluru/basketball-coaching/',
       linkLabel: 'Explore basketball classes near Sarjapur Road & Chandapura',
       trialLabel: 'Request a free basketball trial',
+      callLabel: 'Call about a first session',
       sport: 'Basketball',
       context: 'fitness-article',
     },
@@ -485,6 +488,9 @@ export const queryUniverseGuides = [
       },
     ],
     reading: [
+      { label: 'Balance and coordination games for family play', url: '/blogs/balance-coordination-games-kids/' },
+      { label: 'Outdoor fitness games with little equipment', url: '/blogs/outdoor-fitness-games-kids-little-equipment/' },
+      { label: 'Catching and throwing games for kids', url: '/blogs/catching-throwing-games-for-kids/' },
       { label: 'Basketball coaching for ages 5–14: communities, beginners and a confirmed free trial', url: '/bengaluru/basketball-coaching/' },
       { label: 'Explore the LetsAimIt coaching programme', url: '/programme/' },
       { label: 'Reading your child’s attendance and practice progress', url: '/blogs/understanding-your-childs-practice-progress/' },

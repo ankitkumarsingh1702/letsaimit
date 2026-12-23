@@ -28,7 +28,7 @@ test('basketball keeps its current search title and makes the trial decision tru
 });
 
 test('fitness readers receive an optional basketball next step without inventing a separate fitness class', () => {
-  assert.deepEqual(articles.filter(article => article.coachingCta).map(article => article.id), [fitness.id]);
+  assert.deepEqual(articles.filter(article => article.coachingCta?.context === 'fitness-article').map(article => article.id), [fitness.id]);
   assert.equal(fitness.coachingCta.path, basketball.path);
   assert.equal(fitness.coachingCta.sport, 'Basketball');
   assert.equal(fitness.coachingCta.context, 'fitness-article');

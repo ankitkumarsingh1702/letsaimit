@@ -78,8 +78,18 @@
     },
     {
       "path": "/blogs/",
-      "contentHash": "edf30565e5fa727dd7bbe8efcb095ebc936dee3761b72391baffd5309363c8b2",
-      "lastmod": "2026-12-16T21:17:38+00:00"
+      "contentHash": "f41d05107a46d2e14b7ebdfe02f893eff1d8bf0b4d0f57a66d22a5cfd23cd063",
+      "lastmod": "2026-12-23T11:11:56+00:00"
+    },
+    {
+      "path": "/blogs/asking-coach-one-practice-goal/",
+      "contentHash": "baa0796539a283364a8665348f6f3e65ce303da56bf45d04b14f3437273c73ac",
+      "lastmod": "2026-12-23T11:11:56+00:00"
+    },
+    {
+      "path": "/blogs/balance-coordination-games-kids/",
+      "contentHash": "c1e21cc0a6783989308f2c274b41fd1eaafd55f14b8b6def815effbd4c93ef5e",
+      "lastmod": "2026-12-23T11:11:56+00:00"
     },
     {
       "path": "/blogs/balancing-sport-and-school/",
@@ -105,6 +115,16 @@
       "path": "/blogs/beginner-football-rules-and-skills/",
       "contentHash": "6f24195941a38cfe86c2aa6d48f4b2b6a70bd08213db0e3fd1b65ca446215604",
       "lastmod": "2026-12-16T21:46:10+00:00"
+    },
+    {
+      "path": "/blogs/catching-throwing-games-for-kids/",
+      "contentHash": "000711643fc4289c9e310075a27c0663e0fea8eb1380b829a0f6c9ae0d069687",
+      "lastmod": "2026-12-23T11:11:56+00:00"
+    },
+    {
+      "path": "/blogs/checking-kids-football-coach-certificates/",
+      "contentHash": "a014f6bd6a9254ffa574e0c830657a723a254a04702bc98dd280a87c6cf9bae9",
+      "lastmod": "2026-12-23T11:11:56+00:00"
     },
     {
       "path": "/blogs/choosing-basketball-coaching-bengaluru/",
@@ -143,8 +163,8 @@
     },
     {
       "path": "/blogs/football-coaching-by-age-5-to-14-bangalore/",
-      "contentHash": "8b8a9ae6b635e6647f58f4bad07918f5a3f6f909852cbd9fd286c8494e6ed3e1",
-      "lastmod": "2026-12-16T21:46:10+00:00"
+      "contentHash": "ceda06c727bfa8a6dba9b9463b4a7b9b79e041ad6bc571f06ec425a597b54aeb",
+      "lastmod": "2026-12-23T11:11:56+00:00"
     },
     {
       "path": "/blogs/football-coaching-fees-and-free-trial-bangalore/",
@@ -162,6 +182,11 @@
       "lastmod": "2026-12-16T21:46:10+00:00"
     },
     {
+      "path": "/blogs/football-games-five-year-olds-at-home/",
+      "contentHash": "dfa1ab44552f05d275767b673b76a571d0fdabe3dbb51793dda19bb8035cbbb8",
+      "lastmod": "2026-12-23T11:11:56+00:00"
+    },
+    {
       "path": "/blogs/football-or-basketball-for-beginners/",
       "contentHash": "9906abf920db06c2c02e60f2867d40c508318aab9853413aaad4bbcf8af3ff61",
       "lastmod": "2026-12-16T21:46:10+00:00"
@@ -170,6 +195,11 @@
       "path": "/blogs/football-positions-for-kids-small-sided-games-bangalore/",
       "contentHash": "c1cd525b467a3b9a5175a462651fc3d64e520345d25b1eea997411aa4d94c994",
       "lastmod": "2026-12-16T21:46:10+00:00"
+    },
+    {
+      "path": "/blogs/football-turn-taking-games-five-year-olds/",
+      "contentHash": "09f502c4a6dfc0c4f55b558a4822a4d3e8c603196f7d580c252e4d30ab08abfb",
+      "lastmod": "2026-12-23T11:11:56+00:00"
     },
     {
       "path": "/blogs/girls-basketball-coaching-bangalore/",
@@ -198,8 +228,8 @@
     },
     {
       "path": "/blogs/kids-fitness-programmes-bangalore/",
-      "contentHash": "72fbf48b2460a9695a9088a93a1bda193e0579f0c6c71b354d54fdc03569e137",
-      "lastmod": "2026-12-20T11:49:33+00:00"
+      "contentHash": "c5f179ba0add419354f9160be98b285d62b794deaeacb68d2ab4722718c84cd6",
+      "lastmod": "2026-12-23T11:11:56+00:00"
     },
     {
       "path": "/blogs/kids-football-coaching-electronic-city-dommasandra-bangalore/",
@@ -222,14 +252,29 @@
       "lastmod": "2026-12-16T21:46:10+00:00"
     },
     {
+      "path": "/blogs/movement-games-siblings-different-ages/",
+      "contentHash": "dea4d74b52601789cfed383b2408f30cfdce0741dda05146c27ae58a726f97a0",
+      "lastmod": "2026-12-23T11:11:56+00:00"
+    },
+    {
+      "path": "/blogs/outdoor-fitness-games-kids-little-equipment/",
+      "contentHash": "837a8eef8f5a3cb14e327afe89b73578a0243bad5665fc85db072bf7ffaae903",
+      "lastmod": "2026-12-23T11:11:56+00:00"
+    },
+    {
       "path": "/blogs/personal-trainer-and-physical-training-for-kids-bangalore/",
-      "contentHash": "9f56a1e4b4dbe22a7f55934893be8fe8306253590755a70e493bbc435c71a262",
-      "lastmod": "2026-12-16T21:46:10+00:00"
+      "contentHash": "804998ec40970a20abe6b5698a47aac8cfb298531606ac4e016caf71660108a9",
+      "lastmod": "2026-12-23T11:11:56+00:00"
     },
     {
       "path": "/blogs/questions-about-training-preparation/",
       "contentHash": "3656af1c0670868afbe18ff14cae2363d13456db02905b2c082972ff0f82ba4a",
       "lastmod": "2026-12-16T21:46:10+00:00"
+    },
+    {
+      "path": "/blogs/running-stopping-games-for-kids/",
+      "contentHash": "cc36eea6be1cbecf167dabe2df6615be01b353fdff7573cf435063b4b15c6006",
+      "lastmod": "2026-12-23T11:11:56+00:00"
     },
     {
       "path": "/blogs/screen-free-kids-sports-confidence-bangalore/",
@@ -255,6 +300,11 @@
       "path": "/blogs/warm-up-and-injury-prevention-kids-football-bangalore/",
       "contentHash": "e0d6659646022bd50d438d281b9713626fe24db51e24ccc765b8592ec635c224",
       "lastmod": "2026-12-16T21:46:10+00:00"
+    },
+    {
+      "path": "/blogs/watching-kids-sports-trial-parent-checklist/",
+      "contentHash": "7e73f47b5f5e65e123143f663d5dee3678677afb89d5b291e2c37f1244d34b3b",
+      "lastmod": "2026-12-23T11:11:56+00:00"
     },
     {
       "path": "/blogs/winter-and-holiday-football-camps-bangalore/",

@@ -8,9 +8,13 @@ import { footballPositionsGuide } from './guides/football-positions-guide.js';
 import { basketballShootingGuide } from './guides/basketball-shooting-guide.js';
 import { dec04CommunityGuides } from './guides/dec04-community-guides.js';
 import { dec16TrafficSeoGuides } from './guides/dec16-traffic-seo-guides.js';
+import { dec23MovementGuides } from './guides/dec23-movement-guides.js';
+import { dec23ParentDecisionGuides } from './guides/dec23-parent-decision-guides.js';
 
 const sourcedGuides = [
   ...choosingGuides.slice(0, 1).map(article => ({ ...article, contentSource: 'src/features/blog/guides/choosing-guides.js' })),
+  ...dec23MovementGuides.map(article => ({ ...article, contentSource: 'src/features/blog/guides/dec23-movement-guides.js' })),
+  ...dec23ParentDecisionGuides.map(article => ({ ...article, contentSource: 'src/features/blog/guides/dec23-parent-decision-guides.js' })),
   ...dec16TrafficSeoGuides.map(article => ({ ...article, contentSource: 'src/features/blog/guides/dec16-traffic-seo-guides.js' })),
   ...dec04CommunityGuides.map(article => ({ ...article, contentSource: 'src/features/blog/guides/dec04-community-guides.js' })),
   { ...footballPositionsGuide, contentSource: 'src/features/blog/guides/football-positions-guide.js' },

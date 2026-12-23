@@ -77,7 +77,10 @@ export function BlogArticle({ article }) {
             <h2 id="article-coaching-title">{article.coachingCta.heading}</h2>
             <p>{article.coachingCta.description}</p>
             <ul><li><a href={article.coachingCta.path}>{article.coachingCta.linkLabel}<Arrow /></a></li></ul>
-            <TrialButton sport={article.coachingCta.sport} context={article.coachingCta.context}>{article.coachingCta.trialLabel}</TrialButton>
+            <div className="blog-coaching-actions">
+              <TrialButton sport={article.coachingCta.sport} context={article.coachingCta.context}>{article.coachingCta.trialLabel}</TrialButton>
+              {article.coachingCta.callLabel && <a className="text-link" href="tel:+918868886074">{article.coachingCta.callLabel}<Arrow /></a>}
+            </div>
           </aside>}
 
           <nav className="blog-article-contents" aria-label="On this page">
