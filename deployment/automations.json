@@ -265,9 +265,9 @@
         "provisioning": "Explicitly approved private owner connection; one-time localhost callback, signed owner/client/scope verification and fresh-refresh actual GSC read before private save. Consent, signed identity, exact scopes, offline refresh and actual GSC read verified on 19 December; production secret digest matched. Scheduled activation evidence is recorded separately in the parity ledger.",
         "whenAbsent": "GSC retains the target-specific service-account token",
         "whenPresentInvalid": "Fail closed with google_auth_unavailable and the existing bounded retry; never fall back silently",
-        "runtime": "Fixed native Google token refresh; owner token only for the two existing fixed GSC reads. GA4 keeps its service-account token; customer sign-in is unchanged. No daily userinfo or additional product stage.",
+        "runtime": "Fixed native Google token refresh, memoized within one worker invocation. Owner token serves the existing two fixed GSC basketball reads and the ten fixed blog URL Inspection reads. GA4 retains its service-account token; customer sign-in is unchanged. No userinfo calls or AI processing.",
         "accessBoundary": "Owner read-only scope can cover all account-accessible Search Console properties; worker queries only the fixed LetsAimIt property. Production-only secret, never copied to UAT.",
-        "lifecycle": "Verify In production audience and actual scope/consent status; no Testing seven-day or default Playground 24-hour credential. Revoke/remove after final reconciliation; collection hard stop does not delete OAuth credentials."
+        "lifecycle": "Keep the approved production-only connection until both the dated basketball reconciliation and the independent ten-blog indexing collection/completion-mail drain are finished. The basketball 5 January hard stop does not stop or revoke the blog monitor. Collection stops do not themselves delete OAuth credentials; revoke/remove only after all approved reporting duties are reconciled."
       },
       "providerTargets": {
         "ga4Property": "570594835",
@@ -291,6 +291,65 @@
       "followUpMigrations": [
         "supabase/migrations/20261218194253_analytics_monitor_processing_recovery.sql"
       ]
+    },
+    "blogIndexingCloudMonitor": {
+      "platform": "Supabase Cron and Edge Functions",
+      "worker": "analytics-monitor",
+      "source": "supabase/functions/_shared/blog-index-monitor.js",
+      "handler": "supabase/functions/_shared/blog-index-monitor-worker.js",
+      "entry": "supabase/functions/_shared/reporting-monitor-worker.js",
+      "migration": "supabase/migrations/20261223123146_blog_index_monitor.sql",
+      "cronJob": "letsaimit-analytics-monitor",
+      "cronSchedule": "30 3,5,7 * * *",
+      "dailyCheckIst": "09:00",
+      "boundedRecoveryIst": [
+        "11:00",
+        "13:00"
+      ],
+      "displayTimezone": "Asia/Kolkata",
+      "dispatchSetting": "private.blog_index_monitor_settings.enabled",
+      "mailDispatchSetting": "private.blog_index_monitor_settings.delivery_enabled",
+      "transport": "gmailSmtp",
+      "recipientAuthority": "All current approved application admins; rechecked at enqueue, prepare and immediately before SMTP",
+      "settings": [
+        "ANALYTICS_MONITOR_CRON_SECRET",
+        "ADMIN_DASHBOARD_ORIGIN"
+      ],
+      "optionalProductionSettings": [
+        "GOOGLE_MONITOR_GSC_OWNER_OAUTH_JSON"
+      ],
+      "vaultEntries": [
+        "letsaimit_analytics_monitor_url",
+        "letsaimit_analytics_monitor_secret"
+      ],
+      "providerTargets": {
+        "gscProperty": "sc-domain:letsaimit.com",
+        "origin": "https://letsaimit.com",
+        "paths": [
+          "/blogs/balance-coordination-games-kids/",
+          "/blogs/running-stopping-games-for-kids/",
+          "/blogs/outdoor-fitness-games-kids-little-equipment/",
+          "/blogs/movement-games-siblings-different-ages/",
+          "/blogs/football-games-five-year-olds-at-home/",
+          "/blogs/catching-throwing-games-for-kids/",
+          "/blogs/watching-kids-sports-trial-parent-checklist/",
+          "/blogs/asking-coach-one-practice-goal/",
+          "/blogs/football-turn-taking-games-five-year-olds/",
+          "/blogs/checking-kids-football-coach-certificates/"
+        ]
+      },
+      "monitorStart": "2026-12-23",
+      "weeklyReportDay": "Saturday",
+      "firstWeeklyReport": "2026-12-26",
+      "completion": "Stop daily provider/public collection after all ten Google indexed-version verdicts are PASS with exact Google/user canonicals and successful current public HTTP checks. Queue one completion report for all current admins; drain queued delivery after collection stops.",
+      "retentionDays": 90,
+      "retentionCronJob": "letsaimit-analytics-monitor-retention",
+      "retentionCronSchedule": "0 4 * * *",
+      "recovery": "At most three collection attempts per IST day, respect provider Retry-After. Expired pre-SMTP leases recover; uncertain SMTP results stay quarantined and are not automatically resent.",
+      "privacy": "Only ten fixed public URLs, bounded Google status enums/canonical-match flags and public HTTP checks. No JS, GA4 activity, parent/child records, visitor identifiers, raw provider messages, HTML, OAuth values or AI calls in snapshots/logs.",
+      "indexingBoundary": "URL Inspection reads the recorded indexed version; public HTTP checks run separately. Pending indexing is not a technical error. No repeated request-indexing submissions or unsupported Google job/livestream Indexing API calls.",
+      "uat": "Collection and mail disabled; production owner OAuth remains production-only",
+      "existingBasketballWindow": "Unchanged: its collection remains bounded by the 5 January 2027 stop; the new blog lifecycle has its own completion state."
     }
   }
 }

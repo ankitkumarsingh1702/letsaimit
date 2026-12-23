@@ -1,5 +1,11 @@
 # Indexing notifications
 
+The ten guides published on 23 December also have a separate
+[daily cloud indexing monitor](BLOG-INDEX-MONITOR.md). It reads actual Google
+status and public checks, sends weekly reports to current admins and sends one
+completion report when all ten meet the recorded indexing contract. This does
+not repeatedly submit indexing requests or change the notification script below.
+
 `scripts/force-index.py` verifies the **deployed production build** before sending
 notifications. It uses Python 3's standard library; no additional packages are
 required. Run it from the repository root after a production deployment. It is
