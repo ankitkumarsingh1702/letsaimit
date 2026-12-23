@@ -16,6 +16,7 @@ const entry = String.raw`
 import React from 'react';
 import {createRoot} from 'react-dom/client';
 import RequestDetail from '/src/features/admin/RequestDetail.jsx';
+import {AuthorizedAdmin} from '/src/features/admin/AdminPage.jsx';
 import {saveRequestFollowUp,saveRequestReview} from '/src/features/admin/adminTransport.js';
 import {toAdminRequest} from '/src/features/admin/admin-model.js';
 import ActionNotice from '/src/components/ActionNotice.jsx';
@@ -27,7 +28,8 @@ const fixture=window.adminFixture={failure:'',hold:false,calls:[],row:{
  created:'2026-12-10T10:00:00Z',review_decision:'pending',
  metadata:{formType:new URL(location.href).searchParams.has('enrol')?'enrol':'trial',
  childName:'Fixture child',age:9,community:'Fixture community',sport:'Football',
- billingConsent:true,billingPricingMode:'custom_quote'},
+ billingConsent:true,billingPricingMode:'custom_quote',acquisitionConsent:true,
+ blogAttribution:{path:'/blogs/balance-coordination-games-kids/',consentVersion:'2026-12-23'}},
 }};
 async function mutate(kind,payload){
  fixture.calls.push({kind,payload:structuredClone(payload)});
@@ -53,12 +55,24 @@ function App(){
  <RequestDetail row={open?row:null} open={open} onClose={()=>setOpen(false)} onSave={save} onReview={review}/>
  <ActionNotice message={notice} onDismiss={()=>setNotice('')}/></>;
 }
-createRoot(document.getElementById('root')).render(<React.StrictMode><App/></React.StrictMode>);
+const base=structuredClone(fixture.row);
+fixture.dashboardRows=[
+ ['1','New guardian','trial','new','pending','2026-12-23T01:00:00Z','2026-12-23T08:00:00Z',true],
+ ['2','Contacted guardian','trial','contacted','pending','2026-12-23T02:00:00Z','2026-12-23T04:00:00Z',true],
+ ['3','Declined guardian','trial','new','declined','2026-12-01T01:00:00Z','2026-12-01T01:00:00Z',true],
+ ['4','Closed guardian','trial','closed','accepted','2026-12-01T01:00:00Z','2026-12-01T01:00:00Z',true],
+ ['5','Unshared guardian','trial','contacted','pending','2026-12-23T03:00:00Z','2026-12-23T05:00:00Z',false],
+ ['6','Enrol guardian','enrol','contacted','pending','2026-12-23T04:00:00Z','2026-12-23T06:00:00Z',true],
+].map(([number,full_name,formType,status,review_decision,created,updated,consented])=>toAdminRequest({...base,
+ id:'e9273844-2830-4ce7-86a0-'+number.padStart(12,'0'),full_name,status,review_decision,created,updated,
+ metadata:{...base.metadata,formType,acquisitionConsent:consented}}));
+const auth={user:{id:'e9273844-2830-4ce7-86a0-417eb1a5d955',email:'owner@example.test',isGoogle:true},checkAccess:async()=>true,signOut:async()=>{}};
+createRoot(document.getElementById('root')).render(<React.StrictMode>{new URL(location.href).searchParams.has('dashboard')?<AuthorizedAdmin auth={auth}/>:<App/>}</React.StrictMode>);
 `;
 const server = await createServer({root, cacheDir, configFile:false, appType:'custom', plugins:[{
   name:'admin-submission-fixture', enforce:'pre',
-  resolveId(id){if(id==='/admin-fixture.jsx')return entryId},
-  load(id){if(id===entryId)return entry},
+  resolveId(id){if(id==='/admin-fixture.jsx')return entryId;if(id.endsWith('/useAdminRegister.js')||id==='./useAdminRegister.js')return '\0admin-register-fixture';},
+  load(id){if(id===entryId)return entry;if(id==='\0admin-register-fixture')return `import React from 'react';export function useAdminRegister(){return {rows:window.adminFixture.dashboardRows,members:[],loading:false,error:'',liveState:'live',lastSynced:'2026-12-23T12:00:00Z',refresh:()=>{},save:()=>{window.adminFixture.calls.push({kind:'unexpected-save'});return Promise.resolve({ok:false});},review:()=>{window.adminFixture.calls.push({kind:'unexpected-review'});return Promise.resolve({ok:false});},inviteMember:()=>{},removeMember:()=>{}}}`;},
   configureServer(vite){vite.middlewares.use(async(req,res,next)=>{
     if(new URL(req.url,'http://fixture.invalid').pathname!=='/admin-fixture/')return next();
     res.setHeader('Content-Type','text/html');
@@ -72,19 +86,84 @@ try {
   const origin=`http://127.0.0.1:${server.httpServer.address().port}`;
   const channel=process.env.PLAYWRIGHT_CHANNEL===undefined?'chrome':process.env.PLAYWRIGHT_CHANNEL;
   browser=await chromium.launch({headless:true,...(channel?{channel}:{})});
-  async function scenario(name,run,{enrol=false,width=1440}={}){
+  async function scenario(name,run,{enrol=false,width=1440,dashboard=false,query=''}={}){
     const context=await browser.newContext({viewport:{width,height:width===390?844:900}});
     await context.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
     const page=await context.newPage();page.setDefaultTimeout(10000);const errors=[];
     page.on('pageerror',error=>errors.push(error.message));
     try{
-      await page.goto(origin+'/admin-fixture/'+(enrol?'?enrol=1':''));
+      await page.goto(origin+'/admin-fixture/'+(dashboard?'?dashboard=1&'+query:enrol?'?enrol=1':''));
       assert.equal(await page.title(),'Admin submission regressions');
-      await page.getByRole('button',{name:'Open request',exact:true}).click();
-      await page.locator('dialog[open]').waitFor();
+      if(!dashboard){await page.getByRole('button',{name:'Open request',exact:true}).click();
+      await page.locator('dialog[open]').waitFor();}
       await run(page);
       assert.deepEqual(errors,[]);checks++;console.log('PASS admin: '+name);
     }catch(error){console.error(await page.locator('body').innerText());throw error}finally{await context.close()}
+  }
+  const guidePath='/blogs/balance-coordination-games-kids/';
+  for(const width of [1440,390]) {
+    await scenario('report trial source/open deep link filters real register '+width,async page=>{
+      const register=page.getByRole('region',{name:'Saved request register',exact:true});
+      await register.waitFor();
+      const savedRows=register.locator('tbody tr');
+      assert.equal(await savedRows.count(),2);
+      assert.match(await savedRows.nth(0).innerText(),/Contacted guardian/);
+      assert.match(await savedRows.nth(1).innerText(),/New guardian/);
+      assert.doesNotMatch(await register.innerText(),/Declined guardian|Closed guardian|Unshared guardian|Enrol guardian/);
+      assert.match(await register.locator('.adm-filter-context').innerText(),/Shared guide: Balance.*Open follow-ups.*Oldest saved update first/);
+      await page.reload();await register.waitFor();assert.equal(await register.locator('tbody tr').count(),2,'reload retains the report scope');
+      await page.locator('.adm-filters summary').click();
+      assert.equal(await page.getByLabel('Shared guide',{exact:true}).inputValue(),guidePath);
+      assert.equal(await page.getByLabel('Follow-up queue',{exact:true}).inputValue(),'open');
+      assert.equal(await page.getByLabel('Sort',{exact:true}).inputValue(),'updatedAt-asc');
+      if(process.env.QA_SCREENSHOT_DIR){await mkdir(process.env.QA_SCREENSHOT_DIR,{recursive:true});await page.screenshot({path:join(process.env.QA_SCREENSHOT_DIR,'admin-open-guide-'+width+'.png')});}
+      await page.getByLabel('Shared guide',{exact:true}).selectOption('unshared');
+      await page.waitForFunction(()=>document.querySelector('.adm-register-subhead p')?.textContent.includes('1 of'));
+      assert.match(await savedRows.first().innerText(),/Unshared guardian/);
+      assert.equal(new URL(page.url()).searchParams.has('blog'),false,'unshared is not exported into the restricted report URL contract');
+      await page.getByLabel('Shared guide',{exact:true}).selectOption(guidePath);
+      await page.getByLabel('Follow-up queue',{exact:true}).selectOption('');
+      await page.waitForFunction(()=>document.querySelector('.adm-register-subhead p')?.textContent.includes('4 of'));
+      assert.equal(await savedRows.count(),4,'all-source filter retains deliberately visible declined/closed rows outside open queue');
+      assert.equal(await page.evaluate(()=>adminFixture.calls.length),0);
+    },{dashboard:true,width,query:'view=register&table=trial&blog='+encodeURIComponent(guidePath)+'&followUp=open'});
+    await scenario('report enrol source/open deep link keeps correct table '+width,async page=>{
+      const register=page.getByRole('region',{name:'Saved request register',exact:true});await register.waitFor();
+      assert.equal(await register.locator('tbody tr').count(),1);
+      assert.match(await register.innerText(),/Enrol guardian/);assert.doesNotMatch(await register.innerText(),/Contacted guardian/);
+      assert.equal(await page.getByRole('button',{name:/^Registrations/}).getAttribute('aria-pressed'),'true');
+      assert.equal(await page.evaluate(()=>adminFixture.calls.length),0);
+    },{dashboard:true,width,query:'view=register&table=enrol&blog='+encodeURIComponent(guidePath)+'&followUp=open'});
+    await scenario('dashboard open metric reaches contacted follow-up queue '+width,async page=>{
+      await page.getByRole('button',{name:'View open follow-ups',exact:true}).waitFor();
+      const next=page.locator('.adm-dash-next');assert.match(await next.innerText(),/Contacted guardian/);
+      assert.doesNotMatch(await next.innerText(),/Declined guardian|Closed guardian/);
+      await page.getByRole('button',{name:'View open follow-ups',exact:true}).click();
+      const register=page.getByRole('region',{name:'Saved request register',exact:true});await register.waitFor();
+      assert.equal(await register.locator('tbody tr').count(),1,'currently active enrolment table is retained when it has an open request');
+      await page.getByRole('button',{name:/^Free trials/}).click();
+      assert.equal(await register.locator('tbody tr').count(),3);
+      assert.match(await register.locator('tbody tr').first().innerText(),/Contacted guardian/);
+      assert.equal(await page.evaluate(()=>adminFixture.calls.length),0);
+    },{dashboard:true,width});
+  }
+  for(const width of [1440,390]) {
+    await scenario('consented guide is visible and contact launch saves no outcome '+width,async page=>{
+      const links=page.locator('dialog a[href="/blogs/balance-coordination-games-kids/"]');
+      assert.equal(await links.count(),1);assert.equal(await links.getAttribute('target'),'_blank');
+      assert.match(await links.innerText(),/Balance/);
+      await page.evaluate(()=>document.addEventListener('click',event=>{if(event.target.closest('a[href^="tel:"],a[href^="https://wa.me/"]'))event.preventDefault();},true));
+      await page.getByRole('link',{name:'Call',exact:true}).click();
+      await page.getByRole('link',{name:'WhatsApp',exact:true}).click();
+      assert.equal(await page.evaluate(()=>adminFixture.calls.length),0);
+      assert.equal(await page.evaluate(()=>adminFixture.row.status),'new');
+      if(process.env.QA_SCREENSHOT_DIR){await mkdir(process.env.QA_SCREENSHOT_DIR,{recursive:true});await page.screenshot({path:join(process.env.QA_SCREENSHOT_DIR,'admin-guide-'+width+'.png')});}
+      await page.evaluate(()=>{adminFixture.row.metadata.acquisitionConsent=false;adminFixture.replaceRow();});
+      await links.waitFor({state:'detached'});
+      assert.equal(await links.count(),0,'unshared source is absent after the canonical row changes');
+      await page.evaluate(()=>{adminFixture.row.metadata.acquisitionConsent=true;adminFixture.row.metadata.blogAttribution.path='https://evil.example/private';adminFixture.replaceRow();});
+      assert.equal(await page.locator('dialog a[href*="evil.example"]').count(),0);
+    },{width});
   }
   for(const width of [1440,390]){
     await scenario('follow-up failure preserves and focuses draft, retry closes/reset '+width,async page=>{

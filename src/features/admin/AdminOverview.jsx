@@ -1,5 +1,5 @@
 import * as React from "react";
-import { FORM_LABELS, STATUS_OPTIONS, formatIST } from "./admin-model.js";
+import { nextOpenFollowUp, followUpUpdatedAt, FORM_LABELS, STATUS_OPTIONS, formatIST } from "./admin-model.js";
 import "./admin-overview.css";
 
 function Metric({ label, value, note, actionLabel, onClick, Icon }) {
@@ -34,17 +34,17 @@ function NextFollowUp({ row, onOpen, Icon }) {
     <div className="adm-dash-section-heading"><h2 id="adm-dash-next-title">Next follow-up</h2></div>
     {row ? <div className="adm-dash-table-scroll" tabIndex={0} role="region" aria-label="Next follow-up details">
       <table className="adm-dash-table adm-dash-next-table">
-        <caption className="adm-sr-only">The oldest saved request with New status.</caption>
-        <thead><tr><th scope="col">Parent</th><th scope="col">Type</th><th scope="col">Sport</th><th scope="col">Received · IST</th><th scope="col"><span className="adm-sr-only">Action</span></th></tr></thead>
+        <caption className="adm-sr-only">Open New or Contacted requests, excluding declined requests, ordered by oldest saved update.</caption>
+        <thead><tr><th scope="col">Parent</th><th scope="col">Type</th><th scope="col">Sport</th><th scope="col">Last update · IST</th><th scope="col"><span className="adm-sr-only">Action</span></th></tr></thead>
         <tbody><tr>
           <td><button type="button" className="adm-dash-link" onClick={() => onOpen(row.id)} aria-label={`Open ${row.parentName}`}>{row.parentName}</button></td>
           <td>{FORM_LABELS[row.formType]}</td>
           <td>{row.sport}</td>
-          <td>{formatIST(row.submittedAt)}</td>
+          <td>{formatIST(followUpUpdatedAt(row))}</td>
           <td className="adm-dash-action-cell"><button type="button" className="adm-dash-link adm-dash-link-with-icon" onClick={() => onOpen(row.id)}>View request <Icon name="arrow" /></button></td>
         </tr></tbody>
       </table>
-    </div> : <p className="adm-dash-empty">No new requests</p>}
+    </div> : <p className="adm-dash-empty">No open follow-ups</p>}
   </section>;
 }
 
@@ -114,13 +114,13 @@ function SiteActivity({ Icon }) {
 
 /** Saved request counts and actions keep the existing IST period and semantics. */
 export default function AdminOverview({ rows, summary, members, auth, onOpen, onViewRegister, onTeam, Icon, Avatar, StatusBadge }) {
-  const next = [...rows].filter(row => row.status === "new").sort((a, b) => new Date(a.submittedAt) - new Date(b.submittedAt))[0];
+  const next = nextOpenFollowUp(rows);
   return <div className="adm-dash">
     <div className="adm-dash-metrics" role="group" aria-label="Saved request summary">
       <Metric label="Requests" value={summary.savedRequests.value} note="Saved" actionLabel="Open register" Icon={Icon} onClick={() => onViewRegister({})} />
       <Metric label="Trials" value={summary.trialRequests.value} note="Requests" actionLabel="View trial requests" Icon={Icon} onClick={() => onViewRegister({ formType: "trial" })} />
       <Metric label="Approved" value={summary.approvedEnrolmentRequests.value} note="Enrolment requests" actionLabel="View approved enrolment requests" Icon={Icon} onClick={() => onViewRegister({ formType: "enrol", reviewDecision: "accepted" })} />
-      <Metric label="Follow-up" value={summary.awaitingFollowUp.value} note="New requests" actionLabel="View new requests" Icon={Icon} onClick={() => onViewRegister({ status: "new" })} />
+      <Metric label="Follow-up" value={summary.awaitingFollowUp.value} note="Open requests" actionLabel="View open follow-ups" Icon={Icon} onClick={() => onViewRegister({ followUp: "open" })} />
     </div>
     <NextFollowUp row={next} onOpen={onOpen} Icon={Icon} />
     <LatestRequests rows={rows} onOpen={onOpen} onViewRegister={onViewRegister} StatusBadge={StatusBadge} />
