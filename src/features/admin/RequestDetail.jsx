@@ -1,6 +1,6 @@
 import * as React from "react";
 import ReviewDecision from "./ReviewDecision.jsx";
-import { ADMIN_NOTE_LIMIT, formatAge } from "./admin-model.js";
+import { ADMIN_NOTE_LIMIT, BLOG_SOURCE_OPTIONS, formatAge } from "./admin-model.js";
 import "./request-detail.css";
 
 const STATUS_OPTIONS = [
@@ -147,6 +147,7 @@ export default function RequestDetail({
   const prefix = React.useId();
   const titleId = `${prefix}-title`;
   const formId = `${prefix}-follow-up`;
+  const blogSource = BLOG_SOURCE_OPTIONS.find(source => source.path === row?.blogSource?.path);
   const showing = Boolean(open && row);
   const currentEdit = edit?.id === row?.id ? edit : draftOf(row);
   const dirty = isDirty(currentEdit);
@@ -383,6 +384,7 @@ export default function RequestDetail({
                 <Fact label="Phone">{row.phone}</Fact>
                 <Fact label="Email">{row.email}</Fact>
                 <Fact label="Shared campaign" wide>{row.acquisitionLabel || "Not shared"}</Fact>
+                <Fact label="Shared guide" wide>{blogSource ? <a href={blogSource.path} target="_blank" rel="noopener noreferrer">{blogSource.title}</a> : "Not shared"}</Fact>
               </dl>
 
               <div className="adm-detail-contact">

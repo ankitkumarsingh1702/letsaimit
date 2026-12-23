@@ -173,3 +173,13 @@ body[data-page="admin"] #main { min-height: 100dvh; padding: 0; }
   .adm-topbar-right { gap: 7px; }
   .adm-topbar-right .adm-live-state { gap: 0; font-size: 0; }
 }
+
+/* Keep the active report scope readable when native selects truncate on phones. */
+.adm-filter-context {
+  margin: 0 0 12px;
+  color: #50675d;
+  font-size: var(--type-caption);
+  line-height: var(--line-caption);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}

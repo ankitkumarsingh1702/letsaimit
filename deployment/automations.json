@@ -265,9 +265,9 @@
         "provisioning": "Explicitly approved private owner connection; one-time localhost callback, signed owner/client/scope verification and fresh-refresh actual GSC read before private save. Consent, signed identity, exact scopes, offline refresh and actual GSC read verified on 19 December; production secret digest matched. Scheduled activation evidence is recorded separately in the parity ledger.",
         "whenAbsent": "GSC retains the target-specific service-account token",
         "whenPresentInvalid": "Fail closed with google_auth_unavailable and the existing bounded retry; never fall back silently",
-        "runtime": "Fixed native Google token refresh, memoized within one worker invocation. Owner token serves the existing two fixed GSC basketball reads and the ten fixed blog URL Inspection reads. GA4 retains its service-account token; customer sign-in is unchanged. No userinfo calls or AI processing.",
+        "runtime": "Fixed native Google token refresh, memoized within one worker invocation. Owner token serves the existing fixed basketball, ten-blog URL Inspection and exact-cohort growth aggregate reads. GA4 retains its service-account token; customer sign-in is unchanged. No userinfo calls or AI processing.",
         "accessBoundary": "Owner read-only scope can cover all account-accessible Search Console properties; worker queries only the fixed LetsAimIt property. Production-only secret, never copied to UAT.",
-        "lifecycle": "Keep the approved production-only connection until both the dated basketball reconciliation and the independent ten-blog indexing collection/completion-mail drain are finished. The basketball 5 January hard stop does not stop or revoke the blog monitor. Collection stops do not themselves delete OAuth credentials; revoke/remove only after all approved reporting duties are reconciled."
+        "lifecycle": "Retain the approved production-only connection while any authorized basketball, blog indexing/completion-mail or ongoing blog growth duty still needs it. The basketball 5 January stop and indexing-completion milestone do not stop growth or revoke the connection. Collection stops do not themselves delete OAuth credentials; revoke/remove only after all approved reporting duties are disabled and reconciled."
       },
       "providerTargets": {
         "ga4Property": "570594835",
@@ -399,12 +399,15 @@
       },
       "lifecycle": "Ongoing aggregate retrieval after indexing completion and the basketball January 5 stop. No new scheduler, scopes, credentials or paid service.",
       "weekly": "One enriched Saturday blog report replaces the indexing-only weekly message while growth is enabled; indexing completion retains its separate notice.",
-      "metrics": "Native GSC per-blog impressions/clicks/weighted CTR/position; lagged consented GA4 public-page events; private consented blog-attributed saved trial/enrolment requests and admin acceptance decisions.",
-      "privacy": "Fixed paths and finite aggregate counts; no raw queries, visitor IDs, form data, identity joins or AI stage. GPC/analytics opt-in plus separate optional form-source consent; no historical backfill.",
-      "qa": "Known seo-attribution-check campaign excluded and counted separately in business data; untagged testing cannot be certified absent. UAT Google collection/mail stay off.",
-      "outcomeBoundary": "Phone taps are intent, not answered calls. Saved requests are not unique parents; accepted enrolments are not proof of completed admission, payment or attendance.",
+      "metrics": "Native GSC per-blog impressions/clicks/weighted CTR/position; lagged consented GA4 public-page events; private consented saved requests and acceptance decisions; as-of open follow-up counts and first verified monthly-payment counts linked by exact registration ID, with full/partial refund subsets.",
+      "privacy": "Fixed paths and finite aggregate counts; no raw queries, visitor IDs, form data, cross-request identity matching or AI stage. GPC/analytics opt-in plus separate optional form-source consent; no historical attribution backfill. Private payment counts use the existing exact registration/account/invoice/capture relationship and are never sent to Google.",
+      "qa": "Known seo-attribution-check excluded and counted separately; new operation counts also exclude exact billing team-testing flags. Untagged testing cannot be certified absent. UAT Google collection/mail stay off.",
+      "outcomeBoundary": "Phone taps are intent, not answered calls. Contacted is admin follow-up status, not a connected-call event. Saved requests are not unique parents; accepted enrolments and first verified monthly payments do not establish every completed admission or attendance. First capture is selected across all history before applying the report window; renewals and one-off/late-fee invoices do not count as new paid enrolments. Refund subsets are as-of status, not net revenue; offline payments are unobserved.",
       "freshness": "GSC final coverage uses America/Los_Angeles dates and a date-only freshness probe; GA4 uses a conservative lag and returned property timezone; business windows use IST. Unavailable/unfinalized data is not zero.",
-      "retentionDays": 90
+      "retentionDays": 90,
+      "outcomeMigration": "supabase/migrations/20261223195342_blog_growth_outcome_hooks.sql",
+      "operations": "Optional strict operations DTO preserves old snapshots as unavailable for new metrics. New/contacted queues exclude declined/closed/deleted requests and known QA/team-testing. Age counts are stock at checkedAt, separate from seven-day creation/review/payment windows. Current admins open allowlisted source-filtered trial/enrolment register links and retain Google authentication across sign-in.",
+      "deploymentOrder": "Deploy and verify the backward-compatible analytics-monitor source before extending the native aggregate RPC on each target; require no active monitor lease during the SQL replacement. Preserve settings, schedules, historical snapshots/outbox and other workers."
     }
   }
 }

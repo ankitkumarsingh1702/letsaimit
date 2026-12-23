@@ -1,3 +1,4 @@
+import { BLOG_ATTRIBUTION_PATHS } from "./blogAttribution.js";
 import { validTrackerDate } from "../features/tracker/trackerData.js";
 
 const STORAGE_KEY = "letsaimit.auth.return.v1";
@@ -31,6 +32,17 @@ export function validateAuthReturnTarget(value) {
   if (url.pathname === "/admin/") {
     if (!entries.length) return "/admin/";
     const view = url.searchParams.get("view");
+    if (view === "register") {
+      if (entries.some(([key]) => !["view", "table", "blog", "followUp"].includes(key))
+        || new Set(entries.map(([key]) => key)).size !== entries.length
+        || !["trial", "enrol"].includes(url.searchParams.get("table"))) return null;
+      const blog = url.searchParams.get("blog"), followUp = url.searchParams.get("followUp");
+      if (blog !== null && !BLOG_ATTRIBUTION_PATHS.includes(blog) || followUp !== null && followUp !== "open") return null;
+      const safe = new URLSearchParams({ view: "register", table: url.searchParams.get("table") });
+      if (blog !== null) safe.set("blog", blog);
+      if (followUp !== null) safe.set("followUp", followUp);
+      return `/admin/?${safe}`;
+    }
     if (entries.length === 1 && ["billing", "enquiries"].includes(view)) return `/admin/?view=${view}`;
     if (view === "students" || view === "attendance") {
       if (entries.length === 1) return `/admin/?view=${view}`;

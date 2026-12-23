@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { toAdminRequest, followUpPatch, filterRows, paginateRows, deriveSummary, periodForPreset, defaultFilters, buildRegisterCsv, formatAge, validateAdminInvite, toAdminMember } from "../src/features/admin/admin-model.js";
+import { toAdminRequest, followUpPatch, filterRows, paginateRows, deriveSummary, periodForPreset, defaultFilters, buildRegisterCsv, formatAge, BLOG_SOURCE_OPTIONS, isOpenFollowUp, nextOpenFollowUp, validateAdminInvite, toAdminMember } from "../src/features/admin/admin-model.js";
 import { fetchSavedRequests, saveRequestFollowUp, mergeSavedRequests, SAFE_COLUMNS, MEMBER_COLUMNS, inviteAdminMembership, removeAdminMembership } from "../src/features/admin/adminTransport.js";
 import { settleMembershipFailure, subscribeAdminRefreshEvents } from "../src/features/admin/useAdminRegister.js";
 
@@ -290,4 +290,48 @@ test("another account's failed removal or an unissued self-removal preserves the
     checkAccess: async () => { checks += 1; return true; },
   });
   assert.equal(signOuts, 0); assert.equal(checks, 1);
+});
+
+
+test("saved blog source is consented, allowlisted and visible in the filtered private CSV only", () => {
+  const source = BLOG_SOURCE_OPTIONS[0];
+  const blogAttribution = {path: source.path, consentVersion: '2026-12-23'};
+  const row = metadata => toAdminRequest({...record(),metadata:{...record().metadata,...metadata}});
+  const shared = row({acquisitionConsent:true,blogAttribution});
+  assert.deepEqual(shared.blogSource,source);
+  const csv=buildRegisterCsv([shared],{blog:source.path});
+  assert.equal(csv.rowCount,1);assert.ok(csv.text.includes(source.title));assert.ok(csv.text.includes(source.path));
+  assert.match(csv.text,/"shared_blog_title","shared_blog_path"/);
+  for(const metadata of [{blogAttribution},{acquisitionConsent:false,blogAttribution},{acquisitionConsent:'true',blogAttribution},
+    {acquisitionConsent:true,blogAttribution:{...blogAttribution,path:'https://evil.example/private'}},
+    {acquisitionConsent:true,blogAttribution:{...blogAttribution,path:source.path+'?email=private@example.invalid'}},
+    {acquisitionConsent:true,blogAttribution:{...blogAttribution,consentVersion:'old'}},
+    {acquisitionConsent:true,blogAttribution:{...blogAttribution,privateDetail:'do-not-export'}}]) {
+    const unshared=row(metadata);assert.equal(unshared.blogSource,null);
+    assert.equal(filterRows([unshared],{blog:source.path}).length,0);
+    assert.equal(filterRows([unshared],{blog:'unshared'}).length,1);
+    assert.doesNotMatch(buildRegisterCsv([unshared]).text,/evil\.example|private@example\.invalid|do-not-export/);
+  }
+  assert.equal(filterRows([shared],{blog:'unshared'}).length,0);
+  assert.equal(filterRows([shared],{blog:'/not-allowlisted/'}).length,1,'invalid filters are ignored rather than broadened to another source');
+});
+
+test("open follow-ups include contacted requests, exclude declined/closed, and order by saved update with stable fallbacks", () => {
+  const rows=[
+    {id:'new',status:'new',reviewDecision:'pending',submittedAt:'2026-12-23T02:00:00Z',updatedAt:'2026-12-23T07:00:00Z'},
+    {id:'contacted',status:'contacted',reviewDecision:'accepted',submittedAt:'2026-12-23T05:00:00Z',updatedAt:'2026-12-23T05:00:00Z'},
+    {id:'fallback-b',status:'contacted',reviewDecision:'pending',submittedAt:'2026-12-23T04:00:00Z',updatedAt:'bad'},
+    {id:'fallback-a',status:'new',reviewDecision:'pending',submittedAt:'2026-12-23T04:00:00Z'},
+    {id:'declined',status:'new',reviewDecision:'declined',submittedAt:'2026-12-01T00:00:00Z'},
+    {id:'closed',status:'closed',reviewDecision:'accepted',submittedAt:'2026-12-01T00:00:00Z'},
+    {id:'confirmed',status:'confirmed',reviewDecision:'pending',submittedAt:'2026-12-01T00:00:00Z'},
+  ];
+  assert.deepEqual(rows.filter(isOpenFollowUp).map(r=>r.id),['new','contacted','fallback-b','fallback-a']);
+  assert.equal(deriveSummary(rows).awaitingFollowUp.value,4);
+  assert.equal(nextOpenFollowUp(rows).id,'fallback-a');
+  assert.equal(nextOpenFollowUp([...rows].reverse()).id,'fallback-a');
+  assert.equal(nextOpenFollowUp(rows.filter(r=>['closed','declined','confirmed'].includes(r.id))),null);
+  assert.deepEqual(filterRows(rows,{followUp:'open'}).map(r=>r.id).sort(),['contacted','fallback-a','fallback-b','new']);
+  const other={...rows[0],id:'other',blogSource:BLOG_SOURCE_OPTIONS[1]};
+  assert.equal(filterRows([other,{...rows[1],blogSource:BLOG_SOURCE_OPTIONS[0]}],{followUp:'open',blog:BLOG_SOURCE_OPTIONS[0].path})[0].id,'contacted');
 });

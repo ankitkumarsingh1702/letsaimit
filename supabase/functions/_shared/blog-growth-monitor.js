@@ -19,6 +19,7 @@ const EVENTS = Object.freeze({ page_view: 'pageViews', enrol_click: 'enrolClicks
 const CODES = new Set(['ok', 'not_ready', 'google_auth_unavailable', 'provider_unauthorized', 'provider_forbidden', 'provider_throttled', 'request_failed', 'provider_unavailable', 'invalid_response', 'response_limit', 'result_limit', 'data_loss', 'thresholded', 'sampled', 'deadline_exceeded']);
 const DAY = 86400000, MAX_NUMBER = 1e9;
 const BUSINESS_COUNTS = ['savedTrialRequests', 'savedEnrolRequests', 'acceptedTrials', 'acceptedEnrolments', 'knownQaExcluded'];
+const OPERATION_COUNTS = ['newRequests', 'contactedRequests', 'unassignedRequests', 'pendingReviewRequests', 'olderNewRequests', 'firstPaidEnrolments', 'firstPaidFullyRefundedEnrolments', 'firstPaidPartiallyRefundedEnrolments'];
 const GSC_PAGE_KEYS = ['path', 'clicks', 'impressions', 'ctr', 'position'];
 const GA_PAGE_KEYS = ['path', ...Object.values(EVENTS)];
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -142,18 +143,43 @@ function ga4Periods(rows, window) {
   return periods(rows, window.start, window.end, path => ({ path, ...Object.fromEntries(Object.values(EVENTS).map(key => [key, 0])) }),
     (page, row) => { page[row.field] = total([page[row.field], row.count]); });
 }
+function utcInstant(text) {
+  return typeof text === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,6})?(?:Z|\+00:00)$/.test(text)
+    && Number.isFinite(Date.parse(text)) && new Date(text).toISOString().slice(0, 10) === text.slice(0, 10) ? new Date(text).toISOString() : null;
+}
+function operationCountsValid(value, withPath) {
+  return keys(value, withPath ? ['path', ...OPERATION_COUNTS] : OPERATION_COUNTS)
+    && OPERATION_COUNTS.every(key => integer(value[key]))
+    && value.olderNewRequests <= value.newRequests
+    && value.unassignedRequests <= value.newRequests + value.contactedRequests
+    && value.pendingReviewRequests <= value.newRequests + value.contactedRequests
+    && value.firstPaidFullyRefundedEnrolments + value.firstPaidPartiallyRefundedEnrolments <= value.firstPaidEnrolments;
+}
+function operationsProjection(value, checkedAt) {
+  if (!keys(value, ['version', 'checkedAt', 'rows', 'unattributed', 'knownQaExcluded']) || value.version !== 1
+    || !Array.isArray(value.rows) || value.rows.length !== 10 || !integer(value.knownQaExcluded)
+    || !operationCountsValid(value.unattributed, false)) return null;
+  const observed = utcInstant(value.checkedAt);
+  if (!observed || Math.abs(Date.parse(observed) - Date.parse(checkedAt)) > 300000
+    || !value.rows.every((row, index) => operationCountsValid(row, true) && row.path === PATHS[index])) return null;
+  const counts = row => Object.fromEntries(OPERATION_COUNTS.map(key => [key, row[key]]));
+  return { version: 1, checkedAt: observed, rows: value.rows.map(row => ({ path: row.path, ...counts(row) })),
+    unattributed: counts(value.unattributed), knownQaExcluded: value.knownQaExcluded };
+}
 function businessProjection(value, checkedAt) {
-  if (!keys(value, ['status', 'window', 'rows', 'unattributed', 'knownQaExcluded']) || value.status !== 'ok'
+  const hasOperations = object(value) && Object.hasOwn(value, 'operations');
+  if (!keys(value, ['status', 'window', 'rows', 'unattributed', 'knownQaExcluded', ...(hasOperations ? ['operations'] : [])]) || value.status !== 'ok'
     || !keys(value.window, ['begin', 'end']) || !Array.isArray(value.rows) || value.rows.length !== 10
     || !keys(value.unattributed, BUSINESS_COUNTS) || !BUSINESS_COUNTS.every(key => integer(value.unattributed[key])) || !integer(value.knownQaExcluded)) return null;
-  const parse = text => typeof text === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,6})?(?:Z|\+00:00)$/.test(text)
-    && Number.isFinite(Date.parse(text)) && new Date(text).toISOString().slice(0, 10) === text.slice(0, 10) ? new Date(text).toISOString() : null;
-  const begin = parse(value.window.begin), end = parse(value.window.end);
+  const begin = utcInstant(value.window.begin), end = utcInstant(value.window.end);
   if (!begin || !end || begin < '2026-12-22T18:30:00.000Z' || begin >= end
     || Date.parse(end) - Date.parse(begin) > 7 * DAY || Date.parse(end) > Date.parse(checkedAt) + 300000) return null;
   if (!value.rows.every((row, i) => keys(row, ['path', ...BUSINESS_COUNTS]) && row.path === PATHS[i] && BUSINESS_COUNTS.every(key => integer(row[key])))) return null;
+  const operations = hasOperations ? operationsProjection(value.operations, checkedAt) : null;
+  if (hasOperations && !operations) return null;
   return { status: 'ok', window: { begin, end }, rows: value.rows.map(row => ({ path: row.path, ...Object.fromEntries(BUSINESS_COUNTS.map(key => [key, row[key]])) })),
-    unattributed: Object.fromEntries(BUSINESS_COUNTS.map(key => [key, value.unattributed[key]])), knownQaExcluded: value.knownQaExcluded };
+    unattributed: Object.fromEntries(BUSINESS_COUNTS.map(key => [key, value.unattributed[key]])), knownQaExcluded: value.knownQaExcluded,
+    ...(operations ? { operations } : {}) };
 }
 function retry(value, checkedAt) {
   const now = Date.parse(checkedAt), parsed = typeof value === 'string' && value.length <= 128
@@ -285,7 +311,21 @@ function indexingLine(value) {
     || value.summary.complete !== (value.summary.indexed === 10)) return 'Latest durable indexing summary: unavailable; no new inspection is performed for this report.';
   return `Latest durable indexing summary, observed ${value.checkedAt}: ${value.summary.indexed}/10 verified indexed, ${value.summary.unavailable}/10 Google observations unavailable, ${value.summary.liveIssues}/10 public checks with issues/unavailable. This is its recorded observation, not a fresh Google read.`;
 }
-function reportHtml(snapshot, subject, indexing, valid, action) {
+function queueUrl(path, table) {
+  return `${BLOG_GROWTH_MONITOR.origin}/admin/?${new URLSearchParams({ view: 'register', table, blog: path, followUp: 'open' })}`;
+}
+function operationTotals(operations) {
+  return Object.fromEntries(OPERATION_COUNTS.map(key => [key, total(operations.rows.map(row => row[key]))]));
+}
+function followUpAction(operations) {
+  if (!operations) return 'Follow-up action: open-queue and first-payment metrics are unavailable in this snapshot. Review the existing private trial and enrolment registers; missing metrics are not zero requests or zero payments.';
+  const sums = operationTotals(operations), open = total([sums.newRequests, sums.contactedRequests]);
+  const unsharedOpen = total([operations.unattributed.newRequests, operations.unattributed.contactedRequests]);
+  return open ? `Follow-up action: review ${open} open blog-attributed saved requests (${sums.newRequests} new, ${sums.contactedRequests} contacted), starting with the ${sums.olderNewRequests} new requests older than 24 hours. Assign ${sums.unassignedRequests} unassigned requests and review ${sums.pendingReviewRequests} pending decisions in the private trial/enrolment queues. ${unsharedOpen} additional open site requests have no usable cohort label.`
+    : `Follow-up action: no open new/contacted requests are recorded for the consented ten-guide cohort at ${operations.checkedAt}. ${unsharedOpen} additional open site requests have no usable cohort label; review those existing registers separately. This observation is not zero parent demand.`;
+}
+const OPERATION_COVERAGE = 'Queue counts are current stock at the stated observation, independent of the saved/review window. They include new/contacted requests excluding declined, deleted and known QA/testing records; age means creation strictly more than 24 hours earlier. Register links show saved requests, including testing records retained for admin review, so register totals can differ from reporting exclusions. First verified monthly payments count enrolment registration IDs with their first qualifying provider capture across all history inside the stated business window. Only fully captured monthly invoices qualify. Renewals, one-off/late-fee invoices and known QA/team-testing accounts are excluded. Full and partial refund counts are separate subsets as of the queue observation; first payments include those later refunds and are not net revenue. Offline payments, phone answers and completed admissions are not measured. Trial-to-enrolment identity matching and historical blog-source backfill are not performed.';
+function reportHtml(snapshot, subject, indexing, valid, actions) {
   const paragraph = text => `<p style="margin:0 0 14px">${escape(text)}</p>`;
   const link = index => `<a href="${escape(BLOG_GROWTH_MONITOR.origin + PATHS[index])}">${escape(TITLES[index])}</a>`;
   function table(caption, headers, rows) {
@@ -295,10 +335,11 @@ function reportHtml(snapshot, subject, indexing, valid, action) {
   if (valid) {
     const { gsc, ga4, business } = snapshot;
     content.push(paragraph(`Performance observed ${snapshot.checkedAt}.`));
+    content.push(paragraph(followUpAction(business?.operations)));
     if (gsc.status === 'ok') {
       content.push(paragraph(searchLine('Google Search total', gsc.current)));
       if (gsc.previous) content.push(paragraph(searchLine('Previous seven finalized days', gsc.previous)));
-      content.push(table(`Search performance · ${gsc.current.start}–${gsc.current.end} · Pacific dates`, ['Guide', 'Clicks', 'Impressions', 'CTR', 'Position'], gsc.current.pages.map((page, index) => [link(index), String(page.clicks), String(page.impressions), escape(pct(page.ctr)), page.position === null ? '—' : page.position.toFixed(2)])));
+      content.push(table(`Search performance · ${gsc.current.start}–${gsc.current.end} · Pacific dates`, ['Guide', 'Clicks / Impressions', 'CTR / Position'], gsc.current.pages.map((page, index) => [link(index), `${page.clicks} clicks<br>${page.impressions} impressions`, `${escape(pct(page.ctr))}<br>Position ${page.position === null ? '—' : page.position.toFixed(2)}`])));
     } else content.push(paragraph(gsc.status === 'not_ready' ? 'Google Search: no confirmed finalized cohort dates yet; counts are unavailable.' : `Google Search unavailable (${gsc.code}); counts are not zero.`));
     if (ga4.status === 'ok') {
       const sums = Object.fromEntries(Object.values(EVENTS).map(key => [key, total(ga4.current.pages.map(page => page[key]))]));
@@ -315,8 +356,22 @@ function reportHtml(snapshot, subject, indexing, valid, action) {
       return [link(index), publicCell, businessCell];
     })));
     if (business) content.push(paragraph(`Unattributed site records: ${business.unattributed.savedTrialRequests} saved trial / ${business.unattributed.savedEnrolRequests} saved enrolment requests; ${business.unattributed.acceptedTrials} trial / ${business.unattributed.acceptedEnrolments} enrolment acceptance decisions. These are not assigned to the ten blogs. Explicit QA exclusions: ${business.knownQaExcluded}.`));
+    const operations = business?.operations;
+    if (operations) {
+      const sums = operationTotals(operations);
+      content.push(paragraph(`Open follow-up stock observed ${operations.checkedAt}: ${sums.newRequests} new / ${sums.contactedRequests} contacted requests; ${sums.unassignedRequests} unassigned, ${sums.pendingReviewRequests} pending review, ${sums.olderNewRequests} new and older than 24 hours.`));
+      content.push(paragraph(`First verified monthly-payment window · ${business.window.begin} to ${business.window.end} (end exclusive): ${sums.firstPaidEnrolments} enrolment records; ${sums.firstPaidFullyRefundedEnrolments} fully refunded and ${sums.firstPaidPartiallyRefundedEnrolments} partially refunded as of ${operations.checkedAt}.`));
+      content.push(table('Private follow-up queues and first verified monthly payments', ['Guide', 'Open follow-up stock', 'First monthly payments', 'Open saved register'], operations.rows.map((row, index) => [link(index),
+        `${row.newRequests} new / ${row.contactedRequests} contacted<br>${row.unassignedRequests} unassigned / ${row.pendingReviewRequests} pending review<br>${row.olderNewRequests} new older than 24h`,
+        `${row.firstPaidEnrolments} first verified<br>${row.firstPaidFullyRefundedEnrolments} fully refunded<br>${row.firstPaidPartiallyRefundedEnrolments} partially refunded`,
+        `<a href="${escape(queueUrl(row.path, 'trial'))}">Trial follow-ups</a><br><a href="${escape(queueUrl(row.path, 'enrol'))}">Enrolment follow-ups</a>`,
+      ])));
+      const other = operations.unattributed;
+      content.push(paragraph(`Site records without a usable consented cohort label: ${other.newRequests} new / ${other.contactedRequests} contacted open requests; ${other.unassignedRequests} unassigned, ${other.pendingReviewRequests} pending review, ${other.olderNewRequests} new older than 24 hours. First verified monthly payments: ${other.firstPaidEnrolments}; fully refunded ${other.firstPaidFullyRefundedEnrolments}, partially refunded ${other.firstPaidPartiallyRefundedEnrolments}. These are not assigned to the ten blogs. Follow-up/payment QA/testing exclusions: ${operations.knownQaExcluded}. Private register links require current admin access.`));
+      content.push(paragraph(OPERATION_COVERAGE));
+    } else content.push(paragraph('Open follow-up queues and first verified monthly payments: unavailable in this snapshot; older snapshots remain valid and missing new metrics are not zero.'));
     if (snapshot.retryAfterAt) content.push(paragraph(`Provider recovery waits until ${snapshot.retryAfterAt}.`));
-    if (action) content.push(paragraph(action));
+    for (const action of actions) if (action.startsWith('Next action:')) content.push(paragraph(action));
   } else content.push(paragraph('No valid performance snapshot is available. Missing data is not zero traffic or zero requests.'));
   content.push(paragraph('Coverage: Search uses finalized Pacific dates and page-aggregated impressions. GA4 is lagged/provisional; consent, GPC, blockers and private-route suppression limit coverage. Only explicit QA is excluded; untagged testing can remain. Phone taps are not answered calls, and GA4 lead-saved is not the durable request count. Business totals count requests and review decisions, not unique parents; creation and review dates differ, so these are not a same-week conversion funnel. Accepted enrolment does not prove payment, attendance or completed admission. Actual connected calls and completed admissions are unmeasured. No ranking, customer or revenue uplift is claimed.'));
   return `<div style="max-width:820px;margin:auto;font-family:Arial,sans-serif;color:#17231d;line-height:1.5">${content.join('')}</div>`;
@@ -330,6 +385,7 @@ export function buildBlogGrowthReport(snapshot, { reportDate, indexing = null } 
   const lines = [subject, indexingLine(indexing), valid ? `Performance collection observed ${snapshot.checkedAt}.` : 'No valid performance snapshot is available; missing provider/business data is not zero traffic or zero requests.'];
   if (valid) {
     const { gsc, ga4, business } = snapshot;
+    lines.push(followUpAction(business?.operations));
     if (gsc.status === 'ok') {
       lines.push(searchLine('Cohort Google Search', gsc.current));
       lines.push(gsc.previous ? searchLine('Previous seven finalized days', gsc.previous) : 'A complete prior seven-day search comparison is not yet available. No partial period is presented as a matched comparison.');
@@ -352,6 +408,15 @@ export function buildBlogGrowthReport(snapshot, { reportDate, indexing = null } 
       for (const row of business.rows) lines.push(`${BLOG_GROWTH_MONITOR.origin + row.path}\nSaved requests: trial ${row.savedTrialRequests}, enrolment ${row.savedEnrolRequests}. Acceptance decisions: trial ${row.acceptedTrials}, enrolment ${row.acceptedEnrolments}.`);
       lines.push(`Site requests without a usable consented cohort label remain unattributed: trial ${business.unattributed.savedTrialRequests}, enrolment ${business.unattributed.savedEnrolRequests}; acceptance decisions trial ${business.unattributed.acceptedTrials}, enrolment ${business.unattributed.acceptedEnrolments}. These are not attributed to the ten blogs. Explicit QA exclusions reported by the database: ${business.knownQaExcluded}.`);
     } else lines.push('Durable saved-request and acceptance counts: unavailable; missing attribution or an unavailable business aggregate is not zero parent demand.');
+    const operations = business?.operations;
+    if (operations) {
+      const sums = operationTotals(operations);
+      lines.push(`Open follow-up stock observed ${operations.checkedAt}: ${sums.newRequests} new / ${sums.contactedRequests} contacted requests; ${sums.unassignedRequests} unassigned; ${sums.pendingReviewRequests} pending review; ${sums.olderNewRequests} new requests older than 24 hours.`);
+      lines.push(`First verified monthly payments ${business.window.begin}–${business.window.end} [begin inclusive, end exclusive]: ${sums.firstPaidEnrolments} enrolment records; ${sums.firstPaidFullyRefundedEnrolments} fully refunded / ${sums.firstPaidPartiallyRefundedEnrolments} partially refunded as of ${operations.checkedAt}.`);
+      for (const row of operations.rows) lines.push(`${BLOG_GROWTH_MONITOR.origin + row.path}\nOpen queue: ${row.newRequests} new / ${row.contactedRequests} contacted; ${row.unassignedRequests} unassigned; ${row.pendingReviewRequests} pending review; ${row.olderNewRequests} new older than 24 hours. First verified monthly payments: ${row.firstPaidEnrolments}; fully refunded ${row.firstPaidFullyRefundedEnrolments}, partially refunded ${row.firstPaidPartiallyRefundedEnrolments}.\nTrial follow-ups: ${queueUrl(row.path, 'trial')}\nEnrolment follow-ups: ${queueUrl(row.path, 'enrol')}`);
+      const other = operations.unattributed;
+      lines.push(`Site records without a usable consented cohort label: ${other.newRequests} new / ${other.contactedRequests} contacted open requests; ${other.unassignedRequests} unassigned; ${other.pendingReviewRequests} pending review; ${other.olderNewRequests} new older than 24 hours. First verified monthly payments: ${other.firstPaidEnrolments}; fully refunded ${other.firstPaidFullyRefundedEnrolments}, partially refunded ${other.firstPaidPartiallyRefundedEnrolments}. These are not attributed to the ten blogs. Follow-up/payment QA/testing exclusions: ${operations.knownQaExcluded}. Private register links require current admin access.`, OPERATION_COVERAGE);
+    } else lines.push('Open follow-up queues and first verified monthly payments: unavailable in this snapshot; older snapshots remain valid and missing new metrics are not zero.');
     if (snapshot.retryAfterAt) lines.push(`Provider backoff: do not retry before ${snapshot.retryAfterAt}; recovery attempts remain bounded.`);
     const impressions = gsc.status === 'ok' ? total(gsc.current.pages.map(page => page.impressions)) : null;
     const clicks = gsc.status === 'ok' ? total(gsc.current.pages.map(page => page.clicks)) : null;
@@ -362,7 +427,7 @@ export function buildBlogGrowthReport(snapshot, { reportDate, indexing = null } 
   }
   lines.push('Business counts are requests and acceptance decisions, not unique parents. Saved requests use creation time; accepted stages use review time and may concern older requests. They are not a same-week funnel or conversion ratio. Accepted enrolment is not proof of payment, attendance or a completed admission. Actual connected calls and completed admissions are unmeasured. No historical blog attribution is fabricated.',
     'No visitor identifiers, raw search queries, form fields or customer records are included. This report makes no causal growth, customer or revenue claim. Indexing completion stops its own checks; ongoing growth reporting has an independent lifecycle.');
-  const result = { subject, text: lines.join('\n\n'), html: reportHtml(snapshot, subject, indexing, valid, lines.find(line => line.startsWith('Next action:'))) };
+  const result = { subject, text: lines.join('\n\n'), html: reportHtml(snapshot, subject, indexing, valid, lines.filter(line => line.startsWith('Follow-up action:') || line.startsWith('Next action:'))) };
   if (result.subject.length > 240 || result.text.length > 24000 || result.html.length > 48000 || new TextEncoder().encode(JSON.stringify(result)).byteLength > 65536) throw new Error('blog_growth_report_limit');
   return result;
 }

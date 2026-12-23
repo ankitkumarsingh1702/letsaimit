@@ -1,4 +1,6 @@
 import { normalizeAcquisition } from '../../lib/parentAcquisition.js';
+import { BLOG_ATTRIBUTION_PATHS, normalizeBlogAttribution } from '../../lib/blogAttribution.js';
+import { articles } from '../blog/articles.js';
 
 /** Pure presentation helpers for saved, server-authorised registration records. */
 export const TIMEZONE = 'Asia/Kolkata';
@@ -54,6 +56,33 @@ export function toAdminMember(record, currentEmail = '') {
     addedAt: record.created_at, addedBy: record.created_by || '', isCurrentUser: record.email === currentEmail };
 }
 
+export const BLOG_SOURCE_OPTIONS = Object.freeze(BLOG_ATTRIBUTION_PATHS.map(path => Object.freeze({
+  path, title: articles.find(article => article.path === path)?.title || path,
+})));
+
+/** Shared labels describe the saved request context, not verified causation. */
+export function savedBlogSource(metadata) {
+  const source = metadata?.acquisitionConsent === true ? normalizeBlogAttribution(metadata.blogAttribution) : null;
+  return source ? BLOG_SOURCE_OPTIONS.find(item => item.path === source.path) || null : null;
+}
+
+export function isOpenFollowUp(row) {
+  return ['new', 'contacted'].includes(row?.status) && row?.reviewDecision !== 'declined';
+}
+
+export function followUpUpdatedAt(row) {
+  return Number.isFinite(Date.parse(row?.updatedAt)) ? row.updatedAt : row?.submittedAt;
+}
+
+/** No timers or inferred outcomes: deterministic order over actual saved rows. */
+export function nextOpenFollowUp(rows) {
+  const stamp = row => { const value = Date.parse(followUpUpdatedAt(row)); return Number.isFinite(value) ? value : Infinity; };
+  return rows.filter(isOpenFollowUp).sort((left, right) => {
+    const a = stamp(left), b = stamp(right);
+    return (a === b ? 0 : a < b ? -1 : 1) || String(left.id).localeCompare(String(right.id), 'en');
+  })[0] || null;
+}
+
 const statuses = STATUS_OPTIONS.map(({ value }) => value);
 const collator = new Intl.Collator('en-IN', { numeric: true, sensitivity: 'base' });
 const text = (value) => String(value ?? '');
@@ -82,7 +111,10 @@ export function filterRows(rows, filters = {}) {
   const dateField = period.dateField === 'updated' ? 'updatedAt' : 'submittedAt';
   const hasPeriod = start !== -Infinity || end !== Infinity;
   const exactFields = ['formType', 'status', 'reviewDecision', 'community', 'sport', 'assignee'];
+  const validBlog = filters.blog === 'unshared' || BLOG_ATTRIBUTION_PATHS.includes(filters.blog) ? filters.blog : null;
   const matches = rows.filter((row) => {
+    if (filters.followUp === 'open' && !isOpenFollowUp(row)) return false;
+    if (validBlog === 'unshared' ? row.blogSource != null : validBlog && row.blogSource?.path !== validBlog) return false;
     if (exactFields.some((field) => filters[field] != null && filters[field] !== '' && row[field] !== filters[field])) return false;
     if (filters.onlyUnassigned && text(row.assignee).trim()) return false;
     if (hasPeriod) {
@@ -104,7 +136,7 @@ export function filterRows(rows, filters = {}) {
   const field = allowedSorts.includes(filters.sort?.field) ? filters.sort.field : 'submittedAt';
   const direction = filters.sort?.direction === 'asc' ? 1 : -1;
   const valueFor = (row) => {
-    if (field.endsWith('At')) return dateValue(row[field]);
+    if (field.endsWith('At')) return dateValue(field === 'updatedAt' ? followUpUpdatedAt(row) : row[field]);
     if (field === 'age') return Number(row.age);
     if (field === 'status') return statuses.indexOf(row.status);
     return text(row[field]);
@@ -183,7 +215,7 @@ export function deriveSummary(rows) {
   }
   return {
     savedRequests: metric(rows.length),
-    awaitingFollowUp: metric(byStatus.new),
+    awaitingFollowUp: metric(rows.filter(isOpenFollowUp).length),
     approvedEnrolmentRequests: metric(rows.filter((row) => row.formType === 'enrol' && row.reviewDecision === 'accepted').length),
     trialRequests: metric(rows.filter((row) => row.formType === 'trial').length),
     enrolmentRequests: metric(rows.filter((row) => row.formType === 'enrol').length),
@@ -227,6 +259,8 @@ const CSV_COLUMNS = [
   ['reviewed_at_utc', (row) => row.reviewedAt],
   ['reviewed_by', (row) => row.reviewedBy],
   ['shared_campaign', (row) => row.acquisitionLabel || 'Not shared'],
+  ['shared_blog_title', (row) => row.blogSource?.title || 'Not shared'],
+  ['shared_blog_path', (row) => row.blogSource?.path || ''],
 ];
 export const CSV_HEADERS = CSV_COLUMNS.map(([header]) => header);
 
@@ -252,7 +286,7 @@ export function buildRegisterCsv(allSavedRows, filters = {}, { referenceIso = ne
 }
 
 export function defaultFilters(referenceIso = new Date().toISOString()) {
-  return { query: '', period: periodForPreset('all', referenceIso), formType: null, status: null, reviewDecision: null, community: null, sport: null, assignee: null, onlyUnassigned: false, page: 1, pageSize: 10, sort: { field: 'submittedAt', direction: 'desc' } };
+  return { query: '', period: periodForPreset('all', referenceIso), formType: null, status: null, reviewDecision: null, community: null, sport: null, assignee: null, onlyUnassigned: false, blog: null, followUp: null, page: 1, pageSize: 10, sort: { field: 'submittedAt', direction: 'desc' } };
 }
 
 export function toAdminRequest(record) {
@@ -265,7 +299,7 @@ export function toAdminRequest(record) {
     formType: meta.formType || 'trial', parentName: record.full_name || '', childName: meta.childName || '',
     email, phone, phoneCountry: meta.phoneCountry || '', age: meta.age || '',
     community: meta.community || '', sport: meta.sport || 'Not sure', address: meta.address || '', parentNote: meta.note || '',
-    acquisitionLabel: sharedCampaignLabel(meta),
+    acquisitionLabel: sharedCampaignLabel(meta), blogSource: savedBlogSource(meta),
     consent: { guardianConsent: meta.guardianConsent === true, termsAccepted: meta.termsAccepted === true, consentVersion: meta.consentVersion || '', termsVersion: meta.termsVersion || '' },
     billing: { consentGiven: meta.billingConsent === true, pricingModel: meta.billingPricingMode === 'custom_quote' ? 'custom_quote' : 'legacy', termsVersion: meta.billingTermsVersion || '' },
     status: record.status || 'new', assignee: record.assignee || '', adminNotes: record.notes || '', revision: Number(record.revision),
