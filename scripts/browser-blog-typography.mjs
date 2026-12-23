@@ -18,11 +18,14 @@ const artifacts=process.env.BROWSER_ARTIFACT_DIR;
 const baseline=process.env.BLOG_TYPOGRAPHY_BASELINE==='1';
 const article=articles.find(a=>a.path==='/blogs/football-coaching-by-age-5-to-14-bangalore/');
 assert.ok(article?.sections.some(s=>s.table)&&article.sections.some(s=>s.bullets?.length)&&article.faq?.length,'representative real article has table, numeric content, bullets and FAQ');
+const growthArticles=articles.filter(a=>a.publishedAt==='2026-12-23'&&/\/dec23-(?:movement|parent-decision)-guides\.js$/.test(a.contentSource||''));
+assert.equal(growthArticles.length,10,'all ten working-query guides are connected to the real article inventory');
+assert.equal(new Set(growthArticles.map(a=>a.title)).size,10,'new guides have distinct parent-facing titles');
 if(artifacts)await mkdir(artifacts,{recursive:true});
 const cacheDir=await mkdtemp(join(tmpdir(),'letsaimit-blog-type-'));
 const sourceSha=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
 const sourceDigests={};
-for(const path of ['src/main.jsx','src/components/Header.jsx','src/components/SocialDock.jsx','src/styles/type-scale.css','src/styles/home-typography.css','src/styles/blog-typography.css','src/styles/registration-typography.css','scripts/browser-blog-typography.mjs']){
+for(const path of ['src/main.jsx','src/components/Header.jsx','src/components/SocialDock.jsx','src/styles/type-scale.css','src/styles/home-typography.css','src/styles/blog-typography.css','src/styles/registration-typography.css','src/pages/BlogArticle.jsx','src/features/blog/blogs.css','src/features/blog/guides/dec23-movement-guides.js','src/features/blog/guides/dec23-parent-decision-guides.js','src/components/ui.jsx','scripts/browser-blog-typography.mjs']){
   try{sourceDigests[path]=createHash('sha256').update(await readFile(join(root,path))).digest('hex');}catch(error){if(error.code!=='ENOENT')throw error;}
 }
 const server=await createServer({root,cacheDir,configFile:false,appType:'custom',plugins:[{
@@ -164,6 +167,62 @@ try{
     if(artifacts){await page.screenshot({path:join(artifacts,`${name}-end.png`),animations:'disabled'}).catch(()=>{});await writeFile(join(artifacts,`${name}.json`),JSON.stringify({config,scale,pages,fontAborts,blocked,mutations,errors,failures},null,2));}
     results.push({name,passed:failures.length===0,failures,actualFonts:pages[0]?.fonts,contrast:{verifiedPairs:pages.flatMap(p=>p.contrast).filter(p=>p.verified).length,explicitImageGradientReviewPairs:pages.flatMap(p=>p.contrast).filter(p=>!p.verified).length}});console.log(`${failures.length?'FAIL':'PASS'} ${name}${failures.length?': '+failures.slice(0,6).join('; ')+` [${failures.length} findings; full evidence in JSON]`:''}`);await context.close();
   }
-  if(artifacts)await writeFile(join(artifacts,'summary.json'),JSON.stringify({sourceSha,sourceDigests,baseline,baselineMeaning:'type-scale/home/blog/registration rollout imports omitted; not a live deployment claim',article:article.path,providerBoundary:'actualApp; null Supabase; no analytics; external/nonGET blocked; registration business coverage is separate',textResize:'rootfont200% at fixed CSS width, not browser zoom',contrastBoundary:'resolved solid backgrounds checked numerically; image/gradient-backed pairs are explicitly unverified review records',cases:results,passed:results.filter(r=>r.passed).length,total:results.length},null,2));
+  for(const width of [390,1440])for(const guide of growthArticles){
+    const name=`growth-${guide.id}-${width}px`;
+    if(process.env.BLOG_TYPOGRAPHY_CASE_FILTER&&!new RegExp(process.env.BLOG_TYPOGRAPHY_CASE_FILTER).test(name))continue;
+    const context=await browser.newContext({viewport:{width,height:width===390?844:900},isMobile:width===390,hasTouch:width===390,reducedMotion:'reduce',serviceWorkers:'block'});
+    const failures=[],errors=[],mutations=[],blocked=[];
+    await context.route('**/*',route=>{const request=route.request(),url=new URL(request.url());if(url.origin!==origin){blocked.push(url.origin+url.pathname);return route.abort();}if(!['GET','HEAD'].includes(request.method())){mutations.push(request.method());return route.abort();}return route.continue();});
+    const page=await context.newPage();page.setDefaultTimeout(10000);page.on('pageerror',error=>errors.push(error.message));
+    const check=(ok,message)=>{if(!ok)failures.push(message);};
+    let geometry=null,actionBounds=null,restoredDraftPreserved=false;
+    try{
+      await page.goto(origin+guide.path,{waitUntil:'networkidle',timeout:30000});
+      await page.locator('#article-title').waitFor();await settle(page);
+      check(await page.locator('h1').count()===1,'one visible article h1');
+      check(await page.locator('#article-title').innerText()===guide.title,'actual route has its distinct source title');
+      const cta=page.locator('[aria-labelledby="article-coaching-title"]');
+      check(await cta.count()===1,'one contextual coaching card');
+      check(await cta.getByRole('heading').innerText()===guide.coachingCta.heading,'early coaching heading matches this article');
+      check(await cta.evaluate(element=>Boolean(element.compareDocumentPosition(document.querySelector('.blog-article-contents'))&Node.DOCUMENT_POSITION_FOLLOWING)),'coaching next step precedes the long guide');
+      const call=cta.getByRole('link',{name:'Call about a first session',exact:true});
+      check(await call.getAttribute('href')==='tel:+918868886074','call destination is the supplied official phone; never followed');
+      check(await cta.getByRole('link',{name:guide.coachingCta.linkLabel,exact:true}).getAttribute('href')===guide.coachingCta.path,'contextual service link uses the article destination');
+      const trial=cta.getByRole('button',{name:guide.coachingCta.trialLabel,exact:true});
+      check(await trial.getAttribute('data-action')==='trial','existing trusted trial action is retained');
+      check(await trial.getAttribute('data-cta-context')===null,'new guides do not invent an analytics placement');
+      await cta.scrollIntoViewIfNeeded();await settle(page);
+      geometry=await page.evaluate(()=>({width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth}));
+      check(geometry.scrollWidth<=geometry.width+1,'no horizontal document overflow');
+      actionBounds=await cta.locator('.blog-coaching-actions').evaluate(element=>[...element.querySelectorAll('a,button')].map(control=>{
+        const box=control.getBoundingClientRect(),ranges=[],walker=document.createTreeWalker(control,NodeFilter.SHOW_TEXT,{acceptNode:node=>node.textContent.trim()&&!node.parentElement.closest('[aria-hidden="true"]')?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+        while(walker.nextNode()){const range=document.createRange();range.selectNodeContents(walker.currentNode);ranges.push(...range.getClientRects());}
+        const clipped=[];for(let ancestor=control;ancestor&&ancestor!==element.parentElement;ancestor=ancestor.parentElement){const style=getComputedStyle(ancestor),rect=ancestor.getBoundingClientRect();if(['hidden','clip'].includes(style.overflowX)&&ranges.some(r=>r.left<rect.left-1||r.right>rect.right+1))clipped.push('horizontal');if(['hidden','clip'].includes(style.overflowY)&&ranges.some(r=>r.top<rect.top-1||r.bottom>rect.bottom+1))clipped.push('vertical');}
+        return{tag:control.tagName,label:control.textContent.trim(),width:box.width,height:box.height,fits:ranges.every(r=>r.left>=box.left-1&&r.right<=box.right+1&&r.top>=box.top-1&&r.bottom<=box.bottom+1)&&clipped.length===0};
+      }));
+      check(actionBounds.length===2&&actionBounds.every(control=>control.fits&&control.height>=44),'trial and call labels wrap within their controls without clipping');
+      if(artifacts)await page.screenshot({path:join(artifacts,`${name}-cta.png`),animations:'disabled'});
+      await trial.click();const dialog=page.getByRole('dialog');await dialog.waitFor();
+      check(await dialog.getByLabel('Sport',{exact:true}).inputValue()===guide.coachingCta.sport,'article prefills its intended sport without submitting');
+      await dialog.getByRole('button',{name:'Close enquiry panel',exact:true}).click();await dialog.waitFor({state:'hidden'});await settle(page);
+      check(await trial.evaluate(element=>document.activeElement===element),'close X restores the actual opener focus');
+      // Exercise the real local draft helper. A restored choice takes precedence
+      // over this page's suggested sport; no Google identity or save is used.
+      const stored=await page.evaluate(async()=>{const drafts=await import('/src/features/registration/registrationDraft.js');const values=drafts.createRegistrationDraft();values.parentName='Synthetic draft guardian';values.sport='Basketball';return drafts.storeRegistrationDraft('trial',values);});
+      check(stored,'synthetic local draft was created with the actual bounded helper');
+      await trial.click();await dialog.waitFor();
+      restoredDraftPreserved=await dialog.getByLabel('Sport',{exact:true}).inputValue()==='Basketball'&&await dialog.getByLabel('Parent or guardian name',{exact:true}).inputValue()==='Synthetic draft guardian';
+      check(restoredDraftPreserved,'restored sport and parent draft are not overwritten by CTA defaults');
+      await dialog.getByRole('button',{name:'Close enquiry panel',exact:true}).click();await dialog.waitFor({state:'hidden'});
+      check(await page.locator('.analytics-consent').count()===0,'local typography fixture does not enable acquisition consent or Google');
+      check(await page.evaluate(()=>typeof window.gtag)==='undefined','no Google tag initialized');
+    }catch(error){failures.push(error.message);}
+    check(errors.length===0,'no browser runtime errors');check(mutations.length===0,'no form/provider mutations');
+    check(!blocked.some(url=>/google-analytics\.com|googletagmanager\.com|supabase\.co/i.test(url)),'no Google or backend request attempted');
+    if(artifacts)await writeFile(join(artifacts,`${name}.json`),JSON.stringify({path:guide.path,width,expectedSport:guide.coachingCta.sport,geometry,actionBounds,restoredDraftPreserved,failures,errors,mutations,blocked},null,2));
+    results.push({name,kind:'working-query-guide',path:guide.path,width,passed:failures.length===0,failures,restoredDraftPreserved});
+    console.log(`${failures.length?'FAIL':'PASS'} ${name}${failures.length?': '+failures.join('; '):''}`);await context.close();
+  }
+  if(artifacts)await writeFile(join(artifacts,'summary.json'),JSON.stringify({sourceSha,sourceDigests,baseline,baselineMeaning:'type-scale/home/blog/registration rollout imports omitted; not a live deployment claim',article:article.path,growthArticles:growthArticles.map(a=>({path:a.path,sport:a.coachingCta.sport})),providerBoundary:'actualApp; null Supabase; no analytics; external/nonGET blocked; registration business coverage is separate',textResize:'rootfont200% at fixed CSS width, not browser zoom',contrastBoundary:'resolved solid backgrounds checked numerically; image/gradient-backed pairs are explicitly unverified review records',cases:results,passed:results.filter(r=>r.passed).length,total:results.length},null,2));
   assert.ok(results.length>0,'at least one requested rendered case executed');assert.equal(results.filter(r=>!r.passed).length,0,'Home/Blog typography cases must pass');
 }finally{await browser?.close();await server.close();await rm(cacheDir,{recursive:true,force:true});}
