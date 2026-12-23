@@ -31,7 +31,7 @@ function PolicyContact() {
 }
 
 function PolicyLayout({ page, title, intro, summary, children }) {
-  const updated = page === "privacy" ? { label: "11 December 2026", date: "2026-12-11" } :
+  const updated = page === "privacy" ? { label: "23 December 2026", date: "2026-12-23" } :
     { label: POLICY_UPDATED, date: "2026-11-10" };
   return (
     <div className="legal-page wrap">

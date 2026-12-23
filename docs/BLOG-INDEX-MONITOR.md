@@ -49,9 +49,10 @@ stage/count/failure/time tags only.
 
 The existing basketball GA4/CTR observation window and **5 January 2027** stop
 remain unchanged. The blog cohort has an independent lifecycle, and the shared
-wake can continue it after that date. Retain the approved GSC connection until
-both duties and their delivery reconciliation are complete. UAT collection and
-mail stay off; its verification uses mocks and disabled live gates.
+wake can continue it after that date. Retain the approved GSC connection while
+basketball, blog indexing, ongoing growth or their delivery reconciliation remain
+active. UAT collection and mail stay off; its verification uses mocks and disabled
+live gates.
 
 Routine refresh and bounded transient retries recover automatically. Persistent
 HTTP/noindex/canonical/robots/sitemap defects must be corrected through the
@@ -67,7 +68,9 @@ website defects and carries scoped fixes through the normal PR, CI, UAT and
 production workflow. It does not make duplicate Google inspection calls or
 send additional email. Persistent access/deployment failures become specific
 owner notifications; pending Google inclusion alone is not a website defect.
-It notifies the owner on a verified completion report and then pauses itself.
+It notifies the owner once on a verified indexing-completion report. When
+ongoing growth reporting is enabled, it continues reading the enriched weekly
+reports and maintaining verified website issues after indexing completion.
 Its saved prompt contains its bounded durable checkpoint and execution context;
 it does not depend on this local checkout or a running Mac. Activation and
 connector access are verified, but its first scheduled execution and future
