@@ -1,7 +1,7 @@
 import nodemailer from 'npm:nodemailer@10.4.0';
 import { acquireReportingToken } from '../_shared/analytics-monitor-auth.js';
 import { acquireGscOwnerReportingToken } from '../_shared/analytics-monitor-gsc-auth.js';
-import { createAnalyticsMonitorHandler } from '../_shared/analytics-monitor-worker.js';
+import { createReportingMonitorHandler } from '../_shared/reporting-monitor-worker.js';
 import { validateMailConfiguration } from '../_shared/notification-worker.js';
 
 const env = (name: string) => Deno.env.get(name) || '';
@@ -34,9 +34,9 @@ async function sendEmail(message: { recipientEmail: string; subject: string; htm
   } finally { if (timer) clearTimeout(timer); transport.close(); }
 }
 
-Deno.serve(createAnalyticsMonitorHandler({ secret: env('ANALYTICS_MONITOR_CRON_SECRET'), origin, rpc, sendEmail,
+Deno.serve(createReportingMonitorHandler({ secret: env('ANALYTICS_MONITOR_CRON_SECRET'), origin, rpc, sendEmail,
   acquireToken: () => acquireReportingToken({ credential: env('GOOGLE_MONITOR_SERVICE_ACCOUNT_JSON'), environment: origin === 'https://letsaimit.com' ? 'production' : 'uat' }),
-  acquireGscToken: gscOwnerCredential === undefined ? undefined
+  acquireOwnerGscToken: gscOwnerCredential === undefined ? undefined
     : () => acquireGscOwnerReportingToken({ credential: gscOwnerCredential, origin }),
   assertReady: () => {
     const target = origin === 'https://letsaimit.com' ? 'ktsrkjfysdqxangssrbf' : origin === 'https://uat.letsaimit.com' ? 'nlgfcmywgwibvmbsgkox' : '';
