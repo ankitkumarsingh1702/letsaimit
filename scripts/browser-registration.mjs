@@ -1,18 +1,22 @@
 import assert from "node:assert/strict";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createServer } from "vite";
 import react from "@vitejs/plugin-react";
 import { chromium } from "playwright";
+import { BLOG_ATTRIBUTION_PATHS } from "../src/lib/blogAttribution.js";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
+const cacheDir = await mkdtemp(join(tmpdir(),"letsaimit-registration-"));
 const main = String.raw`
 import React from "react";
 import { createRoot } from "react-dom/client";
 import App from "/src/App.jsx";
 import { createRegistrationDraft, storeRegistrationDraft, storeTrialSubmissionIntent } from "/src/features/registration/registrationDraft.js";
 import { ACQUISITION_SESSION_KEY, rememberConsentedAcquisition, withdrawAcquisitionConsent } from "/src/lib/parentAcquisition.js";
+import { BLOG_ATTRIBUTION_SESSION_KEY, rememberConsentedBlogAttribution, withdrawBlogAttributionConsent } from "/src/lib/blogAttribution.js";
 import "/src/styles/site.css";
 import "/src/styles/responsive-footer.css";
 import "/src/features/schools/schools.css";
@@ -35,6 +39,10 @@ if (!sessionStorage.getItem("fixture.initialized")) {
     localStorage.setItem("letsaimit-analytics-consent-v1","yes");
     rememberConsentedAcquisition({href:"https://letsaimit.com/bengaluru/basketball-coaching/?utm_source=whatsapp&utm_medium=social&utm_campaign=basketball-free-trial",consent:true});
   }
+  if (config.blog) {
+    localStorage.setItem("letsaimit-analytics-consent-v1","yes");
+    rememberConsentedBlogAttribution({href:"https://letsaimit.com/blogs/balance-coordination-games-kids/",consent:true});
+  }
   if (config.draftSourceConsent) values.acquisitionConsent=true;
   if (config.draftSport) values.sport=config.draftSport;
   if (config.draft || config.intent) storeRegistrationDraft("trial", values);
@@ -48,6 +56,13 @@ if (callback && config.expireAcquisitionOnCallback) {
 }
 if (callback && config.withdrawAcquisitionOnCallback) {
   localStorage.setItem("letsaimit-analytics-consent-v1","no");withdrawAcquisitionConsent();
+}
+if (callback && config.expireBlogOnCallback) {
+  const entry=JSON.parse(sessionStorage.getItem(BLOG_ATTRIBUTION_SESSION_KEY)||"null");
+  if(entry){entry.createdAt=Date.now()-30*60*1000-1000;entry.expiresAt=entry.createdAt+30*60*1000;sessionStorage.setItem(BLOG_ATTRIBUTION_SESSION_KEY,JSON.stringify(entry));}
+}
+if (callback && config.withdrawBlogOnCallback) {
+  localStorage.setItem("letsaimit-analytics-consent-v1","no");withdrawBlogAttributionConsent();
 }
 let releaseIdentity;
 const identityReady = callback ? new Promise(resolve => {releaseIdentity=resolve;}) : Promise.resolve();
@@ -106,6 +121,7 @@ const fixturePlugin = {
     if (id.endsWith("/lib/supabase.js") || id === "./supabase.js") return "\0registration-fixture-supabase";
     if (id.endsWith("/lib/analytics.js") || id === "./analytics.js") return "\0registration-fixture-analytics";
     if (id.endsWith("/lib/parentAcquisition.js") || id === "./parentAcquisition.js") return "\0registration-fixture-acquisition";
+    if (id.endsWith("/lib/blogAttribution.js") || id === "./blogAttribution.js") return "\0registration-fixture-blog";
     if (id === "/registration-fixture.mjs") return id;
   },
   load(id) {
@@ -117,7 +133,12 @@ const fixturePlugin = {
       // Only the origin boundary is adapted for localhost; all network is blocked.
       export const readConsentedAcquisition=options=>read({...options,origin:'https://letsaimit.com'});
       export const acquisitionForSubmission=(candidate,consent,options)=>submit(candidate,consent,{...options,origin:'https://letsaimit.com'});
-      export const acquisitionOriginAllowed=origin=>origin===window.location.origin ? Boolean(window.registrationFixtureConfig.analyticsConfigured||window.registrationFixtureConfig.acquisition) : allowed(origin);`;
+      export const acquisitionOriginAllowed=origin=>origin===window.location.origin ? Boolean(window.registrationFixtureConfig.analyticsConfigured||window.registrationFixtureConfig.acquisition||window.registrationFixtureConfig.blog) : allowed(origin);`;
+    if (id === "\0registration-fixture-blog") return `
+      export * from '/src/lib/blogAttribution.js?registration-fixture-source';
+      import {readConsentedBlogAttribution as read,blogAttributionForSubmission as submit} from '/src/lib/blogAttribution.js?registration-fixture-source';
+      export const readConsentedBlogAttribution=options=>read({...options,origin:'https://letsaimit.com'});
+      export const blogAttributionForSubmission=(candidate,consent,options)=>submit(candidate,consent,{...options,origin:'https://letsaimit.com'});`;
     if (id === "\0registration-fixture-analytics") return `export const analyticsConfigured=window.registrationFixtureConfig.analyticsConfigured === true;
       export const startAnalytics=()=>{ window.registrationFixture.analyticsStarts=(window.registrationFixture.analyticsStarts || 0)+1; };
       export const declineAnalytics=()=>{};
@@ -127,14 +148,14 @@ const fixturePlugin = {
   },
   configureServer(server) {
     server.middlewares.use((request,response,next) => {
-      if (!["/programme/","/societies/","/register/","/parent/","/admin/","/bengaluru/basketball-coaching/"].includes(new URL(request.url,"http://fixture.invalid").pathname)) return next();
+      if (!["/programme/","/societies/","/register/","/parent/","/admin/","/bengaluru/basketball-coaching/",...BLOG_ATTRIBUTION_PATHS].includes(new URL(request.url,"http://fixture.invalid").pathname)) return next();
       response.setHeader("Content-Type","text/html");
       response.end('<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>Registration browser regression</title></head><body><div id="root"></div><script type="module" src="/registration-fixture.mjs"></script></body></html>');
     });
   },
 };
 
-const server = await createServer({configFile:false,root,plugins:[fixturePlugin,react()],server:{host:"127.0.0.1",port:0,hmr:false},appType:"custom"});
+const server = await createServer({configFile:false,root,cacheDir,plugins:[fixturePlugin,react()],server:{host:"127.0.0.1",port:0,hmr:false},appType:"custom"});
 let browser;
 try {
   await server.listen();
@@ -151,6 +172,7 @@ try {
     await page.route("**/*",route=>new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
     await page.addInitScript(value=>{window.registrationFixtureConfig=value;},config);
     try { await run(page,origin); assert.deepEqual(errors,[],name+" has no browser runtime errors"); console.log("PASS registration: "+name); }
+    catch(error) { if(errors.length) console.error("Fixture browser errors: "+JSON.stringify(errors)); throw error; }
     finally { await context.close(); }
   }
   async function assertContactHeadingClear(page) {
@@ -467,6 +489,43 @@ try {
     assert.equal(result.rows[0].metadata.acquisitionConsent,true,'first committed source remains immutable');
     assert.equal(result.payloads[1].metadata.acquisition,undefined,'unchecked retry sends no fresh marketing context');
   });
+  for (const viewport of [{width:390,height:844},{width:1440,height:900}]) await scenario(`guide source is separately optional and unchecked ${viewport.width}px`,{signedIn:true,blog:true,viewport,mobile:viewport.width<700},async(page,origin)=>{
+    await page.goto(origin+'/blogs/balance-coordination-games-kids/');
+    await page.getByRole('button',{name:'Request a free first session',exact:true}).first().click();
+    const checkbox=page.locator('#fm-trial-acquisitionConsent');await checkbox.waitFor();
+    assert.equal(await checkbox.isChecked(),false);assert.equal(await checkbox.getAttribute('required'),null);
+    await checkbox.scrollIntoViewIfNeeded();assert.match(await page.locator('label[for="fm-trial-acquisitionConsent"]').innerText(),/campaign or guide source/);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    if(artifactDirectory) await page.screenshot({path:join(artifactDirectory,`guide-source-consent-${viewport.width}.png`),animations:'disabled'});
+    await checkbox.check();await page.evaluate(()=>registrationFixture.switchUser('parent-b'));
+    await page.waitForFunction(()=>document.querySelector('#fm-trial-acquisitionConsent')?.checked===false);
+  });
+  await scenario('guide without campaign survives affirmative Google handoff only to the private saved receipt',{signedIn:false,blog:true},async(page,origin)=>{
+    await beginTrial(page,origin,false,{acquisitionConsent:true});await savedAndClosed(page);
+    const metadata=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('fixture.rows'))[0].metadata);
+    assert.deepEqual(metadata.blogAttribution,{path:'/blogs/balance-coordination-games-kids/',consentVersion:'2026-12-23'});
+    assert.equal(metadata.acquisition,undefined);assert.equal(metadata.acquisitionConsent,true);assert.equal(metadata.guardianConsent,true);
+    assert.equal(new URL(page.url()).pathname,'/parent/');assert.equal(await page.locator('script[src*="googletagmanager"]').count(),0);
+  });
+  await scenario('guide without separate source consent still saves an ordinary trial',{signedIn:true,blog:true},async(page,origin)=>{
+    await beginTrial(page,origin,true);await savedAndClosed(page);
+    const metadata=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('fixture.rows'))[0].metadata);
+    assert.equal(metadata.blogAttribution,undefined);assert.equal(metadata.acquisitionConsent,undefined);
+  });
+  for (const boundary of ['expireBlogOnCallback','withdrawBlogOnCallback']) await scenario(`guide ${boundary} keeps the Google-authorized contact request and omits source`,{signedIn:false,blog:true,[boundary]:true},async(page,origin)=>{
+    await beginTrial(page,origin,false,{acquisitionConsent:true});await savedAndClosed(page);
+    const metadata=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('fixture.rows'))[0].metadata);
+    assert.equal(metadata.blogAttribution,undefined);assert.equal(metadata.acquisitionConsent,undefined);assert.equal(metadata.guardianConsent,true);
+  });
+  await scenario('guide consent withdrawal after an uncertain save reuses the original retry identity',{signedIn:true,blog:true,saveMode:'lost_ack'},async(page,origin)=>{
+    await beginTrial(page,origin,true,{acquisitionConsent:true});await page.locator('.fm-save-error').waitFor();
+    await page.locator('#fm-trial-acquisitionConsent').uncheck();await page.getByRole('button',{name:'Try again',exact:true}).click();
+    await page.waitForFunction(()=>registrationFixture.count()===2&&!document.querySelector('#contact-dialog').open);
+    const result=await page.evaluate(()=>({ids:registrationFixture.ids,rows:JSON.parse(sessionStorage.getItem('fixture.rows')),payloads:registrationFixture.payloads}));
+    assert.equal(result.ids[0],result.ids[1]);assert.equal(result.rows.length,1);
+    assert.deepEqual(result.rows[0].metadata.blogAttribution,{path:'/blogs/balance-coordination-games-kids/',consentVersion:'2026-12-23'});
+    assert.equal(result.payloads[1].metadata.blogAttribution,undefined);
+  });
   await scenario("a confirmed Google-return trial closes and resets even when the analytics observer throws",{signedIn:false,analyticsThrow:true},async(page,origin)=>{
     await beginTrial(page,origin); await savedAndClosed(page);
     assert.equal(await page.evaluate(()=>registrationFixture.analyticsSavedCalls),1,'the real transport reached its failing observer once');
@@ -656,4 +715,4 @@ try {
     assert.equal(await page.evaluate(()=>registrationFixture.count()),1);
   });
 
-} finally { await browser?.close(); await server.close(); }
+} finally { await browser?.close(); await server.close(); await rm(cacheDir,{recursive:true,force:true}); }

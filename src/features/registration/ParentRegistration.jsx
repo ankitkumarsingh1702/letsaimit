@@ -9,6 +9,7 @@ import { useAdminAuth } from "../../context/AdminAuth.jsx";
 import { storeRegistrationDraft, readRegistrationDraft, storeRegistrationRetry, matchingRegistrationRetryId, storeTrialSubmissionIntent, readTrialSubmissionIntent, clearTrialSubmissionIntent, clearRegistrationDraft, clearRegistrationDrafts, shouldClearBoundRegistration, canConfirmRegistrationReceipt } from "./registrationDraft.js";
 import { fetchBillingTerms } from "../billing/billingData.js";
 import { acquisitionForSubmission, readConsentedAcquisition } from "../../lib/parentAcquisition.js";
+import { blogAttributionForSubmission, readConsentedBlogAttribution } from "../../lib/blogAttribution.js";
 import "./registration.css";
 
 export function QuotedBillingPolicy() {
@@ -58,6 +59,8 @@ export default function ParentRegistration({ mode, active, initialSport, onSaved
   const [restored, setRestored] = useState(false);
   const [acquisitionContext, setAcquisitionContext] = useState(null);
   const acquisitionContextRef = useRef(null);
+  const [blogContext, setBlogContext] = useState(null);
+  const blogContextRef = useRef(null);
   const submissionId = useRef(null);
   const submissionUserId = useRef(null);
   const pending = useRef(false);
@@ -109,12 +112,15 @@ export default function ParentRegistration({ mode, active, initialSport, onSaved
     setValue("consent", false); setValue("terms", false); setValue("billingConsent", false); setValue("acquisitionConsent", false);
   }, [googleUserId, reset, setValue]);
   useEffect(() => {
-    if (!active) { acquisitionContextRef.current = null; setAcquisitionContext(null); return; }
+    if (!active) { acquisitionContextRef.current = null; setAcquisitionContext(null); blogContextRef.current = null; setBlogContext(null); return; }
     function refreshAcquisition() {
       const next = readConsentedAcquisition();
-      if (JSON.stringify(next) === JSON.stringify(acquisitionContextRef.current)) return;
+      const nextBlog = readConsentedBlogAttribution();
+      if (JSON.stringify(next) === JSON.stringify(acquisitionContextRef.current) && JSON.stringify(nextBlog) === JSON.stringify(blogContextRef.current)) return;
       acquisitionContextRef.current = next;
       setAcquisitionContext(next);
+      blogContextRef.current = nextBlog;
+      setBlogContext(nextBlog);
       setValue("acquisitionConsent", false);
     }
     refreshAcquisition();
@@ -196,7 +202,8 @@ export default function ParentRegistration({ mode, active, initialSport, onSaved
         if (!storeRegistrationDraft(mode, values)) throw new Error("Your browser could not keep these answers for sign-in. Allow this site's session storage and try again.");
         const intentId = submissionId.current ||= newSubmissionId();
         const acquisition = acquisitionForSubmission(acquisitionContextRef.current, values.acquisitionConsent);
-        if (!storeTrialSubmissionIntent(values, intentId, undefined, undefined, { acquisition })) throw new Error("Your browser could not keep your send confirmation. Please try again.");
+        const blogAttribution = blogAttributionForSubmission(blogContextRef.current, values.acquisitionConsent);
+        if (!storeTrialSubmissionIntent(values, intentId, undefined, undefined, { acquisition, blogAttribution })) throw new Error("Your browser could not keep your send confirmation. Please try again.");
         setStatus("signing_in");
         openingGoogle = true;
         await auth.signIn("/parent/?resume=trial", { trialSubmissionId: intentId });
@@ -213,9 +220,10 @@ export default function ParentRegistration({ mode, active, initialSport, onSaved
       const id = submissionId.current ||= matchingRegistrationRetryId(mode, actor.id, data) || newSubmissionId();
       storeRegistrationRetry(mode, values, { userId: actor.id, submissionId: id, data });
       setStatus("saving");
-      const acquisition = acquisitionForSubmission(authorizedIntent?.acquisition || acquisitionContextRef.current,
-        values.acquisitionConsent === true && (!authorizedIntent || authorizedIntent.acquisitionConsent === true));
-      const receipt = await saveRegistration(isEnrol ? "enrol" : "trial", data, { agreed: true, guardian: true, terms: isEnrol, acquisition: Boolean(acquisition) }, id, { acquisition });
+      const sourceConsent = values.acquisitionConsent === true && (!authorizedIntent || authorizedIntent.acquisitionConsent === true);
+      const acquisition = acquisitionForSubmission(authorizedIntent ? authorizedIntent.acquisition : acquisitionContextRef.current, sourceConsent);
+      const blogAttribution = blogAttributionForSubmission(authorizedIntent ? authorizedIntent.blogAttribution : blogContextRef.current, sourceConsent);
+      const receipt = await saveRegistration(isEnrol ? "enrol" : "trial", data, { agreed: true, guardian: true, terms: isEnrol, acquisition: Boolean(acquisition || blogAttribution) }, id, { acquisition, blogAttribution });
       const currentActor = await auth.verifyGoogleUser();
       if (!currentActor || currentActor.id !== actor.id) throw new Error("Your Google account changed. Check the account and submit again.");
       completeVerifiedRegistrationSave({ receipt, submittedUserId: actor.id, verifiedUser: currentActor, generation, currentGeneration: requestGeneration.current, active: activeRef.current,
@@ -314,7 +322,8 @@ export default function ParentRegistration({ mode, active, initialSport, onSaved
       attemptedIntent.current = intent.submissionId;
       submissionId.current = intent.submissionId; submissionUserId.current = googleUserId;
       const acquisition = acquisitionForSubmission(currentIntent.acquisition, currentIntent.acquisitionConsent);
-      const authorizedValues = { ...currentIntent.values, consent: true, acquisitionConsent: Boolean(acquisition) };
+      const blogAttribution = blogAttributionForSubmission(currentIntent.blogAttribution, currentIntent.acquisitionConsent);
+      const authorizedValues = { ...currentIntent.values, consent: true, acquisitionConsent: Boolean(acquisition || blogAttribution) };
       reset(authorizedValues);
       void submit(authorizedValues, currentIntent);
     }, 0);
@@ -372,9 +381,9 @@ export default function ParentRegistration({ mode, active, initialSport, onSaved
           {googleUserId && <p className="fm-handoff-note">Signed in as <strong>{auth.user.email}</strong></p>}
         </>}
         {(!isEnrol || reviewing) && guardianConsent}
-        {(!isEnrol || reviewing) && acquisitionContext && <div className="sk-consent"><label className="fm-consent" htmlFor={fieldId("acquisitionConsent")}>
+        {(!isEnrol || reviewing) && (acquisitionContext || blogContext) && <div className="sk-consent"><label className="fm-consent" htmlFor={fieldId("acquisitionConsent")}>
           <input id={fieldId("acquisitionConsent")} type="checkbox" {...register("acquisitionConsent")} />
-          <span>Optional: save this campaign label privately with my request to help LetsAimIt understand how parents find us. My request details are not sent to Google.</span>
+          <span>Optional: save this campaign or guide source privately with my request to help LetsAimIt understand how parents find us. My request details are not sent to Google.</span>
         </label></div>}
         {reviewing && <>
           <div className="registration-terms"><label className="fm-consent" htmlFor={fieldId("terms")}>

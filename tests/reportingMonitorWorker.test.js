@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createReportingMonitorHandler } from '../supabase/functions/_shared/reporting-monitor-worker.js';
+import { createReportingMonitorHandler as composeReportingMonitorHandler } from '../supabase/functions/_shared/reporting-monitor-worker.js';
 
 const secret = 'synthetic-cloud-reporting-bearer-over-thirty-two-characters';
 const request = (options = {}) => new Request('https://example.test/analytics-monitor', {
@@ -9,6 +9,7 @@ const request = (options = {}) => new Request('https://example.test/analytics-mo
 });
 const response = (body, status = 200) => new Response(JSON.stringify(body), { status });
 const success = () => response({ ok: true, skipped: 1 });
+const createReportingMonitorHandler = options => composeReportingMonitorHandler({growthFactory: () => async () => success(), ...options});
 
 test('reporting wake runs both duties concurrently and an analytics failure cannot block blog work', async () => {
   let blogStarted;
@@ -106,7 +107,7 @@ test('request bodies cannot choose targets or recipients and correlation remains
 
 test('real handler composition denies unauthenticated or non-POST work before DB or providers', async () => {
   const calls = [];
-  const handler = createReportingMonitorHandler({ secret, origin: 'https://letsaimit.com',
+  const handler = composeReportingMonitorHandler({ secret, origin: 'https://letsaimit.com',
     rpc: async name => { calls.push(name); return null; },
     acquireToken: async () => { throw new Error('must-not-acquire'); },
     acquireOwnerGscToken: async () => { throw new Error('must-not-acquire'); },
@@ -120,8 +121,9 @@ test('real handler composition denies unauthenticated or non-POST work before DB
   assert.equal(result.status, 200);
   assert.equal(value.analytics.counts.skipped, 1);
   assert.equal(value.blogIndexing.counts.skipped, 1);
+  assert.equal(value.blogGrowth.counts.skipped, 1);
   assert.deepEqual(calls.sort(), ['claim_analytics_monitor', 'claim_analytics_monitor_report',
-    'claim_blog_index_monitor', 'claim_blog_index_monitor_report'].sort());
+    'claim_blog_index_monitor', 'claim_blog_index_monitor_report', 'claim_blog_growth_monitor'].sort());
 });
 
 test('malformed correlation is replaced once so both real duties receive the same bounded UUID', async () => {
@@ -132,4 +134,24 @@ test('malformed correlation is replaced once so both real duties receive the sam
   assert.match(observed[0], /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/);
   assert.equal(observed[0], observed[1]);
   assert.equal(result.headers.get('x-request-id'), observed[0]);
+});
+
+
+test('all three duties share invocation-only provider refreshes and growth receives no caller body', async () => {
+  let owner = 0, service = 0; const correlations = [];
+  const factory = deps => async req => {
+    assert.equal(req.body, null); correlations.push(req.headers.get('x-letsaimit-correlation'));
+    if (deps.acquireToken) assert.equal(await deps.acquireToken(), 'synthetic-sa');
+    assert.equal(await deps.acquireGscToken(), 'synthetic-owner'); return success();
+  };
+  const handler = composeReportingMonitorHandler({acquireToken: async () => {service++; return 'synthetic-sa';},
+    acquireOwnerGscToken: async () => {owner++; return 'synthetic-owner';},
+    analyticsFactory: factory, blogFactory: factory, growthFactory: factory});
+  for (let wake = 1; wake <= 2; wake++) {
+    const result = await handler(request({body: '{"recipient":"unapproved@example.invalid"}'}));
+    assert.equal(result.status, 200); assert.equal(owner, wake); assert.equal(service, wake);
+    const value = await result.json(); assert.equal(value.blogGrowth.ok, true);
+    assert.equal(new Set(correlations.slice(-3)).size, 1);
+  }
+  assert.notEqual(correlations[0], correlations[3]);
 });
