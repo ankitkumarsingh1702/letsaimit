@@ -31,7 +31,7 @@ function PolicyContact() {
 }
 
 function PolicyLayout({ page, title, intro, summary, children }) {
-  const updated = page === "privacy" ? { label: "23 December 2026", date: "2026-12-23" } :
+  const updated = page === "privacy" ? { label: "24 December 2026", date: "2026-12-24" } :
     { label: POLICY_UPDATED, date: "2026-11-10" };
   return (
     <div className="legal-page wrap">
@@ -178,6 +178,12 @@ function Privacy() {
           form answers and this private request record are not sent to Google
           Analytics. A campaign or guide label describes a visit or shared link,
           not a verified parent, customer or proof that the guide caused a request.
+        </p>
+        <p>
+          Approved admins can see a guide you share and use it to follow up.
+          Our private admin reports count these requests, their follow-up status
+          and the first verified monthly payment, including refund status.
+          These records are not sent to Google Analytics.
         </p>
       </PolicySection>
       <PolicySection title="Keeping it safe">

@@ -2,6 +2,7 @@ import { Arrow, TrialButton } from '../components/ui.jsx';
 import { YouTubeShortCard } from '../components/YouTubeShortCard.jsx';
 import { asset } from '../lib/assets.js';
 import { mediaProps } from '../lib/media.js';
+import { BLOG_ATTRIBUTION_PATHS } from '../lib/blogAttribution.js';
 import { articles, categoryTone, estimateReadMinutes } from '../features/blog/articles.js';
 import '../features/blog/blogs.css';
 
@@ -28,6 +29,7 @@ export function BlogArticle({ article }) {
     .map(id => articles.find(item => item.id === id))
     .filter(Boolean);
   const mins = estimateReadMinutes(article);
+  const closingCta = BLOG_ATTRIBUTION_PATHS.includes(article.path) ? article.coachingCta : null;
 
   return <div className="blogs-surface">
     <div className="blog-article-page wrap">
@@ -119,6 +121,15 @@ export function BlogArticle({ article }) {
               <p>{item.answer}</p>
             </details>)}
           </section>}
+
+          {closingCta && <aside className="blog-further-reading blog-closing-cta" aria-labelledby="article-first-session-title">
+            <h2 id="article-first-session-title">{closingCta.sport === 'Football' ? 'Try a first football session' : closingCta.sport === 'Basketball' ? 'Try a first basketball session' : 'Find a regular sports group for your child'}</h2>
+            <p>Ages 5–14 at Nambiar Ellegenza and Nambiar Bellezea, Bengaluru. Your first session is free after confirmation. Ask about the batch, timing and community access.</p>
+            <div className="blog-coaching-actions">
+              <TrialButton sport={closingCta.sport}>{closingCta.trialLabel}</TrialButton>
+              <a className="text-link" href="tel:+918868886074">Call about a first session<Arrow /></a>
+            </div>
+          </aside>}
 
           {article.reading.length > 0 && <section className="blog-further-reading" aria-labelledby="further-reading-title">
             <h2 id="further-reading-title">Further reading</h2>

@@ -24,6 +24,10 @@ async function collect(options = {}, config = {}) {
   return { ...stub, snapshot: await collectBlogGrowth({ now: NOW, gscAccessToken: 'synthetic-gsc-token', ga4AccessToken: 'synthetic-ga4-token', fetchFn: stub.fetchFn, ...config }) };
 }
 const emptyBusiness = () => ({ status: 'ok', window: { begin: '2027-01-02T18:30:00+00:00', end: '2027-01-09T18:30:00+00:00' }, rows: PATHS.map(path => ({ path, savedTrialRequests: 0, savedEnrolRequests: 0, acceptedTrials: 0, acceptedEnrolments: 0, knownQaExcluded: 0 })), unattributed: { savedTrialRequests: 0, savedEnrolRequests: 0, acceptedTrials: 0, acceptedEnrolments: 0, knownQaExcluded: 0 }, knownQaExcluded: 0 });
+const OPERATION_COUNTS = ['newRequests', 'contactedRequests', 'unassignedRequests', 'pendingReviewRequests', 'olderNewRequests', 'firstPaidEnrolments', 'firstPaidFullyRefundedEnrolments', 'firstPaidPartiallyRefundedEnrolments'];
+const operationCounts = () => Object.fromEntries(OPERATION_COUNTS.map(key => [key, 0]));
+const emptyOperations = () => ({ version: 1, checkedAt: NOW, rows: PATHS.map(path => ({ path, ...operationCounts() })), unattributed: operationCounts(), knownQaExcluded: 0 });
+const operationBusiness = () => ({ ...emptyBusiness(), operations: emptyOperations() });
 
 test('three bounded native aggregate queries use only fixed cohort, production host and finite event dimensions', async () => {
   const { snapshot, calls } = await collect({}, { paths: ['/admin/'], origin: 'https://private.invalid' });
@@ -109,6 +113,8 @@ test('CTR and position use underlying counts and impression weights; zero-impres
   const report = buildBlogGrowthReport(snapshot, { reportDate: '2027-01-09' });
   assert.match(report.text, /10 clicks \/ 110 page impressions; CTR 9.09%; impression-weighted position 9.27/);
   assert.match(report.text, /not defined \(zero impressions\)/);
+  assert.match(report.html, /10 clicks<br>110 impressions/);
+  assert.match(report.html, /9\.09%<br>Position 9\.27/);
 });
 
 test('GA4 event counts are per exact public page and remain recorded intent, including successful zero reports', async () => {
@@ -234,4 +240,128 @@ test('null or altered snapshots cannot manufacture business growth or include un
   }
   assert.throws(() => buildBlogGrowthReport(snapshot, { reportDate: '2027-02-31' }), /invalid_blog_growth_report/);
   await assert.rejects(() => collectBlogGrowth({ now: 'invalid' }), /invalid_blog_growth_time/);
+});
+
+test('optional operations preserve old snapshot compatibility and distinguish valid recorded zero from unavailable', async () => {
+  const old = await collect({}, { business: emptyBusiness() });
+  assert.equal(Object.hasOwn(old.snapshot.business, 'operations'), false);
+  const oldReport = buildBlogGrowthReport(old.snapshot, { reportDate: '2027-01-09' });
+  assert.match(oldReport.text, /older snapshots remain valid and missing new metrics are not zero/);
+  assert.match(oldReport.html, /first verified monthly payments: unavailable in this snapshot/);
+  assert.doesNotMatch(oldReport.text, /First verified monthly payments .*: 0 enrolment records/);
+  const business = operationBusiness();
+  business.operations.checkedAt = '2027-01-10T03:30:00.000000+00:00';
+  const current = await collect({}, { business });
+  assert.equal(current.calls.length, 3, 'the extension adds no reporting-provider request');
+  assert.deepEqual(Object.keys(current.snapshot), Object.keys(old.snapshot));
+  assert.equal(current.snapshot.version, 1);
+  assert.equal(current.snapshot.business.operations.checkedAt, NOW);
+  assert.deepEqual(current.snapshot.business.operations.rows[0], { path: PATHS[0], ...operationCounts() });
+  const report = buildBlogGrowthReport(current.snapshot, { reportDate: '2027-01-09' });
+  assert.match(report.text, /Open follow-up stock observed 2027-01-10T03:30:00.000Z: 0 new \/ 0 contacted/);
+  assert.match(report.text, /First verified monthly payments .*: 0 enrolment records/);
+  assert.match(report.text, /no open new\/contacted requests are recorded/);
+  assert.doesNotMatch(report.text, /Open follow-up queues and first verified monthly payments: unavailable/);
+});
+
+test('operations report separates current open stocks, event-window first payments and refunds before search action', async () => {
+  const business = operationBusiness();
+  Object.assign(business.operations.rows[0], { newRequests: 3, contactedRequests: 2, unassignedRequests: 1, pendingReviewRequests: 3, olderNewRequests: 2, firstPaidEnrolments: 4, firstPaidFullyRefundedEnrolments: 1, firstPaidPartiallyRefundedEnrolments: 2 });
+  Object.assign(business.operations.rows[1], { contactedRequests: 1, unassignedRequests: 1, pendingReviewRequests: 1, firstPaidEnrolments: 1 });
+  Object.assign(business.operations.unattributed, { newRequests: 7, contactedRequests: 3, unassignedRequests: 4, pendingReviewRequests: 5, olderNewRequests: 2, firstPaidEnrolments: 2, firstPaidFullyRefundedEnrolments: 1 });
+  business.operations.knownQaExcluded = 4;
+  const { snapshot } = await collect({}, { business });
+  const report = buildBlogGrowthReport(snapshot, { reportDate: '2027-01-09' });
+  assert.match(report.text, /Open follow-up stock observed .*: 3 new \/ 3 contacted requests; 2 unassigned; 4 pending review; 2 new requests older than 24 hours/);
+  assert.match(report.text, /First verified monthly payments 2027-01-02T18:30:00.000Z–2027-01-09T18:30:00.000Z .*: 5 enrolment records; 1 fully refunded \/ 2 partially refunded as of 2027-01-10T03:30:00.000Z/);
+  assert.match(report.text, /review 6 open blog-attributed saved requests/);
+  assert.match(report.text, /10 additional open site requests have no usable cohort label/);
+  assert.ok(report.text.indexOf('Follow-up action:') < report.text.indexOf('Next action:'));
+  assert.ok(report.html.indexOf('Follow-up action:') < report.html.indexOf('Next action:'));
+  assert.match(report.text, /current stock at the stated observation, independent of the saved\/review window/);
+  assert.match(report.text, /Register links show saved requests, including testing records retained for admin review, so register totals can differ from reporting exclusions/);
+  assert.match(report.text, /first qualifying provider capture across all history inside the stated business window/);
+  assert.match(report.text, /first payments include those later refunds and are not net revenue/);
+  assert.match(report.text, /Offline payments, phone answers and completed admissions are not measured/);
+  assert.match(report.text, /Trial-to-enrolment identity matching and historical blog-source backfill are not performed/);
+  assert.match(report.text, /not unique parents/);
+  assert.equal((report.html.match(/<table\b/g) || []).length, 3);
+  assert.equal((report.html.match(/<tr>/g) || []).length, 33);
+});
+
+test('all private report links address the actual fixed guide and trial or enrolment open queue', async () => {
+  const { snapshot } = await collect({}, { business: operationBusiness() });
+  const report = buildBlogGrowthReport(snapshot, { reportDate: '2027-01-09' });
+  const links = [...report.html.matchAll(/href="([^"]+)"/g)].map(match => new URL(match[1].replaceAll('&amp;', '&')))
+    .filter(target => target.pathname === '/admin/');
+  assert.equal(links.length, 20);
+  for (const path of PATHS) for (const table of ['trial', 'enrol']) {
+    const matches = links.filter(target => target.searchParams.get('blog') === path && target.searchParams.get('table') === table);
+    assert.equal(matches.length, 1);
+    const target = matches[0];
+    assert.equal(target.origin, 'https://letsaimit.com');
+    assert.deepEqual([...target.searchParams.keys()], ['view', 'table', 'blog', 'followUp']);
+    assert.equal(target.searchParams.get('view'), 'register');
+    assert.equal(target.searchParams.get('followUp'), 'open');
+    assert.ok(report.text.includes(target.href));
+  }
+  assert.match(report.text, /Private register links require current admin access/);
+  assert.doesNotMatch(report.html, /https:\/\/uat\.letsaimit.com|requestId=|phone=|email=|token=/);
+});
+
+test('operations strict schema, paths, integers, stock/refund subsets and observation time fail closed', async () => {
+  const mutations = [
+    value => { value.operations = null; },
+    value => { value.operations.version = 2; },
+    value => { value.operations.visitorId = 'private-person'; },
+    value => { value.operations.rows.pop(); },
+    value => { value.operations.rows[1].path = PATHS[0]; },
+    value => { value.operations.rows[0].path = '/parent/'; },
+    value => { value.operations.rows[0].email = 'private@example.invalid'; },
+    value => { value.operations.unattributed.requestId = 'private-id'; },
+    value => { delete value.operations.rows[0].newRequests; },
+    ...[-1, 1.5, 1e9 + 1, NaN, Infinity, '1'].map(number => value => { value.operations.rows[0].newRequests = number; }),
+    value => { value.operations.rows[0].olderNewRequests = 1; },
+    value => { value.operations.rows[0].unassignedRequests = 1; },
+    value => { value.operations.rows[0].pendingReviewRequests = 1; },
+    value => { Object.assign(value.operations.rows[0], { firstPaidEnrolments: 1, firstPaidFullyRefundedEnrolments: 1, firstPaidPartiallyRefundedEnrolments: 1 }); },
+    value => { value.operations.unattributed.firstPaidPartiallyRefundedEnrolments = 1; },
+    value => { value.operations.knownQaExcluded = -1; },
+    ...['invalid', '2027-01-10T09:00:00+05:30', '2027-01-10T03:24:59.999Z', '2027-01-10T03:35:00.001Z'].map(timestamp => value => { value.operations.checkedAt = timestamp; }),
+  ];
+  for (const mutate of mutations) {
+    const business = operationBusiness(); mutate(business);
+    const { snapshot } = await collect({}, { business });
+    assert.equal(snapshot.business, null);
+    const report = buildBlogGrowthReport(snapshot, { reportDate: '2027-01-09' });
+    assert.match(report.text, /Durable saved-request and acceptance counts: unavailable/);
+    assert.match(report.text, /open-queue and first-payment metrics are unavailable/);
+    assert.doesNotMatch(JSON.stringify(report), /private-person|private@example|private-id|\/parent\//);
+  }
+});
+
+test('operations observation boundaries are inclusive and historical reporting retains its original as-of date', async () => {
+  for (const timestamp of ['2027-01-10T03:25:00.000Z', '2027-01-10T03:35:00.000Z']) {
+    const business = operationBusiness(); business.operations.checkedAt = timestamp;
+    const { snapshot } = await collect({}, { business });
+    assert.equal(snapshot.business.operations.checkedAt, timestamp);
+    const report = buildBlogGrowthReport(snapshot, { reportDate: '2027-01-30' });
+    assert.ok(report.text.includes(`Open follow-up stock observed ${timestamp}`));
+  }
+  const { snapshot } = await collect({}, { business: operationBusiness() });
+  snapshot.business.operations.rows[0].requestId = 'private-id';
+  const report = buildBlogGrowthReport(snapshot, { reportDate: '2027-01-09' });
+  assert.match(report.text, /No valid performance snapshot/);
+  assert.doesNotMatch(JSON.stringify(report), /private-id/);
+});
+
+test('full enriched operations report remains bounded for all ten guides and large finite counts', async () => {
+  const business = operationBusiness();
+  for (const row of business.operations.rows) Object.assign(row, { newRequests: 100000000, unassignedRequests: 100000000, pendingReviewRequests: 100000000, olderNewRequests: 100000000, firstPaidEnrolments: 100000000, firstPaidFullyRefundedEnrolments: 50000000, firstPaidPartiallyRefundedEnrolments: 50000000 });
+  const { snapshot } = await collect({}, { business });
+  const report = buildBlogGrowthReport(snapshot, { reportDate: '2027-01-09' });
+  assert.ok(Buffer.byteLength(JSON.stringify(snapshot)) <= 32768);
+  assert.ok(report.subject.length <= 240 && report.text.length <= 24000 && report.html.length <= 48000 && Buffer.byteLength(JSON.stringify(report)) <= 65536);
+  assert.equal((report.html.match(/Trial follow-ups<\/a>/g) || []).length, 10);
+  assert.equal((report.html.match(/Enrolment follow-ups<\/a>/g) || []).length, 10);
 });

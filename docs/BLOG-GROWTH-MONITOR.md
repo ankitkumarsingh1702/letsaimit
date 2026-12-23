@@ -44,7 +44,38 @@ parent-identity matching is performed. Unshared requests stay unattributed.
 A phone-link tap is intent, not an answered call. Saved requests are not unique
 parents, and admin-accepted enrolments do not prove payment, attendance or a
 completed admission. Actual connected calls and completed admissions remain
-unmeasured. The report exposes this gap rather than inventing business outcomes.
+unmeasured.
+
+The optional operations section adds current open follow-ups and first verified
+monthly payments. New/contacted, unassigned and pending-review counts are stock
+at their stated observation time, excluding declined/closed/deleted requests.
+New requests older than 24 hours are labelled by age; they are not invented
+appointments or deadlines. Explicit QA campaign and billing team-testing records
+are excluded from these operation counts. Historical untagged testing remains
+unknown. Existing saved/review counts keep their original definitions.
+
+Payment reporting follows the exact saved registration, billing account, monthly
+invoice and verified provider capture. It finds the first qualifying capture
+across the account's full history before applying the report's business window;
+renewals and one-off/late-fee invoices do not become new paid enrolments. Fully
+and partially refunded first-payment counts are separate as-of subsets of the
+gross first-payment count. They are not net revenue. Cancelled accounts retain
+their recorded payment history. Offline payments and separate trial-to-enrolment
+requests are not inferred or matched by phone/email. A first verified monthly
+payment is not a universal completed-admission event.
+
+The existing admin register exposes the voluntarily shared guide and supports
+allowlisted guide/open-follow-up filters. Weekly links open trial and enrolment
+queues separately and preserve these filters across Google sign-in; current
+admin access still controls the records. Opening a call or WhatsApp link never
+marks a request contacted or successful. Ten-guide closing CTAs use the existing
+trial form, its sport defaults and manual phone link.
+
+Older snapshots without operations remain valid and show the new counters as
+unavailable. Roll out the compatible Edge source first, then the forward RPC and
+validator replacement while no monitor claim is processing. Preserve every
+existing setting, schedule, receipt and historical snapshot. No extra sender,
+job, AI stage, customer record or provider scope is introduced.
 
 The three growth tables are private with RLS; worker/aggregate RPCs are
 service-only. New growth defaults off on both targets. UAT collection and mail

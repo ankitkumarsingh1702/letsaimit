@@ -8,8 +8,9 @@ import RequestDetail from "./RequestDetail.jsx";
 import AdminOverview from "./AdminOverview.jsx";
 import ParentCampaignLinks from "./ParentCampaignLinks.jsx";
 import { useAdminRegister } from "./useAdminRegister.js";
-import { filterRows, paginateRows, deriveSummary, formatIST, formatAge, periodForPreset, defaultFilters, buildRegisterCsv, STATUS_OPTIONS, REGISTER_TABLES, registerTables, registerTableFor, validateAdminInvite } from "./admin-model.js";
+import { filterRows, paginateRows, deriveSummary, formatIST, formatAge, periodForPreset, defaultFilters, buildRegisterCsv, BLOG_SOURCE_OPTIONS, STATUS_OPTIONS, REGISTER_TABLES, registerTables, registerTableFor, validateAdminInvite } from "./admin-model.js";
 import "./admin.css";
+import { readAdminNavigation } from "./register-navigation.js";
 import { REVIEW_OPTIONS, readReviewIntent } from "./review-contract.js";
 import { consumeAuthReturnTarget } from "../../lib/authReturn.js";
 import BillingPanel from "../billing/BillingPanel.jsx";
@@ -65,9 +66,14 @@ function FilterSelect({ label, value, onChange, children }) {
 
 export function Register({ rows, filtered, pagination, table, tableCounts, onTable, filters, setFilter, resetFilters, onOpen, onExport, canExport, assignees, datePreset, onDatePreset }) {
   const { label, empty } = REGISTER_TABLES.find(item => item.value === table);
-  const activeFilters = [filters.status, filters.reviewDecision, filters.community, filters.sport, filters.assignee, filters.onlyUnassigned, datePreset !== "all"].filter(Boolean).length;
+  const activeFilters = [filters.status, filters.followUp, filters.blog, filters.reviewDecision, filters.community, filters.sport, filters.assignee, filters.onlyUnassigned, datePreset !== "all"].filter(Boolean).length;
   const hasFilters = Boolean(filters.query || activeFilters);
   const unique = key => [...new Set(rows.map(row => row[key]).filter(Boolean))];
+  const filterContext = [
+    filters.blog === 'unshared' ? 'Shared guide: Not shared' : BLOG_SOURCE_OPTIONS.find(source => source.path === filters.blog) ? `Shared guide: ${BLOG_SOURCE_OPTIONS.find(source => source.path === filters.blog).title}` : null,
+    filters.followUp === 'open' ? 'Open follow-ups: New or Contacted; declined requests excluded' : null,
+    filters.followUp === 'open' && filters.sort.field === 'updatedAt' && filters.sort.direction === 'asc' ? 'Oldest saved update first' : null,
+  ].filter(Boolean).join(' · ');
   function openFromRow(event, id) {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     if (event.target?.closest?.('a, button, input, select, textarea, summary, [role="button"], [contenteditable="true"]')) return;
@@ -86,11 +92,13 @@ export function Register({ rows, filtered, pagination, table, tableCounts, onTab
             <div className="adm-filter-grid">
               <FilterSelect label="Period" value={datePreset} onChange={onDatePreset}><option value="today">Today</option><option value="last7">Last 7 days</option><option value="all">All dates</option></FilterSelect>
               <FilterSelect label="Follow-up status" value={filters.status} onChange={value => setFilter("status", value)}><option value="">All follow-up statuses</option>{STATUS_OPTIONS.map(item => <option key={item.value} value={item.value}>{item.label}</option>)}</FilterSelect>
+              <FilterSelect label="Follow-up queue" value={filters.followUp} onChange={value => setFilter("followUp", value)}><option value="">All requests</option><option value="open">Open: New or Contacted</option></FilterSelect>
+              <FilterSelect label="Shared guide" value={filters.blog} onChange={value => setFilter("blog", value)}><option value="">All guide sources</option><option value="unshared">Not shared</option>{BLOG_SOURCE_OPTIONS.map(source => <option key={source.path} value={source.path}>{source.title}</option>)}</FilterSelect>
               <FilterSelect label="Review" value={filters.reviewDecision} onChange={value => setFilter("reviewDecision", value)}><option value="">All decisions</option>{REVIEW_OPTIONS.map(item => <option key={item.value} value={item.value}>{item.label}</option>)}</FilterSelect>
               <FilterSelect label="Community" value={filters.community} onChange={value => setFilter("community", value)}><option value="">All communities</option>{unique("community").map(value => <option key={value}>{value}</option>)}</FilterSelect>
               <FilterSelect label="Sport" value={filters.sport} onChange={value => setFilter("sport", value)}><option value="">All sports</option>{[...new Set([...unique("sport"), "Not sure"])].map(value => <option key={value}>{value}</option>)}</FilterSelect>
               <FilterSelect label="Assigned to" value={filters.assignee} onChange={value => setFilter("assignee", value)}><option value="">Anyone</option>{assignees.map(value => <option key={value}>{value}</option>)}</FilterSelect>
-              <FilterSelect label="Sort" value={filters.sort.direction} onChange={value => setFilter("sort", { field: "submittedAt", direction: value })}><option value="desc">Newest first</option><option value="asc">Oldest first</option></FilterSelect>
+              <FilterSelect label="Sort" value={`${filters.sort.field}-${filters.sort.direction}`} onChange={value => { const [field, direction] = value.split("-"); setFilter("sort", { field, direction }); }}><option value="submittedAt-desc">Received: newest first</option><option value="submittedAt-asc">Received: oldest first</option><option value="updatedAt-asc">Last update: oldest first</option><option value="updatedAt-desc">Last update: newest first</option></FilterSelect>
             </div>
             <label className="adm-check-label"><input type="checkbox" checked={filters.onlyUnassigned} onChange={event => setFilter("onlyUnassigned", event.target.checked)} />Unassigned only</label>
             <p className="adm-filter-note">India time (IST)</p>
@@ -100,6 +108,7 @@ export function Register({ rows, filtered, pagination, table, tableCounts, onTab
       </div>
     </div>
     <div className="adm-register-subhead"><p aria-live="polite">{filtered.length} of {rows.length} requests{hasFilters && <button type="button" className="adm-text-button" onClick={resetFilters}>Clear filters</button>}</p>{filtered.length > 0 && <span className="adm-table-hint">Scroll to see all columns</span>}</div>
+    {filterContext && <p className="adm-filter-context" role="status">{filterContext}</p>}
     <div className="adm-card adm-register-card">
       {filtered.length === 0 ? <div className="adm-empty"><h2>{rows.length ? "No matches" : empty}</h2></div> : <>
         <div key={table} className="adm-table-wrap" role="region" aria-label={`${label} table, scroll horizontally for all columns`} tabIndex={0}><table className="adm-table adm-register-table">
@@ -212,15 +221,12 @@ function Team({ members, user, onInvite, onRemove }) {
 
 export function AuthorizedAdmin({ auth }) {
   const { rows, members, loading, error, liveState, lastSynced, refresh, save, review, inviteMember, removeMember } = useAdminRegister(auth);
-  const [filters, setFilters] = React.useState(defaultFilters);
-  const [table, setTable] = React.useState("enrol");
+  const [navigation] = React.useState(() => readAdminNavigation(typeof window === "undefined" ? "" : window.location.search));
+  const [filters, setFilters] = React.useState(() => ({ ...defaultFilters(), blog: navigation.blog, followUp: navigation.followUp, ...(navigation.followUp === "open" ? { sort: { field: "updatedAt", direction: "asc" } } : {}) }));
+  const [table, setTable] = React.useState(navigation.table);
   const [datePreset, setDatePreset] = React.useState("all");
   const [referenceIso, setReferenceIso] = React.useState(() => new Date().toISOString());
-  const [view, setView] = React.useState(() => {
-    const requestedView = typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("view");
-    if (requestedView === "attendance") return "students";
-    return ["billing", "students", "enquiries"].includes(requestedView) ? requestedView : "overview";
-  });
+  const [view, setView] = React.useState(navigation.view);
   const [selectedDetailId, setSelectedDetailId] = React.useState(null);
   const [selectedSnapshot, setSelectedSnapshot] = React.useState(null);
   const [reviewIntent] = React.useState(() => typeof window === "undefined" ? null : readReviewIntent(window.location.search));
@@ -262,15 +268,25 @@ export function AuthorizedAdmin({ auth }) {
 
   React.useEffect(() => {
     const url = new URL(window.location.href);
-    if (["students", "billing", "enquiries"].includes(view)) {
-      url.searchParams.set("view", view);
-      if (view === "billing" || view === "enquiries") url.searchParams.delete("date");
-    } else if (["attendance", "students", "billing", "enquiries"].includes(url.searchParams.get("view"))) {
-      url.searchParams.delete("view");
+    if (view === "register") {
+      url.searchParams.set("view", "register");
+      url.searchParams.set("table", table);
+      if (filters.blog && filters.blog !== "unshared") url.searchParams.set("blog", filters.blog);
+      else url.searchParams.delete("blog");
+      if (filters.followUp === "open") url.searchParams.set("followUp", "open");
+      else url.searchParams.delete("followUp");
       url.searchParams.delete("date");
-    } else return;
+    } else {
+      url.searchParams.delete("table"); url.searchParams.delete("blog"); url.searchParams.delete("followUp");
+      if (["students", "billing", "enquiries"].includes(view)) {
+        url.searchParams.set("view", view);
+        if (view === "billing" || view === "enquiries") url.searchParams.delete("date");
+      } else if (["register", "attendance", "students", "billing", "enquiries"].includes(url.searchParams.get("view"))) {
+        url.searchParams.delete("view"); url.searchParams.delete("date");
+      }
+    }
     window.history.replaceState(null, "", url.pathname + url.search + url.hash);
-  }, [view]);
+  }, [view, table, filters.blog, filters.followUp]);
 
   React.useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
   React.useEffect(() => {
@@ -303,7 +319,7 @@ export function AuthorizedAdmin({ auth }) {
     setView(next);
     window.requestAnimationFrame(() => { headingRef.current?.focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: "instant" }); });
   }
-  function setFilter(key, value) { setFilters(previous => ({ ...previous, [key]: value, page: key === "page" ? value : 1 })); }
+  function setFilter(key, value) { setFilters(previous => ({ ...previous, [key]: value, ...(key === "followUp" && value === "open" ? { sort: { field: "updatedAt", direction: "asc" } } : {}), page: key === "page" ? value : 1 })); }
   function changeTable(nextTable) {
     setTable(nextTable);
     setFilter("page", 1);
@@ -317,7 +333,7 @@ export function AuthorizedAdmin({ auth }) {
     setDatePreset("all"); setFilters(defaultFilters());
   }
   function viewRegister({ formType, ...overrides } = {}) {
-    const nextFilters = { ...defaultFilters(), period: filters.period, ...overrides };
+    const nextFilters = { ...defaultFilters(), period: filters.period, ...overrides, ...(overrides.followUp === "open" ? { sort: { field: "updatedAt", direction: "asc" } } : {}) };
     if (formType) setTable(formType);
     else if (!filterRows(tables[table], nextFilters).length) {
       const otherTable = table === "enrol" ? "trial" : "enrol";
