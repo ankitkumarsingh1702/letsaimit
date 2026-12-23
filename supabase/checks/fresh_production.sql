@@ -19,7 +19,8 @@ declare production_ref text:=current_setting('letsaimit.production_ref',true);
     'private.account_deletions','private.account_deletion_registrations',
     'private.coaching_assignments','private.coaching_attendance','private.coaching_feedback','private.coaching_settings','private.coaching_email_tickets',
     'private.coaching_practice','private.parent_attendance_email_outbox','private.billing_admin_invoice_changes',
-    'private.analytics_monitor_settings','private.analytics_monitor_runs','private.analytics_monitor_snapshots','private.analytics_monitor_reports'];
+    'private.analytics_monitor_settings','private.analytics_monitor_runs','private.analytics_monitor_snapshots','private.analytics_monitor_reports',
+    'private.blog_index_monitor_settings','private.blog_index_monitor_runs','private.blog_index_monitor_snapshots','private.blog_index_monitor_reports'];
   service_rpcs text[]:=array['public.enqueue_admin_notification_digests()','public.claim_admin_notification()',
     'public.prepare_admin_notification(uuid,uuid)','public.begin_admin_notification_send(uuid,uuid)','public.finish_admin_notification(uuid,uuid,text,text)',
     'public.enqueue_billing_work()','public.claim_billing_job()','public.prepare_billing_job(uuid,uuid)',
@@ -34,7 +35,10 @@ declare production_ref text:=current_setting('letsaimit.production_ref',true);
     'public.claim_parent_attendance_email()','public.finish_parent_attendance_email(uuid,uuid,text)',
     'public.claim_analytics_monitor()','public.finish_analytics_monitor(uuid,uuid,jsonb,jsonb,text)',
     'public.claim_analytics_monitor_report()','public.prepare_analytics_monitor_report(uuid,uuid)',
-    'public.begin_analytics_monitor_report_send(uuid,uuid)','public.finish_analytics_monitor_report(uuid,uuid,text,text)'];
+    'public.begin_analytics_monitor_report_send(uuid,uuid)','public.finish_analytics_monitor_report(uuid,uuid,text,text)',
+    'public.claim_blog_index_monitor()','public.finish_blog_index_monitor(uuid,uuid,jsonb,jsonb,jsonb,text)',
+    'public.claim_blog_index_monitor_report()','public.prepare_blog_index_monitor_report(uuid,uuid)',
+    'public.begin_blog_index_monitor_report_send(uuid,uuid)','public.finish_blog_index_monitor_report(uuid,uuid,text,text)'];
   authenticated_rpcs text[]:=array['public.is_admin()','public.submit_registration(jsonb)','public.list_my_registrations()',
     'public.save_enquiry_follow_up(uuid,text,text,text,bigint,uuid)',
     'public.review_registration(uuid,text,bigint)','public.review_registration(uuid,text,bigint,integer)',
@@ -71,7 +75,7 @@ begin
       or has_any_column_privilege('authenticated',relation,'SELECT,INSERT,UPDATE,REFERENCES')) then
       raise exception 'FRESH_BACKEND_PRIVATE_GRANT: %',name;
     end if;
-    if name<>all(array['public.allowed_admins','private.notification_settings','private.billing_settings','private.coaching_settings','private.analytics_monitor_settings']) then
+    if name<>all(array['public.allowed_admins','private.notification_settings','private.billing_settings','private.coaching_settings','private.analytics_monitor_settings','private.blog_index_monitor_settings']) then
       execute format('select count(*) from %s',relation) into n;
       if n<>0 then raise exception 'FRESH_BACKEND_APP_DATA_PRESENT: %',name;end if;
     end if;
@@ -111,7 +115,10 @@ begin
     or (select parent_attendance_email_enabled from private.coaching_settings where id) is distinct from false
     or (select count(*) from private.analytics_monitor_settings)<>1
     or (select enabled from private.analytics_monitor_settings where id) is distinct from false
-    or (select delivery_enabled from private.analytics_monitor_settings where id) is distinct from false then
+    or (select delivery_enabled from private.analytics_monitor_settings where id) is distinct from false
+    or (select count(*) from private.blog_index_monitor_settings)<>1
+    or (select enabled from private.blog_index_monitor_settings where id) is distinct from false
+    or (select delivery_enabled from private.blog_index_monitor_settings where id) is distinct from false then
     raise exception 'FRESH_BACKEND_DISPATCH_MUST_STAY_DISABLED';
   end if;
   foreach column_name in array array['enabled','delivery_enabled'] loop
@@ -122,9 +129,21 @@ begin
       raise exception 'FRESH_BACKEND_ANALYTICS_CONFIGURATION_REQUIRED';
     end if;
   end loop;
+  foreach column_name in array array['enabled','delivery_enabled'] loop
+    if not exists(select 1 from pg_attribute a join pg_attrdef d on d.adrelid=a.attrelid and d.adnum=a.attnum
+      where a.attrelid='private.blog_index_monitor_settings'::regclass and a.attname=column_name
+        and a.atttypid='boolean'::regtype and a.attnotnull and not a.attisdropped
+        and pg_get_expr(d.adbin,d.adrelid)='false') then
+      raise exception 'FRESH_BACKEND_BLOG_INDEX_CONFIGURATION_REQUIRED';
+    end if;
+  end loop;
   if not exists(select 1 from private.analytics_monitor_settings where id
     and monitor_start=date '2026-12-19' and monitor_end=date '2027-01-01' and hard_stop=date '2027-01-05') then
     raise exception 'FRESH_BACKEND_ANALYTICS_CONFIGURATION_REQUIRED';
+  end if;
+  if not exists(select 1 from private.blog_index_monitor_settings where id
+    and start_date=date '2026-12-23' and completed_at is null and last_weekly_date is null) then
+    raise exception 'FRESH_BACKEND_BLOG_INDEX_CONFIGURATION_REQUIRED';
   end if;
   if (select late_fee_paise from private.billing_settings where id) is distinct from 0
     or (select late_fees_enabled from private.billing_settings where id) is distinct from false
@@ -316,7 +335,9 @@ select ns.nspname as schema,p.proname,pg_get_function_identity_arguments(p.oid) 
       'list_coaching_students','list_coaching_student_profile','save_coaching_practice','list_coaching_practice',
       'claim_parent_attendance_email','finish_parent_attendance_email','create_student_payment_invoice','adjust_student_payment_invoice',
       'claim_analytics_monitor','finish_analytics_monitor','claim_analytics_monitor_report','prepare_analytics_monitor_report',
-      'begin_analytics_monitor_report_send','finish_analytics_monitor_report','list_analytics_monitor_reports'))
+      'begin_analytics_monitor_report_send','finish_analytics_monitor_report','list_analytics_monitor_reports',
+      'claim_blog_index_monitor','finish_blog_index_monitor','claim_blog_index_monitor_report','prepare_blog_index_monitor_report',
+      'begin_blog_index_monitor_report_send','finish_blog_index_monitor_report'))
   order by ns.nspname,p.proname,arguments;
 select ns.nspname as schema,c.relname,p.polname,p.polcmd,p.polroles,
   encode(sha256(convert_to(coalesce(pg_get_expr(p.polqual,p.polrelid),'')||'|'||coalesce(pg_get_expr(p.polwithcheck,p.polrelid),''),'UTF8')),'hex') as policy_sha256
