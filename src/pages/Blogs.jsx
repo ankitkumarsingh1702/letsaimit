@@ -6,9 +6,11 @@ import { articles, categoryTone, estimateReadMinutes } from '../features/blog/ar
 import '../features/blog/blogs.css';
 
 const profileUrl = 'https://www.linkedin.com/in/dhiraj-mishra-20274717/';
-const featuredGuide = articles[0];
-const spotlightGuides = articles.slice(1, 3);
-const libraryGuides = articles.slice(3);
+const featuredGuide = articles.find(article => article.id === 'kids-fitness-programmes-bangalore');
+const spotlightIds = new Set(['football-games-five-year-olds-at-home', 'checking-kids-football-coach-certificates']);
+const spotlightGuides = articles.filter(article => spotlightIds.has(article.id));
+const libraryGuides = articles.filter(article => article.id !== featuredGuide.id && !spotlightIds.has(article.id))
+  .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 const guideCategories = ['All', ...new Set(libraryGuides.map(article => article.category))];
 const linkedinFilters = [['all', 'All'], ['article', 'Articles'], ['post', 'Posts']];
 const date = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric' });

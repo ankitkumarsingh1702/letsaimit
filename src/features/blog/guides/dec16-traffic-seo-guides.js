@@ -14,6 +14,15 @@ export const dec16TrafficSeoGuides = [
     path: '/blogs/personal-trainer-and-physical-training-for-kids-bangalore/',
     title: 'Personal Trainer vs. Physical Training for Kids in Bangalore',
     description: 'Comparing a personal trainer for kids against group physical training classes in Bangalore (ages 5–14): safety, costs, social habits & LetsAimIt free trials.',
+    coachingCta: {
+      heading: 'Want to discuss sport-based training?',
+      description: 'LetsAimIt offers group football and basketball for ages 5–14 at Nambiar Ellegenza and Nambiar Bellezea, rather than standalone personal training. Request a free first session; confirm the instructor, group, timing and community access before visiting. The monthly fee is agreed before paid enrolment.',
+      path: '/programme/',
+      linkLabel: 'Explore football and basketball coaching',
+      trialLabel: 'Request a free first session',
+      callLabel: 'Call about a first session',
+      sport: 'Not sure',
+    },
     summary: 'How Bangalore parents can decide between hiring a 1-on-1 personal trainer for kids and joining structured group sport-based physical training for ages 5–14.',
     category: 'Choosing coaching',
     publishedAt: '2026-12-16',
@@ -70,7 +79,7 @@ export const dec16TrafficSeoGuides = [
         heading: 'What should Bangalore parents check before hiring a kids’ fitness trainer or class?',
         paragraphs: [
           'Before committing to any personal trainer or kids’ fitness class in Bangalore, verify the coach’s real qualifications, observe a live session with your child, and confirm how progress is communicated. Ask whether the coach has formal child-safety training and hands-on youth coaching experience rather than only an adult gym-instructor background.',
-          'At LetsAimIt, parents can inspect founder Coach Dhiraj Mishra’s four U.S. Soccer certificates (Grassroots 4v4, 9v9, 11v11 and Safe Soccer Cleared, valid through 1 May 2027) directly on the public Coach page (/coach/)—noting that those licences cover football specifically, so families interested in basketball should ask directly about the instructor leading their community batch. Every new family starts with a confirmed free first session before paying any monthly fee.',
+          'At LetsAimIt, parents can inspect founder Coach Dhiraj Mishra’s published U.S. Soccer Grassroots 4v4, 9v9 and 11v11 course certificates and Safe Soccer Cleared document on the public Coach page. The displayed 1 May 2027 valid-through date belongs to the Safe Soccer document, not all four certificates. These documents concern football; ask who leads the current basketball group and what experience they have. Request a free first session and wait for confirmation before visiting.',
         ],
       },
       {
@@ -120,6 +129,9 @@ export const dec16TrafficSeoGuides = [
       },
     ],
     reading: [
+      { label: 'A parent observation checklist after a sports trial', url: '/blogs/watching-kids-sports-trial-parent-checklist/' },
+      { label: 'Ask a coach for one useful practice goal', url: '/blogs/asking-coach-one-practice-goal/' },
+      { label: 'Check a football coach’s certificates', url: '/blogs/checking-kids-football-coach-certificates/' },
       { label: 'Kids’ fitness & physical fitness programs in Bangalore', url: '/blogs/kids-fitness-programmes-bangalore/' },
       { label: 'Healthy weight, stamina & athletic training for kids in Bangalore', url: '/blogs/healthy-weight-stamina-and-athletic-training-for-kids-bangalore/' },
       { label: 'Reading your child’s attendance and practice progress', url: '/blogs/understanding-your-childs-practice-progress/' },
