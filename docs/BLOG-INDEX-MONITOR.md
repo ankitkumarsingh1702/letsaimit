@@ -3,7 +3,8 @@
 The ten fixed production URLs in `deployment/automations.json` use the existing
 Supabase Cron, `analytics-monitor` Edge function, production-only Search Console
 read-only connection and Gmail SMTP sender. The owner's computer is not part of
-the scheduled execution path. There is no new paid service or AI processing.
+the scheduled execution path. This Supabase collector has no AI processing and
+adds no paid service.
 
 The daily primary wake is **09:00 IST**, with **11:00 and 13:00 IST** recovery
 wakes. SQL skips provider calls after a successful daily collection and limits
@@ -53,6 +54,20 @@ normal tested UAT-to-production release; the monitor does not rewrite the site
 or broaden Google's permissions. Google determines crawl timing and inclusion.
 Use [indexing operations](INDEXING.md) for a reviewed sitemap submission; ordinary
 blogs are not eligible for Google's restricted job/livestream Indexing API.
+
+A separate personal cloud maintenance task is active from **24 December 2026,
+10:00 IST**. Through existing connected GitHub and an approved admin's Gmail,
+it reads only new authenticated monitoring reports, verifies reported public
+website defects and carries scoped fixes through the normal PR, CI, UAT and
+production workflow. It does not make duplicate Google inspection calls or
+send additional email. Persistent access/deployment failures become specific
+owner notifications; pending Google inclusion alone is not a website defect.
+It notifies the owner on a verified completion report and then pauses itself.
+Its saved prompt contains its bounded durable checkpoint and execution context;
+it does not depend on this local checkout or a running Mac. Activation and
+connector access are verified, but its first scheduled execution and future
+fix/delivery outcomes are not yet observed. This maintenance task is separate
+from the deterministic Supabase collector and its all-admin SMTP reports.
 
 Source contracts describe the intended setup. Actual migrations, worker source,
 schedules, production settings and first collection evidence belong in the
