@@ -229,8 +229,8 @@ try {
   for (const viewport of [{width:1440,height:900},{width:390,height:844}]) {
     await scenario(`owned profile shows unknown operational details and closes/reset editor only after saved receipt (${viewport.width}px)`, "profile", async page=>{
       await page.getByRole("button",{name:"Edit profile",exact:true}).waitFor();
-      await page.getByText(/programme, schedule and fees need separate confirmation/).waitFor();
-      assert.ok(await page.getByText("Not yet added",{exact:true}).count()>0);
+      await page.getByText(/We’ll update your programme, batch and fee details soon\./).waitFor();
+      assert.ok(await page.getByText("We’ll update this soon.",{exact:true}).count()>0);
       await page.getByRole("button",{name:"Edit profile",exact:true}).click();
       await page.getByLabel("School (optional)",{exact:true}).fill("Saved fixture school");
       await page.evaluate(()=>parentClaimFixture.failNextSave=true);
