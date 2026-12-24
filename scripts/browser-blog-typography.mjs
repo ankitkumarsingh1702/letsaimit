@@ -188,7 +188,7 @@ try{
       check(await cta.count()===1,'one contextual coaching card');
       check(await cta.getByRole('heading').innerText()===guide.coachingCta.heading,'early coaching heading matches this article');
       check(await cta.evaluate(element=>Boolean(element.compareDocumentPosition(document.querySelector('.blog-article-contents'))&Node.DOCUMENT_POSITION_FOLLOWING)),'coaching next step precedes the long guide');
-      const call=cta.getByRole('link',{name:'Call about a first session',exact:true});
+      const call=cta.getByRole('link',{name:guide.coachingCta.callLabel,exact:true});
       check(await call.getAttribute('href')==='tel:+918868886074','call destination is the supplied official phone; never followed');
       check(await cta.getByRole('link',{name:guide.coachingCta.linkLabel,exact:true}).getAttribute('href')===guide.coachingCta.path,'contextual service link uses the article destination');
       const closing=page.locator('[aria-labelledby="article-first-session-title"]');
@@ -206,7 +206,9 @@ try{
       await page.locator('dialog[open]').waitFor({state:'hidden'});
       const trial=cta.getByRole('button',{name:guide.coachingCta.trialLabel,exact:true});
       check(await trial.getAttribute('data-action')==='trial','existing trusted trial action is retained');
-      check(await trial.getAttribute('data-cta-context')===null,'new guides do not invent an analytics placement');
+      const expectedContext=guide.id==='kids-fitness-programmes-bangalore'?'fitness-article':null;
+      check((guide.coachingCta.context??null)===expectedContext,'only the pre-existing fitness placement is retained');
+      check(await trial.getAttribute('data-cta-context')===expectedContext,'the existing declared placement is preserved without inventing new telemetry');
       await cta.scrollIntoViewIfNeeded();await settle(page);
       geometry=await page.evaluate(()=>({width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth}));
       check(geometry.scrollWidth<=geometry.width+1,'no horizontal document overflow');
