@@ -1817,3 +1817,32 @@ Production promotion, HTTP verification, discovery receipts and ten accepted nat
 
 
 All 72 public content fingerprints/dates and discovery boundaries remain unchanged; no indexing notification was sent for this private feature. Protected receipts retain the source/CI/native target proofs, guarded schema/import and original failed read-only diagnostics, actual pre-send preview/notification, natural Cron mail receipts, final OFF-gate status and native staff-copy evidence. No parent/child identities, private source URLs, invitation capabilities or credentials are published here. Documentation-only closeout descendants record these observations and do not establish a separate deployed runtime.
+
+## 24 December 2026 — Required parent-claim CC: backend verified, UAT website verified, production website pending
+
+Functional source `7d050153b7470633503665155e1a4c8b66f8da1a`, tree `3bdc7b84fec25cc4959db186130d9292cf3c45cf`, passed 1,076 tests, the complete browser regression chain, build/assets, indexing checks and frozen Deno verification. PR #86 passed all six source gates, including the ordinary retry of the duplicate CI run, and merged to UAT as `8f0b9198802039dc403527dc32fd21998acefe92` with the same tested tree.
+
+UAT deployment `dpl_TUvsE8CV51yMGB9oJotGiYBiJryb` is independently native **READY**, with its exact Git source/tree and UAT alias binding verified. The corrected read-only website verification passed **117/117 checks across eleven bounded GETs**. The original private checker receipt was retained; its robots-policy false positive was corrected without changing application source. Native signed-in owner verification showed zero imported UAT families and invitation delivery paused, with no send action performed.
+
+The source inventory now contains **39 migrations**, digest `99f780610fed7f62739ec0402fcba3d7fca1416ce1ea559bed7ae99f3059f371`. Forward `20261224174618_parent_claim_required_cc_delivery.sql` has SHA256 `f8f9a6fe1ae1ba907ba1f113b46d9ea30aa178d344ae31866f87087d98240d53`; applied migration38 was not edited.
+
+| Verified backend state | UAT | Production |
+| --- | --- | --- |
+| Exact-source notification worker | ACTIVE v25 | ACTIVE v17 |
+| Native downloaded source | 11 readable files / 77,345 bytes | 11 readable files / 77,345 bytes |
+| Forward39 applied once and independently read back | 18:23:31 UTC | 18:29:30 UTC |
+| Feature contract | 28 functions; four replacements and three additions; three columns and two explicit constraints | Same exact contract |
+| Required CC setting independently verified | 18:27:05 UTC; 21→22 settings | 18:29:46 UTC; 22→23 settings |
+| Parent dispatch / pending or in-flight invitations | OFF / zero | OFF / zero |
+
+Both applies preserved existing application rows, Auth, Cron, Vault, existing catalog contracts, RLS/ACLs and migration-history state. The other five workers remained unchanged. Configuration added only the approved private `PARENT_CLAIM_CC_EMAILS` setting; every previous setting name/digest was preserved. Existing Gmail transport/credentials and Google identity configuration were reused, with no new credential, scope or scheduler.
+
+New invitations require the configured current-admin CC pair and durable bounded per-role SMTP receipts. Guardian acceptance remains sent when a CC is partial; any other acceptance or unknown result prevents automatic full-message resend. To/CC overlap is deduplicated. Legacy begin/finish calls cannot bypass required CC. Historical production invitations retain their original records/tokens, `cc_required=false` and NULL CC snapshot/receipt; they were not resent or retroactively given delivery evidence. Existing generic notification recipients are unchanged. SMTP acceptance remains separate from inbox delivery and a completed parent claim.
+
+The actual UAT service-role fixture passed current-membership, snapshot, legacy-guard, partial-acceptance and no-resend checks, then **ROLLED BACK**. Independent read-only verification confirmed zero persisted profiles/invitations, zero Auth users created, zero SMTP invocations and all application/Auth/Cron/Vault digests preserved. Both workers also rejected invalid bearer probes with HTTP401.
+
+Post39 security advisors reported **40 WARN / 0 ERROR, zero additions and zero removals** on each target. UAT comparison uses a **historical actual schema38 receipt**, not a fresh pre39 advisor baseline; production uses its fresh native pre39 receipt. Existing warnings remain recorded.
+
+**Production website promotion is PENDING and NOT MERGED.** PR #87's current UAT source passed all six source gates, but this does not establish a production website deployment, domain binding or HTTP verification. Those receipts must be recorded after the actual promotion. Backend readiness and UAT website verification are established separately above. No new parent batch was queued or mailed by this release; missing authoritative identity details remain held in the private source checklist rather than represented as app profiles. Inactive records remain on hold. Real required-CC SMTP/inbox delivery and new completed claims remain unverified.
+
+This readiness entry is a documentation-only descendant of the verified UAT runtime; it introduces no runnable code or configuration change.
