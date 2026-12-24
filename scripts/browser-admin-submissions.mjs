@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 import react from '@vitejs/plugin-react';
 import { chromium } from 'playwright';
+import { BLOG_REFRESHED_ATTRIBUTION_PATHS, BLOG_REFRESHED_ATTRIBUTION_CONSENT_VERSION } from '../src/lib/blogAttribution.js';
 
 // Real drawer, review controls and transport. All server rows are local fixtures;
 // no provider, invitation, payment or notification traffic is allowed.
@@ -29,7 +30,7 @@ const fixture=window.adminFixture={failure:'',hold:false,calls:[],row:{
  metadata:{formType:new URL(location.href).searchParams.has('enrol')?'enrol':'trial',
  childName:'Fixture child',age:9,community:'Fixture community',sport:'Football',
  billingConsent:true,billingPricingMode:'custom_quote',acquisitionConsent:true,
- blogAttribution:{path:'/blogs/balance-coordination-games-kids/',consentVersion:'2026-12-23'}},
+ blogAttribution:window.adminFixtureBlogAttribution || {path:'/blogs/balance-coordination-games-kids/',consentVersion:'2026-12-23'}},
 }};
 async function mutate(kind,payload){
  fixture.calls.push({kind,payload:structuredClone(payload)});
@@ -86,10 +87,11 @@ try {
   const origin=`http://127.0.0.1:${server.httpServer.address().port}`;
   const channel=process.env.PLAYWRIGHT_CHANNEL===undefined?'chrome':process.env.PLAYWRIGHT_CHANNEL;
   browser=await chromium.launch({headless:true,...(channel?{channel}:{})});
-  async function scenario(name,run,{enrol=false,width=1440,dashboard=false,query=''}={}){
+  async function scenario(name,run,{enrol=false,width=1440,dashboard=false,query='',blogAttribution=null}={}){
     const context=await browser.newContext({viewport:{width,height:width===390?844:900}});
     await context.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
     const page=await context.newPage();page.setDefaultTimeout(10000);const errors=[];
+    if(blogAttribution) await page.addInitScript(value=>{window.adminFixtureBlogAttribution=value;},blogAttribution);
     page.on('pageerror',error=>errors.push(error.message));
     try{
       await page.goto(origin+'/admin-fixture/'+(dashboard?'?dashboard=1&'+query:enrol?'?enrol=1':''));
@@ -101,6 +103,28 @@ try {
     }catch(error){console.error(await page.locator('body').innerText());throw error}finally{await context.close()}
   }
   const guidePath='/blogs/balance-coordination-games-kids/';
+  for(const [index,path] of BLOG_REFRESHED_ATTRIBUTION_PATHS.entries()) {
+    const width=index%2?1440:390;
+    await scenario('refreshed guide report queue and reload '+path,async page=>{
+      const register=page.getByRole('region',{name:'Saved request register',exact:true});await register.waitFor();
+      assert.equal(await register.locator('tbody tr').count(),2);
+      assert.match(await register.locator('tbody tr').first().innerText(),/Contacted guardian/);
+      assert.doesNotMatch(await register.innerText(),/Declined guardian|Closed guardian|Unshared guardian|Enrol guardian/);
+      await page.reload();await register.waitFor();assert.equal(await register.locator('tbody tr').count(),2);
+      await page.locator('.adm-filters summary').click();
+      const filter=page.getByLabel('Shared guide',{exact:true});
+      assert.equal(await filter.inputValue(),path);assert.equal(await filter.locator('option').count(),16,'fourteen sources plus all/unshared choices');
+      assert.equal(await page.getByLabel('Follow-up queue',{exact:true}).inputValue(),'open');
+      assert.equal(new URL(page.url()).searchParams.get('blog'),path);
+      await filter.selectOption('unshared');
+      await page.waitForFunction(()=>document.querySelector('.adm-register-subhead p')?.textContent.includes('1 of'));
+      assert.match(await register.locator('tbody tr').first().innerText(),/Unshared guardian/);
+      await filter.selectOption(path);
+      await page.waitForFunction(()=>document.querySelector('.adm-register-subhead p')?.textContent.includes('2 of'));
+      assert.equal(await page.evaluate(()=>adminFixture.calls.length),0,'viewing/follow-up filters do not save a contact outcome');
+      if(process.env.QA_SCREENSHOT_DIR){await mkdir(process.env.QA_SCREENSHOT_DIR,{recursive:true});await page.screenshot({path:join(process.env.QA_SCREENSHOT_DIR,`admin-refreshed-guide-${index}-${width}.png`)});}
+    },{dashboard:true,width,query:'view=register&table=trial&blog='+encodeURIComponent(path)+'&followUp=open',blogAttribution:{path,consentVersion:BLOG_REFRESHED_ATTRIBUTION_CONSENT_VERSION}});
+  }
   for(const width of [1440,390]) {
     await scenario('report trial source/open deep link filters real register '+width,async page=>{
       const register=page.getByRole('region',{name:'Saved request register',exact:true});

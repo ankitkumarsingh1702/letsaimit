@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { articles } from '../src/features/blog/articles.js';
-import { BLOG_ATTRIBUTION_PATHS } from '../src/lib/blogAttribution.js';
+import { BLOG_ATTRIBUTION_PATHS, BLOG_LEGACY_ATTRIBUTION_PATHS, BLOG_REFRESHED_ATTRIBUTION_PATHS } from '../src/lib/blogAttribution.js';
 
 const before = JSON.parse(await readFile(new URL('./fixtures/search-demand-original-contract.json', import.meta.url), 'utf8'));
 const refreshed = before.selected.map(original => articles.find(article => article.path === original.path));
@@ -80,12 +80,14 @@ test('basketball prose separates beginner learning from choosing a local program
   }
 });
 
-test('new closing actions do not expand the private ten-blog attribution contract', () => {
-  assert.deepEqual(BLOG_ATTRIBUTION_PATHS, before.blogAttributionPaths);
-  assert.equal(BLOG_ATTRIBUTION_PATHS.length, 10);
+test('the separately authorized source expansion preserves the historical ten and adds only these four refreshes', () => {
+  assert.deepEqual(BLOG_LEGACY_ATTRIBUTION_PATHS, before.blogAttributionPaths);
+  assert.deepEqual(BLOG_ATTRIBUTION_PATHS, [...before.blogAttributionPaths, ...BLOG_REFRESHED_ATTRIBUTION_PATHS]);
+  assert.deepEqual([...BLOG_REFRESHED_ATTRIBUTION_PATHS].sort(), refreshed.map(article => article.path).sort());
+  assert.equal(BLOG_ATTRIBUTION_PATHS.length, 14);
   for (const article of refreshed) {
     assert.equal(article.coachingCta.closing, true);
-    assert.ok(!BLOG_ATTRIBUTION_PATHS.includes(article.path));
+    assert.ok(BLOG_ATTRIBUTION_PATHS.includes(article.path));
   }
 });
 

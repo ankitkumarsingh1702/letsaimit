@@ -2,9 +2,10 @@ import { approvedAttribution } from "./analyticsAttribution.js";
 import { readConsentedAcquisition } from "./parentAcquisition.js";
 
 export const BLOG_ATTRIBUTION_CONSENT_VERSION = "2026-12-23";
+export const BLOG_REFRESHED_ATTRIBUTION_CONSENT_VERSION = "2026-12-24";
 export const BLOG_ATTRIBUTION_SESSION_KEY = "letsaimit.blog-source.v1";
 export const BLOG_ATTRIBUTION_MAX_AGE_MS = 30 * 60 * 1000;
-export const BLOG_ATTRIBUTION_PATHS = Object.freeze([
+export const BLOG_LEGACY_ATTRIBUTION_PATHS = Object.freeze([
   "/blogs/balance-coordination-games-kids/",
   "/blogs/running-stopping-games-for-kids/",
   "/blogs/outdoor-fitness-games-kids-little-equipment/",
@@ -16,7 +17,19 @@ export const BLOG_ATTRIBUTION_PATHS = Object.freeze([
   "/blogs/football-turn-taking-games-five-year-olds/",
   "/blogs/checking-kids-football-coach-certificates/",
 ]);
+export const BLOG_REFRESHED_ATTRIBUTION_PATHS = Object.freeze([
+  "/blogs/how-to-learn-basketball-for-beginners-and-kids-bangalore/",
+  "/blogs/choosing-basketball-coaching-bengaluru/",
+  "/blogs/football-coaching-by-age-5-to-14-bangalore/",
+  "/blogs/kids-fitness-programmes-bangalore/",
+]);
+export const BLOG_ATTRIBUTION_PATHS = Object.freeze([
+  ...BLOG_LEGACY_ATTRIBUTION_PATHS,
+  ...BLOG_REFRESHED_ATTRIBUTION_PATHS,
+]);
 const PATHS = new Set(BLOG_ATTRIBUTION_PATHS);
+const REFRESHED_PATHS = new Set(BLOG_REFRESHED_ATTRIBUTION_PATHS);
+const consentVersionForPath = path => REFRESHED_PATHS.has(path) ? BLOG_REFRESHED_ATTRIBUTION_CONSENT_VERSION : BLOG_ATTRIBUTION_CONSENT_VERSION;
 const ORIGINS = new Set(["https://letsaimit.com", "https://uat.letsaimit.com"]);
 let visitConsent = false;
 const tabStorage = () => { try { return typeof window === "undefined" ? null : window.sessionStorage; } catch { return null; } };
@@ -28,10 +41,11 @@ const gpcEnabled = () => typeof navigator !== "undefined" && navigator.globalPri
 export function normalizeBlogAttribution(value) {
   try {
     if (!value || typeof value !== "object" || Array.isArray(value) || Object.keys(value).length !== 2
-      || !Object.hasOwn(value, "path") || !Object.hasOwn(value, "consentVersion")
-      || typeof value.path !== "string" || value.path.length > 200 || !PATHS.has(value.path)
-      || value.consentVersion !== BLOG_ATTRIBUTION_CONSENT_VERSION) return null;
-    return { path: value.path, consentVersion: BLOG_ATTRIBUTION_CONSENT_VERSION };
+      || !Object.hasOwn(value, "path") || !Object.hasOwn(value, "consentVersion")) return null;
+    const path = value.path, consentVersion = value.consentVersion;
+    if (typeof path !== "string" || path.length > 200 || !PATHS.has(path)
+      || consentVersion !== consentVersionForPath(path)) return null;
+    return { path, consentVersion };
   } catch { return null; }
 }
 export function clearBlogAttribution(storage = tabStorage()) {
@@ -82,7 +96,7 @@ export function rememberConsentedBlogAttribution(options = {}) {
   const existing = readConsentedBlogAttribution({storage, now, origin: url.origin, choice: "yes", gpc});
   if (existing) return existing;
   if (!PATHS.has(url.pathname) || !storage || !Number.isFinite(now)) return null;
-  const attribution = {path: url.pathname, consentVersion: BLOG_ATTRIBUTION_CONSENT_VERSION};
+  const attribution = {path: url.pathname, consentVersion: consentVersionForPath(url.pathname)};
   try {
     storage.setItem(BLOG_ATTRIBUTION_SESSION_KEY, JSON.stringify({createdAt: now, expiresAt: now + BLOG_ATTRIBUTION_MAX_AGE_MS, attribution}));
     return attribution;

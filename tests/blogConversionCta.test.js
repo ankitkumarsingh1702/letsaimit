@@ -9,7 +9,7 @@ test('the ten monitored guides and four explicitly selected refreshes expose a c
   try {
     const [{BlogArticle},{SiteActionsProvider}]=await Promise.all([vite.ssrLoadModule('/src/pages/BlogArticle.jsx'),vite.ssrLoadModule('/src/context/SiteActions.jsx')]);
     const render=article=>renderToStaticMarkup(React.createElement(SiteActionsProvider,{value:{openForm:()=>{throw new Error('render cannot open a form')}}},React.createElement(BlogArticle,{article})));
-    assert.equal(BLOG_ATTRIBUTION_PATHS.length,10);
+    assert.equal(BLOG_ATTRIBUTION_PATHS.length,14);
     const refreshed = articles.filter(article => article.coachingCta?.closing === true);
     assert.deepEqual(refreshed.map(article => article.path).sort(), [
       '/blogs/choosing-basketball-coaching-bengaluru/',
@@ -17,7 +17,7 @@ test('the ten monitored guides and four explicitly selected refreshes expose a c
       '/blogs/how-to-learn-basketball-for-beginners-and-kids-bangalore/',
       '/blogs/kids-fitness-programmes-bangalore/',
     ].sort(), 'closing opt-in is limited to the four researched refreshes');
-    for(const path of [...BLOG_ATTRIBUTION_PATHS, ...refreshed.map(article => article.path)]) {
+    for(const path of BLOG_ATTRIBUTION_PATHS) {
       const article=articles.find(a=>a.path===path);assert.ok(article?.coachingCta);
       const html=render(article);
       assert.equal((html.match(/id="article-first-session-title"/g)||[]).length,1);

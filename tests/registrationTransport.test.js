@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { submitRegistration } from '../src/lib/leadCapture.js';
+import { BLOG_REFRESHED_ATTRIBUTION_PATHS, BLOG_REFRESHED_ATTRIBUTION_CONSENT_VERSION } from '../src/lib/blogAttribution.js';
 
 const request = {
   formType: 'trial',
@@ -20,6 +21,23 @@ test('an explicitly shared guide is independent of campaign context and analytic
     onSaved: (...args) => events.push(args),
   });
   assert.deepEqual(events,[['trial']]);
+});
+
+test('the four refreshed source labels use prospective consent and never enter the analytics observer', async () => {
+  for(const path of BLOG_REFRESHED_ATTRIBUTION_PATHS) for(const version of [BLOG_REFRESHED_ATTRIBUTION_CONSENT_VERSION,'2026-12-23']) {
+    const blogAttribution={path,consentVersion:version},events=[];
+    await submitRegistration({...request,blogAttribution,consent:{...request.consent,acquisition:true}}, {
+      client:client(async(_,{payload})=>{
+        if(version===BLOG_REFRESHED_ATTRIBUTION_CONSENT_VERSION) {
+          assert.deepEqual(payload.metadata.blogAttribution,blogAttribution);assert.equal(payload.metadata.acquisitionConsent,true);
+        } else {
+          assert.equal(payload.metadata.blogAttribution,undefined);assert.equal(payload.metadata.acquisitionConsent,undefined);
+        }
+        return response(receipt);
+      }),onSaved:(...args)=>events.push(args),
+    });
+    assert.deepEqual(events,[['trial']]);
+  }
 });
 
 test('guide context is omitted without separate consent and untrusted form fields cannot smuggle it', async () => {
