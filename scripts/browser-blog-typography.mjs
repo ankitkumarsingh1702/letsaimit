@@ -21,11 +21,14 @@ assert.ok(article?.sections.some(s=>s.table)&&article.sections.some(s=>s.bullets
 const growthArticles=articles.filter(a=>a.publishedAt==='2026-12-23'&&/\/dec23-(?:movement|parent-decision)-guides\.js$/.test(a.contentSource||''));
 assert.equal(growthArticles.length,10,'all ten working-query guides are connected to the real article inventory');
 assert.equal(new Set(growthArticles.map(a=>a.title)).size,10,'new guides have distinct parent-facing titles');
+const refreshedArticles=articles.filter(article=>article.coachingCta?.closing===true);
+assert.equal(refreshedArticles.length,4,'four researched existing articles explicitly enable the same closing action');
+const conversionArticles=[...growthArticles,...refreshedArticles];
 if(artifacts)await mkdir(artifacts,{recursive:true});
 const cacheDir=await mkdtemp(join(tmpdir(),'letsaimit-blog-type-'));
 const sourceSha=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
 const sourceDigests={};
-for(const path of ['src/main.jsx','src/components/Header.jsx','src/components/SocialDock.jsx','src/styles/type-scale.css','src/styles/home-typography.css','src/styles/blog-typography.css','src/styles/registration-typography.css','src/pages/BlogArticle.jsx','src/features/blog/blogs.css','src/features/blog/guides/dec23-movement-guides.js','src/features/blog/guides/dec23-parent-decision-guides.js','src/components/ui.jsx','scripts/browser-blog-typography.mjs']){
+for(const path of ['src/main.jsx','src/components/Header.jsx','src/components/SocialDock.jsx','src/styles/type-scale.css','src/styles/home-typography.css','src/styles/blog-typography.css','src/styles/registration-typography.css','src/pages/BlogArticle.jsx','src/features/blog/blogs.css','src/features/blog/guides/dec23-movement-guides.js','src/features/blog/guides/dec23-parent-decision-guides.js','src/features/blog/guides/dec16-traffic-seo-guides.js','src/features/blog/guides/query-universe-guides.js','src/features/blog/guides/choosing-guides.js','src/components/ui.jsx','scripts/browser-blog-typography.mjs']){
   try{sourceDigests[path]=createHash('sha256').update(await readFile(join(root,path))).digest('hex');}catch(error){if(error.code!=='ENOENT')throw error;}
 }
 const server=await createServer({root,cacheDir,configFile:false,appType:'custom',plugins:[{
@@ -167,7 +170,7 @@ try{
     if(artifacts){await page.screenshot({path:join(artifacts,`${name}-end.png`),animations:'disabled'}).catch(()=>{});await writeFile(join(artifacts,`${name}.json`),JSON.stringify({config,scale,pages,fontAborts,blocked,mutations,errors,failures},null,2));}
     results.push({name,passed:failures.length===0,failures,actualFonts:pages[0]?.fonts,contrast:{verifiedPairs:pages.flatMap(p=>p.contrast).filter(p=>p.verified).length,explicitImageGradientReviewPairs:pages.flatMap(p=>p.contrast).filter(p=>!p.verified).length}});console.log(`${failures.length?'FAIL':'PASS'} ${name}${failures.length?': '+failures.slice(0,6).join('; ')+` [${failures.length} findings; full evidence in JSON]`:''}`);await context.close();
   }
-  for(const width of [390,1440])for(const guide of growthArticles){
+  for(const width of [390,1440])for(const guide of conversionArticles){
     const name=`growth-${guide.id}-${width}px`;
     if(process.env.BLOG_TYPOGRAPHY_CASE_FILTER&&!new RegExp(process.env.BLOG_TYPOGRAPHY_CASE_FILTER).test(name))continue;
     const context=await browser.newContext({viewport:{width,height:width===390?844:900},isMobile:width===390,hasTouch:width===390,reducedMotion:'reduce',serviceWorkers:'block'});
@@ -185,7 +188,7 @@ try{
       check(await cta.count()===1,'one contextual coaching card');
       check(await cta.getByRole('heading').innerText()===guide.coachingCta.heading,'early coaching heading matches this article');
       check(await cta.evaluate(element=>Boolean(element.compareDocumentPosition(document.querySelector('.blog-article-contents'))&Node.DOCUMENT_POSITION_FOLLOWING)),'coaching next step precedes the long guide');
-      const call=cta.getByRole('link',{name:'Call about a first session',exact:true});
+      const call=cta.getByRole('link',{name:guide.coachingCta.callLabel,exact:true});
       check(await call.getAttribute('href')==='tel:+918868886074','call destination is the supplied official phone; never followed');
       check(await cta.getByRole('link',{name:guide.coachingCta.linkLabel,exact:true}).getAttribute('href')===guide.coachingCta.path,'contextual service link uses the article destination');
       const closing=page.locator('[aria-labelledby="article-first-session-title"]');
@@ -203,7 +206,9 @@ try{
       await page.locator('dialog[open]').waitFor({state:'hidden'});
       const trial=cta.getByRole('button',{name:guide.coachingCta.trialLabel,exact:true});
       check(await trial.getAttribute('data-action')==='trial','existing trusted trial action is retained');
-      check(await trial.getAttribute('data-cta-context')===null,'new guides do not invent an analytics placement');
+      const expectedContext=guide.id==='kids-fitness-programmes-bangalore'?'fitness-article':null;
+      check((guide.coachingCta.context??null)===expectedContext,'only the pre-existing fitness placement is retained');
+      check(await trial.getAttribute('data-cta-context')===expectedContext,'the existing declared placement is preserved without inventing new telemetry');
       await cta.scrollIntoViewIfNeeded();await settle(page);
       geometry=await page.evaluate(()=>({width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth}));
       check(geometry.scrollWidth<=geometry.width+1,'no horizontal document overflow');
@@ -233,9 +238,9 @@ try{
     check(errors.length===0,'no browser runtime errors');check(mutations.length===0,'no form/provider mutations');
     check(!blocked.some(url=>/google-analytics\.com|googletagmanager\.com|supabase\.co/i.test(url)),'no Google or backend request attempted');
     if(artifacts)await writeFile(join(artifacts,`${name}.json`),JSON.stringify({path:guide.path,width,expectedSport:guide.coachingCta.sport,geometry,actionBounds,restoredDraftPreserved,failures,errors,mutations,blocked},null,2));
-    results.push({name,kind:'working-query-guide',path:guide.path,width,passed:failures.length===0,failures,restoredDraftPreserved});
+    results.push({name,kind:guide.coachingCta.closing===true?'refreshed-existing-guide':'working-query-guide',path:guide.path,width,passed:failures.length===0,failures,restoredDraftPreserved});
     console.log(`${failures.length?'FAIL':'PASS'} ${name}${failures.length?': '+failures.join('; '):''}`);await context.close();
   }
-  if(artifacts)await writeFile(join(artifacts,'summary.json'),JSON.stringify({sourceSha,sourceDigests,baseline,baselineMeaning:'type-scale/home/blog/registration rollout imports omitted; not a live deployment claim',article:article.path,growthArticles:growthArticles.map(a=>({path:a.path,sport:a.coachingCta.sport})),providerBoundary:'actualApp; null Supabase; no analytics; external/nonGET blocked; registration business coverage is separate',textResize:'rootfont200% at fixed CSS width, not browser zoom',contrastBoundary:'resolved solid backgrounds checked numerically; image/gradient-backed pairs are explicitly unverified review records',cases:results,passed:results.filter(r=>r.passed).length,total:results.length},null,2));
+  if(artifacts)await writeFile(join(artifacts,'summary.json'),JSON.stringify({sourceSha,sourceDigests,baseline,baselineMeaning:'type-scale/home/blog/registration rollout imports omitted; not a live deployment claim',article:article.path,growthArticles:growthArticles.map(a=>({path:a.path,sport:a.coachingCta.sport})),refreshedArticles:refreshedArticles.map(a=>({path:a.path,sport:a.coachingCta.sport})),providerBoundary:'actualApp; null Supabase; no analytics; external/nonGET blocked; registration business coverage is separate',textResize:'rootfont200% at fixed CSS width, not browser zoom',contrastBoundary:'resolved solid backgrounds checked numerically; image/gradient-backed pairs are explicitly unverified review records',cases:results,passed:results.filter(r=>r.passed).length,total:results.length},null,2));
   assert.ok(results.length>0,'at least one requested rendered case executed');assert.equal(results.filter(r=>!r.passed).length,0,'Home/Blog typography cases must pass');
 }finally{await browser?.close();await server.close();await rm(cacheDir,{recursive:true,force:true});}

@@ -119,7 +119,17 @@ export const choosingGuides = [
     page: 'blog-choosing-basketball-coaching-bengaluru',
     path: '/blogs/choosing-basketball-coaching-bengaluru/',
     title: 'Choosing a Basketball Academy or Coaching in Bangalore',
-    description: 'Comparing kids’ basketball academies and coaching in Bangalore (Bengaluru)? Check the coach, beginner groups, equipment, society access and free trial steps.',
+    description: 'Compare kids’ basketball coaching in Bangalore: check the actual instructor, beginner group, monthly fee, equipment and community entry before a trial.',
+    coachingCta: {
+      heading: 'Meet a suitable basketball group before deciding',
+      description: 'LetsAimIt offers group basketball for ages 5–14 at Nambiar Ellegenza and Nambiar Bellezea. Request a free first session and confirm the current instructor, group, timing and gated-community entry before visiting. Ask the monthly fee before paid enrolment.',
+      path: '/bengaluru/basketball-coaching/',
+      linkLabel: 'View basketball coaching and trial details',
+      trialLabel: 'Request a free basketball session',
+      callLabel: 'Call about basketball coaching',
+      sport: 'Basketball',
+      closing: true,
+    },
     summary: 'What to ask about a beginner basketball group, coaching format and trial visit in Bangalore before joining.',
     category: 'Choosing coaching',
     publishedAt: '2026-11-20',
@@ -131,13 +141,13 @@ export const choosingGuides = [
       alt: 'Illustrated first-session steps: meet the coach, try an activity and talk afterwards',
       caption: 'An editorial illustration for this guide, rather than a photograph of a LetsAimIt venue.',
     },
-    intro: 'Comparing kids’ basketball academy and coaching options in Bangalore (Bengaluru) starts with the group your child will actually join. LetsAimIt offers community basketball, football and fitness coaching for children aged 5–14 at Nambiar Bellezea and Nambiar Ellegenza in Bengaluru, running twice a week for 45–60 minutes with a confirmed free first session.',
+    intro: 'Choosing basketball coaching in Bangalore starts with the group your child would actually join: who teaches it, how a beginner takes part and whether the journey, schedule and fee work for your family. Use a trial conversation to check each detail and keep a note of the answers. This guide shows what to compare before and after a visit, with LetsAimIt’s group programme at Nambiar Bellezea and Nambiar Ellegenza as a concrete local example.',
     sections: [
       {
         id: 'describe-the-starting-point',
         heading: 'How should parents explain a beginner’s starting point to the coach?',
         paragraphs: [
-          'A beginner might have bounced a ball at home, played at school or never joined a team activity. Describe that experience without turning it into a rating. Share your child’s age and any practical question they want answered. Ask which current group the coach suggests and how a child joins when other players already know one another.',
+          'A beginner might have bounced a ball at home, played at school or never joined a team activity. Describe that experience without turning it into a rating. A useful enquiry is specific: “My child is eight, has not played basketball and would like to try a group. Which current batch could we discuss?” Add your preferred community and the practical question you want answered, such as how a child joins when other players already know one another.',
           'Ask how instructions are introduced: can the coach show an action, explain it in manageable steps and check that a new child understands? Find out what a child can do if they lose their place or need another demonstration. A clear answer tells you more about the first visit than a promise of rapid improvement.',
         ],
       },
@@ -162,8 +172,8 @@ export const choosingGuides = [
         id: 'academy-or-local-programme',
         heading: 'Basketball academy vs. community coaching in Bangalore: what to check',
         paragraphs: [
-          'A search for a basketball academy in Bangalore can bring up different programme formats: multi-branch competitive academies, local community coaching programmes like LetsAimIt, and private skill sessions. Ask whether a specific offer is a beginner class, a selected team, an individual lesson or another arrangement, and verify any claimed affiliation or competition pathway.',
-          'LetsAimIt’s current public offer is community coaching at Nambiar Bellezea and Nambiar Ellegenza in Bengaluru (Bangalore). Basketball, football and fitness activities are offered for ages 5–14, with two 45–60 minute sessions each week. Confirm the current basketball group, coach, days, times and community access before deciding whether it fits your family.',
+          'Basketball options in Bangalore include different programme formats: competitive academies, local community groups like LetsAimIt, and private skill sessions. Ask whether the specific offer is a beginner class, a selected team, an individual lesson or another arrangement. If an affiliation or competition pathway is offered, ask for the details before choosing.',
+          'LetsAimIt’s current public offer is group community coaching at Nambiar Bellezea and Nambiar Ellegenza in Bengaluru (Bangalore). Basketball, football and fitness activities are offered for ages 5–14, with two 45–60 minute sessions each week. Confirm the current basketball group, coach, days, times and community access before deciding whether it fits your family.',
         ],
         table: {
           caption: 'Comparing kids’ basketball coaching options in Bangalore (Bengaluru)',
@@ -179,7 +189,9 @@ export const choosingGuides = [
         id: 'questions-before-you-join',
         heading: 'Which questions should parents ask before joining basketball coaching?',
         paragraphs: [
-          'Keep your questions tied to the session you would attend. You can send them before a trial so the coach has the context for your child and community. Ask for clarification when an answer is broad or an arrangement is still being decided.',
+          'Keep your questions tied to the session you would attend. Confirm the recurring days and time, which instructor will lead that group and how the coach would introduce your child. Ask whether the trial uses the same instructor and arrangement as the regular batch you are considering. A conversation about the actual offer is more useful than a general list of academy facilities.',
+          'Compare the agreed monthly fee alongside what it includes: number and length of sessions, equipment to bring, any separate kit or registration charge, and the arrangement if a session cannot run. Ask whether a quoted amount covers the whole programme period or one part of it. For LetsAimIt, ask the team for the current quote and confirm the monthly amount before paid enrolment.',
+          'For Nambiar Bellezea or Nambiar Ellegenza, ask for the court meeting point, community entry arrangement and where an accompanying adult should wait. Settle visiting-family access before travelling rather than assuming a nearby listing means walk-in entry. Confirm what happens after the free first session if you decide to continue, including how the regular place and payment are confirmed.',
         ],
         bullets: [
           'Who will teach this basketball batch, and which group suits my child’s experience?',
@@ -193,7 +205,7 @@ export const choosingGuides = [
         id: 'compare-after-the-visit',
         heading: 'How should you compare basketball options after a confirmed trial?',
         paragraphs: [
-          'Ask your child which activity they remember and whether anything was difficult to follow. Then ask the coach what the group was learning and what they suggest for the next visit. Write down the answers alongside practical details such as travel, timing and access. Your comparison can stay specific without awarding any provider an unsupported citywide best ranking.',
+          'Ask your child which activity they remember and whether anything was difficult to follow. Then ask the coach what the group was learning and what they suggest for the next visit. Compare the same concrete details for each option: actual instructor, suitable beginner group, regular timing, total agreed fee and entry arrangements. Keep your child’s response alongside those practical answers when deciding the next step.',
           'For either Nambiar Bellezea or Nambiar Ellegenza, confirm the coaching meeting point and community entry before arriving. LetsAimIt’s first session is free after confirmation: choose basketball and your preferred community when requesting it. A request is the beginning of that conversation, rather than a confirmed place in a particular batch.',
         ],
       },
