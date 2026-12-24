@@ -30,6 +30,7 @@ const identity=id=>({id,email:id==="guardian-a"?family.email:"other@example.test
 const f=window.parentClaimFixture={scenario,token,family,requests:[],googleStarts:[],claimed:false,claimCommits:0,saveCommits:0,holdPreview:scenario==="late-preview",heldPreview:[],holdClaim:false,failNextClaim:scenario==="validation",postCheckFailure:scenario==="ambiguous",failPostCheck:false,failNextSave:false,savedPayloads:[],malformedClaim:scenario==="malformed-claim",malformedSave:scenario==="profile-malformed"};
 const client={async rpc(name,parameters){
   f.requests.push({name,parameters:structuredClone(parameters)});
+  if(["confirm_parent_profile_claim","save_my_parent_profile"].includes(name)&&/[\u0000-\u001f\u007f]/u.test(parameters.p_profile?.address||""))return {error:{code:"22023"}};
   if(name==="preview_parent_profile_claim"){
     if(f.auth.user?.id!=="guardian-a"||scenario==="expired")return {error:{code:"PT410"}};
     const data={family:structuredClone(f.family),expiresAt:"2026-12-31T00:00:00Z",consentVersion:"2026-12-24",termsVersion:"2026-11-05",claimed:false};
@@ -137,9 +138,12 @@ try {
       assert.equal(await claims(page),0);
       assert.equal(await page.getByRole("checkbox").nth(0).isChecked(),false); assert.equal(await page.getByRole("checkbox").nth(1).isChecked(),false);
       await page.getByLabel("School (optional)",{exact:true}).fill("Updated fixture school");
+      const typedAddress="House 12,\n  Example Road\nBengaluru 560001";
+      await page.locator('textarea[autocomplete="street-address"]').fill(typedAddress);
       await page.getByRole("button",{name:"Confirm and claim profile",exact:true}).click();
       await page.getByRole("alert").waitFor(); assert.equal(await claims(page),0);
       assert.equal(await page.getByLabel("School (optional)",{exact:true}).inputValue(),"Updated fixture school");
+      assert.equal(await page.locator('textarea[autocomplete="street-address"]').inputValue(),typedAddress);
       if (artifactDir) await page.screenshot({path:join(artifactDir,`claim-review-${viewport.width}.png`),fullPage:true});
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       await consent(page);
@@ -154,6 +158,8 @@ try {
       assert.equal(await page.evaluate(()=>sessionStorage.getItem("letsaimit.parent-claim.intent.v1")),null);
       assert.equal(await page.evaluate(()=>parentClaimFixture.claimCommits),1);
       assert.equal(await page.evaluate(()=>parentClaimFixture.family.children[0].school),"Updated fixture school");
+      assert.equal(await page.evaluate(()=>parentClaimFixture.family.address),"House 12, Example Road Bengaluru 560001");
+      assert.equal(await page.evaluate(()=>parentClaimFixture.requests.find(r=>r.name==="confirm_parent_profile_claim").parameters.p_profile.address),"House 12, Example Road Bengaluru 560001");
       assert.equal(await page.getByRole("link",{name:"Open my profile",exact:true}).getAttribute("href"),"/parent/?view=profile");
       if (artifactDir) await page.screenshot({path:join(artifactDir,`claim-success-${viewport.width}.png`),fullPage:true});
     },viewport);
@@ -233,17 +239,23 @@ try {
       assert.ok(await page.getByText("We’ll update this soon.",{exact:true}).count()>0);
       await page.getByRole("button",{name:"Edit profile",exact:true}).click();
       await page.getByLabel("School (optional)",{exact:true}).fill("Saved fixture school");
+      const typedAddress="House 21,\n \tAnother Road\nBengaluru 560002";
+      await page.locator('textarea[autocomplete="street-address"]').fill(typedAddress);
       await page.evaluate(()=>parentClaimFixture.failNextSave=true);
       await page.getByRole("button",{name:"Save profile",exact:true}).click();
       await page.getByRole("alert").waitFor();
       assert.equal(await page.getByLabel("School (optional)",{exact:true}).inputValue(),"Saved fixture school");
+      assert.equal(await page.locator('textarea[autocomplete="street-address"]').inputValue(),typedAddress);
       assert.equal(await page.evaluate(()=>parentClaimFixture.saveCommits),0);
       await page.getByRole("button",{name:"Save profile",exact:true}).click();
       await page.getByRole("status").filter({hasText:"Your profile is saved."}).waitFor();
       assert.equal(await page.getByRole("button",{name:"Save profile",exact:true}).count(),0);
       assert.equal(await page.evaluate(()=>parentClaimFixture.saveCommits),1);
+      assert.equal(await page.evaluate(()=>parentClaimFixture.family.address),"House 21, Another Road Bengaluru 560002");
+      assert.ok(await page.evaluate(()=>parentClaimFixture.savedPayloads.every(p=>p.p_profile.address==="House 21, Another Road Bengaluru 560002")));
       await page.getByRole("button",{name:"Edit profile",exact:true}).click();
       assert.equal(await page.getByLabel("School (optional)",{exact:true}).inputValue(),"Saved fixture school");
+      assert.equal(await page.locator('textarea[autocomplete="street-address"]').inputValue(),"House 21, Another Road Bengaluru 560002");
       assert.equal(await page.getByRole("alert").count(),0);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       if (artifactDir) await page.screenshot({path:join(artifactDir,`owned-profile-editor-${viewport.width}.png`),fullPage:true});

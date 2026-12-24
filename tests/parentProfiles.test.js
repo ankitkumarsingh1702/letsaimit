@@ -73,6 +73,51 @@ test("profile payload keeps fixed child identities, normalizes phone and rejects
   for (const change of [{ parentName: "" }, { phone: "" }, { children: [{ ...draft.children[0], age: "" }] }, { children: [{ ...draft.children[0], childName: "" }] }]) assert.throws(() => canonicalParentProfile({ ...draft, ...change }), /check your profile/);
 });
 
+test("address textarea whitespace is flattened before validation without changing the draft or unrelated fields", () => {
+  const address = "House 12, Example Road Bengaluru 560001";
+  for (const separator of ["\r\n", "\n", "\r", "\n\n", " \t\r\n\t "]) {
+    const draft = parentProfileDraft(family);
+    draft.address = ` \tHouse 12,${separator}Example Road${separator}Bengaluru 560001 \r\n`;
+    const before = structuredClone(draft);
+    const canonical = canonicalParentProfile(draft);
+    assert.equal(canonical.address, address);
+    assert.deepEqual(draft, before, "the editable draft keeps the parent's original formatting");
+    assert.deepEqual(canonical.children, draft.children);
+  }
+  const draft = parentProfileDraft(family);
+  assert.equal(canonicalParentProfile({ ...draft, address: " \t\r\n " }).address, "");
+  assert.equal(canonicalParentProfile({ ...draft, address: ` \r\n${"x".repeat(500)}\n ` }).address.length, 500);
+  assert.throws(() => canonicalParentProfile({ ...draft, address: "x".repeat(501) }), error => error.code === "validation");
+  for (const control of ["\u0000", "\u000b", "\u000c", "\u001f", "\u007f"]) {
+    assert.throws(() => canonicalParentProfile({ ...draft, address: `House${control}Road` }), error => error.code === "validation");
+  }
+});
+
+test("claim and profile save send a single-line address and accept its exact persisted receipt", async () => {
+  for (const separator of ["\r\n", "\n"]) {
+    const profile = parentProfileDraft(family);
+    profile.address = ` House 12,${separator} \tExample Road${separator}Bengaluru 560001 `;
+    const expectedAddress = "House 12, Example Road Bengaluru 560001";
+    const sent = [];
+    const o = options(null);
+    o.client.rpc = async (name, parameters) => {
+      sent.push({ name, parameters: structuredClone(parameters) });
+      // SQL38 rejects address control characters before it can save anything.
+      assert.doesNotMatch(parameters.p_profile.address, /[\u0000-\u001f\u007f]/u);
+      assert.equal(parameters.p_profile.address, expectedAddress);
+      return { data: { ok: true, family: { ...family, ...parameters.p_profile, revision: 2, claimedAt },
+        ...(name === "confirm_parent_profile_claim" ? { claimedAt, duplicate: false } : {}) } };
+    };
+    const target = { ...o, familyId: family.id, revision: 1, profile };
+    const claim = await confirmParentProfileClaim({ ...target, consent: { guardianConsent: true, termsAccepted: true } });
+    const save = await saveMyParentProfile(target);
+    assert.equal(claim.family.address, expectedAddress);
+    assert.equal(save.address, expectedAddress);
+    assert.deepEqual(sent.map(call => call.name), ["confirm_parent_profile_claim", "save_my_parent_profile"]);
+    assert.equal(profile.address.includes(separator), true, "serialization never rewrites the editable draft");
+  }
+});
+
 test("authenticated preview does one read-only ownership RPC and requires exact consent versions", async () => {
   const calls = [];
   const result = await previewParentProfileClaim(options(preview(), calls));
