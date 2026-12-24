@@ -84,6 +84,9 @@ test('ongoing blog growth keeps consented attribution, native request truth and 
   for(const options of [{},{kind:'enrol'},{source:{...campaign,campaign:'seo-attribution-check'}},{consent:false},{context:{...blog,path:paths[1]}}]){const value=payload(options),saved=await submit(value);assert.equal((await submit(value)).duplicate,true);rows.push(saved.id);}
   await db.exec('alter table public.registrations disable trigger guard_registration;alter table public.registrations disable trigger record_registration_review_activity;alter table public.registrations disable trigger start_approved_billing;');
   try{
+   // Earlier consent/idempotency fixtures use real insertion time. Keep them
+   // outside this explicit event window even when the host date is 24 December.
+   await db.query("update public.registrations set created='2026-12-23T03:30Z'where not(id=any($1::uuid[]))",[rows]);
    await db.query("update public.registrations set created='2026-12-24T03:30Z'where id=any($1::uuid[])",[rows]);
    await db.query("update public.registrations set review_decision='accepted',reviewed_at='2026-12-25T03:30Z',reviewed_by=$1 where id=any($2::uuid[])",[owner.email,rows.slice(0,3)]);
   }finally{await db.exec('alter table public.registrations enable trigger guard_registration;alter table public.registrations enable trigger record_registration_review_activity;alter table public.registrations enable trigger start_approved_billing;');}

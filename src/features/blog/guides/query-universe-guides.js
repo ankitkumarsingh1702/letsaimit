@@ -20,14 +20,25 @@ export const queryUniverseGuides = [
       alt: 'Young football players aged 10 to 12 training with Coach Dhiraj in Frisco, Texas',
       caption: 'A 10–12 age-group youth football session from Coach Dhiraj’s coaching in Frisco, Texas.',
     },
-    intro: 'Choosing football classes for 5 year olds is very different from choosing football coaching for 7–12 year olds. LetsAimIt coaches children aged 5–14 in Bengaluru (Bangalore) at Nambiar Bellezea and Nambiar Ellegenza, led by founder Dhiraj Mishra (U.S. Soccer Grassroots 4v4, 9v9 and 11v11 licensed). Sessions run twice a week for 45–60 minutes, starting with a confirmed free first session so the coach can match your child to a suitable group.',
+    intro: 'Football training for a five-year-old can start with a simple ball game, a short demonstration and a clear turn. An older beginner may need the same introduction before joining more experienced players. At LetsAimIt, parents share their child’s age and experience so the coach can discuss a suitable current group. The Bengaluru (Bangalore) programme serves ages 5–14 at Nambiar Bellezea and Nambiar Ellegenza, with two 45–60 minute sessions each week and a free first session after confirmation.',
+    coachingCta: {
+      heading: 'Discuss a suitable first football group',
+      description: 'Share your child’s age, experience and preferred community at Nambiar Bellezea or Nambiar Ellegenza. Confirm the current group, instructor, days, timing and community entry before attending a free first session. The monthly fee is agreed before paid enrolment.',
+      path: '/bengaluru/football-coaching/',
+      linkLabel: 'See football coaching and first-session details',
+      trialLabel: 'Request a free football trial',
+      callLabel: 'Call about a first session',
+      sport: 'Football',
+      closing: true,
+    },
     sections: [
       {
         id: 'football-for-5-year-olds',
         heading: 'Are 5-year-olds ready for football classes in Bangalore?',
         paragraphs: [
-          'Yes—when the session is built around movement, ball comfort and playful games rather than long lectures or strict positions. At age five or six, most children are still learning how to balance, stop quickly, listen in a group and keep a football near their feet while running.',
-          'Good football classes for 5 year olds give every child frequent touches on the ball, short demonstrations and plenty of encouragement. Parents should avoid judging a five-year-old by whether they pass on cue or stay in a fixed formation; enjoying movement and wanting to return next week are the right early milestones.',
+          'A five-year-old does not need to know football positions before trying a beginner session. Ask how the coach demonstrates one task, introduces the group’s stop signal and makes turns understandable. If your child would like to watch before joining, discuss how they can enter the activity when ready.',
+          'A short stop-and-go route or a gentle pass through a wide pair of markers gives a beginner one understandable task. During a trial, notice whether your child gets a turn, has room to stop and can ask for another demonstration. A missed target is a useful moment to discuss with the coach, rather than a readiness score.',
+          'Before a visit, optional family play can give you something specific to share: perhaps your child enjoyed returning a gentle pass or choosing a gate to aim for. The short football games and turn-taking guides in the reading list below offer examples; the attending coach chooses the actual group activities.',
         ],
         bullets: [
           'Look for active games where every child has a ball or joins small-sided play with minimal line waiting.',
@@ -64,14 +75,15 @@ export const queryUniverseGuides = [
         heading: 'How does LetsAimIt match children aged 5–14 in Bengaluru?',
         paragraphs: [
           'LetsAimIt’s published Bengaluru programme covers children aged 5–14 at Nambiar Bellezea (Narayanaghatta) and Nambiar Ellegenza (Muthanallur / Gopasandra, off Sarjapur Road). Every session follows a clear three-part rhythm: warm up, learn a skill and play together, with age-appropriate fitness built in.',
-          'Because community enrolment varies by society and season, LetsAimIt does not publish fixed separate age-by-age timetables online. Instead, parents share their child’s exact age and previous experience when requesting a free trial, and Coach Dhiraj confirms which current batch fits best before the family arrives.',
+          'An age in a search result is not a confirmed batch. Share your child’s exact age, previous experience and preferred community when requesting a trial. Ask about the actual age spread and experience in the suggested group, then wait for confirmation of the instructor, days, time and entry arrangements before travelling. LetsAimIt does not publish fixed separate age-by-age timetables online.',
         ],
       },
       {
         id: 'what-to-confirm-before-booking',
         heading: 'What should parents confirm before booking an age-group trial?',
         paragraphs: [
-          'Whether your child is five and kicking a ball for the first time or eleven and wanting sharper skills, ask concrete questions before visiting any Bangalore football class. Confirm the actual age spread in the batch, how beginners and returning players share drills, and what happens if a child needs a simpler or faster group after the first session.',
+          'A useful request can be simple: “My child is five, has not attended a coaching group and would like to try football at Nambiar Ellegenza. Which current group should we discuss, and what should we confirm before visiting?” Use your child’s actual age, experience and preferred community so the team can answer the booking question.',
+          'For an older beginner, ask how the coach introduces a new player alongside children who already know the games. Confirm how the group adapts a task if it is too unfamiliar or too familiar, and ask for the monthly fee quote before deciding on paid enrolment. The football programme page in the reading list explains the current offer and trial request.',
         ],
         bullets: [
           'Which age range and experience level are currently in the suggested batch?',
@@ -413,7 +425,7 @@ export const queryUniverseGuides = [
       alt: 'Children running together during an outdoor warm-up and youth fitness session with Coach Dhiraj',
       caption: 'Outdoor movement and warm-ups during Coach Dhiraj’s youth coaching sessions in Frisco, Texas.',
     },
-    intro: 'Parents searching for kids’ fitness classes in Bangalore or physical fitness programs for children often want consistent outdoor movement that kids genuinely enjoy—not repetitive adult gym routines. LetsAimIt builds age-appropriate physical fitness directly into twice-weekly 45–60 minute football and basketball sessions for ages 5–14 at Nambiar Bellezea and Nambiar Ellegenza in Bengaluru, combining dynamic warm-ups, sprints, bodyweight exercises, balance work and team play.',
+    intro: 'Physical training for kids can include running, stopping, balancing and ball play in a supervised group. At LetsAimIt, these activities are part of football and basketball for ages 5–14 at Nambiar Bellezea and Nambiar Ellegenza in Bengaluru (Bangalore). The programme runs twice a week for 45–60 minutes. To choose a class your child can attend, confirm the sport, current group, instructor and community arrangements before booking a free first session.',
     coachingCta: {
       heading: 'Could basketball suit your child?',
       description: 'Fitness is part of our football and basketball sessions. If your child would like to try basketball, explore the two Bengaluru communities and request a free first session. Confirm the group, basketball instructor, timing and community entry before you travel; the monthly fee is agreed before paid enrolment.',
@@ -423,27 +435,29 @@ export const queryUniverseGuides = [
       callLabel: 'Call about a first session',
       sport: 'Basketball',
       context: 'fitness-article',
+      closing: true,
     },
     sections: [
       {
         id: 'sport-based-fitness-for-kids',
-        heading: 'Why does sport-based fitness work well for children aged 5–14?',
+        heading: 'How do sport and everyday physical activity fit together?',
         paragraphs: [
-          'The World Health Organization recommends that children and adolescents aged 5–17 accumulate at least an average of 60 minutes per day of moderate-to-vigorous physical activity, including vigorous aerobic play and bone- and muscle-strengthening movement at least three days a week. Children stick with physical activity far longer when it feels like a game with friends rather than a chore.',
-          'At LetsAimIt, fitness is integrated naturally into football and basketball sessions rather than sold as a separate gym or weightlifting class. Children sprint, change direction, jump, balance and build coordination while chasing a ball and cooperating with teammates.',
+          'The World Health Organization recommends that children and adolescents aged 5–17 accumulate at least an average of 60 minutes per day of moderate-to-vigorous physical activity, including vigorous aerobic play and bone- and muscle-strengthening movement at least three days a week.',
+          'Two coaching sessions are part of a child’s week, rather than the whole week’s activity. Other days can include ordinary outdoor play, walking or cycling as the family’s circumstances allow. At LetsAimIt, fitness is integrated into football and basketball, rather than sold as a separate gym, weightlifting or one-to-one personal-training service.',
         ],
       },
       {
         id: 'what-fitness-activities-are-included',
-        heading: 'What physical fitness activities are included in LetsAimIt sessions?',
+        heading: 'What does physical training for kids look like in a session?',
         image: {
           file: 'Morning_Classes_with_6th_Graders.jpg',
           alt: 'Sixth-grade youth players engaged in outdoor movement and football drills with Coach Dhiraj',
           caption: 'Active movement and skill drills from Coach Dhiraj’s youth sessions in Frisco, Texas.',
         },
         paragraphs: [
-          'Every LetsAimIt session runs 45–60 minutes across three stages—warm up, learn a skill and play together. Depending on the group and coach’s session plan, physical movement activities can include dynamic warm-ups, short-distance sprints, bodyweight exercises such as push-ups, body-balance holds and active small-sided games.',
-          'Enrolled families can also view saved attendance, practice attempts (such as sprint distance and time, push-up repetitions and body-balance duration when recorded by the coach) and weekly shared coaching feedback inside the LetsAimIt Parent Tracker—helping parents follow steady habits without turning childhood fitness into stressful scorekeeping.',
+          'Every LetsAimIt session runs 45–60 minutes across three stages: warm up, learn a skill and play together. Depending on the group and the coach’s plan, movement can include short runs, changes of direction, balance tasks, bodyweight exercises and small-sided games. For example, moving towards a marker, stopping and finding a teammate combines a physical task with a decision; it is an illustration, not a promised timetable of drills.',
+          'When observing a class, ask what a task is teaching and how it can be made more manageable for a beginner. Does the coach show the action, leave room for another attempt and explain when to pause? Those details help you compare the group’s approach without treating exhaustion or a repetition total as the purpose of the session.',
+          'Enrolled families can view saved attendance, individual practice attempts when recorded and shared coaching feedback in the private LetsAimIt Parent Tracker. Ask the coach what a recorded sprint, push-up or balance attempt means in its own context, rather than treating one number as a complete fitness score.',
         ],
         table: {
           caption: 'Comparing physical fitness program formats for children in Bangalore (ages 5–14)',
@@ -459,7 +473,8 @@ export const queryUniverseGuides = [
         id: 'safe-fitness-habits-at-home',
         heading: 'How can parents support healthy physical fitness alongside coaching?',
         paragraphs: [
-          'Two structured coaching sessions each week build a dependable foundation, especially when paired with ordinary free play, cycling, walking and adequate sleep on other days. Focus on consistency, hydration, comfortable footwear and letting your child enjoy moving their body rather than comparing stopwatch numbers with other children.',
+          'Choose a manageable opportunity to move, rather than another demanding schedule to complete. A short shared ball game, a walk or an outdoor-play choice can sit alongside coaching. Let interest, comfort, supervision and the available space guide the activity, and ask the coach for a suitable practice idea if you want to revisit something from a session.',
+          'For a local class, compare the journey to Nambiar Ellegenza in the Muthanallur / Gopasandra area off Sarjapur Road and Nambiar Bellezea in Narayanaghatta. These are LetsAimIt’s current coaching communities. Confirm your child’s proposed sport and group, the instructor, actual time, meeting point and society entry before travelling; agree the monthly fee before paid enrolment.',
         ],
         bullets: [
           'Pack a clearly named water bottle for every outdoor Bengaluru session.',
