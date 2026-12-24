@@ -4,30 +4,24 @@ This ledger records evidence, not permission to deploy. It is project-local.
 The default **merge and deploy** target is UAT. Production work requires the
 explicit **merge and deploy to prod** instruction.
 
-Latest verified application source: `9b7583401b6744ad326e2513a223f1e01dd64464`,
-tree `7b7764c60fef06d10d9de8e924f420c9681b31aa`. UAT merge
-`641d54ded784698ac7caa3f4c620ba307c1a7572` and production merge
-`c74c1bf70e49be682bf6c4a700db5d3acc5906c6` carry that identical tested
-source. Both native website targets are READY and passed **223/223 HTTP
-gates across ten GETs each**. The 24 December entry refreshes four existing
-guide bodies and their blog-hub cards using bounded native search research;
-UAT also passed a native no-submit trial-dialog journey. Production indexing
-notifications and a separate manual Google sitemap receipt are recorded below.
-No traffic, CTR, call or admission uplift is established by publishing.
+Latest verified application source: `c3ae725328677aa2ee812718978fa1223ce5d1e6`, tree
+`ec37fee9203d597b1debf0a1ee7f17001401e5b3`. UAT merge
+`31ea8249ea34032f61a0c3b2c4af5a6926a27d90` and production merge
+`e9f2be5d0962913fecf15216903e6d87ccc67e6b` carry that tested tree.
+Both website targets are independently native READY with **224/224 HTTP checks
+across ten GETs each**. UAT additionally passed a native no-submit guest
+trial/source-consent and withdrawal journey. Production's exact source and both
+fresh domain bindings are verified separately from HTTP content checks.
 
-Backend source remains **36 migrations / six workers**, unchanged from the
-prior verified release. No database, Edge, credential, identity or sender
-configuration was changed for this content release. Separately, the normal
-**24 December 09:00 IST primary actually ran**: all three duties succeeded,
-the first durable operations-v1 snapshot passed its strict validators, and the
-earlier ten-guide cohort reached **10/10 indexed with zero public issues**.
-Index collection completed; ongoing growth/shared blog mail remain enabled.
-Four completion messages are SMTP accepted, with inbox delivery unverified.
-The first enriched weekly email remains scheduled for **26 December**. The
-four refreshed older guides do not expand the fixed ten-guide source-attribution
-cohort. Actual answered calls and completed admissions remain unmeasured.
-Documentation-only descendants may carry the same tested application; their
-own deployment readiness is not inferred. Earlier entries remain dated evidence.
+Both targets have verified forward37 schema and exact-source Edge deployment
+(UAT v9 /production v10). Growth now supports **fourteen guides**, with
+prospective consent for the four additions and valid historical ten-guide
+snapshots. The separate ten-guide indexing completion and its receipts remain
+unchanged. The first scheduled v2 collection is due **25 December 09:00 IST**;
+the enriched all-current-admin weekly report remains due **26 December 09:00
+IST**. Neither is yet an observed run/delivery. Actual answered calls and
+completed admissions remain unmeasured. Documentation-only descendants do
+not establish their own deployment readiness; earlier entries remain dated evidence.
 
 Historical context: the 13 December runtime audit found recurring billing
 failures on both targets while registration/admin SMTP receipts were healthy.
@@ -1792,3 +1786,18 @@ Production promotion, HTTP verification, discovery receipts and ten accepted nat
 | Actual completion mail and continuing reporting | Four once-only completion outbox rows observed **sent**: SMTP accepted, not inbox-delivery proof. The owner was informed in chat. No weekly report was due/sent during this primary; first enriched Saturday report remains **26 December 09:00 IST**, to current approved admins rechecked by the existing pipeline. Ongoing growth survives indexing completion and the original dated basketball stop. No extra operator/content-release email was triggered. |
 | Existing cloud follow-up | Dated context was updated natively in the existing personal cloud task while retaining its full prior prompt/checkpoint suffix and all schedule/status/timezone/environment fields. It suppresses a duplicate owner notice for the already communicated 10/10 milestone and continues growth/weekly checks. No new task/cadence/connection/grant/message ID. Its own 10:00 IST execution and future inbox/notification delivery are not inferred from configuration. |
 | Evidence and outcome limits | Protected `LetsAimIt-audit-2026-12-24/search-demand-blend/` contains native raw research, the keyword-to-body brief, original contract fixture/probes, tests/browser/Lighthouse, exact PR/target receipts, provider state backup/acknowledgements and manual sitemap receipt. Separate natural-primary proof is under `LetsAimIt-audit-2026-12-23/query-demand-20261224/scheduled-primary-proof/`. Private queries, identities, credentials and customer/payment values are not published here. Helpful content and working trial actions are live; increased traffic, CTR, rankings, answered calls and completed admissions remain outcomes to measure. |
+
+## 24 December 2026 — Four Refreshed Guides Added to Cloud Growth Reports
+
+| Item | Verified evidence |
+| --- | --- |
+| Requested flow and frugality | Extend existing daily reporting and the shared weekly admin email from 10 to 14 guides: native GSC impressions/clicks/CTR/position, consented GA4 contact intent, and private saved-enquiry/follow-up/first-payment aggregates. Reuse existing Supabase Cron, Edge worker, approved Google access and Gmail SMTP. Each collection retains at most two GSC reads, one GA4 aggregate and one business RPC; bounded recovery is unchanged. No extra platform, AI stage, identity matching, sender, paid subscription or parent outreach. |
+| Version and consent boundaries | Historical snapshot v1/10 and optional operations-v1 remain valid. New claims advertise cohortVersion 2; the compatible worker uses legacy 1 while that marker is absent, enabling worker-first rollout. Available v2 datasets enforce 14 ordered paths; valid business data includes operations-v2. Unavailable data stays unavailable. Original ten paths keep consent date 2026-12-23; only the appended beginner basketball, choosing basketball, football-by-age and kids-fitness paths use 2026-12-24. Existing checkbox, analytics permission, GPC, TTL and OAuth safeguards remain. No source backfill or first-save relabelling. |
+| Coverage and honest reporting | New provider rows record exact coverageStart: original ten from 23 December; four additions from 24 December. Pre-start/lagged data renders unavailable. Current open queues remain real as-of stock; completed-day saved/review/first-paid windows stay distinct. Whole-cohort comparisons require matching complete coverage; eligible original-guide comparisons remain available. A tested 14-row email overflow was fixed by compact v2 blocks, staying within the existing 24,000-text-character, 48,000-HTML-character and 65,536-combined-UTF-8-byte limits while retaining 28 authorized trial/enrolment queue links. The bounded GA4 limit 1,200 covers the 1,176-row theoretical grid. |
+| Tested source and promotion | Implementation **`c3ae725328677aa2ee812718978fa1223ce5d1e6`**, tree **`ec37fee9203d597b1debf0a1ee7f17001401e5b3`**. [UAT PR #81](https://github.com/ankitkumarsingh1702/letsaimit/pull/81) passed all six checks and merged **`31ea8249ea34032f61a0c3b2c4af5a6926a27d90`**; [production PR #82](https://github.com/ankitkumarsingh1702/letsaimit/pull/82) passed all six checks with no review findings and merged **`e9f2be5d0962913fecf15216903e6d87ccc67e6b`**. Both merge trees equal the tested tree. |
+| Actual schema and aggregate | Generated forward migration **`20261224075336_four_guide_growth_cohort.sql`** applied once per target: UAT **08:17:46.659 UTC**, production **08:23:18.136 UTC**. Source inventory is **37 migrations /six workers**, digest **`4a202b7169952a2269432108846452ff7497bf577b873dcfa70807618460524f`**; frozen migration SHA256 **`daa8a5ea74f204c258ffc53573ab1a9bd17f22d840bd07eac6ce38f11617f9a6`**. Nine function replacements/two private helpers; UAT 40 tables/175 functions, production 39/172. Same-transaction old rows, unrelated catalog state, settings, Cron and migration history were preserved, with only the declared function/helper changes; ownership/ACL/security attributes were verified. Three RPCs remain service-only; new helpers deny direct public/authenticated/service access. Actual owner **BEGIN READ ONLY** returned strict valid 14-row/operations-v2 aggregates. Both advisors retain 33 existing WARN/0 ERROR, zero added/removed. |
+| Actual Edge | UAT **ACTIVE v9** and production **ACTIVE v10** independently match all 16 readable committed source/config files, **211,062 bytes** each. Other five workers and gateway contract remain unchanged. Native download does not establish deployed-lockfile byte equality. Fresh production invalid-bearer denial returned 401 without an authenticated wake, collection or mail. |
+| Website evidence | UAT **`dpl_wDzc3W9oPSUyzap1RgMyYm1E9mq8` READY**, exact merge/fresh alias verified, then **224/224 checks across 10 GETs** passed. Production **`dpl_Dn2ko6fPAPSMAXAuZNrpTa4j4Pbq` READY 08:31:43.130 UTC**, exact main merge and both fresh apex/www bindings verified; separate **224/224 checks /10 GETs** finished **08:32:41.991 UTC**. Production backend/GA and UAT no-GA/noindex boundaries pass. All 72 public fingerprints/dates remain unchanged; no indexing notifications were sent. |
+| Native UAT journey and tests | Fresh in-app UAT guest opened the actual closing trial action on the choosing-basketball guide: Basketball default, guardian/source consent unchecked after analytics allow; privacy decline removed the optional source checkbox; close restored focus. No field entry, submission, OAuth/contact/mail or production preference changes. Full 994 Node tests, frozen Deno, 68-asset build and 13 mocked indexing checks passed; focused evidence includes 110 frontend, 17 registration, 19 admin, 40 analytics, 41 worker and 8 database tests, including actual JS→SQL validation. |
+| Preserved cloud lifecycle | Original indexed 10 completion, the 24 December v1/10 snapshot/operations and four SMTP-accepted completion receipts remain valid and untouched. A private extra health probe initially referenced a nonexistent helper (42883); only that probe was corrected, with no schema change/apply retry. Existing 09:00 primary and 11:00/13:00 recovery remain. First natural v2 collection is **25 December 09:00 IST**, not yet observed; all-current-admin weekly report is due **26 December 09:00 IST**, with existing membership rechecks/deduplication. No early claim/reset or extra mail. The existing personal cloud follow-up received the verified fourteen-guide context through a prompt-only native update/readback: its complete current checkpoint and every nonprompt field except server-managed updated_at are preserved. Its 24 December recorded run completed 04:47 UTC; the task remains active, next 25 December 10:00 IST. That recorded result is nonfailure and untruncated, with no user action required; delivery remains unknown. |
+| Evidence and business limits | Protected evidence: `LetsAimIt-audit-2026-12-24/four-guide-cloud-growth/`, including schema/Edge/native UAT proofs, health preservation, guarded SQL and local cross-language tests. No private customer/traffic values, identities or automation IDs appear here. Phone taps, contacted requests, acceptance decisions and first verified monthly payments are separate observations. Actual answered calls and completed admissions remain unmeasured; no growth or admission uplift is claimed. |
