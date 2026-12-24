@@ -273,14 +273,29 @@ test('declared and streamed oversized provider responses are bounded and never r
   assert.ok(publicLimit.snapshot.pages.every(page => page.liveCode === 'response_limit'));
 });
 
-test('one overall deadline bounds the batch and keeps remaining pages explicitly unavailable', async () => {
+test('one overall deadline bounds the batch and keeps remaining pages explicitly unavailable', async context => {
+  context.mock.timers.enable({ apis: ['Date', 'setTimeout'], now: Date.parse(NOW) });
   const started = Date.now();
-  const { snapshot, calls, maxActive } = await collect({ delay: 1000 }, { deadlineMs: 15 });
-  assert.ok(Date.now() - started < 500, 'the whole batch does not wait for ten sequential timeouts');
-  assert.ok(calls.length <= 3);
-  assert.ok(maxActive() <= 3);
+  const { fetchFn, calls, maxActive } = fixture({ delay: 1000 });
+  let settled = false;
+  const pending = collectBlogIndexing({ accessToken: 'synthetic-private-token', fetchFn, now: NOW, deadlineMs: 15 })
+    .then(snapshot => { settled = true; return snapshot; });
+  assert.equal(calls.length, 3, 'three requests enter the initial concurrency window');
+  context.mock.timers.tick(14);
+  await Promise.resolve();
+  assert.equal(settled, false, 'the batch is still waiting before its overall deadline');
+  assert.ok(calls.every(call => !call.options.signal.aborted));
+  context.mock.timers.tick(1);
+  const snapshot = await pending;
+  assert.equal(Date.now() - started, 15, 'the batch finishes at the overall deadline without sequential request timeouts');
+  assert.equal(calls.length, 3, 'no queued request starts after the overall deadline');
+  assert.equal(maxActive(), 3);
+  assert.ok(calls.every(call => call.options.signal.aborted), 'all in-flight provider reads are cancelled');
   assert.ok(snapshot.pages.every(page => page.inspectionCode === 'deadline_exceeded' && page.liveCode === 'deadline_exceeded'));
   assert.equal(summarizeBlogIndexing(snapshot).complete, false);
+  context.mock.timers.tick(1000);
+  await Promise.resolve();
+  assert.equal(calls.length, 3, 'late provider timers cannot restart the completed batch');
 });
 
 test('per-request timeouts are fixed safe codes while the whole cohort remains bounded', async () => {

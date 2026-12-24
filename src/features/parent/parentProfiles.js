@@ -53,7 +53,12 @@ export function parentProfileDraft(family) {
 export function canonicalParentProfile(draft) {
   const normalized = { ...draft, children: draft.children?.map(child => ({ ...child })) };
   try {
-    for (const [key, limit] of Object.entries(fields)) normalized[key] = cleanText(draft[key] ?? "", limit).trim();
+    for (const [key, limit] of Object.entries(fields)) {
+      // The address textarea accepts line breaks; the saved profile uses one line.
+      const value = key === "address" && typeof draft[key] === "string"
+        ? draft[key].replace(/[ \t\r\n]+/g, " ").trim() : draft[key] ?? "";
+      normalized[key] = cleanText(value, limit).trim();
+    }
     if (normalized.phone) {
       if (!isSupportedCountry(normalized.phoneCountry)) throw new Error("country");
       const phone = parsePhoneNumberFromString(normalized.phone, { defaultCountry: normalized.phoneCountry, extract: false });
