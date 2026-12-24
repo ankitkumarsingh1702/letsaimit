@@ -50,6 +50,7 @@ test('one SQL-owned date, aggregate and provider snapshot ignore caller selector
     collect: async options => {inputs = options; return structuredClone(snapshot);}})(request({}, '{"recipient":"other@example.invalid","start":"1990-01-01"}'));
   assert.equal(result.status, 200); assert.equal((await result.json()).collected, 1);
   assert.equal(inputs.gscAccessToken, 'synthetic-gsc'); assert.equal(inputs.ga4AccessToken, 'synthetic-ga4');
+  assert.equal(inputs.cohortVersion, 1, 'missing marker retains old SQL-compatible snapshots during worker-first rollout');
   assert.deepEqual(calls[1], ['get_blog_growth_enquiry_metrics', {p_begin: '2026-12-22T18:30:00.000Z', p_end: '2026-12-25T18:30:00.000Z'}]);
   const saved = calls.find(([name]) => name === 'finish_blog_growth_monitor')[1];
   assert.equal(saved.p_failure_code, ''); assert.equal(saved.p_weekly_content, null);
@@ -101,4 +102,24 @@ test('a due weekly failure report can still be queued; a rejected membership che
 test('a missing durable finish acknowledgement cannot be described as collected', async () => {
   const result = await factory({rpc: async name => name === 'claim_blog_growth_monitor' ? job : null})(request());
   assert.equal(result.status, 503); assert.equal((await result.json()).collected, 0);
+});
+
+test('only the database claim marker activates the fourteen-guide format and unknown versions fail before providers', async () => {
+  let input, saved;
+  const rpc = async (name, args) => {
+    if (name === 'claim_blog_growth_monitor') return { ...job, settings: { ...job.settings, cohortVersion: 2 } };
+    if (name === 'get_blog_growth_enquiry_metrics') return { status: 'ok' };
+    if (name === 'finish_blog_growth_monitor') { saved = args; return { saved: true, reportsQueued: 0 }; }
+    assert.fail('Unexpected delivery work');
+  };
+  const result = await factory({ rpc, collect: async options => { input = options; return { ...snapshot, version: options.cohortVersion }; } })(request({}, '{"cohortVersion":1}'));
+  assert.equal(result.status, 200); assert.equal(input.cohortVersion, 2); assert.equal(saved.p_snapshot.version, 2);
+  const calls = [];
+  const invalid = await factory({ rpc: async (name, args) => {
+    calls.push(name);
+    if (name === 'claim_blog_growth_monitor') return { ...job, settings: { ...job.settings, cohortVersion: 3 } };
+    saved = args; return { saved: true, reportsQueued: 0 };
+  }, acquireToken: async () => assert.fail('Must reject before token acquisition'), acquireGscToken: async () => assert.fail('Must reject before token acquisition') })(request());
+  assert.equal(invalid.status, 503); assert.deepEqual(calls, ['claim_blog_growth_monitor', 'finish_blog_growth_monitor']);
+  assert.equal(saved.p_failure_code, 'not_configured'); assert.equal(saved.p_snapshot, null);
 });

@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { createServer } from "vite";
 import react from "@vitejs/plugin-react";
 import { chromium } from "playwright";
-import { BLOG_ATTRIBUTION_PATHS } from "../src/lib/blogAttribution.js";
+import { BLOG_ATTRIBUTION_PATHS, BLOG_REFRESHED_ATTRIBUTION_PATHS, BLOG_REFRESHED_ATTRIBUTION_CONSENT_VERSION } from "../src/lib/blogAttribution.js";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const cacheDir = await mkdtemp(join(tmpdir(),"letsaimit-registration-"));
@@ -39,9 +39,9 @@ if (!sessionStorage.getItem("fixture.initialized")) {
     localStorage.setItem("letsaimit-analytics-consent-v1","yes");
     rememberConsentedAcquisition({href:"https://letsaimit.com/bengaluru/basketball-coaching/?utm_source=whatsapp&utm_medium=social&utm_campaign=basketball-free-trial",consent:true});
   }
-  if (config.blog) {
+  if (config.blog || config.blogPath) {
     localStorage.setItem("letsaimit-analytics-consent-v1","yes");
-    rememberConsentedBlogAttribution({href:"https://letsaimit.com/blogs/balance-coordination-games-kids/",consent:true});
+    rememberConsentedBlogAttribution({href:"https://letsaimit.com"+(config.blogPath || "/blogs/balance-coordination-games-kids/"),consent:true});
   }
   if (config.draftSourceConsent) values.acquisitionConsent=true;
   if (config.draftSport) values.sport=config.draftSport;
@@ -133,7 +133,7 @@ const fixturePlugin = {
       // Only the origin boundary is adapted for localhost; all network is blocked.
       export const readConsentedAcquisition=options=>read({...options,origin:'https://letsaimit.com'});
       export const acquisitionForSubmission=(candidate,consent,options)=>submit(candidate,consent,{...options,origin:'https://letsaimit.com'});
-      export const acquisitionOriginAllowed=origin=>origin===window.location.origin ? Boolean(window.registrationFixtureConfig.analyticsConfigured||window.registrationFixtureConfig.acquisition||window.registrationFixtureConfig.blog) : allowed(origin);`;
+      export const acquisitionOriginAllowed=origin=>origin===window.location.origin ? Boolean(window.registrationFixtureConfig.analyticsConfigured||window.registrationFixtureConfig.acquisition||window.registrationFixtureConfig.blog||window.registrationFixtureConfig.blogPath) : allowed(origin);`;
     if (id === "\0registration-fixture-blog") return `
       export * from '/src/lib/blogAttribution.js?registration-fixture-source';
       import {readConsentedBlogAttribution as read,blogAttributionForSubmission as submit} from '/src/lib/blogAttribution.js?registration-fixture-source';
@@ -506,6 +506,32 @@ try {
     assert.deepEqual(metadata.blogAttribution,{path:'/blogs/balance-coordination-games-kids/',consentVersion:'2026-12-23'});
     assert.equal(metadata.acquisition,undefined);assert.equal(metadata.acquisitionConsent,true);assert.equal(metadata.guardianConsent,true);
     assert.equal(new URL(page.url()).pathname,'/parent/');assert.equal(await page.locator('script[src*="googletagmanager"]').count(),0);
+  });
+  for(const [index,path] of BLOG_REFRESHED_ATTRIBUTION_PATHS.entries()) await scenario(`refreshed guide has unchecked source consent and exact OAuth receipt ${path}`,{signedIn:false,blogPath:path,viewport:index%2?{width:1440,height:900}:{width:390,height:844},mobile:index%2===0},async(page,origin)=>{
+    await page.goto(origin+path);
+    await page.locator('.blog-closing-cta [data-action="trial"]').click();
+    const checkbox=page.locator('#fm-trial-acquisitionConsent');await checkbox.waitFor();
+    assert.equal(await checkbox.isChecked(),false);assert.equal(await checkbox.getAttribute('required'),null);
+    assert.equal(await page.locator('#fm-trial-consent').isChecked(),false);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    await checkbox.scrollIntoViewIfNeeded();
+    if(artifactDirectory) await page.screenshot({path:join(artifactDirectory,`refreshed-guide-source-${index}.png`),animations:'disabled'});
+    await page.getByRole('button',{name:'Close enquiry panel',exact:true}).click();
+    await beginTrial(page,origin,false,{acquisitionConsent:true});await savedAndClosed(page);
+    const metadata=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('fixture.rows'))[0].metadata);
+    assert.deepEqual(metadata.blogAttribution,{path,consentVersion:BLOG_REFRESHED_ATTRIBUTION_CONSENT_VERSION});
+    assert.equal(metadata.acquisition,undefined);assert.equal(metadata.acquisitionConsent,true);assert.equal(metadata.guardianConsent,true);
+    assert.equal(new URL(page.url()).pathname,'/parent/');assert.equal(await page.locator('script[src*="googletagmanager"]').count(),0);
+  });
+  for(const path of BLOG_REFRESHED_ATTRIBUTION_PATHS) await scenario(`refreshed guide saves a contact request without source permission ${path}`,{signedIn:true,blogPath:path},async(page,origin)=>{
+    await beginTrial(page,origin,true);await savedAndClosed(page);
+    const metadata=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('fixture.rows'))[0].metadata);
+    assert.equal(metadata.blogAttribution,undefined);assert.equal(metadata.acquisitionConsent,undefined);assert.equal(metadata.guardianConsent,true);
+  });
+  for(const boundary of ['expireBlogOnCallback','withdrawBlogOnCallback']) await scenario(`refreshed guide ${boundary} preserves contact consent and drops optional source`,{signedIn:false,blogPath:BLOG_REFRESHED_ATTRIBUTION_PATHS[0],[boundary]:true},async(page,origin)=>{
+    await beginTrial(page,origin,false,{acquisitionConsent:true});await savedAndClosed(page);
+    const metadata=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('fixture.rows'))[0].metadata);
+    assert.equal(metadata.blogAttribution,undefined);assert.equal(metadata.acquisitionConsent,undefined);assert.equal(metadata.guardianConsent,true);
   });
   await scenario('guide without separate source consent still saves an ordinary trial',{signedIn:true,blog:true},async(page,origin)=>{
     await beginTrial(page,origin,true);await savedAndClosed(page);

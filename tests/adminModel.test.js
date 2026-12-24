@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { toAdminRequest, followUpPatch, filterRows, paginateRows, deriveSummary, periodForPreset, defaultFilters, buildRegisterCsv, formatAge, BLOG_SOURCE_OPTIONS, isOpenFollowUp, nextOpenFollowUp, validateAdminInvite, toAdminMember } from "../src/features/admin/admin-model.js";
 import { fetchSavedRequests, saveRequestFollowUp, mergeSavedRequests, SAFE_COLUMNS, MEMBER_COLUMNS, inviteAdminMembership, removeAdminMembership } from "../src/features/admin/adminTransport.js";
 import { settleMembershipFailure, subscribeAdminRefreshEvents } from "../src/features/admin/useAdminRegister.js";
+import { BLOG_REFRESHED_ATTRIBUTION_PATHS, BLOG_REFRESHED_ATTRIBUTION_CONSENT_VERSION } from "../src/lib/blogAttribution.js";
 
 function record(id = "row-1", revision = 1) {
   return { id, submission_id: `submission-${id}`, full_name: "Parent, नाम", email: "parent@example.com", phone: "+919876543210", metadata: {
@@ -314,6 +315,21 @@ test("saved blog source is consented, allowlisted and visible in the filtered pr
   }
   assert.equal(filterRows([shared],{blog:'unshared'}).length,0);
   assert.equal(filterRows([shared],{blog:'/not-allowlisted/'}).length,1,'invalid filters are ignored rather than broadened to another source');
+});
+
+test("each refreshed guide has an exact private queue and CSV label without relabelling older unshared requests", () => {
+  assert.equal(BLOG_SOURCE_OPTIONS.length,14);
+  for(const [index,path] of BLOG_REFRESHED_ATTRIBUTION_PATHS.entries()) {
+    const source=BLOG_SOURCE_OPTIONS.find(item=>item.path===path);assert.ok(source);
+    const blogAttribution={path,consentVersion:BLOG_REFRESHED_ATTRIBUTION_CONSENT_VERSION};
+    const shared=toAdminRequest({...record('new-'+index),metadata:{...record().metadata,acquisitionConsent:true,blogAttribution}});
+    const old=toAdminRequest({...record('old-'+index),metadata:{...record().metadata,acquisitionConsent:true,blogAttribution:{...blogAttribution,consentVersion:'2026-12-23'}}});
+    assert.deepEqual(shared.blogSource,source);assert.equal(old.blogSource,null);
+    assert.deepEqual(filterRows([shared,old],{blog:path,followUp:'open'}).map(row=>row.id),[shared.id]);
+    assert.deepEqual(filterRows([shared,old],{blog:'unshared'}).map(row=>row.id),[old.id]);
+    const csv=buildRegisterCsv([shared,old],{blog:path});
+    assert.equal(csv.rowCount,1);assert.ok(csv.text.includes(source.title));assert.ok(csv.text.includes(path));
+  }
 });
 
 test("open follow-ups include contacted requests, exclude declined/closed, and order by saved update with stable fallbacks", () => {

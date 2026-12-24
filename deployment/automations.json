@@ -394,7 +394,11 @@
           "/blogs/watching-kids-sports-trial-parent-checklist/",
           "/blogs/asking-coach-one-practice-goal/",
           "/blogs/football-turn-taking-games-five-year-olds/",
-          "/blogs/checking-kids-football-coach-certificates/"
+          "/blogs/checking-kids-football-coach-certificates/",
+          "/blogs/how-to-learn-basketball-for-beginners-and-kids-bangalore/",
+          "/blogs/choosing-basketball-coaching-bengaluru/",
+          "/blogs/football-coaching-by-age-5-to-14-bangalore/",
+          "/blogs/kids-fitness-programmes-bangalore/"
         ]
       },
       "lifecycle": "Ongoing aggregate retrieval after indexing completion and the basketball January 5 stop. No new scheduler, scopes, credentials or paid service.",
@@ -406,8 +410,16 @@
       "freshness": "GSC final coverage uses America/Los_Angeles dates and a date-only freshness probe; GA4 uses a conservative lag and returned property timezone; business windows use IST. Unavailable/unfinalized data is not zero.",
       "retentionDays": 90,
       "outcomeMigration": "supabase/migrations/20261223195342_blog_growth_outcome_hooks.sql",
-      "operations": "Optional strict operations DTO preserves old snapshots as unavailable for new metrics. New/contacted queues exclude declined/closed/deleted requests and known QA/team-testing. Age counts are stock at checkedAt, separate from seven-day creation/review/payment windows. Current admins open allowlisted source-filtered trial/enrolment register links and retain Google authentication across sign-in.",
-      "deploymentOrder": "Deploy and verify the backward-compatible analytics-monitor source before extending the native aggregate RPC on each target; require no active monitor lease during the SQL replacement. Preserve settings, schedules, historical snapshots/outbox and other workers."
+      "operations": "Legacy strict ten-row snapshots/optional operations v1 remain valid. Current growth snapshots v2 contain fourteen ordered rows/operations v2. New/contacted queues exclude declined/closed/deleted requests and known QA/team-testing. Age counts are current stock, separate from saved/review/payment event windows. Current admins open allowlisted source-filtered trial/enrolment register links.",
+      "deploymentOrder": "Deploy and verify compatible analytics-monitor source first (omitted claim cohortVersion remains legacy v1), then forward SQL exposes cohortVersion 2 and fourteen-row aggregate; verify no active monitor lease and preserve settings, schedules, history/outbox, index completion and other workers. Website source capture is released only after its target backend accepts the new path/date pairs.",
+      "cohortMigration": "supabase/migrations/20261224075336_four_guide_growth_cohort.sql",
+      "cohortVersion": 2,
+      "observationStart": {
+        "originalTen": "2026-12-23",
+        "refreshedFour": "2026-12-24",
+        "unavailableBeforeStart": true
+      },
+      "attributionConsent": "Original ten keep 2026-12-23; only the four appended guides use 2026-12-24. Existing analytics opt-in and separate unchecked form-source consent, 30-minute expiry/GPC/withdrawal remain required. Historical source labels are not changed or backfilled."
     }
   }
 }

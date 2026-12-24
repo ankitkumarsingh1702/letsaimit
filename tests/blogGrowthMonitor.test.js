@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BLOG_GROWTH_MONITOR, collectBlogGrowth, buildBlogGrowthReport } from '../supabase/functions/_shared/blog-growth-monitor.js';
 
-const NOW = '2027-01-10T03:30:00.000Z', PATHS = BLOG_GROWTH_MONITOR.paths;
+const NOW = '2027-01-10T03:30:00.000Z', PATHS = BLOG_GROWTH_MONITOR.legacyPaths;
 const url = path => BLOG_GROWTH_MONITOR.origin + path;
 const gsc = (day, path, clicks = 0, impressions = 1, position = 9) => ({ keys: path ? [day, url(path)] : [day], clicks, impressions, ctr: impressions ? clicks / impressions : 0, position });
 const ga = (day, path, event, count) => ({ dimensionValues: [day.replaceAll('-', ''), path, event].map(value => ({ value })), metricValues: [{ value: String(count) }] });
@@ -21,7 +21,7 @@ function provider({ pages = null, freshness = null, analytics = null, change = (
 }
 async function collect(options = {}, config = {}) {
   const stub = provider(options);
-  return { ...stub, snapshot: await collectBlogGrowth({ now: NOW, gscAccessToken: 'synthetic-gsc-token', ga4AccessToken: 'synthetic-ga4-token', fetchFn: stub.fetchFn, ...config }) };
+  return { ...stub, snapshot: await collectBlogGrowth({ now: NOW, cohortVersion: 1, gscAccessToken: 'synthetic-gsc-token', ga4AccessToken: 'synthetic-ga4-token', fetchFn: stub.fetchFn, ...config }) };
 }
 const emptyBusiness = () => ({ status: 'ok', window: { begin: '2027-01-02T18:30:00+00:00', end: '2027-01-09T18:30:00+00:00' }, rows: PATHS.map(path => ({ path, savedTrialRequests: 0, savedEnrolRequests: 0, acceptedTrials: 0, acceptedEnrolments: 0, knownQaExcluded: 0 })), unattributed: { savedTrialRequests: 0, savedEnrolRequests: 0, acceptedTrials: 0, acceptedEnrolments: 0, knownQaExcluded: 0 }, knownQaExcluded: 0 });
 const OPERATION_COUNTS = ['newRequests', 'contactedRequests', 'unassignedRequests', 'pendingReviewRequests', 'olderNewRequests', 'firstPaidEnrolments', 'firstPaidFullyRefundedEnrolments', 'firstPaidPartiallyRefundedEnrolments'];
