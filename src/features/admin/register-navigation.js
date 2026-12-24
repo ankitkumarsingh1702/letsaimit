@@ -6,7 +6,7 @@ export function readAdminNavigation(search = '') {
   const single = key => params.getAll(key).length === 1 ? params.get(key) : null;
   const requested = single('view');
   const view = requested === 'attendance' ? 'students'
-    : ['register', 'billing', 'students', 'enquiries'].includes(requested) ? requested : 'overview';
+    : ['register', 'billing', 'students', 'enquiries', 'parents'].includes(requested) ? requested : 'overview';
   const table = view === 'register' && single('table') === 'trial' ? 'trial' : 'enrol';
   const candidate = view === 'register' ? single('blog') : null;
   return { view, table,

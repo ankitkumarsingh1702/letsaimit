@@ -1,0 +1,52 @@
+.parent-claim-page { min-height: 100dvh; background: var(--soft); padding: 30px 16px 48px; font-family: var(--font-body); color: var(--ink); }
+.parent-claim-wrap { width: min(780px, 100%); margin-inline: auto; }
+.parent-claim-brand { display: flex; width: 112px; min-height: 56px; margin: 0 auto 24px; align-items: center; }
+.parent-claim-brand img { width: 112px; height: auto; }
+.parent-profile-card { padding: clamp(20px, 4vw, 32px); border: 1px solid var(--line); border-radius: 16px; background: var(--white); }
+.parent-profiles { display: grid; gap: 20px; max-width: 920px; }
+.parent-profile-card h1 { margin: 0 0 18px; font-size: var(--type-h2); line-height: var(--line-h2); font-weight: 700; letter-spacing: -.025em; }
+.parent-profile-card h2 { margin: 0; font-size: var(--type-h3); line-height: var(--line-h3); font-weight: 600; }
+.parent-profile-card h3 { font-size: var(--type-label); line-height: var(--line-label); font-weight: 600; margin: 0 0 14px; }
+.parent-profile-card p, .parent-profiles > p { font-size: var(--type-body); line-height: var(--line-body); overflow-wrap: anywhere; }
+.parent-profile-eyebrow { margin: 0 0 8px; color: var(--green); font-size: var(--type-caption) !important; line-height: var(--line-caption) !important; font-weight: 600; }
+.parent-profile-card-heading { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 18px; }
+.parent-profile-signed-in { padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.parent-profile-card .parent-profile-caption { font-size: var(--type-caption); line-height: var(--line-caption); color: var(--muted); }
+.parent-profile-fields, .parent-profile-child-fields { min-width: 0; margin: 24px 0 0; padding: 0; border: 0; }
+.parent-profile-fields > legend, .parent-profile-child-fields > legend, .parent-profile-consents > legend { padding: 0; margin-bottom: 14px; font-size: var(--type-label); line-height: var(--line-label); font-weight: 600; }
+.parent-profile-child-fields { margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--line); }
+.parent-profile-field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.parent-profile-field { display: grid; gap: 6px; min-width: 0; font-size: var(--type-label); line-height: var(--line-label); font-weight: 600; }
+.parent-profile-field-wide { grid-column: 1 / -1; }
+.parent-profile-field :is(input, select, textarea) { width: 100%; min-width: 0; min-height: 46px; padding: 11px 12px; border: 1px solid #bac8be; border-radius: 8px; color: var(--ink); background: var(--white); font: 400 var(--type-body)/var(--line-body) var(--font-body); }
+.parent-profile-field textarea { resize: vertical; }
+.parent-profile-field select { appearance: auto; }
+.parent-profile-field :is(input, select, textarea):disabled { opacity: .7; background: var(--soft); }
+.parent-profile-consents { display: grid; gap: 14px; margin: 26px 0 0; padding: 22px 0 0; border: 0; border-top: 1px solid var(--line); }
+.parent-profile-consents label { display: flex; align-items: flex-start; gap: 10px; font-size: var(--type-caption); line-height: var(--line-caption); font-weight: 400; }
+.parent-profile-consents input { flex: none; width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--green); }
+.parent-profile-consents a { text-decoration: underline; text-underline-offset: 3px; }
+.parent-profile-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
+.parent-profile-primary, .parent-profile-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 8px; padding: 10px 16px; font: 600 var(--type-action)/var(--line-action) var(--font-body); cursor: pointer; text-align: center; }
+.parent-profile-primary { border: 1px solid var(--green); background: var(--green); color: #fff; }
+.parent-profile-secondary { border: 1px solid var(--line); background: var(--white); color: var(--ink); }
+.parent-profile-primary:disabled, .parent-profile-secondary:disabled { opacity: .6; cursor: wait; }
+.parent-profile-alert, .parent-profile-notice { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 14px 16px; border-radius: 8px; font-size: var(--type-caption); line-height: var(--line-caption); overflow-wrap: anywhere; }
+.parent-profile-alert { margin: 16px 0; border: 1px solid #e4c8bd; color: #754d3b; background: #fff9f5; }
+.parent-profile-notice { border: 1px solid #c7dfcb; color: #244e32; background: #f1f8ef; }
+.parent-profile-facts { display: grid; grid-template-columns: minmax(120px, .4fr) minmax(0, 1fr); gap: 12px 20px; margin: 20px 0 0; font-size: var(--type-body); line-height: var(--line-body); }
+.parent-profile-facts dt { color: var(--muted); }
+.parent-profile-facts dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.parent-profile-child { padding-top: 24px; margin-top: 24px; border-top: 1px solid var(--line); }
+.parent-profile-editor { margin-top: 20px; }
+.parent-claim-policies { display: flex; justify-content: center; gap: 12px; margin: 24px 0 0; font-size: var(--type-caption); line-height: var(--line-caption); color: var(--muted); }
+:is(.parent-profile-card, .parent-profiles) :is(button, a, input, select, textarea):focus-visible, .parent-profile-alert:focus { outline: 2px solid #537b68; outline-offset: 3px; }
+@media (max-width: 600px) {
+  .parent-profile-field-grid { grid-template-columns: minmax(0, 1fr); }
+  .parent-profile-field-wide { grid-column: auto; }
+  .parent-profile-field :is(input, select, textarea) { font-size: 16px; }
+  .parent-profile-facts { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .parent-profile-facts dd { margin-bottom: 10px; }
+  .parent-profile-card-heading { align-items: flex-start; }
+  .parent-claim-page { padding-inline: 12px; }
+}

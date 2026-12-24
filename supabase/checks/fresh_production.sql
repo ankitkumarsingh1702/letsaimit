@@ -21,7 +21,8 @@ declare production_ref text:=current_setting('letsaimit.production_ref',true);
     'private.coaching_practice','private.parent_attendance_email_outbox','private.billing_admin_invoice_changes',
     'private.analytics_monitor_settings','private.analytics_monitor_runs','private.analytics_monitor_snapshots','private.analytics_monitor_reports',
     'private.blog_index_monitor_settings','private.blog_index_monitor_runs','private.blog_index_monitor_snapshots','private.blog_index_monitor_reports',
-    'private.blog_growth_monitor_settings','private.blog_growth_monitor_runs','private.blog_growth_monitor_snapshots'];
+    'private.blog_growth_monitor_settings','private.blog_growth_monitor_runs','private.blog_growth_monitor_snapshots',
+    'private.parent_profile_settings','private.parent_profile_families','private.parent_profile_children','private.parent_profile_allowlist','private.parent_profile_invitations'];
   service_rpcs text[]:=array['public.enqueue_admin_notification_digests()','public.claim_admin_notification()',
     'public.prepare_admin_notification(uuid,uuid)','public.begin_admin_notification_send(uuid,uuid)','public.finish_admin_notification(uuid,uuid,text,text)',
     'public.enqueue_billing_work()','public.claim_billing_job()','public.prepare_billing_job(uuid,uuid)',
@@ -41,7 +42,10 @@ declare production_ref text:=current_setting('letsaimit.production_ref',true);
     'public.claim_blog_index_monitor_report()','public.prepare_blog_index_monitor_report(uuid,uuid)',
     'public.begin_blog_index_monitor_report_send(uuid,uuid)','public.finish_blog_index_monitor_report(uuid,uuid,text,text)',
     'public.claim_blog_growth_monitor()','public.finish_blog_growth_monitor(uuid,uuid,jsonb,jsonb,text)',
-    'public.get_blog_growth_enquiry_metrics(timestamptz,timestamptz)'];
+    'public.get_blog_growth_enquiry_metrics(timestamptz,timestamptz)',
+    'public.stage_parent_profile_family(jsonb)','public.set_parent_profile_dispatch(boolean)','public.claim_parent_claim_email()',
+    'public.prepare_parent_claim_email(uuid,uuid)','public.set_parent_claim_email_token(uuid,uuid,text)',
+    'public.begin_parent_claim_email_send(uuid,uuid,text)','public.finish_parent_claim_email(uuid,uuid,text,text)'];
   authenticated_rpcs text[]:=array['public.is_admin()','public.submit_registration(jsonb)','public.list_my_registrations()',
     'public.save_enquiry_follow_up(uuid,text,text,text,bigint,uuid)',
     'public.review_registration(uuid,text,bigint)','public.review_registration(uuid,text,bigint,integer)',
@@ -56,7 +60,10 @@ declare production_ref text:=current_setting('letsaimit.production_ref',true);
     'public.list_coaching_practice(uuid,text,date,date,timestamptz,uuid)',
     'public.create_student_payment_invoice(uuid,integer,date,text,uuid)',
     'public.adjust_student_payment_invoice(uuid,uuid,integer,integer,text,uuid)',
-    'public.list_analytics_monitor_reports()'];
+    'public.list_analytics_monitor_reports()',
+    'public.preview_parent_profile_claim(text)','public.confirm_parent_profile_claim(text,bigint,jsonb,jsonb)',
+    'public.list_my_parent_profiles()','public.save_my_parent_profile(uuid,bigint,jsonb)',
+    'public.list_parent_profile_onboarding()','public.create_parent_profile_invitation(uuid,bigint,timestamptz)','public.cancel_parent_profile_invitation(uuid,bigint)'];
 begin
   if production_ref is null or production_ref!~'^[a-z0-9]{20}$'
     or uat_ref is null or uat_ref!~'^[a-z0-9]{20}$' or production_ref=uat_ref then
@@ -78,11 +85,18 @@ begin
       or has_any_column_privilege('authenticated',relation,'SELECT,INSERT,UPDATE,REFERENCES')) then
       raise exception 'FRESH_BACKEND_PRIVATE_GRANT: %',name;
     end if;
-    if name<>all(array['public.allowed_admins','private.notification_settings','private.billing_settings','private.coaching_settings','private.analytics_monitor_settings','private.blog_index_monitor_settings','private.blog_growth_monitor_settings']) then
+    if name<>all(array['public.allowed_admins','private.notification_settings','private.billing_settings','private.coaching_settings','private.analytics_monitor_settings','private.blog_index_monitor_settings','private.blog_growth_monitor_settings','private.parent_profile_settings']) then
       execute format('select count(*) from %s',relation) into n;
       if n<>0 then raise exception 'FRESH_BACKEND_APP_DATA_PRESENT: %',name;end if;
     end if;
   end loop;
+  if (select count(*) from private.parent_profile_settings)<>1
+    or (select dispatch_enabled from private.parent_profile_settings where id) is distinct from false
+    or not exists(select 1 from pg_attribute a join pg_attrdef d on d.adrelid=a.attrelid and d.adnum=a.attnum
+      where a.attrelid='private.parent_profile_settings'::regclass and a.attname='dispatch_enabled' and a.attnotnull
+        and pg_get_expr(d.adbin,d.adrelid)='false') then
+    raise exception 'FRESH_BACKEND_PARENT_CLAIM_DELIVERY_OFF_REQUIRED';
+  end if;
   relation:='private.enquiry_notification_recipients'::regclass;
   if has_table_privilege('service_role',relation,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER')
     or has_any_column_privilege('service_role',relation,'SELECT,INSERT,UPDATE,REFERENCES') then
@@ -275,7 +289,8 @@ begin
     'public.get_coaching_attendance_email_status()',
     'public.list_coaching_students(date,text)','public.list_coaching_student_profile(uuid,text)',
     'public.list_coaching_practice(uuid,text,date,date,timestamptz,uuid)',
-    'public.list_analytics_monitor_reports()'] loop
+    'public.list_analytics_monitor_reports()', 'public.preview_parent_profile_claim(text)','public.list_my_parent_profiles()',
+    'public.list_parent_profile_onboarding()'] loop
     routine:=to_regprocedure(name);
     if routine is null or (select provolatile from pg_proc where oid=routine)<>'s' then raise exception 'FRESH_BACKEND_READ_RPC_VOLATILITY: %',name;end if;
   end loop;
@@ -286,7 +301,8 @@ begin
     'public.save_coaching_attendance(date,jsonb)','public.save_coaching_feedback(uuid,date,text,text,bigint)',
     'public.send_coaching_attendance_now()',
     'public.save_coaching_practice(uuid,uuid,text,integer,integer,integer)',
-    'private.lock_student_payment_account(uuid)','public.save_enquiry_follow_up(uuid,text,text,text,bigint,uuid)'] loop
+    'private.lock_student_payment_account(uuid)','public.save_enquiry_follow_up(uuid,text,text,text,bigint,uuid)',
+    'public.confirm_parent_profile_claim(text,bigint,jsonb,jsonb)','public.save_my_parent_profile(uuid,bigint,jsonb)'] loop
     routine:=to_regprocedure(name);
     if routine is null or (select position('private.lock_google_registration_user()' in prosrc) from pg_proc where oid=routine)=0 then
       raise exception 'FRESH_BACKEND_WRITE_IDENTITY_LOCK_MISSING: %',name;
@@ -349,7 +365,11 @@ select ns.nspname as schema,p.proname,pg_get_function_identity_arguments(p.oid) 
       'claim_analytics_monitor','finish_analytics_monitor','claim_analytics_monitor_report','prepare_analytics_monitor_report',
       'begin_analytics_monitor_report_send','finish_analytics_monitor_report','list_analytics_monitor_reports',
       'claim_blog_index_monitor','finish_blog_index_monitor','claim_blog_index_monitor_report','prepare_blog_index_monitor_report',
-      'begin_blog_index_monitor_report_send','finish_blog_index_monitor_report'))
+      'begin_blog_index_monitor_report_send','finish_blog_index_monitor_report',
+      'stage_parent_profile_family','preview_parent_profile_claim','confirm_parent_profile_claim','list_my_parent_profiles',
+      'save_my_parent_profile','list_parent_profile_onboarding','create_parent_profile_invitation','cancel_parent_profile_invitation',
+      'set_parent_profile_dispatch','claim_parent_claim_email','prepare_parent_claim_email','set_parent_claim_email_token',
+      'begin_parent_claim_email_send','finish_parent_claim_email'))
   order by ns.nspname,p.proname,arguments;
 select ns.nspname as schema,c.relname,p.polname,p.polcmd,p.polroles,
   encode(sha256(convert_to(coalesce(pg_get_expr(p.polqual,p.polrelid),'')||'|'||coalesce(pg_get_expr(p.polwithcheck,p.polrelid),''),'UTF8')),'hex') as policy_sha256

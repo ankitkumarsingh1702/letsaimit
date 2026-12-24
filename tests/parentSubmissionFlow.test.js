@@ -99,7 +99,7 @@ test("closing during a committed save still notifies the verified parent without
 test("resumed instructions, visible requests and parent errors state the unfinished step accurately", async () => {
   const { vite, React, renderToStaticMarkup, registration } = await modules();
   try {
-    const { OwnRequests, ParentRequestError } = await vite.ssrLoadModule("/src/features/parent/ParentRequests.jsx");
+    const { OwnRequests, ParentRequestError, ParentRequestEmpty } = await vite.ssrLoadModule("/src/features/parent/ParentRequests.jsx");
     const { SiteActionsProvider } = await vite.ssrLoadModule("/src/context/SiteActions.jsx");
     const copy = renderToStaticMarkup(React.createElement(registration.RegistrationResumeNotice));
     assert.match(copy, /Not sent yet/); assert.match(copy, /Confirm consent, then send/);
@@ -107,6 +107,9 @@ test("resumed instructions, visible requests and parent errors state the unfinis
     const page = renderToStaticMarkup(React.createElement(SiteActionsProvider, { value: { openForm: () => {} } }, React.createElement(OwnRequests, { auth })));
     assert.match(page, /<section class="parent-request-history" aria-label="Your registrations and trials">/);
     assert.doesNotMatch(page, /<details class="parent-request-history"/, "saved requests stay visible without opening a disclosure");
+    const empty = renderToStaticMarkup(React.createElement(ParentRequestEmpty));
+    assert.match(empty, /href="\/parent\/\?view=profile"[^>]*>Open my profile<\/a>/, "existing imported parents can find their claimed profile without a fabricated new request");
+    assert.match(empty, /href="\/register\/"/, "the existing new-registration action remains available");
     const error = renderToStaticMarkup(React.createElement(ParentRequestError, { error: "Connection lost. Try again.", loaded: true }));
     assert.match(error, /role="alert"/); assert.match(error, /Showing your previously loaded requests/);
   } finally { await vite.close(); }

@@ -420,6 +420,25 @@
         "unavailableBeforeStart": true
       },
       "attributionConsent": "Original ten keep 2026-12-23; only the four appended guides use 2026-12-24. Existing analytics opt-in and separate unchecked form-source consent, 30-minute expiry/GPC/withdrawal remain required. Historical source labels are not changed or backfilled."
+    },
+    "parentProfileClaims": {
+      "platform": "Supabase",
+      "worker": "admin-notifications",
+      "transport": "gmailSmtp",
+      "cronJob": "letsaimit-admin-notifications",
+      "cronSchedule": "* * * * *",
+      "dispatchSetting": "private.parent_profile_settings.dispatch_enabled",
+      "defaultDispatchEnabled": false,
+      "outbox": "private.parent_profile_invitations",
+      "recipients": "Only the exact eligible, unclaimed, allowlisted guardian email; rechecked before SMTP",
+      "adminRoute": "/admin/?view=parents",
+      "claimRoute": "/parent/claim/",
+      "claimLinks": "64-lowercase-hex token in the URL fragment; only its SHA256 digest is stored",
+      "delivery": "Explicit invitation preparation is separate from the owner-operated mail gate; ambiguous SMTP acceptance is quarantined",
+      "ownership": "Existing verified Google identity matching the exact invitation email, followed by explicit profile and consent confirmation",
+      "sideEffects": "No Auth-user creation, admin membership, billing activation, payment or acquisition event from staging/claim",
+      "source": "supabase/functions/_shared/parent-claim-worker.js",
+      "contract": "docs/PARENT-PROFILE-CLAIMS.md"
     }
   }
 }

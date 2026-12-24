@@ -8,6 +8,7 @@ import { mediaProps } from "../../lib/media.js";
 import { fetchMyRegistrations, takeParentRegistration } from "./parentRequests.js";
 import { useParentTracker } from "../tracker/useParentTracker.js";
 import ParentTracker from "./ParentTracker.jsx";
+import ParentProfiles from "./ParentProfiles.jsx";
 import BillingPanel from "../billing/BillingPanel.jsx";
 import DeleteAccountPanel, { AccountDeletionNotice } from "../account/DeleteAccountPanel.jsx";
 import { readRegistrationDraft } from "../registration/registrationDraft.js";
@@ -19,6 +20,7 @@ const views = [
   { id: "requests", label: "My requests" },
   { id: "payments", label: "Payments" },
   { id: "tracking", label: "Tracking" },
+  { id: "profile", label: "My profile" },
   { id: "account", label: "Account" },
 ];
 
@@ -38,6 +40,7 @@ function ParentIcon({ name }) {
     payments: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 10h18m-14 5h3" /></>,
     tracking: <><rect x="4" y="4" width="16" height="17" rx="2" /><path d="M8 2v4m8-4v4M4 10h16m-12 5 3 3 5-5" /></>,
     account: <><circle cx="12" cy="7" r="4" /><path d="M4 22v-3a8 8 0 0 1 16 0v3" /></>,
+    profile: <><rect x="3" y="3" width="18" height="18" rx="3" /><circle cx="12" cy="9" r="3" /><path d="M6 19a6 6 0 0 1 12 0" /></>,
     success: <><circle cx="12" cy="12" r="9" /><path d="m8 12 3 3 5-6" /></>,
     arrow: <path d="M4 12h15m-6-6 6 6-6 6" />,
   };
@@ -50,6 +53,12 @@ function RegistrationLink({ another = false }) {
 
 export function ParentRequestError({ error, loaded, onRetry }) {
   return error ? <div className="parent-request-error" role="alert"><span>{error}{loaded ? " Showing your previously loaded requests." : ""}</span>{onRetry && <button className="parent-dashboard-text-button" type="button" onClick={onRetry}>Try again</button>}</div> : null;
+}
+
+export function ParentRequestEmpty({ onViewProfile }) {
+  return <div className="parent-request-empty"><ParentIcon name="requests" /><h2>No requests yet</h2><RegistrationLink />
+    <a className="parent-profile-secondary" href="/parent/?view=profile" onClick={onViewProfile}>Open my profile</a>
+  </div>;
 }
 
 export function ParentRequestList({ rows, receivedId, onViewPayments }) {
@@ -241,14 +250,11 @@ export function OwnRequests({ auth }) {
       <section className="parent-request-history" aria-label="Your registrations and trials" hidden={view !== "requests"}>
         <ParentRequestError error={error} loaded={loaded} onRetry={load} />
         {loading && <p className="parent-request-loading" role="status">Loading your saved requests…</p>}
-        {loaded && (rows.length ? <ParentRequestList rows={rows} receivedId={receivedId} onViewPayments={event => changeView(event, "payments")} /> : <div className="parent-request-empty">
-          <ParentIcon name="requests" />
-          <h2>No requests yet</h2>
-          <RegistrationLink />
-        </div>)}
+        {loaded && (rows.length ? <ParentRequestList rows={rows} receivedId={receivedId} onViewPayments={event => changeView(event, "payments")} /> : <ParentRequestEmpty onViewProfile={event => changeView(event, "profile")} />)}
       </section>
       <div hidden={view !== "payments"}><BillingPanel key={auth.user.id} auth={auth} /></div>
       <div hidden={view !== "tracking"}><ParentTracker tracker={tracker} auth={auth} active={view === "tracking"} /></div>
+      <div hidden={view !== "profile"}><ParentProfiles key={auth.user.id} auth={auth} active={view === "profile"} /></div>
       <div hidden={view !== "account"}><DeleteAccountPanel auth={auth} /></div>
     </div>
   </div>;
