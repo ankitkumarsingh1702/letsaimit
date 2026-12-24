@@ -1,7 +1,7 @@
 import * as React from "react";
 import ActionNotice from "../../components/ActionNotice.jsx";
 import { formatIST } from "./admin-model.js";
-import { fetchParentOnboarding, createParentInvitation, cancelParentInvitation, parentOnboardingLabel, parentInvitationState, canPrepareParentInvitation } from "./parentOnboardingData.js";
+import { fetchParentOnboarding, createParentInvitation, cancelParentInvitation, parentOnboardingLabel, parentInvitationState, canPrepareParentInvitation, parentClaimCopyStatus } from "./parentOnboardingData.js";
 import { PARENT_CLAIM_EMAIL_COPY } from "../../../supabase/functions/_shared/parent-claim-email.js";
 import "./parent-onboarding.css";
 
@@ -67,7 +67,7 @@ export default function ParentOnboarding({ auth, headingRef, navigationRef }) {
           <p className="adm-dialog-note">Imported profiles keep their existing-family origin. Preparing or claiming a profile does not create a new admission, charge, invoice or payment record.</p>
         </div></section>
         <section className="adm-card" aria-label="Claim invitation"><div className="adm-card-heading"><div><h2>Claim invitation</h2><p>{family.invitation ? parentOnboardingLabel(parentInvitationState(family.invitation, now)) : "Not prepared"}</p></div></div><div className="parent-onboarding-body">
-          {family.invitation && <dl><dt>Expires</dt><dd>{date(family.invitation.expiresAt)}</dd><dt>SMTP accepted</dt><dd>{date(family.invitation.sentAt)}</dd><dt>Delivery</dt><dd>{family.invitation.state === "sent" ? "Inbox delivery unverified" : parentOnboardingLabel(parentInvitationState(family.invitation, now))}</dd></dl>}
+          {family.invitation && <dl><dt>Expires</dt><dd>{date(family.invitation.expiresAt)}</dd><dt>Guardian SMTP accepted</dt><dd>{date(family.invitation.sentAt)}</dd><dt>Delivery</dt><dd>{family.invitation.state === "sent" ? "Inbox delivery unverified" : parentOnboardingLabel(parentInvitationState(family.invitation, now))}</dd><dt>Admin copies</dt><dd>{parentClaimCopyStatus(family.invitation)}</dd></dl>}
           <details className="parent-onboarding-preview"><summary>Preview invitation email</summary><p><strong>To:</strong> {family.email}</p><p><strong>Subject:</strong> {PARENT_CLAIM_EMAIL_COPY.subject}</p><p>Hi {family.parentName},</p><p>{PARENT_CLAIM_EMAIL_COPY.intro}</p><p><strong>Review and claim my profile</strong></p><p>{PARENT_CLAIM_EMAIL_COPY.instruction}</p><p>{family.invitation ? `Link expires: ${date(family.invitation.expiresAt)}` : "The secure, expiring link is generated when sending begins."}</p><p>{PARENT_CLAIM_EMAIL_COPY.note}</p><p>{PARENT_CLAIM_EMAIL_COPY.support}</p><p>Thank you,<br />Team LetsAimIt</p></details>
           {canCreate && <><label className="parent-onboarding-confirm"><input type="checkbox" checked={confirmed} disabled={Boolean(busy)} onChange={event => setConfirmed(event.target.checked)} /><span>I reviewed this family and the recipient email.{saved.dispatchEnabled ? " I authorize this invitation email." : " Keep email delivery paused."}</span></label><button type="button" className="adm-button adm-button-dark" disabled={!confirmed || Boolean(busy)} onClick={() => mutate("create")}>{busy === "create" ? "Preparing…" : saved.dispatchEnabled ? "Queue invitation email" : "Prepare invitation"}</button></>}
           {canCancel && <button type="button" className="adm-button adm-button-white" disabled={Boolean(busy)} onClick={() => mutate("cancel")}>{busy === "cancel" ? "Cancelling…" : "Cancel invitation"}</button>}

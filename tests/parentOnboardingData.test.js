@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseParentOnboarding, fetchParentOnboarding, createParentInvitation, cancelParentInvitation, parentOnboardingLabel, parentInvitationState, hasActiveParentInvitation, canPrepareParentInvitation } from "../src/features/admin/parentOnboardingData.js";
+import { parseParentOnboarding, fetchParentOnboarding, createParentInvitation, cancelParentInvitation, parentOnboardingLabel, parentInvitationState, hasActiveParentInvitation, canPrepareParentInvitation, parentClaimCopyStatus } from "../src/features/admin/parentOnboardingData.js";
 import { readAdminNavigation } from "../src/features/admin/register-navigation.js";
 
 const id = "10000000-0000-4000-8000-000000000001", invitationId = "30000000-0000-4000-8000-000000000001";
@@ -8,6 +8,35 @@ const child = { id: "20000000-0000-4000-8000-000000000001", childName: "Syntheti
 const family = () => ({ id, revision: 1, parentName: "Synthetic guardian", email: "guardian@example.test", phone: "+919876543210", phoneCountry: "IN", community: "Synthetic community", address: "", children: [{ ...child }], claimedAt: null, profileComplete: true, eligible: true, holdReason: "", source: { spreadsheetId: "synthetic-sheet", sheetId: 123, rowNumber: 5 }, state: "unclaimed", readinessIssues: [], invitation: null });
 const snapshot = () => ({ dispatchEnabled: false, families: [family()] });
 const invitation = () => ({ id: invitationId, state: "pending", expiresAt: "2026-12-31T12:00:00Z", sentAt: null, attempts: 0, failureCode: "" });
+
+test("admin CC progress preserves historical and unrecorded states and reports partial SMTP role acceptance truthfully", () => {
+  const value = snapshot(); value.families[0].invitation = invitation();
+  assert.equal(parseParentOnboarding(value), value);
+  assert.equal(parentClaimCopyStatus(value.families[0].invitation), "No CC receipt recorded on this invitation.");
+  Object.assign(value.families[0].invitation, { ccRequired: false, ccRecipients: null, deliveryReceipt: null });
+  assert.equal(parseParentOnboarding(value), value);
+  Object.assign(value.families[0].invitation, { ccRequired: true });
+  assert.equal(parseParentOnboarding(value), value);
+  assert.match(parentClaimCopyStatus(value.families[0].invitation), /no recorded SMTP result/);
+  assert.doesNotMatch(parentClaimCopyStatus(value.families[0].invitation), /0 SMTP accepted/);
+  Object.assign(value.families[0].invitation, { state: "sent", ccRecipients: ["staff-a@example.test", "staff-b@example.test"], deliveryReceipt: { version: 1, attempt: 1, phase: "smtp", parent: "accepted", cc: ["accepted", "unknown"], uniqueEnvelopeCount: 3 } });
+  assert.equal(parseParentOnboarding(value), value);
+  assert.equal(parentOnboardingLabel(value.families[0].invitation.state), "SMTP accepted");
+  assert.match(parentClaimCopyStatus(value.families[0].invitation), /1 SMTP accepted, 0 rejected, 1 unknown/);
+  assert.match(parentClaimCopyStatus(value.families[0].invitation), /3 unique message recipients including the guardian/);
+  assert.match(parentClaimCopyStatus(value.families[0].invitation), /Inbox delivery is unverified/);
+  value.families[0].invitation.deliveryReceipt = { version: 1, attempt: 1, phase: "not_attempted", parent: "not_attempted", cc: ["not_attempted", "not_attempted"], uniqueEnvelopeCount: null };
+  assert.equal(parseParentOnboarding(value), value);
+  assert.match(parentClaimCopyStatus(value.families[0].invitation), /not attempted/);
+});
+
+test("admin projection rejects malformed or private CC receipts without exposing provider details", () => {
+  const baseline = { ...invitation(), ccRequired: true, ccRecipients: ["staff-a@example.test", "staff-b@example.test"], deliveryReceipt: { version: 1, attempt: 1, phase: "smtp", parent: "accepted", cc: ["accepted", "rejected"], uniqueEnvelopeCount: 3 } };
+  for (const modify of [i => { i.ccRequired = "true"; }, i => { i.ccRecipients = ["display <staff-a@example.test>", "staff-b@example.test"]; }, i => { i.ccRecipients.reverse(); }, i => { i.deliveryReceipt.cc = ["accepted"]; }, i => { i.deliveryReceipt.parent = "delivered"; }, i => { i.deliveryReceipt.response = "Private provider detail"; }, i => { i.deliveryReceipt.uniqueEnvelopeCount = 0; }, i => { i.deliveryReceipt.phase = "not_attempted"; }, i => { i.ccRequired = false; }, i => { i.ccRecipients = null; }]) {
+    const value = snapshot(); value.families[0].invitation = structuredClone(baseline); modify(value.families[0].invitation);
+    assert.throws(() => parseParentOnboarding(value), /^Error: invalid_onboarding_response$/);
+  }
+});
 
 test("native onboarding projection retains sibling records and unavailable details without inventing completeness or a delivery", () => {
   const value = snapshot(); value.families[0].children.push({ ...child, id: "20000000-0000-4000-8000-000000000002", age: "7" });

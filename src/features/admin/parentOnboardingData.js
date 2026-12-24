@@ -31,6 +31,34 @@ function singleMailbox(value) {
     && /^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i.test(domain);
 }
 
+const recipientStates = new Set(["not_attempted", "accepted", "rejected", "unknown"]);
+function copyReceiptValid(invitation) {
+  if (invitation.ccRequired === undefined && invitation.ccRecipients === undefined && invitation.deliveryReceipt === undefined) return true;
+  if (typeof invitation.ccRequired !== "boolean") return false;
+  const copies = invitation.ccRecipients, receipt = invitation.deliveryReceipt;
+  if (copies !== null && (!Array.isArray(copies) || copies.length !== 2 || !copies.every(singleMailbox)
+    || copies[0] >= copies[1] || copies.some(email => email !== email.toLowerCase()))) return false;
+  if (!invitation.ccRequired) return copies === null && receipt === null;
+  if (receipt === null) return true;
+  if (!isRecord(receipt) || Object.keys(receipt).sort().join(",") !== "attempt,cc,parent,phase,uniqueEnvelopeCount,version"
+    || receipt.version !== 1 || !Number.isSafeInteger(receipt.attempt) || receipt.attempt < 1 || receipt.attempt > 5
+    || !["not_attempted", "smtp"].includes(receipt.phase) || !recipientStates.has(receipt.parent)
+    || !Array.isArray(receipt.cc) || receipt.cc.length !== 2 || !receipt.cc.every(state => recipientStates.has(state))) return false;
+  if (receipt.phase === "not_attempted") return [receipt.parent, ...receipt.cc].every(state => state === "not_attempted")
+    && receipt.uniqueEnvelopeCount === null;
+  return copies !== null && [2, 3].includes(receipt.uniqueEnvelopeCount) && ![receipt.parent, ...receipt.cc].includes("not_attempted");
+}
+
+/** These are SMTP role receipts, never an assertion of inbox delivery or distinct Cc headers. */
+export function parentClaimCopyStatus(invitation) {
+  if (!invitation?.ccRequired) return "No CC receipt recorded on this invitation.";
+  const receipt = invitation.deliveryReceipt;
+  if (!receipt) return "Required admin copies have no recorded SMTP result yet.";
+  const counts = Object.fromEntries([...recipientStates].map(state => [state, receipt.cc.filter(value => value === state).length]));
+  if (receipt.phase === "not_attempted") return "Admin copies were not attempted. Inbox delivery is unverified.";
+  return `Admin copy roles: ${counts.accepted} SMTP accepted, ${counts.rejected} rejected, ${counts.unknown} unknown. ${receipt.uniqueEnvelopeCount} unique message recipients including the guardian. Inbox delivery is unverified.`;
+}
+
 function familyValid(family) {
   return isRecord(family) && !hasPrivateCapability(family) && UUID.test(family.id || "")
     && Number.isSafeInteger(family.revision) && family.revision > 0
@@ -62,7 +90,7 @@ export function parseParentOnboarding(value) {
       || !UUID.test(invitation.id || "") || !text(invitation.state, 40)
       || !instant(invitation.expiresAt) || invitation.expiresAt === null || !instant(invitation.sentAt)
       || !Number.isSafeInteger(invitation.attempts) || invitation.attempts < 0 || invitation.attempts > 5
-      || !text(invitation.failureCode, 60))) throw new Error("invalid_onboarding_response");
+      || !text(invitation.failureCode, 60) || !copyReceiptValid(invitation))) throw new Error("invalid_onboarding_response");
   }
   if (new Set(value.families.map(f => f.id)).size !== value.families.length) throw new Error("invalid_onboarding_response");
   return value;
