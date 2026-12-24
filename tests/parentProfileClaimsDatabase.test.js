@@ -41,7 +41,9 @@ test('legacy preprofiles require a real Google claim without fabricating registr
  const actor=(u,name,args=[])=>as('authenticated',u,()=>rpc(name,args));
  const stage=async payload=>(await service('stage_parent_profile_family',[payload])).family;
  const read=async(id)=>(await query('select private.parent_profile_projection($1) value',[id])).rows[0].value;
- const invite=async f=>service('create_parent_profile_invitation',[f.id,f.revision,new Date(Date.now()+86400000).toISOString()]);
+ // These retained scenarios exercise the original non-CC invitation protocol on
+ // the full schema. Required-CC defaults and new RPCs have their own end-to-end suite.
+ const invite=async f=>{const value=await service('create_parent_profile_invitation',[f.id,f.revision,new Date(Date.now()+86400000).toISOString()]);await query('update private.parent_profile_invitations set cc_required=false where id=$1',[value.invitation.id]);return value;};
  const ready=async(payload=input())=>{
   let f=await stage(payload);const invitation=await invite(f);f=invitation.family;
   await service('set_parent_profile_dispatch',[true]);const job=await service('claim_parent_claim_email');

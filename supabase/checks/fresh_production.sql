@@ -45,7 +45,8 @@ declare production_ref text:=current_setting('letsaimit.production_ref',true);
     'public.get_blog_growth_enquiry_metrics(timestamptz,timestamptz)',
     'public.stage_parent_profile_family(jsonb)','public.set_parent_profile_dispatch(boolean)','public.claim_parent_claim_email()',
     'public.prepare_parent_claim_email(uuid,uuid)','public.set_parent_claim_email_token(uuid,uuid,text)',
-    'public.begin_parent_claim_email_send(uuid,uuid,text)','public.finish_parent_claim_email(uuid,uuid,text,text)'];
+    'public.begin_parent_claim_email_send(uuid,uuid,text)','public.finish_parent_claim_email(uuid,uuid,text,text)',
+    'public.begin_parent_claim_email_send_cc(uuid,uuid,text,text[])','public.finish_parent_claim_email_cc(uuid,uuid,jsonb,text)'];
   authenticated_rpcs text[]:=array['public.is_admin()','public.submit_registration(jsonb)','public.list_my_registrations()',
     'public.save_enquiry_follow_up(uuid,text,text,text,bigint,uuid)',
     'public.review_registration(uuid,text,bigint)','public.review_registration(uuid,text,bigint,integer)',
@@ -96,6 +97,16 @@ begin
       where a.attrelid='private.parent_profile_settings'::regclass and a.attname='dispatch_enabled' and a.attnotnull
         and pg_get_expr(d.adbin,d.adrelid)='false') then
     raise exception 'FRESH_BACKEND_PARENT_CLAIM_DELIVERY_OFF_REQUIRED';
+  end if;
+  if not exists(select 1 from pg_attribute a join pg_attrdef d on d.adrelid=a.attrelid and d.adnum=a.attnum
+      where a.attrelid='private.parent_profile_invitations'::regclass and a.attname='cc_required'
+        and a.atttypid='boolean'::regtype and a.attnotnull and not a.attisdropped and pg_get_expr(d.adbin,d.adrelid)='true')
+    or not exists(select 1 from pg_attribute where attrelid='private.parent_profile_invitations'::regclass
+      and attname='cc_recipients' and atttypid='text[]'::regtype and not attnotnull and not attisdropped)
+    or not exists(select 1 from pg_attribute where attrelid='private.parent_profile_invitations'::regclass
+      and attname='delivery_receipt' and atttypid='jsonb'::regtype and not attnotnull and not attisdropped)
+    or has_function_privilege('service_role','private.parent_claim_cc_addresses(text[])','EXECUTE') then
+    raise exception 'FRESH_BACKEND_PARENT_CLAIM_CC_CONFIGURATION_REQUIRED';
   end if;
   relation:='private.enquiry_notification_recipients'::regclass;
   if has_table_privilege('service_role',relation,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER')
@@ -369,7 +380,7 @@ select ns.nspname as schema,p.proname,pg_get_function_identity_arguments(p.oid) 
       'stage_parent_profile_family','preview_parent_profile_claim','confirm_parent_profile_claim','list_my_parent_profiles',
       'save_my_parent_profile','list_parent_profile_onboarding','create_parent_profile_invitation','cancel_parent_profile_invitation',
       'set_parent_profile_dispatch','claim_parent_claim_email','prepare_parent_claim_email','set_parent_claim_email_token',
-      'begin_parent_claim_email_send','finish_parent_claim_email'))
+      'begin_parent_claim_email_send','finish_parent_claim_email','begin_parent_claim_email_send_cc','finish_parent_claim_email_cc'))
   order by ns.nspname,p.proname,arguments;
 select ns.nspname as schema,c.relname,p.polname,p.polcmd,p.polroles,
   encode(sha256(convert_to(coalesce(pg_get_expr(p.polqual,p.polrelid),'')||'|'||coalesce(pg_get_expr(p.polwithcheck,p.polrelid),''),'UTF8')),'hex') as policy_sha256
