@@ -3,7 +3,7 @@ import { fetchMyParentProfiles, parentProfileDraft, saveMyParentProfile } from "
 import ParentProfileFields from "./ParentProfileFields.jsx";
 import "./parent-profiles.css";
 
-const display = value => value || "Not yet added";
+const display = value => value || "We’ll update this soon.";
 export function ParentFamilyDetails({ family }) {
   return <><dl className="parent-profile-facts"><dt>Parent or guardian</dt><dd>{display(family.parentName)}</dd><dt>Account email</dt><dd>{family.email}</dd><dt>Phone</dt><dd>{display(family.phone)}</dd><dt>Community</dt><dd>{display(family.community)}</dd><dt>Address</dt><dd>{display(family.address)}</dd></dl>
     {family.children.map(child => <section className="parent-profile-child" key={child.id}><h3>{child.childName || "Child details"}</h3><dl className="parent-profile-facts"><dt>Age</dt><dd>{child.age ? `${child.age} years` : "Not yet added"}</dd><dt>School</dt><dd>{display(child.school)}</dd><dt>Sport or programme</dt><dd>{display(child.sport)}</dd><dt>Coaching community</dt><dd>{display(child.community)}</dd></dl></section>)}
@@ -91,7 +91,7 @@ export default function ParentProfiles({ auth, active = true }) {
       {editing === family.id ? <ParentProfileEditor key={`${auth.user.id}:${family.id}`} family={family} auth={auth} onSaved={saved} onCancel={() => setEditing(null)} /> : <>
         {!family.profileComplete && <p className="parent-profile-caption">Some details are still pending. You can add or correct them using Edit profile.</p>}
         <ParentFamilyDetails family={family} />
-        <p className="parent-profile-caption">Your coaching programme, schedule and fees need separate confirmation from the LetsAimIt team. Confirmed payment and coaching records appear in Payments and Tracking when available.</p>
+        <p className="parent-profile-caption">We’ll update your programme, batch and fee details soon. Confirmed payment and coaching records appear in Payments and Tracking when available.</p>
       </>}
     </article>)}
   </section>;
