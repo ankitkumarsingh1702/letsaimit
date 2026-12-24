@@ -1,5 +1,6 @@
 import nodemailer from "npm:nodemailer@10.4.0";
 import { createNotificationHandler, validateMailConfiguration } from "../_shared/notification-worker.js";
+import { drainParentClaimEmails } from "../_shared/parent-claim-worker.js";
 
 const env = (name: string) => Deno.env.get(name) || "";
 const config = {
@@ -15,7 +16,11 @@ async function rpc(name: string, body: Record<string, unknown>) {
     method: "POST", headers: { "Content-Type": "application/json", apikey: serviceKey, Authorization: `Bearer ${serviceKey}` },
     body: JSON.stringify(body), signal: AbortSignal.timeout(8000),
   });
-  if (!result.ok) throw new Error("rpc_failed");
+  if (!result.ok) {
+    let code = "";
+    try { const body = await result.json(); if (body?.code === "PGRST202") code = body.code; } catch { /* Provider details stay private. */ }
+    throw Object.assign(new Error("rpc_failed"), { code });
+  }
   return result.json();
 }
 
@@ -46,5 +51,7 @@ Deno.serve(createNotificationHandler({
     validateMailConfiguration(config);
     if (!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(supabaseUrl) || !serviceKey) throw new Error("configuration_error");
   },
-  rpc, sendEmail, log: (entry: unknown) => console.info(JSON.stringify(entry)),
+  rpc, sendEmail,
+  drainParentClaims: (budget: { deadline: number; maxJobs: number }) => drainParentClaimEmails({ rpc, sendEmail, dashboardOrigin: config.dashboardOrigin, ...budget }),
+  log: (entry: unknown) => console.info(JSON.stringify(entry)),
 }));

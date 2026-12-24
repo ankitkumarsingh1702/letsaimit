@@ -9,7 +9,7 @@ import { localPages } from "../src/features/locations/local-pages.js";
 import { syncPageMeta } from "../src/lib/routes.js";
 
 const origin = "https://letsaimit.com";
-const privatePages = ["admin", "parent", "coaching", "signin", "register", "notfound"];
+const privatePages = ["admin", "parent", "parentclaim", "coaching", "signin", "register", "notfound"];
 const hasType = (node, type) => [node["@type"]].flat().includes(type);
 
 test("the public inventory is explicit and search permission belongs to production public pages", () => {

@@ -17,6 +17,7 @@ export function validateAuthReturnTarget(value) {
   try { url = new URL(value, "https://letsaimit.com"); } catch { return null; }
   if (url.origin !== "https://letsaimit.com") return null;
   const entries = [...url.searchParams];
+  if (url.pathname === "/parent/claim/") return entries.length ? null : "/parent/claim/";
   if (url.pathname === "/coach-dashboard/") {
     if (!entries.length) return "/coach-dashboard/";
     if (entries.length === 1 && entries[0][0] === "date" && validTrackerDate(entries[0][1])) return `/coach-dashboard/?date=${entries[0][1]}`;
@@ -25,7 +26,7 @@ export function validateAuthReturnTarget(value) {
   if (url.pathname === "/register/" && entries.length === 1 && url.searchParams.get("resume") === "enrol") return "/register/?resume=enrol";
   if (url.pathname === "/parent/") {
     if (!entries.length) return "/parent/";
-    if (entries.length === 1 && entries[0][0] === "view" && ["dashboard", "requests", "payments", "tracking", "tracker", "account"].includes(entries[0][1])) return `/parent/?view=${entries[0][1]}`;
+    if (entries.length === 1 && entries[0][0] === "view" && ["dashboard", "requests", "payments", "tracking", "tracker", "profile", "account"].includes(entries[0][1])) return `/parent/?view=${entries[0][1]}`;
     if (entries.length !== 1 || entries[0][0] !== "resume" || !["trial", "enrol"].includes(entries[0][1])) return null;
     return `/parent/?resume=${entries[0][1]}`;
   }

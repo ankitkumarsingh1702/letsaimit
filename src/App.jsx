@@ -21,6 +21,7 @@ import Admin from "./pages/Admin.jsx";
 import SignIn from "./pages/SignIn.jsx";
 import Register from "./pages/Register.jsx";
 import ParentRequests from "./features/parent/ParentRequests.jsx";
+import ParentProfileClaim from "./features/parent/ParentProfileClaim.jsx";
 import StaffTracker from "./features/tracker/StaffTracker.jsx";
 import { AdminAuthProvider } from "./context/AdminAuth.jsx";
 import AnalyticsConsent from "./components/AnalyticsConsent.jsx";
@@ -52,6 +53,7 @@ var pages = {
   signin: SignIn,
   register: Register,
   parent: ParentRequests,
+  parentclaim: ParentProfileClaim,
   coaching: StaffTracker,
   notfound: NotFound,
 };
@@ -59,7 +61,7 @@ var formKinds = new Set(["trial", "society"]);
 function App({ initialPage = "home" } = {}) {
   let page = useHashRoute(initialPage);
   let Page = pages[page];
-  const workspace = ["admin", "parent", "coaching"].includes(page);
+  const workspace = ["admin", "parent", "parentclaim", "coaching"].includes(page);
   let mainRef = React.useRef(null);
   let formOpenerRef = React.useRef(null);
   let mediaOpenerRef = React.useRef(null);
@@ -167,7 +169,7 @@ function App({ initialPage = "home" } = {}) {
         <RelatedPages page={page} />
       </main>
       {!workspace && page !== "register" && <Footer />}
-      {page !== "admin" && <>
+      {page !== "admin" && page !== "parentclaim" && <>
       {page !== "register" && <ContactDialog
         kind={formKind}
         initialSport={formContext?.sport}

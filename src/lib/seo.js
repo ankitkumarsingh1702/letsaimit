@@ -61,6 +61,7 @@ export const PAGE_META = {
   signin: { path: "/sign-in/", title: "Sign in", description: "Sign in with your approved Google account to open the LetsAimIt team dashboard.", indexable: false, kind: "utility" },
   register: { path: "/register/", title: "Register your child", description: "Register your child for LetsAimIt coaching.", indexable: false, kind: "utility" },
   parent: { path: "/parent/", title: "Parent dashboard", description: "View your child’s requests, fees, attendance and weekly coaching feedback.", indexable: false, kind: "private" },
+  parentclaim: { path: "/parent/claim/", title: "Claim your parent profile", description: "Sign in to review and claim your private LetsAimIt parent profile.", indexable: false, kind: "private" },
   coaching: { path: "/coach-dashboard/", title: "Coaching tracker", description: "Private attendance and weekly feedback for the LetsAimIt coaching team.", indexable: false, kind: "private" },
 };
 
