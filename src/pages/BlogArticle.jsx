@@ -29,7 +29,8 @@ export function BlogArticle({ article }) {
     .map(id => articles.find(item => item.id === id))
     .filter(Boolean);
   const mins = estimateReadMinutes(article);
-  const closingCta = BLOG_ATTRIBUTION_PATHS.includes(article.path) ? article.coachingCta : null;
+  const closingCta = BLOG_ATTRIBUTION_PATHS.includes(article.path) || article.coachingCta?.closing === true
+    ? article.coachingCta : null;
 
   return <div className="blogs-surface">
     <div className="blog-article-page wrap">
