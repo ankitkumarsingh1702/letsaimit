@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseParentOnboarding, fetchParentOnboarding, createParentInvitation, cancelParentInvitation, parentOnboardingLabel } from "../src/features/admin/parentOnboardingData.js";
+import { parseParentOnboarding, fetchParentOnboarding, createParentInvitation, cancelParentInvitation, parentOnboardingLabel, parentInvitationState, hasActiveParentInvitation, canPrepareParentInvitation } from "../src/features/admin/parentOnboardingData.js";
 import { readAdminNavigation } from "../src/features/admin/register-navigation.js";
 
 const id = "10000000-0000-4000-8000-000000000001", invitationId = "30000000-0000-4000-8000-000000000001";
@@ -60,4 +60,59 @@ test("prepare/cancel need correlated saved receipts, exact profile revision and 
 test("parent-profile navigation is private view selection and cannot bring register attribution or follow-up scope with it", () => {
   assert.deepEqual(readAdminNavigation("?view=parents&table=trial&blog=/blogs/kids-fitness-programmes-bangalore/&followUp=open"), { view: "parents", table: "enrol", blog: null, followUp: null });
   assert.equal(readAdminNavigation("?view=parents&view=register").view, "overview");
+});
+
+test("expired pending/sent invitations allow reviewed replacement while in-flight or uncertain delivery remains quarantined", () => {
+  const now = Date.parse("2026-12-24T12:00:00Z");
+  for (const state of ["pending", "sent"]) {
+    const value = family(); value.invitation = { ...invitation(), state, expiresAt: new Date(now + 1).toISOString() };
+    assert.equal(hasActiveParentInvitation(value, now), true);
+    assert.equal(canPrepareParentInvitation(value, now), false);
+    value.invitation.expiresAt = new Date(now).toISOString();
+    assert.equal(parentInvitationState(value.invitation, now), "expired");
+    assert.equal(hasActiveParentInvitation(value, now), false);
+    assert.equal(canPrepareParentInvitation(value, now), true);
+  }
+  for (const state of ["processing", "sending", "unconfirmed"]) {
+    const value = family(); value.invitation = { ...invitation(), state, expiresAt: new Date(now - 1).toISOString() };
+    assert.equal(parentInvitationState(value.invitation, now), state);
+    assert.equal(hasActiveParentInvitation(value, now), true);
+    assert.equal(canPrepareParentInvitation(value, now), false);
+  }
+  const invalidExpiry = family(); invalidExpiry.invitation = { ...invitation(), state: "sent", expiresAt: "invalid" };
+  assert.equal(hasActiveParentInvitation(invalidExpiry, now), true, "malformed expiry cannot authorise another invitation");
+});
+
+test("eligible staged families may receive an invitation before age confirmation without being labelled complete", () => {
+  const value = snapshot();
+  value.families[0].children[0].age = "";
+  value.families[0].profileComplete = false;
+  value.families[0].readinessIssues = ["child_age_missing", "programme_pending"];
+  const saved = parseParentOnboarding(value).families[0];
+  assert.equal(canPrepareParentInvitation(saved), true);
+  assert.equal(saved.profileComplete, false);
+  assert.equal(saved.children[0].age, "");
+  assert.deepEqual(saved.readinessIssues, ["child_age_missing", "programme_pending"]);
+  for (const modify of [
+    f => { f.eligible = false; f.state = "held"; }, f => { f.state = "claimed"; f.claimedAt = "2026-12-24T12:00:00Z"; },
+    f => { f.state = "held"; }, f => { f.email = ""; }, f => { f.email = "parent@example.test,other@example.test"; },
+    f => { f.email = "a..b@example.test"; }, f => { f.parentName = " "; }, f => { f.phone = ""; },
+    f => { f.phone = "not-a-phone"; }, f => { f.children[0].childName = " "; }, f => { f.revision = 0; },
+  ]) {
+    const invalid = structuredClone(saved); modify(invalid);
+    assert.equal(canPrepareParentInvitation(invalid), false, "age flexibility cannot bypass recipient, hold or ownership checks");
+  }
+});
+
+test("a replacement for an expired sent invitation is a new explicit correlated RPC, not an automatic resend", async () => {
+  const now = Date.parse("2026-12-24T12:00:00Z"), value = family(), calls = [];
+  value.invitation = { ...invitation(), state: "sent", expiresAt: new Date(now - 1).toISOString(), sentAt: new Date(now - 86400000).toISOString() };
+  assert.equal(canPrepareParentInvitation(value, now), true);
+  assert.equal(calls.length, 0, "checking eligibility never queues another invitation");
+  const expiry = new Date(now + 6 * 86400000).toISOString(), next = { ...invitation(), id: "30000000-0000-4000-8000-000000000002", expiresAt: expiry };
+  const client = { rpc: async (name, args) => { calls.push({ name, args }); return { data: { ok: true, family: { ...value, revision: 2 }, invitation: next }, error: null }; } };
+  const result = await createParentInvitation(client, value, expiry);
+  assert.equal(result.invitation.id, next.id);
+  assert.deepEqual(calls, [{ name: "create_parent_profile_invitation", args: { p_family_id: value.id, p_expected_revision: 1, p_expires_at: expiry } }]);
+  assert.equal(value.invitation.state, "sent", "the original delivery history was not overwritten locally");
 });

@@ -172,6 +172,37 @@ test('legacy preprofiles require a real Google claim without fabricating registr
   const f=await stage(input({email:other.email,children:[{childName:'Synthetic child',age:'9',linkedRegistrationId:saved.id}]}));assert.equal(f.children[0].linkedRegistrationId,saved.id);
   assert.equal((await query('select parent_user_id from public.registrations where id=$1',[saved.id])).rows[0].parent_user_id,other.id);
  });
+ await each('reviewed linked fields materialize for a null claim and explicit optional clears remain authoritative',async()=>{
+  const registration={full_name:'Verified existing guardian',email:parent.email,phone:'+12025550123',metadata:{submissionId:randomUUID(),formType:'trial',childName:'Existing child',age:'9',school:'Legacy school',community:'Legacy community',sport:'Basketball',phoneCountry:'US',guardianConsent:true,consentVersion:'2026-11-09'}};
+  const saved=await actor(parent,'submit_registration',[registration]);
+  // Synthetic historical fixture: current public submission deliberately drops
+  // school. Preserve an explicit legacy school value to exercise its fallback.
+  await db.exec('alter table public.registrations disable trigger user');
+  try{await query('update public.registrations set metadata=metadata||$2::jsonb where id=$1',[saved.id,{school:'Legacy school'}]);}
+  finally{await db.exec('alter table public.registrations enable trigger user');}
+  const {f,token}=await ready(input({children:[{childName:'Reviewed child',age:'9',school:'',sport:'',community:'',linkedRegistrationId:saved.id}]}));
+  assert.equal(f.children[0].school,'Legacy school');assert.equal(f.children[0].sport,'Basketball');assert.equal(f.children[0].community,'Legacy community');
+  const claimed=await actor(parent,'confirm_parent_profile_claim',[token,f.revision,consent]);
+  assert.equal(claimed.family.children[0].school,'Legacy school');assert.equal(claimed.family.children[0].sport,'Basketball');assert.equal(claimed.family.children[0].community,'Legacy community');
+  const correction=edit(claimed.family);correction.children[0].school='';correction.children[0].sport='';correction.children[0].community='';
+  const cleared=await actor(parent,'save_my_parent_profile',[f.id,claimed.family.revision,correction]);assert.deepEqual(edit(cleared.family),correction);
+  assert.equal((await actor(parent,'list_my_parent_profiles')).families[0].children[0].school,'');
+  const retry=await actor(parent,'confirm_parent_profile_claim',[token,f.revision,consent]);assert.equal(retry.duplicate,true);assert.equal(retry.family.children[0].school,'');
+  const original=(await query('select metadata from public.registrations where id=$1',[saved.id])).rows[0].metadata;assert.equal(original.school,'Legacy school');assert.equal(original.sport,'Basketball');
+ });
+ await each('an initial explicit correction can clear linked optional values without a false saved receipt',async()=>{
+  const registration={full_name:'Verified existing guardian',email:parent.email,phone:'+12025550123',metadata:{submissionId:randomUUID(),formType:'trial',childName:'Existing child',age:'9',school:'Legacy school',community:'Legacy community',sport:'Basketball',phoneCountry:'US',guardianConsent:true,consentVersion:'2026-11-09'}};
+  const saved=await actor(parent,'submit_registration',[registration]);
+  // Synthetic historical fixture: current public submission deliberately drops
+  // school. Preserve an explicit legacy school value to exercise its fallback.
+  await db.exec('alter table public.registrations disable trigger user');
+  try{await query('update public.registrations set metadata=metadata||$2::jsonb where id=$1',[saved.id,{school:'Legacy school'}]);}
+  finally{await db.exec('alter table public.registrations enable trigger user');}
+  const {f,token}=await ready(input({children:[{childName:'Reviewed child',age:'9',school:'',sport:'',community:'',linkedRegistrationId:saved.id}]}));
+  const correction=edit(f);correction.children[0].school='';correction.children[0].sport='';correction.children[0].community='';
+  const claimed=await actor(parent,'confirm_parent_profile_claim',[token,f.revision,consent,correction]);assert.deepEqual(edit(claimed.family),correction);
+  const listed=(await actor(parent,'list_my_parent_profiles')).families[0];assert.equal(listed.children[0].school,'');assert.equal(listed.children[0].sport,'');assert.equal(listed.children[0].community,'');
+ });
  await each('real deletion preparation scrubs claimed profile/allowlist/jobs and blocks stale JWTs',async()=>{
   const {f,token}=await ready();await actor(parent,'confirm_parent_profile_claim',[token,f.revision,consent]);
   await service('prepare_account_deletion',[parent.id,'2026-11-11',true]);

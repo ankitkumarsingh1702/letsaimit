@@ -103,12 +103,16 @@ returns jsonb language sql stable security definer set search_path='' as $$
   select jsonb_build_object('id',f.id,'revision',f.revision,'parentName',f.parent_name,'email',f.email,'phone',f.phone,
     'phoneCountry',f.phone_country,'community',f.community,'address',f.address,'claimedAt',f.claimed_at,
     'children',coalesce((select jsonb_agg(jsonb_build_object('id',c.id,
-      'childName',coalesce(nullif(c.child_name,''),r.metadata->>'childName',''),'age',coalesce(nullif(c.age,''),r.metadata->>'age',''),
-      'school',coalesce(nullif(c.school,''),r.metadata->>'school',''),'sport',coalesce(nullif(c.sport,''),r.metadata->>'sport',''),
-      'community',coalesce(nullif(c.community,''),r.metadata->>'community',''),'linkedRegistrationId',c.linked_registration_id) order by c.position)
+      'childName',case when f.claimed_at is null then coalesce(nullif(c.child_name,''),r.metadata->>'childName','') else c.child_name end,
+      'age',case when f.claimed_at is null then coalesce(nullif(c.age,''),r.metadata->>'age','') else c.age end,
+      'school',case when f.claimed_at is null then coalesce(nullif(c.school,''),r.metadata->>'school','') else c.school end,
+      'sport',case when f.claimed_at is null then coalesce(nullif(c.sport,''),r.metadata->>'sport','') else c.sport end,
+      'community',case when f.claimed_at is null then coalesce(nullif(c.community,''),r.metadata->>'community','') else c.community end,
+      'linkedRegistrationId',c.linked_registration_id) order by c.position)
       from private.parent_profile_children c left join public.registrations r on r.id=c.linked_registration_id and r.deleted_at is null where c.family_id=f.id),'[]'::jsonb),
     'profileComplete',f.parent_name<>'' and f.phone<>'' and not exists(select 1 from private.parent_profile_children c left join public.registrations r on r.id=c.linked_registration_id and r.deleted_at is null
-      where c.family_id=f.id and (coalesce(nullif(c.child_name,''),r.metadata->>'childName','')='' or coalesce(nullif(c.age,''),r.metadata->>'age','')='')))
+      where c.family_id=f.id and ((case when f.claimed_at is null then coalesce(nullif(c.child_name,''),r.metadata->>'childName','') else c.child_name end)=''
+        or (case when f.claimed_at is null then coalesce(nullif(c.age,''),r.metadata->>'age','') else c.age end)='')))
   from private.parent_profile_families f where f.id=p_id and f.deleted_at is null;
 $$;
 
@@ -210,7 +214,7 @@ $$;
 
 create function public.confirm_parent_profile_claim(p_token text,p_expected_revision bigint,p_consent jsonb,p_profile jsonb default null)
 returns jsonb language plpgsql security definer set search_path='' as $$
-declare actor uuid:=private.lock_google_registration_user();email_text text:=private.parent_profile_actor_email();i private.parent_profile_invitations%rowtype;f private.parent_profile_families%rowtype;target uuid;request_fp text;
+declare actor uuid:=private.lock_google_registration_user();email_text text:=private.parent_profile_actor_email();i private.parent_profile_invitations%rowtype;f private.parent_profile_families%rowtype;target uuid;request_fp text;reviewed jsonb;
 begin
   if p_token is null or p_token !~ '^[0-9a-f]{64}$' then raise exception using errcode='PT410',message='This invitation is unavailable for this account.';end if;
   select family_id into target from private.parent_profile_invitations where token_hash=encode(sha256(convert_to(p_token,'UTF8')),'hex');
@@ -230,7 +234,13 @@ begin
   if not private.parent_profile_available(f.id) or exists(select 1 from private.parent_profile_children c join public.registrations r on r.id=c.linked_registration_id
     where c.family_id=f.id and (r.parent_user_id is distinct from actor or r.deleted_at is not null)) then raise exception using errcode='PT410',message='This invitation is unavailable for this account.';end if;
   if p_expected_revision is distinct from f.revision then raise exception using errcode='PT409',message='This profile changed. Reload before confirming.';end if;
-  if p_profile is not null then perform private.apply_parent_profile_corrections(f.id,p_profile);end if;
+  -- Materialize the reviewed legacy projection before marking claimed, so a
+  -- null correction payload retains reviewed fields. Afterwards explicit empty
+  -- optional values are authoritative and must never revive legacy values.
+  reviewed:=private.parent_profile_projection(f.id);
+  reviewed:=(reviewed-array['id','revision','email','claimedAt','profileComplete'])||jsonb_build_object('children',
+    (select jsonb_agg(v.value-'linkedRegistrationId' order by v.position) from jsonb_array_elements(reviewed->'children')with ordinality v(value,position)));
+  perform private.apply_parent_profile_corrections(f.id,coalesce(p_profile,reviewed));
   if (private.parent_profile_projection(f.id)->>'profileComplete') is distinct from 'true' then raise exception using errcode='22023',message='Add the parent name, phone and each child name and age.';end if;
   update private.parent_profile_families set owner_user_id=actor,claimed_at=now(),consent=p_consent,revision=revision+1,updated_at=now() where id=f.id returning * into f;
   update private.parent_profile_invitations set consumed_at=now(),consumed_by=actor,claim_request_fingerprint=request_fp where id=i.id;

@@ -11,6 +11,26 @@ export const PARENT_ONBOARDING_LABELS = Object.freeze({
 });
 export function parentOnboardingLabel(state) { return PARENT_ONBOARDING_LABELS[state] || "Needs review"; }
 
+/** Delivery history remains real, while pending/sent claim links stop being active at their exact expiry. */
+export function parentInvitationState(invitation, now = Date.now()) {
+  const expiry = Date.parse(invitation?.expiresAt);
+  return ["pending", "sent"].includes(invitation?.state) && Number.isFinite(expiry) && Number.isFinite(now) && expiry <= now
+    ? "expired" : invitation?.state || null;
+}
+
+/** In-flight and uncertain sends stay quarantined even when their claim link expires. */
+export function hasActiveParentInvitation(family, now = Date.now()) {
+  if (!family?.invitation) return false;
+  return !["failed", "cancelled", "expired"].includes(parentInvitationState(family.invitation, now));
+}
+
+function singleMailbox(value) {
+  if (typeof value !== "string" || value.length > 254 || !/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9.-]+$/i.test(value)) return false;
+  const [local, domain] = value.split("@");
+  return local.length <= 64 && !local.startsWith(".") && !local.endsWith(".") && !local.includes("..")
+    && /^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i.test(domain);
+}
+
 function familyValid(family) {
   return isRecord(family) && !hasPrivateCapability(family) && UUID.test(family.id || "")
     && Number.isSafeInteger(family.revision) && family.revision > 0
@@ -20,6 +40,13 @@ function familyValid(family) {
     && family.children.every(child => isRecord(child) && !hasPrivateCapability(child) && UUID.test(child.id || "")
       && ["childName", "age", "school", "sport", "community"].every(key => text(child[key]))
       && (child.linkedRegistrationId === null || UUID.test(child.linkedRegistrationId || "")));
+}
+
+/** An invitation lets a verified guardian finish the draft; it never certifies a complete confirmed profile. */
+export function canPrepareParentInvitation(family, now = Date.now()) {
+  return Boolean(familyValid(family) && family.eligible === true && family.state === "unclaimed" && family.claimedAt === null
+    && singleMailbox(family.email) && family.parentName.trim() && /^\+[1-9][0-9]{6,14}$/.test(family.phone)
+    && family.children.every(child => child.childName.trim()) && !hasActiveParentInvitation(family, now));
 }
 
 export function parseParentOnboarding(value) {

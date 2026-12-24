@@ -22,7 +22,7 @@ Family projection:
  claimedAt,profileComplete}
 ```
 
-All data fields are strings (unknown is an empty string); IDs are UUID strings; revision is a positive integer; linkedRegistrationId and claimedAt may be null. ProfileComplete requires parentName/phone and every child's name/age; programme, school and address may remain pending. Bounds: parentName/childName120, school/community160, sport80, address500; optional staging E.164 phone 7–15 digits, phoneCountry ISO2 uppercase (IN requires +91 and ten local digits), optional staging age canonical string1–17. Claim/save require parentName, valid phone and all child names/ages. At most ten children. Parent corrections use the same fields and exact existing child IDs, excluding email, provenance and linkage IDs.
+All data fields are strings (unknown is an empty string); IDs are UUID strings; revision is a positive integer; linkedRegistrationId and claimedAt may be null. ProfileComplete requires parentName/phone and every child's name/age; programme, school and address may remain pending. Bounds: parentName/childName120, school/community160, sport80, address500; optional staging E.164 phone 7–15 digits, phoneCountry ISO2 uppercase (IN requires +91 and ten local digits), optional staging age canonical string1–17. Claim/save require parentName, valid phone and all child names/ages. At most ten children. Parent corrections use the same fields and exact existing child IDs, excluding email, provenance and linkage IDs. Reviewed linked-registration fields fill missing values only before claim. A null correction payload materializes that reviewed view on claim; afterwards explicit empty optional fields remain empty and never restore legacy values.
 
 ## Authenticated parent RPCs
 
