@@ -24,7 +24,7 @@ export function validateMailConfiguration({ smtpHost, smtpPort, smtpUser, smtpPa
 }
 
 /** Authenticated POST drains durable jobs only; the request body never chooses recipients or content. */
-export function createNotificationHandler({ secret, dashboardOrigin, assertReady = () => {}, rpc, sendEmail, clock = Date.now, maxJobs = 8, log = (_entry) => {} }) {
+export function createNotificationHandler({ secret, dashboardOrigin, assertReady = () => {}, rpc, sendEmail, clock = Date.now, maxJobs = 8, drainParentClaims = null, log = (_entry) => {} }) {
   return withWorkerDiagnostics("notification_worker", async request => {
     if (request.method !== "POST") return response(405, { ok: false, error: "method_not_allowed" });
     if (typeof secret !== "string" || secret.length < 32) return response(503, { ok: false, error: "not_configured" });
@@ -69,7 +69,11 @@ export function createNotificationHandler({ secret, dashboardOrigin, assertReady
           } catch { counts.unconfirmed += 1; }
         }
       }
-      return response(200, { ok: true, ...counts });
+      const parentClaims = typeof drainParentClaims === "function"
+        ? await drainParentClaims({ deadline, maxJobs: Math.max(0, Math.min(8, Math.max(1, maxJobs)) - counts.processed) }) : null;
+      const totalCounts = { ...counts };
+      if (parentClaims) for (const key of Object.keys(totalCounts)) totalCounts[key] += parentClaims[key] || 0;
+      return response(200, { ok: true, ...totalCounts, ...(parentClaims ? { parentClaims } : {}) });
     } catch {
       // No recipient, body, credential, SQL or provider exception is returned/logged.
       return response(503, { ok: false, error: "worker_unavailable", ...counts });

@@ -423,7 +423,17 @@ try {
   await scenario('typography Google return keeps the parent-route trial scalable and retries the authorized receipt safely',{signedIn:true,intent:true,saveMode:'hold',viewport:{width:320,height:780},mobile:true},async(page,origin)=>{
     await page.goto(origin+'/parent/?resume=trial&code=fixture-success');
     await page.waitForFunction(()=>Boolean(registrationFixture.releaseSave));
-    await preferredText(page,2); await assertReadingTypography(page,2,'google-return',true);
+    await preferredText(page,2);
+    const parentLayout = await page.locator('.parent-app').evaluate(container=>{
+      const bounds=element=>{const r=element.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width};};
+      const nav=container.querySelector('.parent-dashboard-nav');
+      return {viewport:document.documentElement.clientWidth,documentWidth:document.documentElement.scrollWidth,navigation:bounds(nav),links:[...nav.querySelectorAll('a')].map(element=>({path:element.getAttribute('href'),...bounds(element)})),overflow:[...container.querySelectorAll('*')].filter(element=>element.getClientRects().length&&element.getBoundingClientRect().right>document.documentElement.clientWidth+1).slice(0,20).map(element=>({tag:element.tagName,className:element.className,...bounds(element)}))};
+    });
+    if(artifactDirectory)await writeFile(join(artifactDirectory,'parent-google-return-navigation-320-200.json'),JSON.stringify(parentLayout,null,2));
+    if(parentLayout.documentWidth>parentLayout.viewport+1)console.error('Parent callback layout: '+JSON.stringify(parentLayout));
+    await assertReadingTypography(page,2,'google-return',true);
+    assert.equal(parentLayout.links.length,5,'all five parent destinations remain available');
+    assert.ok(parentLayout.links.every(link=>link.left>=parentLayout.navigation.left-1&&link.right<=parentLayout.navigation.right+1),'parent navigation wraps every destination inside its own width');
     assert.equal(await page.locator('body').getAttribute('data-page'),'parent','the real callback uses the Parent route');
     assert.equal(await page.locator('.fm-close').isDisabled(),true,'authorized callback is saving before any success is claimed');
     await page.evaluate(()=>{registrationFixture.saveMode='failure';registrationFixture.releaseSave();});

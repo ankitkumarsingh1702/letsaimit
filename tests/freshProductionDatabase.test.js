@@ -27,8 +27,8 @@ test('fresh production acceptance checks the complete migration set without enab
     for(const [,name] of source.matchAll(/create table\s+([\w.]+)/gi))createdTables.push(name);
     await db.exec(source);
   }
-  assert.equal(files.length,37);
-  assert.equal(createdTables.length,39);
+  assert.equal(files.length,38);
+  assert.equal(createdTables.length,44);
   for(const table of createdTables)assert.ok(acceptance.includes("'"+table+"'"),'Acceptance covers '+table);
   const bootstrap=await readFile(new URL('../supabase/bootstrap-owner.sql',import.meta.url),'utf8');
   await db.exec(bootstrap.replace('REPLACE_WITH_OWNER_GMAIL',ownerEmail));
@@ -64,7 +64,7 @@ test('fresh production acceptance checks the complete migration set without enab
       [{enabled:false,delivery_enabled:false}]);
     assert.deepEqual((await db.query('select enabled,delivery_enabled from private.blog_index_monitor_settings')).rows,
       [{enabled:false,delivery_enabled:false}]);
-    for(const table of createdTables.filter(name=>!['public.allowed_admins','private.notification_settings','private.billing_settings','private.coaching_settings','private.analytics_monitor_settings','private.blog_index_monitor_settings','private.blog_growth_monitor_settings'].includes(name))){
+    for(const table of createdTables.filter(name=>!['public.allowed_admins','private.notification_settings','private.billing_settings','private.coaching_settings','private.analytics_monitor_settings','private.blog_index_monitor_settings','private.blog_growth_monitor_settings','private.parent_profile_settings'].includes(name))){
       assert.equal((await db.query('select count(*)::int n from '+table)).rows[0].n,0);
     }
   });
@@ -80,6 +80,17 @@ test('fresh production acceptance checks the complete migration set without enab
     await db.exec('update private.coaching_settings set parent_attendance_email_enabled=true');
     await expectFailure('FRESH_BACKEND_DISPATCH_MUST_STAY_DISABLED');
     await db.exec('update private.coaching_settings set parent_attendance_email_enabled=false');
+  });
+  await t.test('parent claim imports and delivery are private, empty and OFF on a fresh target',async()=>{
+    assert.deepEqual((await db.query('select dispatch_enabled from private.parent_profile_settings')).rows,[{dispatch_enabled:false}]);
+    for(const table of ['parent_profile_families','parent_profile_children','parent_profile_allowlist','parent_profile_invitations']){
+      assert.equal((await db.query('select count(*)::int n from private.'+table)).rows[0].n,0);
+      assert.equal((await db.query('select has_table_privilege($1,$2,$3)v',['service_role','private.'+table,'SELECT,INSERT,UPDATE,DELETE'])).rows[0].v,false);
+    }
+    await db.exec('update private.parent_profile_settings set dispatch_enabled=true');await expectFailure('FRESH_BACKEND_PARENT_CLAIM_DELIVERY_OFF_REQUIRED');
+    await db.exec('update private.parent_profile_settings set dispatch_enabled=false');
+    await db.exec('alter table private.parent_profile_settings alter column dispatch_enabled set default true');await expectFailure('FRESH_BACKEND_PARENT_CLAIM_DELIVERY_OFF_REQUIRED');
+    await db.exec('alter table private.parent_profile_settings alter column dispatch_enabled set default false');
   });
   await t.test('cloud analytics collection and delivery remain disabled on fresh targets',async()=>{
     for(const column of ['enabled','delivery_enabled']){

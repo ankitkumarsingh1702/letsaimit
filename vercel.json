@@ -439,6 +439,11 @@
       "source": "/resources/kids-sports-safety-checklist",
       "destination": "/resources/kids-sports-safety-checklist/",
       "permanent": true
+    },
+    {
+      "source": "/parent/claim",
+      "destination": "/parent/claim/",
+      "permanent": true
     }
   ],
   "headers": [
@@ -516,6 +521,19 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/parent/claim/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
         }
       ]
     }

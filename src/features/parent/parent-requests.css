@@ -39,7 +39,7 @@ body[data-page="parent"] #main { min-height: 100dvh; padding: 0; }
 .parent-dashboard-menu a, .parent-dashboard-menu button { min-height: 40px; padding: 9px 10px; border: 0; border-radius: 6px; background: none; color: var(--ink); font: 500 13px/20px var(--font-body); text-align: left; }
 .parent-dashboard-menu a:hover, .parent-dashboard-menu button:hover { background: var(--soft); }
 
-.parent-dashboard-nav { display: flex; gap: clamp(6px, 2.4vw, 24px); }
+.parent-dashboard-nav { display: flex; flex-wrap: wrap; gap: clamp(6px, 2.4vw, 24px); }
 .parent-dashboard-nav > a { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 48px; padding: 0 6px; border-bottom: 2px solid transparent; color: var(--muted); font-size: 13px; font-weight: 600; white-space: nowrap; }
 .parent-dashboard-nav > a:hover { color: var(--ink); }
 .parent-dashboard-nav > a[aria-current="page"] { border-color: var(--green); color: var(--ink); }
