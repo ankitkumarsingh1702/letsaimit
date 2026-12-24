@@ -48,14 +48,17 @@ export function createBlogGrowthMonitorHandler({secret, origin, rpc, acquireGscT
       let snapshot = null, weeklyContent = null, failure = '';
       try {
         if (job.settings?.targetOrigin !== origin || !validBlogMonitorDate(job.logicalDate)
-          || job.settings.weeklyReportDate !== null && !validBlogMonitorDate(job.settings.weeklyReportDate)) throw new Error('configuration_error');
+          || job.settings.weeklyReportDate !== null && !validBlogMonitorDate(job.settings.weeklyReportDate)
+          || job.settings.cohortVersion !== undefined && ![1, 2].includes(job.settings.cohortVersion)) throw new Error('configuration_error');
+        // Missing SQL marker means the old strict ten-row backend is still live.
+        const cohortVersion = job.settings.cohortVersion ?? 1;
         const now = new Date(clock()), window = blogBusinessWindow(now);
         const token = async acquire => {try {const value = await acquire(); return validReportingToken(value) ? value : '';} catch {return '';}};
         const [gscAccessToken, ga4AccessToken, business] = await Promise.all([
           token(acquireGscToken), token(acquireToken),
           window ? Promise.resolve().then(() => rpc('get_blog_growth_enquiry_metrics', {p_begin: window.begin, p_end: window.end})).catch(() => null) : null,
         ]);
-        snapshot = await collect({now, fetchFn, gscAccessToken, ga4AccessToken,
+        snapshot = await collect({now, fetchFn, gscAccessToken, ga4AccessToken, cohortVersion,
           gscAuthError: gscAccessToken ? '' : 'google_auth_unavailable',
           ga4AuthError: ga4AccessToken ? '' : 'google_auth_unavailable', business});
         failure = collectionFailure(snapshot);

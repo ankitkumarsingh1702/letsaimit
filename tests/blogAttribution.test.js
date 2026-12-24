@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {BLOG_INDEX_MONITOR} from '../supabase/functions/_shared/blog-index-monitor.js';
-import {BLOG_ATTRIBUTION_CONSENT_VERSION, BLOG_ATTRIBUTION_SESSION_KEY, BLOG_ATTRIBUTION_MAX_AGE_MS, BLOG_ATTRIBUTION_PATHS,
+import {BLOG_ATTRIBUTION_CONSENT_VERSION, BLOG_REFRESHED_ATTRIBUTION_CONSENT_VERSION, BLOG_ATTRIBUTION_SESSION_KEY, BLOG_ATTRIBUTION_MAX_AGE_MS, BLOG_ATTRIBUTION_PATHS, BLOG_LEGACY_ATTRIBUTION_PATHS, BLOG_REFRESHED_ATTRIBUTION_PATHS,
   normalizeBlogAttribution, rememberConsentedBlogAttribution, readConsentedBlogAttribution,
   withdrawBlogAttributionConsent, blogAttributionForSubmission} from '../src/lib/blogAttribution.js';
 import {rememberConsentedAcquisition, ACQUISITION_SESSION_KEY} from '../src/lib/parentAcquisition.js';
@@ -10,9 +10,43 @@ const storage=()=>{const map=new Map();return {map,getItem:key=>map.get(key)??nu
 const options=(store,now=100)=>({storage:store,now,origin:'https://letsaimit.com',choice:'yes',gpc:false});
 const capture=(store,overrides={})=>rememberConsentedBlogAttribution({href:'https://letsaimit.com'+blog.path,consent:true,storage:store,now:100,gpc:false,...overrides});
 
-test('the client guide cohort is exactly the fixed ten public cloud paths',()=>{
-  assert.deepEqual(BLOG_ATTRIBUTION_PATHS,BLOG_INDEX_MONITOR.paths);assert.equal(BLOG_ATTRIBUTION_PATHS.length,10);
+test('the growth source cohort appends exactly four guides while the original indexing cohort stays ten',()=>{
+  assert.deepEqual(BLOG_LEGACY_ATTRIBUTION_PATHS,BLOG_INDEX_MONITOR.paths);assert.equal(BLOG_INDEX_MONITOR.paths.length,10);
+  assert.deepEqual(BLOG_ATTRIBUTION_PATHS,[...BLOG_INDEX_MONITOR.paths,...BLOG_REFRESHED_ATTRIBUTION_PATHS]);
+  assert.equal(BLOG_ATTRIBUTION_PATHS.length,14);assert.equal(new Set(BLOG_ATTRIBUTION_PATHS).size,14);
+  assert.equal(BLOG_REFRESHED_ATTRIBUTION_PATHS.length,4);
   assert.notEqual(BLOG_ATTRIBUTION_SESSION_KEY,ACQUISITION_SESSION_KEY);
+});
+test('each newly supported guide requires its prospective consent version and keeps the same bounded optional flow',()=>{
+  for(const path of BLOG_REFRESHED_ATTRIBUTION_PATHS) {
+    const store=storage(),source={path,consentVersion:BLOG_REFRESHED_ATTRIBUTION_CONSENT_VERSION};
+    assert.equal(capture(store,{href:'https://letsaimit.com'+path,consent:false}),null);
+    assert.equal(store.map.size,0);
+    assert.deepEqual(capture(store,{href:'https://letsaimit.com'+path}),source);
+    assert.equal(normalizeBlogAttribution({...source,consentVersion:BLOG_ATTRIBUTION_CONSENT_VERSION}),null,'new guides cannot inherit the older consent date');
+    assert.equal(blogAttributionForSubmission(source,false,options(store)),null);
+    assert.deepEqual(blogAttributionForSubmission(source,true,options(store)),source);
+    assert.deepEqual(capture(store,{href:'https://letsaimit.com'+BLOG_ATTRIBUTION_PATHS[0],now:200}),source,'first guide does not change when entering the legacy cohort');
+    assert.equal(blogAttributionForSubmission(source,true,options(store,100+BLOG_ATTRIBUTION_MAX_AGE_MS)),null);
+  }
+  for(const path of BLOG_LEGACY_ATTRIBUTION_PATHS) {
+    const source={path,consentVersion:BLOG_ATTRIBUTION_CONSENT_VERSION};
+    assert.deepEqual(normalizeBlogAttribution(source),source,'old saved labels keep their date');
+    assert.equal(normalizeBlogAttribution({...source,consentVersion:BLOG_REFRESHED_ATTRIBUTION_CONSENT_VERSION}),null);
+  }
+});
+test('GPC, withdrawal and explicit QA suppress each newly supported guide without renewing or relabelling old sessions',()=>{
+  for(const path of BLOG_REFRESHED_ATTRIBUTION_PATHS) {
+    const store=storage(),href='https://letsaimit.com'+path;
+    assert.equal(capture(store,{href,gpc:true}),null);assert.equal(store.map.size,0);
+    const fresh=capture(store,{href});assert.ok(fresh);
+    assert.equal(readConsentedBlogAttribution({...options(store),gpc:true}),null);assert.equal(store.map.size,0);
+    capture(store,{href});withdrawBlogAttributionConsent(store);
+    assert.equal(store.map.size,0);
+    assert.equal(capture(store,{href:href+'?utm_source=letsaimit&utm_medium=referral&utm_campaign=seo-attribution-check'}),null);
+    const old=capture(store),raw=store.getItem(BLOG_ATTRIBUTION_SESSION_KEY);
+    assert.deepEqual(capture(store,{href,now:200}),old);assert.equal(store.getItem(BLOG_ATTRIBUTION_SESSION_KEY),raw);
+  }
 });
 test('no href getter is read before affirmative permission or while GPC is active',()=>{
   const store=storage();

@@ -8,7 +8,7 @@ import react from "@vitejs/plugin-react";
 import { chromium } from "playwright";
 import { PAGE_META } from "../src/lib/seo.js";
 import { ACQUISITION_MAX_AGE_MS, ACQUISITION_SESSION_KEY } from "../src/lib/parentAcquisition.js";
-import { BLOG_ATTRIBUTION_MAX_AGE_MS, BLOG_ATTRIBUTION_PATHS, BLOG_ATTRIBUTION_SESSION_KEY } from "../src/lib/blogAttribution.js";
+import { BLOG_ATTRIBUTION_MAX_AGE_MS, BLOG_ATTRIBUTION_PATHS, BLOG_ATTRIBUTION_SESSION_KEY, BLOG_REFRESHED_ATTRIBUTION_PATHS, BLOG_REFRESHED_ATTRIBUTION_CONSENT_VERSION } from "../src/lib/blogAttribution.js";
 
 // Real App, consent controls, analytics module and CSS; only the backend and
 // Google's script are replaced. These cases never open an operator profile or
@@ -65,8 +65,12 @@ try {
     const viewport = config.viewport || { width: 1440, height: 900 };
     const virtualOrigin = config.origin || origin;
     const context = await browser.newContext({ viewport, isMobile: viewport.width < 700, hasTouch: viewport.width < 700, reducedMotion: "reduce", serviceWorkers: "block" });
-    const scripts = [], external = [], mutations = [], errors = [], collections = [];
-    await context.route("**/*", async route => {
+    const scripts = [], external = [], mutations = [], errors = [], collections = [], routeFailures = [];
+    const pendingRoutes = new Set();
+    let cleanup = false, teardownBlockedRequests = 0;
+    await context.route("**/*", route => {
+      const pending = (async () => {
+      if (cleanup) { teardownBlockedRequests++; return route.abort(); }
       const request = route.request(), url = new URL(request.url());
       if (url.origin === "https://www.googletagmanager.com" && url.pathname === "/gtag/js" && url.searchParams.get("id") === measurementId) {
         scripts.push(url.href);
@@ -87,6 +91,12 @@ try {
       if (!["GET", "HEAD"].includes(request.method())) { mutations.push(request.method() + " " + url.pathname); return route.abort(); }
       const response = await route.fetch({ url: localOrigin + url.pathname + url.search, maxRedirects: 0 });
       return route.fulfill({ response });
+      })().catch(error => {
+        routeFailures.push(String(error?.message).includes('disposed') ? 'fixture_response_disposed' : 'fixture_route_failed');
+      });
+      pendingRoutes.add(pending);
+      pending.then(() => pendingRoutes.delete(pending));
+      return pending;
     });
     await context.addInitScript(({ consent, gpc, referrer, key }) => {
       if (consent) localStorage.setItem(key, consent);
@@ -97,17 +107,37 @@ try {
     pageOrigins.set(page, virtualOrigin);
     page.setDefaultTimeout(10000);
     page.on("pageerror", error => errors.push(error.message));
+    let failure = null;
     try {
       await run({ page, context, scripts, origin: virtualOrigin, collections });
       assert.deepEqual(errors, [], name + ": no browser runtime errors");
       assert.deepEqual(mutations, [], name + ": no provider or form mutations");
       assert.equal(external.filter(url => /google-analytics\.com|analytics\.google\.com|supabase/i.test(url)).length, 0, name + ": no real analytics/backend request attempted");
-      results.push({ name, passed: true, syntheticGoogleScriptRequests: scripts.length, interceptedCollectionEvents: collections.length, blockedExternalAssets: external.length });
-      console.log("PASS analytics: " + name);
     } catch (error) {
       if (artifacts) await page.screenshot({ path: join(artifacts, "analytics-failure.png"), fullPage: true });
-      throw error;
-    } finally { await context.close(); }
+      failure = error;
+    } finally {
+      // A pending route.fetch response belongs to the context's API request
+      // lifetime. Closing that context first disposes the response before its
+      // route.fulfill, even after the page assertions have finished. Block new
+      // browser requests and drain every existing handler before closing it.
+      cleanup = true;
+      try {
+        await context.setOffline(true);
+        let timer;
+        try {
+          await Promise.race([
+            (async () => { while (pendingRoutes.size) await Promise.all([...pendingRoutes]); })(),
+            new Promise((_,reject) => { timer=setTimeout(()=>reject(new Error('Fixture route cleanup exceeded five seconds.')),5000); }),
+          ]);
+        } finally { clearTimeout(timer); }
+      } catch (error) { failure ||= error; }
+      await context.close();
+    }
+    assert.deepEqual(routeFailures, [], name + ': fixture route failures are not ignored');
+    if (failure) throw failure;
+    results.push({ name, passed: true, syntheticGoogleScriptRequests: scripts.length, interceptedCollectionEvents: collections.length, blockedExternalAssets: external.length, teardownBlockedRequests });
+    console.log("PASS analytics: " + name);
   }
 
   async function visit(page, path, key) {
@@ -215,6 +245,27 @@ try {
     assert.equal(await page.evaluate(key=>sessionStorage.getItem(key),BLOG_ATTRIBUTION_SESSION_KEY),null);
     await navigate(page,BLOG_ATTRIBUTION_PATHS[1],"blog-running-stopping-games-for-kids");
     assert.equal(await page.evaluate(key=>sessionStorage.getItem(key),BLOG_ATTRIBUTION_SESSION_KEY),null,"retained approved QA campaign remains excluded on clean navigation");
+  });
+  for(const path of BLOG_REFRESHED_ATTRIBUTION_PATHS) await scenario(`refreshed guide needs analytics permission and respects withdrawal ${path}`,{},async({page,scripts})=>{
+    const key='blog-'+path.split('/')[2];
+    await visit(page,path+'?email=parent%40example.test#private-fixture',key);
+    await assertOff(page,scripts);assert.equal(await page.evaluate(key=>sessionStorage.getItem(key),BLOG_ATTRIBUTION_SESSION_KEY),null);
+    await allow(page);
+    const initial=JSON.parse(await page.evaluate(key=>sessionStorage.getItem(key),BLOG_ATTRIBUTION_SESSION_KEY));
+    assert.deepEqual(initial.attribution,{path,consentVersion:BLOG_REFRESHED_ATTRIBUTION_CONSENT_VERSION});
+    assert.equal(initial.expiresAt-initial.createdAt,BLOG_ATTRIBUTION_MAX_AGE_MS);
+    assert.doesNotMatch(JSON.stringify(initial),/parent@|example.test|private-fixture|email=|utm_/);
+    const data=await commands(page);assert.doesNotMatch(JSON.stringify(data),/blogAttribution|consentVersion|acquisitionConsent|guardianConsent|parent@|example.test|private-fixture/);
+    await navigate(page,BLOG_ATTRIBUTION_PATHS[0],'blog-balance-coordination-games-kids');
+    assert.deepEqual(JSON.parse(await page.evaluate(key=>sessionStorage.getItem(key),BLOG_ATTRIBUTION_SESSION_KEY)),initial,'legacy navigation does not relabel or renew a new guide');
+    await navigate(page,'/privacy/','privacy');
+    await page.getByRole('complementary',{name:'Analytics preference',exact:true}).getByRole('button',{name:'No thanks',exact:true}).click();
+    assert.equal(await page.evaluate(key=>sessionStorage.getItem(key),BLOG_ATTRIBUTION_SESSION_KEY),null);
+  });
+  for(const path of BLOG_REFRESHED_ATTRIBUTION_PATHS) await scenario(`refreshed guide GPC suppresses source and analytics ${path}`,{consent:'yes',gpc:true},async({page,scripts})=>{
+    await visit(page,path,'blog-'+path.split('/')[2]);
+    await assertOff(page,scripts);assert.equal(await page.evaluate(key=>sessionStorage.getItem(key),BLOG_ATTRIBUTION_SESSION_KEY),null);
+    await navigate(page,'/programme/','programme');await assertOff(page,scripts);
   });
   await scenario("cross-tab Privacy withdrawal clears guide context without sending request metadata to Google", {consent:"yes"}, async ({page,context,origin}) => {
     await visit(page,BLOG_ATTRIBUTION_PATHS[0],"blog-balance-coordination-games-kids");

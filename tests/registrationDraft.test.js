@@ -4,7 +4,7 @@ import { authorizeTrialSubmissionIntent, clearRegistrationDraft, clearRegistrati
 import { parseRegistration } from "../src/lib/registrationSchema.js";
 import { firstInvalidRegistrationField, parentRegistrationResolver } from "../src/features/registration/registrationResolver.js";
 import { acquisitionForSubmission, rememberConsentedAcquisition, withdrawAcquisitionConsent } from "../src/lib/parentAcquisition.js";
-import { BLOG_ATTRIBUTION_PATHS, BLOG_ATTRIBUTION_CONSENT_VERSION, BLOG_ATTRIBUTION_MAX_AGE_MS, rememberConsentedBlogAttribution, blogAttributionForSubmission } from "../src/lib/blogAttribution.js";
+import { BLOG_ATTRIBUTION_PATHS, BLOG_ATTRIBUTION_CONSENT_VERSION, BLOG_REFRESHED_ATTRIBUTION_PATHS, BLOG_REFRESHED_ATTRIBUTION_CONSENT_VERSION, BLOG_ATTRIBUTION_MAX_AGE_MS, rememberConsentedBlogAttribution, blogAttributionForSubmission } from "../src/lib/blogAttribution.js";
 
 const complete = { ...createRegistrationDraft(), parentName: "Asha", email: "asha@example.com", phone: "9876543210", age: "8", sport: "Football", community: "Nambiar Ellegenza", consent: true };
 const submissionId = "15b47060-105c-4b70-b734-3a6f00d1df26";
@@ -33,6 +33,24 @@ test("explicit trial intent can carry only its original consented guide and TTL 
   assert.deepEqual(blogAttributionForSubmission(intent.blogAttribution, intent.acquisitionConsent, options), guideSource);
   assert.equal(blogAttributionForSubmission(intent.blogAttribution, intent.acquisitionConsent, { ...options, now: 1000 + BLOG_ATTRIBUTION_MAX_AGE_MS }), null);
   assert.equal(readTrialSubmissionIntent("parent-a", storage, 1300).guardianConsent, true);
+});
+
+test("new guide consent survives an explicit OAuth intent only with its exact new version and current permission", () => {
+  for(const path of BLOG_REFRESHED_ATTRIBUTION_PATHS) {
+    const storage=tabStorage(),source={path,consentVersion:BLOG_REFRESHED_ATTRIBUTION_CONSENT_VERSION};
+    const options={storage,now:1200,origin:'https://letsaimit.com',choice:'yes',gpc:false};
+    rememberConsentedBlogAttribution({href:'https://letsaimit.com'+path,consent:true,storage,now:1000,gpc:false});
+    storeTrialSubmissionIntent({...complete,acquisitionConsent:true},submissionId,storage,1000,{blogAttribution:source});
+    authorizeTrialSubmissionIntent('parent-a',storage,1100);
+    const intent=readTrialSubmissionIntent('parent-a',storage,1200);
+    assert.deepEqual(intent.blogAttribution,source);
+    assert.deepEqual(blogAttributionForSubmission(intent.blogAttribution,intent.acquisitionConsent,options),source);
+    assert.equal(blogAttributionForSubmission(intent.blogAttribution,intent.acquisitionConsent,{...options,gpc:true}),null);
+    assert.equal(readTrialSubmissionIntent('parent-a',storage,1300).guardianConsent,true,'source suppression does not revoke the authorized contact request');
+    storeRegistrationDraft('trial',{...complete,acquisitionConsent:true,blogAttribution:source},storage,1400);
+    const draft=readRegistrationDraft('trial',storage,1500);
+    assert.equal(draft.acquisitionConsent,false);assert.equal(draft.blogAttribution,undefined);
+  }
 });
 
 test("malformed or absent optional guide metadata never manufactures consent or blocks the original trial intent", () => {

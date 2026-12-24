@@ -7,7 +7,7 @@ import { readReviewIntent } from '../src/features/admin/review-contract.js';
 
 const path=BLOG_ATTRIBUTION_PATHS[0];
 test('weekly report deep links preserve exact source, table and open queue across a safe auth return',()=>{
-  for(const table of ['trial','enrol']) {
+  for(const path of BLOG_ATTRIBUTION_PATHS) for(const table of ['trial','enrol']) {
     const params=new URLSearchParams({view:'register',table,blog:path,followUp:'open'});
     assert.deepEqual(readAdminNavigation('?'+params),{view:'register',table,blog:path,followUp:'open'});
     const target='/admin/?'+params;
