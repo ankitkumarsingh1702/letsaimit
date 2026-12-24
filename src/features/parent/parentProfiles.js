@@ -91,13 +91,13 @@ async function request(options, name, parameters, parse, mutation = false) {
   try { response = await options.client.rpc(name, parameters); }
   catch { throw new ParentProfileError(mutation ? "saved_unverified" : "request_failed"); }
   if (response.error) throw rpcError(response.error, mutation);
+  try { await verify(options); }
+  catch (error) { throw error?.code === "identity_changed" ? error : new ParentProfileError(mutation ? "saved_unverified" : "request_failed"); }
   let parsed;
   try { parsed = parse(response.data); }
   catch { throw new ParentProfileError(mutation ? "saved_unverified" : "invalid_response"); }
   const families = Array.isArray(parsed) ? parsed : parsed.family ? [parsed.family] : parsed.id ? [parsed] : [];
   if (families.some(family => family.email !== String(before.email || "").trim().toLowerCase())) throw new ParentProfileError("identity_changed");
-  try { await verify(options); }
-  catch (error) { throw error?.code === "identity_changed" ? error : new ParentProfileError(mutation ? "saved_unverified" : "request_failed"); }
   return parsed;
 }
 function claimToken(token) { if (!validParentClaimToken(token)) throw new ParentProfileError("invitation_unavailable"); return token; }

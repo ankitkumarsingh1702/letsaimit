@@ -159,3 +159,11 @@ test("save receipts require the exact next revision, fixed children and persiste
     await assert.rejects(saveMyParentProfile({ ...options({ ok: true, family: { ...savedFamily, ...change } }), ...base }), error => error.code === "saved_unverified" && error.mayHaveSaved);
   }
 });
+
+test("an account switch is still checked when a mutation returns a malformed receipt", async () => {
+  const receipt = { ok: true, family, claimedAt, duplicate: false };
+  const o = options(receipt); let identities = 0;
+  o.verifyGoogleUser = async () => ++identities === 1 ? user : { ...user, id: "another-user" };
+  await assert.rejects(confirmParentProfileClaim({ ...o, familyId: family.id, revision: 1, profile: parentProfileDraft(family), consent: { guardianConsent: true, termsAccepted: true } }), error => error.code === "identity_changed");
+  assert.equal(identities, 2);
+});
