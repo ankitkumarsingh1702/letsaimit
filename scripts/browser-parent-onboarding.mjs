@@ -117,6 +117,18 @@ try {
       await page.getByRole("checkbox").check(); await prepare.click();
       await page.getByText("Invitation prepared. Email delivery is paused.", { exact: true }).waitFor();
       check(await page.evaluate(() => { const family = parentOnboardingFixture.families[0]; return parentOnboardingFixture.mutations === 4 && family.children[0].age === "" && family.profileComplete === false; }), "inviting an age-pending parent does not fabricate age or a completed profile");
+      await page.evaluate(() => { const invitation = parentOnboardingFixture.families[0].invitation; Object.assign(invitation, { state: "sent", sentAt: new Date().toISOString(), ccRequired: true, ccRecipients: ["staff-a@example.test", "staff-b@example.test"], deliveryReceipt: { version: 1, attempt: 1, phase: "smtp", parent: "accepted", cc: ["accepted", "unknown"], uniqueEnvelopeCount: 3 } }); });
+      await page.getByRole("button", { name: "Refresh parent profiles", exact: true }).click();
+      await page.getByText(/Admin copy roles: 1 SMTP accepted, 0 rejected, 1 unknown/).waitFor();
+      check(await page.getByText(/3 unique message recipients including the guardian/).isVisible() && await page.getByRole("button", { name: "Prepare invitation", exact: true }).count() === 0, "partial admin copies keep accepted guardian sent without a repeat-send control");
+      await page.evaluate(() => { parentOnboardingFixture.families[0].invitation.deliveryReceipt = null; });
+      await page.getByRole("button", { name: "Refresh parent profiles", exact: true }).click();
+      await page.getByText("Required admin copies have no recorded SMTP result yet.", { exact: true }).waitFor();
+      check(await page.getByText(/Admin copy roles: 0 SMTP accepted/).count() === 0, "missing CC receipt remains unknown rather than fabricated zero successes");
+      await page.evaluate(() => { Object.assign(parentOnboardingFixture.families[0].invitation, { ccRequired: false, ccRecipients: null, deliveryReceipt: null }); });
+      await page.getByRole("button", { name: "Refresh parent profiles", exact: true }).click();
+      await page.getByText("No CC receipt recorded on this invitation.", { exact: true }).waitFor();
+      check(await page.getByText("No CC receipt recorded on this invitation.", { exact: true }).isVisible(), "historical invitation does not invent copy delivery results");
       await page.evaluate(() => { const invitation = parentOnboardingFixture.families[0].invitation; invitation.state = "unconfirmed"; invitation.expiresAt = new Date(Date.now() - 1000).toISOString(); });
       await page.getByRole("button", { name: "Refresh parent profiles", exact: true }).click();
       await page.getByText("Delivery is uncertain.", { exact: false }).waitFor();

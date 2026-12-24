@@ -27,7 +27,7 @@ test('fresh production acceptance checks the complete migration set without enab
     for(const [,name] of source.matchAll(/create table\s+([\w.]+)/gi))createdTables.push(name);
     await db.exec(source);
   }
-  assert.equal(files.length,38);
+  assert.equal(files.length,39);
   assert.equal(createdTables.length,44);
   for(const table of createdTables)assert.ok(acceptance.includes("'"+table+"'"),'Acceptance covers '+table);
   const bootstrap=await readFile(new URL('../supabase/bootstrap-owner.sql',import.meta.url),'utf8');
@@ -101,6 +101,20 @@ test('fresh production acceptance checks the complete migration set without enab
       await expectFailure('FRESH_BACKEND_ANALYTICS_CONFIGURATION_REQUIRED');
       await db.exec(`alter table private.analytics_monitor_settings alter column ${column} set default false`);
     }
+    await verify();
+  });
+  await t.test('new parent invitations require recorded admin copies without exposing the service-only protocol',async()=>{
+    await db.exec('alter table private.parent_profile_invitations alter column cc_required set default false');
+    await expectFailure('FRESH_BACKEND_PARENT_CLAIM_CC_CONFIGURATION_REQUIRED');
+    await db.exec('alter table private.parent_profile_invitations alter column cc_required set default true');
+    for(const signature of ['begin_parent_claim_email_send_cc(uuid,uuid,text,text[])','finish_parent_claim_email_cc(uuid,uuid,jsonb,text)']){
+      await db.exec('grant execute on function public.'+signature+' to authenticated');
+      await expectFailure('FRESH_BACKEND_SERVICE_RPC_GRANT');
+      await db.exec('revoke execute on function public.'+signature+' from authenticated');
+    }
+    await db.exec('grant execute on function private.parent_claim_cc_addresses(text[]) to service_role');
+    await expectFailure('FRESH_BACKEND_PARENT_CLAIM_CC_CONFIGURATION_REQUIRED');
+    await db.exec('revoke execute on function private.parent_claim_cc_addresses(text[]) from service_role');
     await verify();
   });
   await t.test('blog indexing collection and mail cannot activate during fresh acceptance',async()=>{
