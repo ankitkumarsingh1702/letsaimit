@@ -4,27 +4,30 @@ This ledger records evidence, not permission to deploy. It is project-local.
 The default **merge and deploy** target is UAT. Production work requires the
 explicit **merge and deploy to prod** instruction.
 
-Latest verified application source: `fa2a55795f8ad1166a9378462eb589f5e0cf3b89`,
-tree `f2ae9690c144a63bce72ed7b79a3db5ce262a11a`. UAT merge
-`38f63cf1ac88875990fd770757ce3d19252953c5` and production merge
-`0e007ae0126cf666a32b14300890fe86ba0325db` carry that identical tested
-source. Both native website targets are READY and passed 146/146 HTTP gates;
-UAT additionally passed the authenticated closing-CTA/admin-filter journey.
-Both targets have the forward36 source/ACL/read-only aggregate checks. Native
-Edge source is verified as UAT v8 / production v9, with all 16 readable files
-matching the tested implementation and the other five workers preserved.
-The latest 24 December IST / 23 December UTC entry adds source-aware open
-follow-ups and first verified monthly-payment/refund counts to the existing
-cloud report. Production growth/shared blog mail remain ON; all three UAT
-monitoring duties and their mail remain OFF. The normal 09:00 IST primary was preserved:
-the first durable operations snapshot is still future, rather than a claimed
-completed scheduled run. The first enriched weekly email is scheduled for
-26 December. Identity, sender, existing business records and the dated
-basketball window are preserved. Actual answered calls and completed
-admissions are not inferred from contact intent or payment counts.
-Documentation-only descendants may carry that same tested application.
-Manual live-payment testing remains reserved for the user. Earlier tables
-remain dated evidence.
+Latest verified application source: `9b7583401b6744ad326e2513a223f1e01dd64464`,
+tree `7b7764c60fef06d10d9de8e924f420c9681b31aa`. UAT merge
+`641d54ded784698ac7caa3f4c620ba307c1a7572` and production merge
+`c74c1bf70e49be682bf6c4a700db5d3acc5906c6` carry that identical tested
+source. Both native website targets are READY and passed **223/223 HTTP
+gates across ten GETs each**. The 24 December entry refreshes four existing
+guide bodies and their blog-hub cards using bounded native search research;
+UAT also passed a native no-submit trial-dialog journey. Production indexing
+notifications and a separate manual Google sitemap receipt are recorded below.
+No traffic, CTR, call or admission uplift is established by publishing.
+
+Backend source remains **36 migrations / six workers**, unchanged from the
+prior verified release. No database, Edge, credential, identity or sender
+configuration was changed for this content release. Separately, the normal
+**24 December 09:00 IST primary actually ran**: all three duties succeeded,
+the first durable operations-v1 snapshot passed its strict validators, and the
+earlier ten-guide cohort reached **10/10 indexed with zero public issues**.
+Index collection completed; ongoing growth/shared blog mail remain enabled.
+Four completion messages are SMTP accepted, with inbox delivery unverified.
+The first enriched weekly email remains scheduled for **26 December**. The
+four refreshed older guides do not expand the fixed ten-guide source-attribution
+cohort. Actual answered calls and completed admissions remain unmeasured.
+Documentation-only descendants may carry the same tested application; their
+own deployment readiness is not inferred. Earlier entries remain dated evidence.
 
 Historical context: the 13 December runtime audit found recurring billing
 failures on both targets while registration/admin SMTP receipts were healthy.
@@ -1769,3 +1772,23 @@ Production promotion, HTTP verification, discovery receipts and ten accepted nat
 | Existing schedules and delivery limits | Primary daily **09:00 IST**, existing bounded **11:00/13:00** recovery; Saturday **09:00 IST** shared all-current-admin weekly report, first enriched date **26 December**. Existing sender, rechecked membership, deduplication and uncertain-delivery quarantine remain. Index completion keeps its independent once-only notice; ongoing growth survives indexing completion and the dated basketball stop. This release sent no additional monitoring email; actual future SMTP/inbox delivery must not be inferred from enabled settings or mocks. |
 | Personal cloud follow-up | The existing **Handle blog indexing and growth** task was natively updated for optional queue/payment report fields and current release context. Active, next configured run **24 December 10:00 IST**, same schedule/timezone and the entire prior instruction/checkpoint suffix preserved byte-for-byte. It surfaces bounded actionable counts from each newly trusted weekly report, retaining source/recipient/consent boundaries and once-only processing. No new task, grant, connection, sender or parent outreach. First scheduled execution and delivery remain unobserved. |
 | Business outcome limits and evidence | Saved requests, contact taps, follow-up state, review acceptance and verified first monthly payments are distinct. Actual answered calls, attendance and completed admissions remain unmeasured; no ranking, CTR, customer, revenue or admission uplift is established by this release. Protected evidence is under `LetsAimIt-audit-2026-12-23/blog-index-monitor/outcome-hooks-release-20261223/`, including exact-source CI, target Edge source, both applied schema/read-only probes/advisors, native website and UAT user-journey receipts, the production denied-runtime proof and local preservation checks. No customer values, contact identities or private automation IDs are published here. |
+
+## 24 December 2026 — Search Demand Blended into Existing Guide Bodies
+
+| Item | Verified evidence |
+| --- | --- |
+| Authorized flow | Native keyword/search evidence → deterministic relevance and existing-page ownership checks → editorial changes to normal blog sections → existing trial/service action → CI/UAT → production. Four existing guides were refreshed instead of adding competing URLs or a FAQ-question dump. No additional visitor AI stage, customer profiling, paid campaign or parent/social dispatch. |
+| Research and intent | Bounded native India-market estimates, first-party India GSC query/page evidence for the requested 25 November–22 December Pacific window, and a ten-result native basketball SERP report informed the edits. National estimates are not Bengaluru volumes; own-site exposure is not market demand. Truncated reports, missing/omitted values, differing report snapshots and tiny click samples are retained in protected research. Off-topic national-team/celebrity football-coach terms were excluded. No exhaustive maximum-demand or current universal rank claim. |
+| Published articles | Existing `/blogs/how-to-learn-basketball-for-beginners-and-kids-bangalore/`, `/blogs/choosing-basketball-coaching-bengaluru/`, `/blogs/football-coaching-by-age-5-to-14-bangalore/` and `/blogs/kids-fitness-programmes-bangalore/` now answer practical learning, age-readiness, local-provider and physical-training decisions in introductions/body paragraphs/examples. Early/closing actions reuse the native trial flow and real service/phone targets. No unverified one-to-one/home service, instructor qualification, batch, fee or learning-speed promise. The beginner guide's two existing FAQ answers also remove unsupported fixed-week claims; FAQ question lists/counts/order remain unchanged. |
+| Discovery preservation | Same 72 public URLs /78 prerendered routes. Exactly five fingerprints change: the four articles and their hub cards; the other 67 fingerprints/dates remain unchanged. Original publication dates, unrelated article objects and local transactional page ownership are preserved. Basketball service metadata remains stable during its dated CTR baseline. Source was committed before build/baseline refresh. |
+| Tested source and promotion | Reviewed source **`9b7583401b6744ad326e2513a223f1e01dd64464`**, tree **`7b7764c60fef06d10d9de8e924f420c9681b31aa`**. [PR #79](https://github.com/ankitkumarsingh1702/letsaimit/pull/79) passed all six checks and merged to UAT **`641d54ded784698ac7caa3f4c620ba307c1a7572`**. After actual UAT verification, [PR #80](https://github.com/ankitkumarsingh1702/letsaimit/pull/80) passed all six checks and merged to production **`c74c1bf70e49be682bf6c4a700db5d3acc5906c6`**. Native workflow/job and Git integration/merge evidence agree on that exact tested tree; no reruns or independent production implementation. |
+| Automated and visual checks | Local **972/972 Node tests**, **28/28 actual-App guide cases** at 390/1440 widths, six body/contract cases, build/assets and **13 mocked indexing checks** passed. Browser checks retain the original ten and add four explicit closing-action opt-ins; existing fitness analytics context and actual phone labels are preserved. An existing in-memory test setup is isolated from the host calendar; no runtime SQL or live business row was changed. Six actual saved screenshots were reviewed without a material defect. Existing local HMR-port warnings are not reported as warning-free execution. |
+| Frugal technical audit | Official open-source Lighthouse **13.9.1**, isolated loopback-only single mobile lab run per route: basketball service **SEO100 /performance95**, beginner guide **SEO100 /performance91**, no non-loopback network entries. The static lab lacks target backend/GA configuration and is not production field speed, ranking or conversion evidence. Server stopped; no product/global dependency installed. Lychee was reviewed; existing build already validates the public crawl graph/zero orphans/contextual links, so no duplicate CI dependency was added. |
+| Actual UAT website and journey | Native **`dpl_EXpPG8hAAp1hXNeoPc3ccEejMLj2` READY 03:40:04.391 UTC**, exact UAT merge and fresh `uat.letsaimit.com` alias verified. Separate **223/223 gates /10 GETs**, finished **03:41:30.104 UTC**, check four main bodies/38 paragraphs, 46 hub cards, discovery and UAT backend/no-GA/noindex/empty-sitemap boundaries. Existing local Chrome then verified the beginner guide's closing action opens the actual trial dialog with Basketball selected and guardian consent unchecked; close leaves zero dialogs and restores focus. No form filling/submission, external contact launch or fresh OAuth/payment/mail test. |
+| Actual production website | Native **`dpl_Fuzr9xwj8YXD6UC1VwWUrHpQuK1C` READY 03:48:24.024 UTC**, exact production merge/tree verified. Both `letsaimit.com` and `www.letsaimit.com` freshly match the deployment; www redirects to apex. Separate **223/223 gates /10 GETs**, finished **03:49:29.677 UTC**, verify all four bodies/actions/hub cards, five intended changes/67 preserved, production-only Supabase/GA and canonical/indexability/sitemap boundaries. No production JavaScript/form/customer journey is claimed. |
+| Provider notifications | Standard postdeploy script verified the exact retained production manifest/live pages and preserved the existing durable 72-receipt state. IndexNow **16 accepted /56 unchanged /0 pending**: current five changed URLs plus 11 earlier-release updated-hash backlog, rather than resending all 72 or fabricating acknowledgements. Script exit **2** is solely `google_access_token_missing`; it does not establish a Google API write receipt. Existing exact personal Google account and correct property were then verified in native Chrome, and the production sitemap was manually submitted successfully. Saved row: **submitted 24 December /last read 23 December /Success /72 pages**. Manual acceptance is separate from API state, a fresh Google fetch, indexing or ranking. All 72 ordinary pages remain ineligible for Google's jobs/live-video Indexing API. |
+| Backend/source and consent boundary | Deterministic source inventory stays **36 migrations /six Edge functions**, digest **`e257bb0087f86b59ceb0b447a764d26e264937624378e80f9ccb5b481c32db72`**. No apply/deploy/configuration/scope/credential/sender/customer mutation for this release. Existing GA4 and request-source consent remain; the fixed ten-blog attribution paths/version are unchanged. These four older article refreshes do not silently create a fourteen-blog attribution cohort or backfill historical enquiries. Previously verified backend deployment evidence remains in its dated entry. |
+| Actual natural cloud primary and indexing completion | A single server-enforced **BEGIN READ ONLY** proof at **03:31:17 UTC** observed the existing 03:30 Cron execution and all three same-day duties succeeded on attempt one. First durable growth operations-v1 snapshot stored **03:30:02.980 UTC**, all ten ordered rows and strict operations/full-snapshot validators pass. The earlier ten-guide index snapshot completed **03:30:33.049 UTC**: **10/10 inspected and indexed /0 unavailable /0 live public issues**, strict valid. Index collection disabled on completion while growth remains enabled. This precedes the new four-article deployment; no causal indexing credit is assigned to these edits. Growth GSC/GA4 `NOT_READY` under provider lag is unavailable data, not zero traffic. No operator wake/reset or duplicate provider query. |
+| Actual completion mail and continuing reporting | Four once-only completion outbox rows observed **sent**: SMTP accepted, not inbox-delivery proof. The owner was informed in chat. No weekly report was due/sent during this primary; first enriched Saturday report remains **26 December 09:00 IST**, to current approved admins rechecked by the existing pipeline. Ongoing growth survives indexing completion and the original dated basketball stop. No extra operator/content-release email was triggered. |
+| Existing cloud follow-up | Dated context was updated natively in the existing personal cloud task while retaining its full prior prompt/checkpoint suffix and all schedule/status/timezone/environment fields. It suppresses a duplicate owner notice for the already communicated 10/10 milestone and continues growth/weekly checks. No new task/cadence/connection/grant/message ID. Its own 10:00 IST execution and future inbox/notification delivery are not inferred from configuration. |
+| Evidence and outcome limits | Protected `LetsAimIt-audit-2026-12-24/search-demand-blend/` contains native raw research, the keyword-to-body brief, original contract fixture/probes, tests/browser/Lighthouse, exact PR/target receipts, provider state backup/acknowledgements and manual sitemap receipt. Separate natural-primary proof is under `LetsAimIt-audit-2026-12-23/query-demand-20261224/scheduled-primary-proof/`. Private queries, identities, credentials and customer/payment values are not published here. Helpful content and working trial actions are live; increased traffic, CTR, rankings, answered calls and completed admissions remain outcomes to measure. |
