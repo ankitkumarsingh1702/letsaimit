@@ -39,7 +39,7 @@ test('new reader answers live in introductions and main sections while FAQ quest
         assert.doesNotMatch(item.answer, /4[–-]8 weeks|quick progress|quickly pick up/i);
       } else assert.deepEqual(item, original.faq[i]);
     }
-    assert.doesNotMatch(paragraphText(article), /Parents searching|Semrush|keyword density|search volume|97 impressions/i);
+    assert.doesNotMatch(paragraphText(article), /Parents searching|Semrush|keyword density|search volume|\b\d+\s+impressions\b/i);
   }
   assert.equal(corrections, 2, 'only existing unsupported basketball timeline answers are corrected');
 });
