@@ -29,6 +29,7 @@ export function LocalCoaching({ content }) {
           ) : (
             <>
               <TrialButton sport={content.sport} context="local-hero">{content.trialLabel}</TrialButton>
+              {content.page === 'local-basketball' && <a className="btn local-register-link" href="tel:+918868886074">Call about basketball coaching<Arrow /></a>}
               <RegisterLink className="local-register-link" />
             </>
           )}
