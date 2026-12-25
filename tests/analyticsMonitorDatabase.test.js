@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import { PGlite } from '@electric-sql/pglite';
-import { buildMonitorReport } from '../supabase/functions/_shared/analytics-monitor.js';
+import { buildMonitorReport, collectAnalytics } from '../supabase/functions/_shared/analytics-monitor.js';
 
 const owner={id:randomUUID(),email:'analytics.owner@example.test'};
 const staff={id:randomUUID(),email:'analytics.staff@example.test'};
@@ -98,6 +98,30 @@ test('cloud analytics database protects aggregate state, bounded retries, report
     await reset();const first=await service('claim_analytics_monitor');await db.query("update private.analytics_monitor_runs set lease_until='2026-12-26T03:59Z'");
     assert.equal(await finish(first),false);const retry=await service('claim_analytics_monitor');assert.equal(retry.id,first.id);assert.notEqual(retry.leaseToken,first.leaseToken);assert.equal(retry.attempt,2);
     assert.equal(await finish(first),false);assert.equal(await finish(retry),true);
+  });
+  await t.test('the real JS Reddit aggregate passes the forward SQL contract without changing QA separation or delivery gates',async()=>{
+    await reset();
+    const nativeRows=[['reddit','social','basketball-free-trial',2,2],['reddit.com','referral','(referral)',3,2],
+      ['www.reddit.com','referral','(referral)',2,1],['reddit','social','seo-attribution-check',1,1]];
+    const analytics={dimensionHeaders:['date','sessionSource','sessionMedium','sessionCampaignName'].map(name=>({name})),
+      metricHeaders:['sessions','totalUsers'].map(name=>({name})),metadata:{timeZone:'Asia/Kolkata'},rowCount:nativeRows.length,
+      rows:nativeRows.map(([source,medium,campaign,sessions,users])=>({dimensionValues:['20261222',source,medium,campaign].map(value=>({value})),metricValues:[sessions,users].map(value=>({value:String(value)}))}))};
+    let reads=0;
+    const value=await collectAnalytics({accessToken:'synthetic-reporting-token',now:initial,fetchFn:async url=>{
+      reads++;
+      return new Response(JSON.stringify(url.includes('analyticsdata.googleapis.com')?analytics:
+        {rows:[{keys:['2026-12-24'],clicks:0,impressions:1,position:8}]}),{headers:{'Content-Type':'application/json'}});
+    }});
+    assert.equal(reads,3);assert.equal(value.ga4.nonQaSessions,7);assert.equal(value.ga4.qaSessions,1);
+    assert.equal(value.ga4.rows.find(row=>row.source==='reddit'&&row.medium==='referral').sessions,5);
+    const job=await service('claim_analytics_monitor');assert.equal(await finish(job,value),true);
+    assert.deepEqual((await db.query('select content from private.analytics_monitor_snapshots')).rows[0].content,value);
+    assert.equal((await db.query('select delivery_enabled from private.analytics_monitor_settings')).rows[0].delivery_enabled,false);
+    assert.equal((await db.query('select count(*)::int n from private.analytics_monitor_reports')).rows[0].n,0);
+    for(const mutation of [{source:'reddit.com.evil.test'},{source:'parent@example.invalid'},{rawReferrer:'https://www.reddit.com/r/private-thread/'}]){
+      const invalid=structuredClone(value);Object.assign(invalid.ga4.rows[0],mutation);
+      assert.equal((await db.query("select private.analytics_monitor_snapshot_valid($1::jsonb,'2026-12-26'::date) as valid",[JSON.stringify(invalid)])).rows[0].valid,false);
+    }
   });
   await t.test('malformed or private payload fields fail closed with fixed errors and no stored partial rows',async()=>{
     await reset();const job=await service('claim_analytics_monitor');

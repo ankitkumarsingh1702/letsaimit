@@ -236,7 +236,16 @@ export const queryUniverseGuides = [
       alt: 'Illustrated beginner basketball fundamentals: dribbling, passing, footwork and shooting',
       caption: 'An editorial illustration for this guide, rather than a photograph of a LetsAimIt court.',
     },
-    intro: 'Families searching for kids’ basketball coaching near Sarjapur Road, basketball classes near Chandapura, or “kids basketball classes near me” in South-East Bengaluru (Bangalore) can explore LetsAimIt’s two active residential community locations: Nambiar Ellegenza (Muthanallur Road, Gopasandra, off Sarjapur Road) and Nambiar Bellezea (Narayanaghatta, Chandapura–Dommasandra Road, near Muthanallur Circle, Bengaluru 560099). Both welcome girls and boys aged 5–14 for twice-weekly 45–60 minute sessions with a confirmed free first trial.',
+    intro: 'LetsAimIt runs basketball for children aged 5–14 at Nambiar Ellegenza in the Muthanallur / Gopasandra area off Sarjapur Road and Nambiar Bellezea in Narayanaghatta near Chandapura. These are gated residential communities. Start by checking which current group suits your child and confirming a free first session, the court meeting point and community entry before travelling.',
+    coachingCta: {
+      heading: 'Arrange a first basketball session near home',
+      description: 'Choose Nambiar Ellegenza or Nambiar Bellezea and request a free first session. The team will confirm the group, basketball instructor, timing and community entry before you visit; agree the monthly fee before paid enrolment.',
+      path: '/bengaluru/basketball-coaching/',
+      linkLabel: 'Explore the two Bengaluru basketball communities',
+      trialLabel: 'Request a free basketball trial',
+      callLabel: 'Call about a basketball first session',
+      sport: 'Basketball',
+    },
     sections: [
       {
         id: 'basketball-near-sarjapur-road',
@@ -285,7 +294,8 @@ export const queryUniverseGuides = [
         id: 'book-free-basketball-trial',
         heading: 'How do you book a free basketball trial near Sarjapur Road or Chandapura?',
         paragraphs: [
-          'Open the LetsAimIt trial form, select Basketball, choose Nambiar Ellegenza or Nambiar Bellezea, and share your child’s age and previous playing experience. Wait for confirmation of the batch timing, court meeting point and community entry before travelling. If you live in another apartment or villa society along Sarjapur Road or Chandapura, your resident committee can also submit a society enquiry to explore starting basketball and football coaching inside your own community.',
+          'Use the basketball trial action in this guide. Basketball is already selected in the form: choose your child’s age and preferred community, complete the parent or guardian contact details, and review the guardian consent statement. Sending the request starts a follow-up; it does not confirm a batch place or a visit time.',
+          'When the team contacts you, explain whether your child is a beginner or already plays, and ask which current group is suitable. Confirm the session day and time, basketball instructor, court meeting point and community entry before travelling. Agree the monthly fee before paid enrolment. If you are exploring coaching for another residential community, use the society enquiry route rather than assuming its residents can walk into an existing batch.',
         ],
       },
     ],

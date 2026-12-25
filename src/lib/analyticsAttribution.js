@@ -10,6 +10,7 @@ const REFERRERS = new Map([
   ...["instagram.com", "www.instagram.com", "l.instagram.com"].map(host => [host, "https://www.instagram.com"]),
   ...["youtube.com", "www.youtube.com", "m.youtube.com"].map(host => [host, "https://www.youtube.com"]),
   ...["linkedin.com", "www.linkedin.com"].map(host => [host, "https://www.linkedin.com"]),
+  ...["reddit.com", "www.reddit.com"].map(host => [host, "https://www.reddit.com"]),
   ...["chatgpt.com", "www.chatgpt.com", "chat.openai.com"].map(host => [host, "https://chatgpt.com"]),
   ...["perplexity.ai", "www.perplexity.ai"].map(host => [host, "https://www.perplexity.ai"]),
   ["claude.ai", "https://claude.ai"],
@@ -24,6 +25,7 @@ const SOURCE_MEDIA = new Map([
   ["instagram", new Set(["social", "paid_social"])],
   ["youtube", new Set(["social", "referral"])],
   ["whatsapp", new Set(["social", "referral"])],
+  ["reddit", new Set(["social", "referral"])],
   ["newsletter", new Set(["email"])],
   ["letsaimit", new Set(["referral"])],
 ]);

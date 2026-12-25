@@ -94,6 +94,42 @@ async function runtime({ href = "https://letsaimit.com/bengaluru/basketball-coac
   return { ...api, window, navigator, scripts, storage, session, calls: () => (window.dataLayer || []).map(args => Array.from(args)) };
 }
 
+test("Reddit attribution keeps only approved campaign labels and exact public origins", async () => {
+  const base = "https://letsaimit.com/bengaluru/basketball-coaching/";
+  for (const medium of ["social", "referral"]) {
+    const href = base + `?utm_source=reddit&utm_medium=${medium}&utm_campaign=basketball-free-trial&email=parent@example.test`;
+    assert.equal(approvedCampaign("reddit", medium, "basketball-free-trial"), true);
+    for (const host of ["reddit.com", "www.reddit.com"]) {
+      const referrer = `https://${host}/r/private-thread/?email=parent@example.test#private-fixture`;
+      assert.deepEqual(approvedAttribution(href, referrer), { page_referrer: "https://www.reddit.com",
+        campaign_source: "reddit", campaign_medium: medium, campaign_name: "basketball-free-trial" });
+    }
+    for (const options of [{ choice: "yes" }, { choice: "no" }, { choice: "yes", gpc: true }]) {
+      const app = await runtime({ ...options, href, referrer: "https://www.reddit.com/r/private-thread/?child=private-fixture" });
+      app.startAnalytics();
+      if (options.choice === "yes" && !options.gpc) {
+        assert.equal(app.scripts.length, 1);
+        const config = app.calls().find(call => call[0] === "config")[2];
+        assert.equal(config.page_referrer, "https://www.reddit.com");
+        assert.equal(config.campaign_source, "reddit"); assert.equal(config.campaign_medium, medium);
+        assert.equal(app.readConsentedAcquisition().source, "reddit");
+        assert.doesNotMatch(JSON.stringify(app.calls()), /parent@|private-thread|private-fixture|email=/);
+      } else {
+        assert.equal(app.scripts.length, 0); assert.deepEqual(app.calls(), []); assert.equal(app.session.size, 0);
+      }
+    }
+  }
+  for (const referrer of ["https://reddit.com.evil.test/", "https://notreddit.com/", "http://www.reddit.com/",
+    "https://user:password@www.reddit.com/", "https://www.reddit.com:8443/"]) {
+    assert.deepEqual(approvedAttribution(base, referrer), { page_referrer: "" });
+  }
+  assert.equal(approvedCampaign("reddit", "paid_social", "basketball-free-trial"), false);
+  const natural = await runtime({ choice: "yes", href: base, referrer: "https://www.reddit.com/r/private-thread/?child=private-fixture" });
+  natural.startAnalytics();
+  assert.equal(natural.calls().find(call => call[0] === "config")[2].page_referrer, "https://www.reddit.com");
+  assert.equal(natural.readConsentedAcquisition(), null, "a referrer alone never invents request campaign labels");
+});
+
 test("real GA4 ID never initializes outside the exact production origin", async () => {
   for (const origin of ["https://uat.letsaimit.com", "https://letsaimit-preview.vercel.app", "http://localhost:4173", "http://127.0.0.1:4173", "https://letsaimit.com.evil.test", "http://letsaimit.com"]) {
     const app = await runtime({ choice: "yes", href: origin + "/programme/?utm_source=whatsapp&utm_medium=social&utm_campaign=basketball-free-trial", measurementId: "G-59G8BK3LH9" });

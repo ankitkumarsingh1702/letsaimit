@@ -59,6 +59,8 @@ test("shared campaigns require explicit saved consent and a strict finite acquis
     ["bing", "cpc", "school-coaching", "Bing · School coaching"],
     ["facebook", "paid_social", "society-coaching", "Facebook · Society coaching"],
     ["youtube", "referral", "parent-onboarding", "YouTube · Programme first session"],
+    ["reddit", "social", "basketball-free-trial", "Reddit · Basketball first session"],
+    ["reddit", "referral", "seo-attribution-check", "Reddit · QA/testing"],
     ["newsletter", "email", "basketball-free-trial", "Newsletter · Basketball first session"],
     ["letsaimit", "referral", "seo-attribution-check", "LetsAimIt · QA/testing"],
   ]) {
