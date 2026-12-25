@@ -50,7 +50,7 @@ export function ParentProfileEditor({ family, auth, onSaved, onCancel }) {
   </form>;
 }
 
-export default function ParentProfiles({ auth, active = true }) {
+export default function ParentProfiles({ auth, active = true, renderSummary }) {
   const [families, setFamilies] = React.useState([]);
   const [loaded, setLoaded] = React.useState(false);
   const [loading, setLoading] = React.useState(false);
@@ -79,10 +79,17 @@ export default function ParentProfiles({ auth, active = true }) {
     return () => { alive.current = false; ++sequence.current; window.removeEventListener("focus", focus); };
   }, [active, editing, load]);
   const saved = family => { setFamilies(previous => previous.map(item => item.id === family.id ? family : item)); setEditing(null); setNotice("Your profile is saved."); };
-  return <section className="parent-profiles" aria-label="Your family profiles" aria-busy={loading}>
-    {notice && <div className="parent-profile-notice" role="status"><span>{notice}</span><button className="parent-profile-secondary" type="button" onClick={() => setNotice("")}>Dismiss</button></div>}
+  const status = <>
     {error && <div className="parent-profile-alert" role="alert">{error}<button className="parent-profile-secondary" type="button" onClick={() => { void load(); }} disabled={loading}>Try again</button></div>}
     {loading && !loaded && <p role="status">Loading your profile…</p>}
+  </>;
+  if (renderSummary) {
+    if (error || !loaded) return status;
+    return renderSummary(families);
+  }
+  return <section className="parent-profiles" aria-label="Your family profiles" aria-busy={loading}>
+    {notice && <div className="parent-profile-notice" role="status"><span>{notice}</span><button className="parent-profile-secondary" type="button" onClick={() => setNotice("")}>Dismiss</button></div>}
+    {status}
     {loaded && !families.length && <div className="parent-profile-card"><h2>Your family profile</h2><p>If LetsAimIt has prepared your existing parent profile, open the invitation sent to your email to review and claim it.</p></div>}
     {families.map(family => <article className="parent-profile-card" key={family.id}>
       <div className="parent-profile-card-heading"><div><p className="parent-profile-eyebrow">Family profile</p><h2>{family.parentName || "Your family"}</h2></div>

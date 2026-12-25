@@ -1947,3 +1947,13 @@ The owner explicitly expanded the earlier website-only scope to useful blog and 
 Official Instagram was signed out in both local Chrome and the browser pane; the native Meta Business Suite alternative also reached genuine Facebook sign-in. A single official-account Instagram login is prepared for owner handoff, with publication/editor permission still to verify after sign-in. No account creation, new Terms, scope, upload, post or spend occurred there. Google Business Profile verification remains explicitly owner-deferred. No new parent or reporting mail was sent by this release.
 
 This documentation-only closeout records those functional runtime observations; it changes no runnable code, configuration or discovery fingerprint and does not itself prove another deployed runtime. Protected native source/alias, HTTP, UI, schema/Edge and distribution receipts remain in the owner's audit directory. Private traffic aggregates and customer identities are omitted from this ledger.
+
+## 25 December 2026 — Saved children on the parent dashboard
+
+**Staged for both.** The default requests view now reads claimed children
+through the same verified-owner profile RPC as My profile. Request history
+still uses submitted registrations only. No changes to consent, private data
+access, mail, migrations, workers, identity settings or payment flows.
+Local verification includes 16 synthetic claim/profile browser cases covering
+zero requests, siblings, retry, account isolation and profile navigation.
+Target builds and live evidence are recorded separately after verification.

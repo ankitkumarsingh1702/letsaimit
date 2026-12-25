@@ -61,6 +61,31 @@ export function ParentRequestEmpty({ onViewProfile }) {
   </div>;
 }
 
+function SavedChildren({ families, hasRequests, onViewProfile }) {
+  const children = families.flatMap(family => family.children);
+  if (!children.length) return hasRequests ? null : <ParentRequestEmpty onViewProfile={onViewProfile} />;
+
+  return <section className="parent-saved-children" aria-labelledby="saved-children-title">
+    <div className="parent-profile-card-heading">
+      <h2 id="saved-children-title">{children.length === 1 ? "My child" : "My children"}</h2>
+      <a className="parent-profile-secondary" href={viewUrl("profile")} onClick={onViewProfile}>Open my profile</a>
+    </div>
+    <ul className="parent-request-list">
+      {children.map(child => <li className="parent-saved-child" key={child.id}>
+        <div className="parent-request-subject">
+          <strong>{child.childName || "Child details"}</strong>
+          <span>{[child.age && `Age ${child.age}`, child.sport, child.community].filter(Boolean).join(" · ")}</span>
+        </div>
+        <span className="parent-request-status">Saved in profile</span>
+      </li>)}
+    </ul>
+    {!hasRequests && <div className="parent-saved-actions">
+      <p>New registration and trial requests will appear here.</p>
+      <RegistrationLink another />
+    </div>}
+  </section>;
+}
+
 export function ParentRequestList({ rows, receivedId, onViewPayments }) {
   const received = rows.find(row => row.formType === "enrol" && row.id === receivedId);
   const visible = received ? [received, ...rows.filter(row => row !== received)] : rows;
@@ -250,7 +275,10 @@ export function OwnRequests({ auth }) {
       <section className="parent-request-history" aria-label="Your registrations and trials" hidden={view !== "requests"}>
         <ParentRequestError error={error} loaded={loaded} onRetry={load} />
         {loading && <p className="parent-request-loading" role="status">Loading your saved requests…</p>}
-        {loaded && (rows.length ? <ParentRequestList rows={rows} receivedId={receivedId} onViewPayments={event => changeView(event, "payments")} /> : <ParentRequestEmpty onViewProfile={event => changeView(event, "profile")} />)}
+        {loaded && rows.length > 0 && <ParentRequestList rows={rows} receivedId={receivedId} onViewPayments={event => changeView(event, "payments")} />}
+        {loaded && view === "requests" && <ParentProfiles key={auth.user.id} auth={auth}
+          renderSummary={families => <SavedChildren families={families} hasRequests={rows.length > 0} onViewProfile={event => changeView(event, "profile")} />}
+        />}
       </section>
       <div hidden={view !== "payments"}><BillingPanel key={auth.user.id} auth={auth} /></div>
       <div hidden={view !== "tracking"}><ParentTracker tracker={tracker} auth={auth} active={view === "tracking"} /></div>

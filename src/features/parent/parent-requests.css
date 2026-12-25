@@ -70,6 +70,15 @@ body[data-page="parent"] #main { min-height: 100dvh; padding: 0; }
 .parent-request-next:empty { display: none; }
 .parent-request-payment { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; color: var(--ink); font-weight: 700; white-space: nowrap; }
 .parent-request-payment:hover { text-decoration: underline; text-underline-offset: 4px; }
+.parent-request-list + .parent-saved-children { margin-top: 28px; }
+.parent-saved-children h2 { margin: 0; font-size: 18px; }
+.parent-saved-children .parent-profile-card-heading { flex-wrap: wrap; }
+.parent-saved-child, .parent-saved-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.parent-saved-child { padding: 16px 18px; }
+.parent-saved-child + .parent-saved-child { border-top: 1px solid var(--line); }
+.parent-saved-child .parent-request-subject { min-width: 0; }
+.parent-saved-actions { margin-top: 16px; }
+.parent-saved-actions p { margin: 0; color: var(--muted); }
 .parent-request-empty, .parent-request-loading { display: grid; justify-items: center; gap: 13px; margin: 0; padding: 44px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); text-align: center; }
 .parent-request-empty > .parent-dashboard-icon { width: 36px; height: 36px; padding: 8px; border-radius: 50%; background: var(--soft); }
 .parent-request-empty h2 { margin: 0; font-size: 17px; font-weight: 700; }

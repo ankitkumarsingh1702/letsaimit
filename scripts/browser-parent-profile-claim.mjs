@@ -24,8 +24,9 @@ import "/src/styles/type-scale.css";
 const scenario=new URL(location.href).searchParams.get("scenario")||"default";
 const token="a".repeat(64);
 const family={id:"a1000000-0000-4000-8000-000000000001",revision:1,parentName:"Fixture guardian",email:"guardian@example.test",phone:"+919876543210",phoneCountry:"IN",community:"",address:"Fixture address",profileComplete:true,children:[{id:"a1000000-0000-4000-8000-000000000002",childName:"Fixture child",age:"8",school:"",sport:"",community:""}]};
-if(scenario.startsWith("profile"))family.claimedAt="2026-12-24T10:00:00Z";
-if(scenario==="siblings")family.children.push({id:"a1000000-0000-4000-8000-000000000003",childName:"Fixture sibling",age:"6",school:"",sport:"",community:""});
+const dashboard=scenario.startsWith("dashboard");
+if(scenario.startsWith("profile")||dashboard)family.claimedAt="2026-12-24T10:00:00Z";
+if(scenario==="siblings"||scenario==="dashboard-siblings")family.children.push({id:"a1000000-0000-4000-8000-000000000003",childName:"Fixture sibling",age:"6",school:"",sport:"",community:""});
 const identity=id=>({id,email:id==="guardian-a"?family.email:"other@example.test",isGoogle:true,displayName:id==="guardian-a"?"Fixture guardian":"Other account"});
 const f=window.parentClaimFixture={scenario,token,family,requests:[],googleStarts:[],claimed:false,claimCommits:0,saveCommits:0,holdPreview:scenario==="late-preview",heldPreview:[],holdClaim:false,failNextClaim:scenario==="validation",postCheckFailure:scenario==="ambiguous",failPostCheck:false,failNextSave:false,savedPayloads:[],malformedClaim:scenario==="malformed-claim",malformedSave:scenario==="profile-malformed"};
 const client={async rpc(name,parameters){
@@ -47,7 +48,14 @@ const client={async rpc(name,parameters){
     if(f.holdClaim)return new Promise(resolve=>{f.releaseClaim=()=>resolve(result);});
     return result;
   }
-  if(name==="list_my_parent_profiles")return {data:{families:[structuredClone(f.family)]}};
+  if(name==="has_coaching_assignments")return {data:false};
+  if(name==="list_my_tracker")return {data:{children:[],attendance:[],feedback:[]}};
+  if(name==="list_my_billing")return {data:{invoices:[],accounts:[],settings:{enabled:false}}};
+  if(name==="list_my_registrations")return {data:[]};
+  if(name==="list_my_parent_profiles"){
+    if(f.failProfiles)return {error:{code:"network_error"}};
+    return {data:{families:f.auth.user.id==="guardian-a"?[structuredClone(f.family)]:[]}};
+  }
   if(name==="save_my_parent_profile"){
     f.savedPayloads.push(structuredClone(parameters));
     if(f.failNextSave){f.failNextSave=false;return {error:{code:"22023"}};}
@@ -62,7 +70,8 @@ const client={async rpc(name,parameters){
 f.auth={client,phase:scenario==="signedout"?"signed_out":"denied",user:scenario==="signedout"?null:identity(scenario==="wrong"?"guardian-b":"guardian-a"),error:"",
   verifyGoogleUser:async()=>{if(f.failPostCheck){f.failPostCheck=false;throw new Error("Google identity temporarily unavailable");}return f.auth.user;},
   signIn:async target=>{f.googleStarts.push(target);},signOut:async()=>{},checkAccess:async()=>false};
-history.replaceState(null,"",scenario.startsWith("profile")?"/parent/?view=profile":"/parent/claim/#token="+token);
+f.failProfiles=scenario==="dashboard-retry";
+history.replaceState(null,"",dashboard?"/parent/":scenario.startsWith("profile")?"/parent/?view=profile":"/parent/claim/#token="+token);
 localStorage.setItem("letsaimit-analytics-consent-v1","yes");
 window.dataLayer=[];window.gtag=function(){window.dataLayer.push(Array.from(arguments));};
 captureParentClaimIntent();
@@ -232,7 +241,38 @@ try {
     assert.equal(await page.getByText("Fixture child",{exact:true}).count(),0);
     assert.equal(await claims(page),0);
   });
+  await scenario("a failed family read can retry without showing a false empty dashboard", "dashboard-retry", async page=>{
+    const retry=page.getByRole("button",{name:"Try again",exact:true});
+    await retry.waitFor();
+    assert.equal(await page.getByText("No requests yet",{exact:true}).count(),0);
+    await page.evaluate(()=>parentClaimFixture.failProfiles=false);
+    await retry.click();
+    await page.getByText("Fixture child",{exact:true}).waitFor();
+    assert.equal(await page.getByRole("alert").count(),0);
+  });
   for (const viewport of [{width:1440,height:900},{width:390,height:844}]) {
+    await scenario(`claimed children appear without registrations and clear on account switch (${viewport.width}px)`, viewport.width===390?"dashboard-siblings":"dashboard", async page=>{
+      const dashboard=page.getByRole("region",{name:"Your registrations and trials"});
+      await dashboard.getByText("Fixture child",{exact:true}).waitFor();
+      await dashboard.getByText(/Age 8\b/).waitFor();
+      if(viewport.width===390){
+        await dashboard.getByText("Fixture sibling",{exact:true}).waitFor();
+        await dashboard.getByText(/Age 6\b/).waitFor();
+      }
+      assert.equal(await dashboard.getByText("No requests yet",{exact:true}).count(),0);
+      assert.equal(await dashboard.getByRole("link",{name:"Register your child",exact:true}).count(),0);
+      assert.equal(await dashboard.getByRole("list",{name:"Submitted requests"}).count(),0);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      await dashboard.getByRole("link",{name:"Open my profile",exact:true}).click();
+      await page.getByRole("button",{name:"Edit profile",exact:true}).waitFor();
+      await page.getByRole("link",{name:"My requests",exact:true}).click();
+      await dashboard.getByText("Fixture child",{exact:true}).waitFor();
+      await page.evaluate(()=>parentClaimFixture.switchAccount("guardian-b"));
+      await dashboard.getByText("No requests yet",{exact:true}).waitFor();
+      await dashboard.getByRole("link",{name:"Register your child",exact:true}).waitFor();
+      assert.equal(await page.getByText(/Fixture (child|sibling)/).count(),0);
+      assert.ok(await page.evaluate(()=>parentClaimFixture.requests.every(r=>r.name.startsWith("list_my_")||r.name==="has_coaching_assignments")));
+    },viewport);
     await scenario(`owned profile shows unknown operational details and closes/reset editor only after saved receipt (${viewport.width}px)`, "profile", async page=>{
       await page.getByRole("button",{name:"Edit profile",exact:true}).waitFor();
       await page.getByText(/We’ll update your programme, batch and fee details soon\./).waitFor();

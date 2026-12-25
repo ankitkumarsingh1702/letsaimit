@@ -108,6 +108,7 @@ window.registrationFixtureClient = {
       };
       return {abortSignal:signal=>fixture.saveMode === "hold" ? new Promise((resolve,reject)=>{fixture.releaseSave=()=>resolve(complete());signal.addEventListener("abort",()=>reject(new DOMException("Aborted","AbortError")),{once:true});}) : Promise.resolve(complete())};
     }
+    if (name === "list_my_parent_profiles") return Promise.resolve({data:{families:[]}});
     if (name === "list_my_registrations") return Promise.resolve({data:JSON.parse(sessionStorage.getItem("fixture.rows")||"[]").filter(row=>row.owner===fixture.user())});
     return Promise.resolve({data:[]});
   },
