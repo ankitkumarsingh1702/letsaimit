@@ -506,6 +506,11 @@ try {
       assert.equal(await page.locator("h1").count(), 1);
       assert.match(await page.locator("h1").innerText(), /basketball/i);
       assert.match(await page.locator('meta[name="description"]').getAttribute("content"), /trial/i);
+      const heroCall = page.locator(".local-hero").getByRole("link", { name: "Call about basketball coaching", exact: true });
+      await heroCall.waitFor({ state: "visible" });
+      assert.equal(await heroCall.getAttribute("href"), "tel:+918868886074", "the hero retains the supplied official number without dialing it");
+      const callBounds = await heroCall.boundingBox();
+      assert.ok(callBounds && callBounds.y >= 0 && callBounds.y + callBounds.height <= viewport.height, "the call action appears in the first viewport before the scroll-triggered dock");
       const geometry = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth }));
       assert.ok(geometry.scrollWidth <= geometry.width + 1, "basketball page has no horizontal overflow");
       await assertOff(page, scripts);

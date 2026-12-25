@@ -38,7 +38,7 @@ test('fitness readers receive an optional basketball next step without inventing
   assert.ok(fitness.reading.some(link => link.url === basketball.path));
 });
 
-test('real rendered basketball and fitness pages expose the existing trial action and crawlable contextual link', async t => {
+test('real rendered basketball and fitness pages expose trial, hero call and crawlable contextual link actions', async t => {
   const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', logLevel: 'error' });
   t.after(() => vite.close());
   const { render } = await vite.ssrLoadModule('/src/entry-server.jsx');
@@ -51,7 +51,16 @@ test('real rendered basketball and fitness pages expose the existing trial actio
     assert.equal(buttons[0].attributes.type, 'button');
     assert.equal(text(buttons[0]), basketball.trialLabel);
   }
+  const heroCalls = findElements(hero, node => node.tag === 'a' && node.attributes.href?.startsWith('tel:'));
+  assert.equal(heroCalls.length, 1, 'parents can find a call action within the hero rather than waiting for the scroll-triggered dock');
+  assert.equal(heroCalls[0].attributes.href, 'tel:+918868886074');
+  assert.equal(text(heroCalls[0]), 'Call about basketball coaching');
+  assert.equal(findElements(hero, node => node.tag === 'a' && node.attributes.href === '/register/').length, 1, 'retain the existing registration route');
+  const footballTree = parseHtml(render('local-football'));
+  const footballHero = findElements(footballTree, node => hasClass(node, 'local-hero'))[0];
+  assert.equal(findElements(footballHero, node => node.tag === 'a' && node.attributes.href?.startsWith('tel:')).length, 0, 'scope this contact experiment to basketball');
   const basketballMarkdown = mainMarkdown(basketballHtml, origin + basketball.path);
+  assert.ok(basketballMarkdown.includes('[Call about basketball coaching](<tel:+918868886074>)'));
   assert.ok(basketballMarkdown.includes(basketball.quickAnswer));
   assert.ok(basketballMarkdown.includes(basketball.nextStep.description));
 
