@@ -329,6 +329,56 @@ try {
     assert.doesNotMatch(JSON.stringify(data), /parent|example\.test|private-fixture|\?email|search\?q=/);
   });
 
+  const redditCampaign = "?utm_source=reddit&utm_medium=social&utm_campaign=basketball-free-trial";
+  await scenario("Reddit campaign remains private until analytics permission and separate request consent", { referrer: "https://www.reddit.com/r/private-thread/?email=parent%40example.test#private-fixture" }, async ({ page, scripts }) => {
+    await visit(page, "/bengaluru/basketball-coaching/" + redditCampaign + "&email=parent%40example.test", "local-basketball");
+    await assertOff(page, scripts);
+    assert.equal(await page.evaluate(key => sessionStorage.getItem(key), ACQUISITION_SESSION_KEY), null);
+    const data = await allow(page), config = configurations(data)[0];
+    assert.equal(config.page_referrer, "https://www.reddit.com");
+    assert.equal(config.campaign_source, "reddit"); assert.equal(config.campaign_medium, "social");
+    assert.equal(config.campaign_name, "basketball-free-trial"); assertCanonical(config, "/bengaluru/basketball-coaching/");
+    const saved = JSON.parse(await page.evaluate(key => sessionStorage.getItem(key), ACQUISITION_SESSION_KEY));
+    assert.deepEqual(saved.campaign, { source: "reddit", medium: "social", campaign: "basketball-free-trial", consentVersion: "2026-12-20" });
+    assert.equal(saved.expiresAt - saved.createdAt, ACQUISITION_MAX_AGE_MS);
+    assert.doesNotMatch(JSON.stringify([data, saved]), /parent@|example\.test|private-thread|private-fixture|utm_|email=/);
+    await page.locator(".local-hero").getByRole("button", { name: "Request a free basketball trial", exact: true }).click();
+    const dialog = page.getByRole("dialog"); await dialog.waitFor();
+    const optional = dialog.getByRole("checkbox", { name: /^Optional: save this campaign or guide source privately/ });
+    assert.equal(await optional.isChecked(), false, "analytics permission never grants source-with-request consent");
+    await dialog.getByRole("button", { name: "Close enquiry panel", exact: true }).click();
+    await navigate(page, "/privacy/", "privacy");
+    const before = await commands(page);
+    await page.getByRole("complementary", { name: "Analytics preference", exact: true }).getByRole("button", { name: "No thanks", exact: true }).click();
+    assert.equal(await page.evaluate(key => sessionStorage.getItem(key), ACQUISITION_SESSION_KEY), null);
+    assert.deepEqual(await commands(page), before);
+  });
+  await scenario("Reddit natural referral never invents campaign consent", { referrer: "https://reddit.com/r/private-thread/?child=private-fixture" }, async ({ page }) => {
+    await visit(page, "/bengaluru/basketball-coaching/", "local-basketball");
+    const data = await allow(page);
+    assert.equal(configurations(data)[0].page_referrer, "https://www.reddit.com");
+    assertNoCampaign(data);
+    assert.equal(await page.evaluate(key => sessionStorage.getItem(key), ACQUISITION_SESSION_KEY), null);
+    assert.doesNotMatch(JSON.stringify(data), /private-thread|private-fixture|child=/);
+  });
+  for (const [name, config] of [["declined", { consent: "no" }], ["GPC", { consent: "yes", gpc: true }],
+    ["UAT", { consent: "yes", origin: "https://uat.letsaimit.com" }]]) {
+    await scenario("Reddit " + name + " respects existing Google and storage boundaries", config, async ({ page, scripts }) => {
+      await visit(page, "/bengaluru/basketball-coaching/" + redditCampaign, "local-basketball");
+      await assertOff(page, scripts);
+      const saved = await page.evaluate(key => sessionStorage.getItem(key), ACQUISITION_SESSION_KEY);
+      if (name === "UAT") assert.equal(JSON.parse(saved).campaign.source, "reddit", "first-party UAT capture is separate from disabled Google collection");
+      else assert.equal(saved, null);
+    });
+  }
+  await scenario("Reddit QA campaign remains excluded from saved guide attribution", {}, async ({ page }) => {
+    await visit(page, BLOG_ATTRIBUTION_PATHS[0] + "?utm_source=reddit&utm_medium=social&utm_campaign=seo-attribution-check", "blog-balance-coordination-games-kids");
+    const data = await allow(page);
+    assert.equal(configurations(data)[0].campaign_source, "reddit");
+    assert.equal(configurations(data)[0].campaign_name, "seo-attribution-check");
+    assert.equal(await page.evaluate(key => sessionStorage.getItem(key), BLOG_ATTRIBUTION_SESSION_KEY), null);
+  });
+
   const campaign = "?utm_source=whatsapp&utm_medium=social&utm_campaign=basketball-free-trial";
   await scenario("approved campaign is constant across public SPA and private transitions", { referrer: "https://www.google.com/search?q=private-fixture" }, async ({ page, scripts }) => {
     await visit(page, "/bengaluru/basketball-coaching/" + campaign, "local-basketball");

@@ -27,7 +27,8 @@ test('fresh production acceptance checks the complete migration set without enab
     for(const [,name] of source.matchAll(/create table\s+([\w.]+)/gi))createdTables.push(name);
     await db.exec(source);
   }
-  assert.equal(files.length,39);
+  assert.equal(files.length,40);
+  assert.deepEqual(files.slice(-2),['20261224174618_parent_claim_required_cc_delivery.sql','20261225055330_reddit_attribution.sql']);
   assert.equal(createdTables.length,44);
   for(const table of createdTables)assert.ok(acceptance.includes("'"+table+"'"),'Acceptance covers '+table);
   const bootstrap=await readFile(new URL('../supabase/bootstrap-owner.sql',import.meta.url),'utf8');

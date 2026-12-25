@@ -130,21 +130,23 @@ test("ordinary and uncertain drafts never restore optional acquisition consent o
 });
 
 test("only the explicit optional consent can accompany a Google-bound trial intent and live permission is rechecked", () => {
-  const campaign = { source: "whatsapp", medium: "social", campaign: "basketball-free-trial", consentVersion: "2026-12-20" };
-  for (const optionalConsent of [false, true]) {
-    const storage = tabStorage();
-    rememberConsentedAcquisition({ href: "https://letsaimit.com/?utm_source=whatsapp&utm_medium=social&utm_campaign=basketball-free-trial", consent: true, storage, now: 500, gpc: false });
-    assert.equal(storeTrialSubmissionIntent({ ...complete, acquisitionConsent: optionalConsent }, submissionId, storage, 1000, { acquisition: campaign }), true);
-    authorizeTrialSubmissionIntent("parent-a", storage, 1100);
-    const intent = readTrialSubmissionIntent("parent-a", storage, 1200);
-    assert.equal(intent.guardianConsent, true); assert.equal(intent.values.acquisitionConsent, false);
-    assert.deepEqual(intent.acquisition, optionalConsent ? campaign : undefined);
-    const options = { storage, now: 1200, origin: "https://letsaimit.com", choice: "yes", gpc: false };
-    assert.deepEqual(acquisitionForSubmission(intent.acquisition, intent.acquisitionConsent, options), optionalConsent ? campaign : null);
-    assert.equal(acquisitionForSubmission(intent.acquisition, intent.acquisitionConsent, { ...options, gpc: true }), null);
-    withdrawAcquisitionConsent(storage);
-    assert.equal(acquisitionForSubmission(intent.acquisition, intent.acquisitionConsent, { ...options, choice: "no" }), null);
-    assert.equal(readTrialSubmissionIntent("parent-a", storage, 1300).guardianConsent, true, "optional withdrawal does not invent or invalidate business send authority");
+  for (const source of ["whatsapp", "reddit"]) {
+    const campaign = { source, medium: "social", campaign: "basketball-free-trial", consentVersion: "2026-12-20" };
+    for (const optionalConsent of [false, true]) {
+      const storage = tabStorage();
+      rememberConsentedAcquisition({ href: `https://letsaimit.com/?utm_source=${source}&utm_medium=social&utm_campaign=basketball-free-trial`, consent: true, storage, now: 500, gpc: false });
+      assert.equal(storeTrialSubmissionIntent({ ...complete, acquisitionConsent: optionalConsent }, submissionId, storage, 1000, { acquisition: campaign }), true);
+      authorizeTrialSubmissionIntent("parent-a", storage, 1100);
+      const intent = readTrialSubmissionIntent("parent-a", storage, 1200);
+      assert.equal(intent.guardianConsent, true); assert.equal(intent.values.acquisitionConsent, false);
+      assert.deepEqual(intent.acquisition, optionalConsent ? campaign : undefined);
+      const options = { storage, now: 1200, origin: "https://letsaimit.com", choice: "yes", gpc: false };
+      assert.deepEqual(acquisitionForSubmission(intent.acquisition, intent.acquisitionConsent, options), optionalConsent ? campaign : null);
+      assert.equal(acquisitionForSubmission(intent.acquisition, intent.acquisitionConsent, { ...options, gpc: true }), null);
+      withdrawAcquisitionConsent(storage);
+      assert.equal(acquisitionForSubmission(intent.acquisition, intent.acquisitionConsent, { ...options, choice: "no" }), null);
+      assert.equal(readTrialSubmissionIntent("parent-a", storage, 1300).guardianConsent, true, "optional withdrawal does not invent or invalidate business send authority");
+    }
   }
 });
 

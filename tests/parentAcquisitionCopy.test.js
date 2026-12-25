@@ -8,6 +8,7 @@ import { findElements, mainMarkdown, parseHtml } from '../scripts/discovery.mjs'
 
 const basketball = localPages.find(page => page.page === 'local-basketball');
 const fitness = articles.find(article => article.id === 'kids-fitness-programmes-bangalore');
+const localBasketballGuide = articles.find(article => article.id === 'basketball-coaching-sarjapur-road-chandapura-bangalore');
 const origin = 'https://letsaimit.com';
 const hasClass = (node, name) => (node.attributes.class || '').split(/\s+/).includes(name);
 const text = node => typeof node === 'string' ? node : node.children.map(text).join('');
@@ -77,4 +78,37 @@ test('real rendered basketball and fitness pages expose trial, hero call and cra
   const fitnessMarkdown = mainMarkdown(fitnessHtml, origin + fitness.path);
   assert.ok(fitnessMarkdown.includes(fitness.coachingCta.description));
   assert.ok(fitnessMarkdown.includes(`[${fitness.coachingCta.linkLabel}](<${origin + basketball.path}>)`));
+});
+
+test('the local basketball guide offers the real trial action and describes request follow-up accurately', async t => {
+  assert.equal(localBasketballGuide.coachingCta.sport, 'Basketball');
+  assert.equal(localBasketballGuide.coachingCta.path, basketball.path);
+  assert.equal(localBasketballGuide.coachingCta.context, undefined, 'do not mislabel the separate fitness placement');
+  assert.equal(localBasketballGuide.coachingCta.closing, undefined, 'retain the explicitly selected closing-CTA cohort');
+  assert.doesNotMatch(localBasketballGuide.intro, /Families searching|near me/i);
+  const booking = localBasketballGuide.sections.find(section => section.id === 'book-free-basketball-trial').paragraphs.join(' ');
+  assert.match(booking, /Basketball is already selected/);
+  assert.match(booking, /review the guardian consent statement/);
+  assert.match(booking, /does not confirm a batch place or a visit time/);
+  assert.match(booking, /When the team contacts you.*beginner or already plays/);
+  assert.doesNotMatch(booking, /limited seats|instant confirmation|guaranteed|₹\s*\d/i);
+
+  const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', logLevel: 'error' });
+  t.after(() => vite.close());
+  const { render } = await vite.ssrLoadModule('/src/entry-server.jsx');
+  const html = render(localBasketballGuide.page), tree = parseHtml(html);
+  const cards = findElements(tree, node => node.tag === 'aside' && node.attributes['aria-labelledby'] === 'article-coaching-title');
+  assert.equal(cards.length, 1);
+  assert.ok(html.indexOf('id="article-coaching-title"') < html.indexOf('class="blog-article-contents"'));
+  const trial = findElements(cards[0], node => node.tag === 'button' && node.attributes['data-action'] === 'trial');
+  assert.equal(trial.length, 1);
+  assert.equal(trial[0].attributes.type, 'button');
+  assert.equal(text(trial[0]), 'Request a free basketball trial');
+  assert.ok(findElements(cards[0], node => node.tag === 'a').some(node => node.attributes.href === 'tel:+918868886074'));
+  assert.ok(findElements(cards[0], node => node.tag === 'a').some(node => node.attributes.href === basketball.path));
+  assert.equal(findElements(tree, node => node.attributes?.id === 'article-first-session-title').length, 0);
+  const markdown = mainMarkdown(html, origin + localBasketballGuide.path);
+  assert.ok(markdown.includes(localBasketballGuide.coachingCta.description));
+  assert.ok(markdown.includes('Sending the request starts a follow-up; it does not confirm a batch place or a visit time.'));
+  assert.ok(markdown.includes('[Call about a basketball first session](<tel:+918868886074>)'));
 });

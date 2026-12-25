@@ -138,6 +138,23 @@ test("privacy projection merges arbitrary provider dimensions to finite buckets,
   assert.match(report.text, /Sessions do not establish enquiries, registrations or customers/);
 });
 
+test("Reddit native sources merge into one finite channel while QA and unknown sources remain distinct", async () => {
+  const { result } = await snapshot({ analytics: gaPayload([
+    ga("2026-12-19", "reddit", "social", "basketball-free-trial", 2, 2),
+    ga("2026-12-19", "reddit.com", "referral", "(referral)", 3, 2),
+    ga("2026-12-19", "www.reddit.com", "referral", "(referral)", 2, 1),
+    ga("2026-12-19", "reddit", "social", "seo-attribution-check", 1, 1),
+    ga("2026-12-19", "reddit.com.evil.test", "referral", "(referral)", 4, 3),
+  ]) });
+  assert.equal(result.ga4.status, "ok"); assert.equal(result.ga4.nonQaSessions, 11); assert.equal(result.ga4.qaSessions, 1);
+  const referrals = result.ga4.rows.find(row => row.source === "reddit" && row.medium === "referral");
+  assert.equal(referrals.sessions, 5); assert.equal(referrals.users, 2, "merged users stay a lower-bound maximum, not a sum");
+  assert.equal(result.ga4.rows.find(row => row.source === "other").sessions, 4);
+  assert.equal(result.ga4.rows.find(row => row.campaign === "seo-attribution-check").source, "reddit");
+  assert.equal(result.ga4.rows.length, 4);
+  assert.doesNotMatch(JSON.stringify(result), /reddit\.com|evil/);
+});
+
 test("provider authorization failures never expose the body or turn missing data into valid zeros", async () => {
   const stub = provider({ change: () => new Response('private-token parent@example.invalid', { status: 403 }) });
   const result = await collectAnalytics({ accessToken: "private-token", fetchFn: stub.fetchFn, now: NOW });

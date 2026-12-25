@@ -84,6 +84,23 @@ test("first-party request source requires a separate explicit consent and the un
   assert.equal(acquisitionForSubmission(campaign, true, context(store, 100 + ACQUISITION_MAX_AGE_MS)), null);
 });
 
+test("Reddit source stays optional, expires and is withdrawn without retaining its raw URL", () => {
+  for (const medium of ["social", "referral"]) {
+    const store = storage(), href = `https://letsaimit.com/bengaluru/basketball-coaching/?utm_source=reddit&utm_medium=${medium}&utm_campaign=basketball-free-trial&email=parent@example.test#private-fixture`;
+    const reddit = { ...campaign, source: "reddit", medium };
+    assert.equal(capture(store, { href, consent: false }), null);
+    assert.equal(capture(store, { href, gpc: true }), null);
+    assert.equal(store.map.size, 0);
+    assert.deepEqual(capture(store, { href }), reddit);
+    assert.equal(acquisitionForSubmission(reddit, false, context(store)), null);
+    assert.deepEqual(acquisitionForSubmission(reddit, true, context(store)), reddit);
+    assert.doesNotMatch([...store.map.values()].join(), /parent@|private-fixture|email=|utm_|https:/);
+    assert.equal(readConsentedAcquisition(context(store, 100 + ACQUISITION_MAX_AGE_MS)), null);
+    capture(store, { href }); withdrawAcquisitionConsent(store);
+    assert.equal(readConsentedAcquisition(context(store)), null);
+  }
+});
+
 test("all four native share links use canonical public routes and approved campaign tuples", () => {
   for (const [key, link] of Object.entries(PARENT_CAMPAIGN_LINKS)) {
     const url = new URL(link), parsed = approvedAttribution(link);

@@ -88,18 +88,20 @@ test('parent data is sent to the submission RPC and a durable receipt is awaited
 });
 
 test('approved optional acquisition travels only to the native save metadata, never the saved-event observer', async () => {
-  const acquisition = { source: 'instagram', medium: 'social', campaign: 'basketball-free-trial', consentVersion: '2026-12-20' };
-  const events = [];
-  const result = await submitRegistration({ ...request, acquisition, consent: { ...request.consent, acquisition: true } }, {
-    client: client(async (_, { payload }) => {
-      assert.deepEqual(payload.metadata.acquisition, acquisition);
-      assert.equal(payload.metadata.acquisitionConsent, true);
-      assert.equal(payload.metadata.guardianConsent, true);
-      return response(receipt);
-    }), onSaved: (...args) => events.push(args),
-  });
-  assert.deepEqual(result, receipt); assert.deepEqual(events, [['trial']]);
-  assert.doesNotMatch(JSON.stringify(events), /source|campaign|parent@example|phone|Test parent/);
+  for (const source of ['instagram', 'reddit']) {
+    const acquisition = { source, medium: 'social', campaign: 'basketball-free-trial', consentVersion: '2026-12-20' };
+    const events = [];
+    const result = await submitRegistration({ ...request, acquisition, consent: { ...request.consent, acquisition: true } }, {
+      client: client(async (_, { payload }) => {
+        assert.deepEqual(payload.metadata.acquisition, acquisition);
+        assert.equal(payload.metadata.acquisitionConsent, true);
+        assert.equal(payload.metadata.guardianConsent, true);
+        return response(receipt);
+      }), onSaved: (...args) => events.push(args),
+    });
+    assert.deepEqual(result, receipt); assert.deepEqual(events, [['trial']]);
+    assert.doesNotMatch(JSON.stringify(events), /source|campaign|parent@example|phone|Test parent/);
+  }
 });
 
 test('absent or malformed optional source never blocks a save and form data cannot smuggle marketing consent', async () => {
