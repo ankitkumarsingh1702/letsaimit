@@ -8,7 +8,7 @@ export const MONITOR = Object.freeze({
   start: "2026-12-19", end: "2027-01-01", hardStop: "2027-01-05",
   weeklyDates: Object.freeze(["2026-12-26", "2027-01-02"]),
 });
-export const SOURCE_LABELS = Object.freeze(["google", "bing", "duckduckgo", "yahoo", "brave", "facebook", "instagram", "youtube", "linkedin", "chatgpt", "perplexity", "claude", "gemini", "copilot", "whatsapp", "newsletter", "letsaimit", "(direct)", "(not set)", "other"]);
+export const SOURCE_LABELS = Object.freeze(["google", "bing", "duckduckgo", "yahoo", "brave", "facebook", "instagram", "youtube", "linkedin", "chatgpt", "perplexity", "claude", "gemini", "copilot", "whatsapp", "reddit", "newsletter", "letsaimit", "(direct)", "(not set)", "other"]);
 export const MEDIUM_LABELS = Object.freeze(["organic", "cpc", "social", "paid_social", "referral", "email", "(none)", "(not set)", "other"]);
 export const CAMPAIGN_LABELS = Object.freeze(["basketball-free-trial", "football-free-trial", "parent-onboarding", "society-coaching", "school-coaching", "seo-attribution-check", "(direct)", "(organic)", "(referral)", "(not set)", "(none)", "other"]);
 export const PROVIDER_CODES = Object.freeze(["ok", "not_configured", "outside_window", "request_failed", "provider_unauthorized", "provider_forbidden", "provider_throttled", "provider_unavailable", "invalid_response", "result_limit", "response_limit", "data_loss", "thresholded", "sampled"]);
@@ -19,6 +19,7 @@ const SOURCE_ALIASES = new Map([
   ["google.com", "google"], ["bing.com", "bing"], ["duckduckgo.com", "duckduckgo"],
   ["search.yahoo.com", "yahoo"], ["search.brave.com", "brave"],
   ["facebook.com", "facebook"], ["instagram.com", "instagram"], ["youtube.com", "youtube"], ["linkedin.com", "linkedin"],
+  ["reddit.com", "reddit"], ["www.reddit.com", "reddit"],
   ["chatgpt.com", "chatgpt"], ["chat.openai.com", "chatgpt"], ["perplexity.ai", "perplexity"],
   ["claude.ai", "claude"], ["gemini.google.com", "gemini"], ["copilot.microsoft.com", "copilot"],
 ]);

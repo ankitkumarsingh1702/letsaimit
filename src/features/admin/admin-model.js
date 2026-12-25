@@ -21,7 +21,7 @@ export const ASSIGNEE_LIMIT = 254;
 function sharedCampaignLabel(meta) {
   const acquisition = meta.acquisitionConsent === true ? normalizeAcquisition(meta.acquisition) : null;
   const channel = { google: 'Google', bing: 'Bing', facebook: 'Facebook', instagram: 'Instagram', youtube: 'YouTube',
-    whatsapp: 'WhatsApp', newsletter: 'Newsletter', letsaimit: 'LetsAimIt' }[acquisition?.source];
+    whatsapp: 'WhatsApp', reddit: 'Reddit', newsletter: 'Newsletter', letsaimit: 'LetsAimIt' }[acquisition?.source];
   const campaign = { 'basketball-free-trial': 'Basketball first session', 'football-free-trial': 'Football first session',
     'parent-onboarding': 'Programme first session', 'society-coaching': 'Society coaching', 'school-coaching': 'School coaching',
     'seo-attribution-check': 'QA/testing' }[acquisition?.campaign];

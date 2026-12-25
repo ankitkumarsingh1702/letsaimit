@@ -6,12 +6,13 @@ import { articles } from '../src/features/blog/articles.js';
 import { BLOG_ATTRIBUTION_PATHS, BLOG_LEGACY_ATTRIBUTION_PATHS, BLOG_REFRESHED_ATTRIBUTION_PATHS } from '../src/lib/blogAttribution.js';
 
 const before = JSON.parse(await readFile(new URL('./fixtures/search-demand-original-contract.json', import.meta.url), 'utf8'));
+const localBasketballBefore = JSON.parse(await readFile(new URL('./fixtures/local-basketball-guide-before-growth.json', import.meta.url), 'utf8'));
 const refreshed = before.selected.map(original => articles.find(article => article.path === original.path));
 const paragraphText = article => [article.intro, ...article.sections.flatMap(section => section.paragraphs)].join(' ');
 const correctedAnswers = new Set(['faq-how-long-learn-basketball', 'faq-best-age-start-basketball']);
 const htmlEscape = value => value.replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#x27;'}[char]));
 
-test('research refreshes four existing articles without new URLs, publication dates or changes to other articles', () => {
+test('the historical four-guide refresh and subsequent local basketball update preserve all other article content', () => {
   assert.equal(articles.length, before.selected.length + Object.keys(before.unchanged).length);
   for (const original of before.selected) {
     const article = articles.find(item => item.path === original.path);
@@ -21,7 +22,15 @@ test('research refreshes four existing articles without new URLs, publication da
   }
   for (const [path, digest] of Object.entries(before.unchanged)) {
     const article = articles.find(item => item.path === path);
-    assert.equal(createHash('sha256').update(JSON.stringify(article)).digest('hex'), digest, path);
+    // The later local-guide change is separately authorized. Restore only its
+    // declared editorial fields to prove every other original field is intact.
+    const historical = structuredClone(article);
+    if (path === localBasketballBefore.path) {
+      historical.intro = localBasketballBefore.intro;
+      historical.sections.find(section => section.id === localBasketballBefore.bookingSectionId).paragraphs = localBasketballBefore.bookingParagraphs;
+      delete historical.coachingCta;
+    }
+    assert.equal(createHash('sha256').update(JSON.stringify(historical)).digest('hex'), digest, path);
   }
 });
 

@@ -19,9 +19,11 @@ test('required parent CC has durable fixed-role SMTP evidence and preserves hist
  create function auth.jwt()returns jsonb language sql stable as $$select coalesce(nullif(current_setting('request.jwt.claims',true),''),'{}')::jsonb$$;
  create function auth.uid()returns uuid language sql stable as $$select nullif(auth.jwt()->>'sub','')::uuid$$;
  grant usage on schema auth to anon,authenticated;grant execute on function auth.jwt(),auth.uid()to anon,authenticated;`);
- const directory=new URL('../supabase/migrations/',import.meta.url),files=(await readdir(directory)).filter(x=>x.endsWith('.sql')).sort(),forward=files.at(-1);
- assert.equal(forward,'20261224174618_parent_claim_required_cc_delivery.sql');
- for(const file of files.slice(0,-1))await db.exec(await readFile(new URL(file,directory),'utf8'));
+ const directory=new URL('../supabase/migrations/',import.meta.url),files=(await readdir(directory)).filter(x=>x.endsWith('.sql')).sort();
+ const forward='20261224174618_parent_claim_required_cc_delivery.sql',forwardIndex=files.indexOf(forward);
+ assert.equal(forwardIndex,38);
+ assert.deepEqual(files.slice(forwardIndex+1),['20261225055330_reddit_attribution.sql']);
+ for(const file of files.slice(0,forwardIndex))await db.exec(await readFile(new URL(file,directory),'utf8'));
  for(const user of[owner,staff,guardian]){await db.query('insert into auth.users values($1,$2,now(),$3)',[user.id,user.email,{provider:'google'}]);await db.query('insert into auth.identities(user_id,provider,identity_data)values($1,$2,$3)',[user.id,'google',{email:user.email,email_verified:true}]);}
  await db.query('insert into public.allowed_admins(email,is_owner)values($1,true),($2,false)',copies);
  let tx=false;
@@ -44,6 +46,19 @@ test('required parent CC has durable fixed-role SMTP evidence and preserves hist
  assert.deepEqual(upgraded.map(({cc_required,cc_recipients,delivery_receipt,...legacy})=>legacy),old);
  assert.ok(upgraded.every(i=>i.cc_required===false&&i.cc_recipients===null&&i.delivery_receipt===null));
  assert.equal(sha(await readFile(new URL('20261224153038_parent_profile_preonboarding_claim.sql',directory),'utf8')),'414bfccf71a36165097fb37d45bb6fa612d66662af11cff0b928050d4880501c');
+ assert.equal(sha(await readFile(new URL(forward,directory),'utf8')),'f8f9a6fe1ae1ba907ba1f113b46d9ea30aa178d344ae31866f87087d98240d53');
+ // Exercise CC39 against its real historical cohort, then carry the unrelated
+ // compatible forward40 before running every existing SMTP/privacy scenario.
+ const unchangedContract=async()=>sha(JSON.stringify((await db.query(`select n.nspname,p.proname,p.oid::text,p.prosrc,
+  p.proowner::text,p.proacl::text,p.prosecdef,p.proleakproof,p.provolatile,p.proisstrict,p.proparallel,p.proconfig,
+  p.prokind,p.prolang::text,p.prorettype::text,p.proargtypes::text from pg_proc p join pg_namespace n on n.oid=p.pronamespace
+  where n.nspname in ('public','private') and p.oid not in ('private.registration_fields_without_billing(jsonb)'::regprocedure,
+   'private.analytics_monitor_snapshot_valid(jsonb,date)'::regprocedure) order by n.nspname,p.proname,p.oid`)).rows));
+ const beforeCompatible=await unchangedContract(),settingsBefore=(await query('select to_jsonb(s)v from private.parent_profile_settings s')).rows;
+ for(const file of files.slice(forwardIndex+1))await db.exec(await readFile(new URL(file,directory),'utf8'));
+ assert.equal(await unchangedContract(),beforeCompatible,'forward40 preserves every unrelated function body, owner, ACL and execution contract, including required-CC SMTP protections');
+ assert.deepEqual((await query('select jsonb_agg(to_jsonb(i)order by id)v from private.parent_profile_invitations i')).rows[0].v,upgraded,'forward40 does not relabel or resend historical invitations');
+ assert.deepEqual((await query('select to_jsonb(s)v from private.parent_profile_settings s')).rows,settingsBefore,'forward40 preserves the paused parent dispatch configuration');
  const each=(name,fn)=>t.test(name,async()=>{await db.exec('begin');tx=true;try{await fn();}finally{await db.exec('rollback');tx=false;}});
  const start=async(email=guardian.email)=>{const f=await stage(email),queued=await invite(f);await service('set_parent_profile_dispatch',[true]);const job=await service('claim_parent_claim_email');await service('set_parent_claim_email_token',[job.id,job.leaseToken,sha('synthetic-new-'+job.id)]);return{f,queued,job};};
  const begin=({f,job},values=copies)=>service('begin_parent_claim_email_send_cc',[job.id,job.leaseToken,f.email,values]);

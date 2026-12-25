@@ -9,6 +9,7 @@ const directory = new URL('../supabase/migrations/', import.meta.url);
 const names = (await readdir(directory)).filter(name => name.endsWith('.sql')).sort();
 const files = await Promise.all(names.map(name => readFile(new URL(name, directory), 'utf8')));
 const acquisitionIndex = names.findIndex(name => name.endsWith('_registration_acquisition_metadata.sql'));
+const redditIndex = names.findIndex(name => name.endsWith('_reddit_attribution.sql'));
 const owner = { id: randomUUID(), email: 'owner@example.test' };
 const backup = { id: randomUUID(), email: 'backup@example.test' };
 const parent = { id: randomUUID(), email: 'parent@example.test' };
@@ -58,7 +59,16 @@ test('optional acquisition stays consent-bound, first-save-only and outside regi
   let savedInput, savedReceipt;
 
   await t.test('forward migration neither relabels historical rows nor enqueues work', async () => {
-    for (let index = acquisitionIndex; index < files.length; index++) await db.exec(files[index]);
+    assert.ok(redditIndex > acquisitionIndex);
+    const attributes = () => db.query(`select oid::text,proowner::text,proacl::text,prosecdef,proleakproof,provolatile,
+      proisstrict,proparallel,proconfig,prokind,prolang::text,prorettype::text,proargtypes::text
+      from pg_proc where oid in ('private.registration_fields_without_billing(jsonb)'::regprocedure,
+        'private.analytics_monitor_snapshot_valid(jsonb,date)'::regprocedure) order by oid`);
+    for (let index = acquisitionIndex; index < files.length; index++) {
+      const before = index === redditIndex ? (await attributes()).rows : null;
+      await db.exec(files[index]);
+      if (before) assert.deepEqual((await attributes()).rows, before, 'the Reddit forward migration preserves identity, owner, ACL and execution attributes of both existing validators');
+    }
     assert.deepEqual(await row(legacyReceipt.id), legacyBefore);
     assert.equal(legacyBefore.metadata.acquisition, undefined);
     assert.deepEqual((await db.query('select to_jsonb(j) as value from private.admin_notification_outbox j order by id')).rows, notificationsBefore);
@@ -69,7 +79,7 @@ test('optional acquisition stays consent-bound, first-save-only and outside regi
   await t.test('every existing campaign and approved source/medium pair uses the same finite backend contract', async () => {
     const pairs = [ ['google','organic'],['google','cpc'],['bing','organic'],['bing','cpc'],
       ['facebook','social'],['facebook','paid_social'],['instagram','social'],['instagram','paid_social'],
-      ['youtube','social'],['youtube','referral'],['whatsapp','social'],['whatsapp','referral'],['newsletter','email'],['letsaimit','referral'] ];
+      ['youtube','social'],['youtube','referral'],['whatsapp','social'],['whatsapp','referral'],['reddit','social'],['reddit','referral'],['newsletter','email'],['letsaimit','referral'] ];
     for (const [source, medium] of pairs) for (const campaign of ANALYTICS_CAMPAIGNS) {
       const context = { ...acquisition, source, medium, campaign };
       const normalized = await normalize(input({ context, consent: true }));
@@ -79,12 +89,12 @@ test('optional acquisition stays consent-bound, first-save-only and outside regi
   });
 
   await t.test('explicit source-with-request consent saves only the four finite labels and receipt shape stays unchanged', async () => {
-    savedInput = input({ context: acquisition, consent: true });
+    savedInput = input({ context: { ...acquisition, source: 'reddit' }, consent: true });
     savedReceipt = await submit(savedInput);
     assert.equal(savedReceipt.ok, true); assert.equal(savedReceipt.duplicate, false);
     assert.deepEqual(Object.keys(savedReceipt).sort(), ['ok','id','submissionId','savedAt','duplicate'].sort());
     const saved = await row(savedReceipt.id);
-    assert.deepEqual(saved.metadata.acquisition, acquisition); assert.equal(saved.metadata.acquisitionConsent, true);
+    assert.deepEqual(saved.metadata.acquisition, savedInput.metadata.acquisition); assert.equal(saved.metadata.acquisitionConsent, true);
     assert.equal(saved.parent_user_id, parent.id); assert.equal(saved.review_decision, 'pending');
     const secondPass = await normalize({ full_name: saved.full_name, email: saved.email, phone: saved.phone, metadata: saved.metadata });
     assert.deepEqual(secondPass.metadata, saved.metadata, 'the mandatory INSERT guard preserves canonical consent on its second pass');
@@ -136,9 +146,9 @@ test('optional acquisition stays consent-bound, first-save-only and outside regi
     await db.exec('update private.notification_settings set dispatch_enabled=true where id');
     const prepared = await as('service_role', null, () => rpc('prepare_admin_notification', [job.id, token]));
     assert.equal(prepared.kind, 'new_request'); assert.doesNotMatch(JSON.stringify(prepared), /acquisition|campaign|consentVersion/);
-    for (const role of ['anon','authenticated','service_role']) {
-      assert.equal((await db.query("select has_function_privilege($1,'private.registration_fields_without_billing(jsonb)','execute') as allowed", [role])).rows[0].allowed, false);
-    }
+    for (const role of ['anon','authenticated','service_role']) for (const signature of [
+      'private.registration_fields_without_billing(jsonb)', 'private.analytics_monitor_snapshot_valid(jsonb,date)',
+    ]) assert.equal((await db.query("select has_function_privilege($1,$2,'execute') as allowed", [role, signature])).rows[0].allowed, false);
   });
 
   await t.test('the conflict-race branch preserves the winner including a winner without attribution', async () => {
