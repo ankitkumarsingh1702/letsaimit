@@ -198,6 +198,8 @@ export const localPages = [
     ],
     links: [
       { path: '/blogs/choosing-football-coaching-bengaluru/', label: 'Choosing a football academy or coaching in Bangalore: parent guide' },
+      { path: '/blogs/offside-rule-in-football-for-kids/', label: 'Explain offside with a paper pitch' },
+      { path: '/blogs/football-throw-in-goal-kick-or-corner/', label: 'Throw-in, goal kick or corner? A touchline quiz' },
       { path: '/blogs/football-coaching-by-age-5-to-14-bangalore/', label: 'Football classes for 5-year-olds & ages 7–12' },
       { path: '/blogs/girls-football-coaching-bangalore/', label: 'Girls’ football coaching in Bangalore' },
       { path: '/blogs/football-coaching-sarjapur-road-chandapura-bangalore/', label: 'Football coaching near Sarjapur Road & Chandapura' },
@@ -313,6 +315,8 @@ export const localPages = [
     ],
     links: [
       { path: '/blogs/choosing-basketball-coaching-bengaluru/', label: 'Choosing a basketball academy or coaching in Bangalore' },
+      { path: '/blogs/basketball-coaching-fees-for-kids-bangalore/', label: 'Compare monthly basketball fees and extra costs' },
+      { path: '/blogs/basketball-size-by-age-for-kids/', label: 'Basketball size chart by age' },
       { path: '/blogs/how-to-learn-basketball-for-beginners-and-kids-bangalore/', label: 'How to learn basketball for beginners & kids in Bangalore' },
       { path: '/blogs/personal-trainer-and-physical-training-for-kids-bangalore/', label: 'Personal trainer vs. physical training for kids in Bangalore' },
       { path: '/blogs/healthy-weight-stamina-and-athletic-training-for-kids-bangalore/', label: 'Healthy weight, stamina & athletic training for kids' },

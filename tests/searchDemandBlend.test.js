@@ -13,7 +13,8 @@ const correctedAnswers = new Set(['faq-how-long-learn-basketball', 'faq-best-age
 const htmlEscape = value => value.replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#x27;'}[char]));
 
 test('the historical four-guide refresh and subsequent local basketball update preserve all other article content', () => {
-  assert.equal(articles.length, before.selected.length + Object.keys(before.unchanged).length);
+  const earlier = articles.filter(article => article.publishedAt < '2026-12-28');
+  assert.equal(earlier.length, before.selected.length + Object.keys(before.unchanged).length);
   for (const original of before.selected) {
     const article = articles.find(item => item.path === original.path);
     assert.ok(article);

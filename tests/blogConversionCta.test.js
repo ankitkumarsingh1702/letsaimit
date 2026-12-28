@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { articles } from '../src/features/blog/articles.js';
 import { BLOG_ATTRIBUTION_PATHS } from '../src/lib/blogAttribution.js';
 
-test('the ten monitored guides and four explicitly selected refreshes expose a closing trusted trial and official call',async()=>{
+test('the fourteen monitored guides and ten new parent answers expose a closing trusted trial and official call',async()=>{
   const [{createServer},React,{renderToStaticMarkup}]=await Promise.all([import('vite'),import('react'),import('react-dom/server')]);
   const vite=await createServer({server:{middlewareMode:true,hmr:false},appType:'custom'});
   try {
@@ -12,12 +12,22 @@ test('the ten monitored guides and four explicitly selected refreshes expose a c
     assert.equal(BLOG_ATTRIBUTION_PATHS.length,14);
     const refreshed = articles.filter(article => article.coachingCta?.closing === true);
     assert.deepEqual(refreshed.map(article => article.path).sort(), [
+      '/blogs/basketball-coaching-fees-for-kids-bangalore/',
+      '/blogs/basketball-size-by-age-for-kids/',
+      '/blogs/basketball-dribbling-drills-for-beginners/',
+      '/blogs/basketball-travelling-double-dribble-pivot-foot/',
+      '/blogs/football-size-by-age-for-kids-india/',
+      '/blogs/offside-rule-in-football-for-kids/',
+      '/blogs/football-throw-in-goal-kick-or-corner/',
+      '/blogs/kids-running-classes-bangalore/',
+      '/blogs/agility-drills-for-kids/',
+      '/blogs/strength-training-for-kids/',
       '/blogs/choosing-basketball-coaching-bengaluru/',
       '/blogs/football-coaching-by-age-5-to-14-bangalore/',
       '/blogs/how-to-learn-basketball-for-beginners-and-kids-bangalore/',
       '/blogs/kids-fitness-programmes-bangalore/',
-    ].sort(), 'closing opt-in is limited to the four researched refreshes');
-    for(const path of BLOG_ATTRIBUTION_PATHS) {
+    ].sort(), 'closing opt-in is limited to the four refreshes and ten new guides');
+    for(const path of new Set([...BLOG_ATTRIBUTION_PATHS, ...refreshed.map(article => article.path)])) {
       const article=articles.find(a=>a.path===path);assert.ok(article?.coachingCta);
       const html=render(article);
       assert.equal((html.match(/id="article-first-session-title"/g)||[]).length,1);
