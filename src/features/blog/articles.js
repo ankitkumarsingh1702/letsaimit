@@ -10,9 +10,15 @@ import { dec04CommunityGuides } from './guides/dec04-community-guides.js';
 import { dec16TrafficSeoGuides } from './guides/dec16-traffic-seo-guides.js';
 import { dec23MovementGuides } from './guides/dec23-movement-guides.js';
 import { dec23ParentDecisionGuides } from './guides/dec23-parent-decision-guides.js';
+import { basketballParentAnswers } from './guides/basketball-parent-answers.js';
+import { footballParentAnswers } from './guides/football-parent-answers.js';
+import { fitnessParentAnswers } from './guides/fitness-parent-answers.js';
 
 const sourcedGuides = [
   ...choosingGuides.slice(0, 1).map(article => ({ ...article, contentSource: 'src/features/blog/guides/choosing-guides.js' })),
+  ...basketballParentAnswers.map(article => ({ ...article, contentSource: 'src/features/blog/guides/basketball-parent-answers.js' })),
+  ...footballParentAnswers.map(article => ({ ...article, contentSource: 'src/features/blog/guides/football-parent-answers.js' })),
+  ...fitnessParentAnswers.map(article => ({ ...article, contentSource: 'src/features/blog/guides/fitness-parent-answers.js' })),
   ...dec23MovementGuides.map(article => ({ ...article, contentSource: 'src/features/blog/guides/dec23-movement-guides.js' })),
   ...dec23ParentDecisionGuides.map(article => ({ ...article, contentSource: 'src/features/blog/guides/dec23-parent-decision-guides.js' })),
   ...dec16TrafficSeoGuides.map(article => ({ ...article, contentSource: 'src/features/blog/guides/dec16-traffic-seo-guides.js' })),

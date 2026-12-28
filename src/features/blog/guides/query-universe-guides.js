@@ -112,6 +112,7 @@ export const queryUniverseGuides = [
       },
     ],
     reading: [
+      { label: 'Which football size does the age group play with?', url: '/blogs/football-size-by-age-for-kids-india/' },
       { label: 'Short family football games for a five-year-old', url: '/blogs/football-games-five-year-olds-at-home/' },
       { label: 'Cooperative football turns for five-year-olds', url: '/blogs/football-turn-taking-games-five-year-olds/' },
       { label: 'Kids’ football coaching in Bangalore (Bengaluru)', url: '/bengaluru/football-coaching/' },
@@ -513,6 +514,9 @@ export const queryUniverseGuides = [
       },
     ],
     reading: [
+      { label: 'Choosing a running class or team sport', url: '/blogs/kids-running-classes-bangalore/' },
+      { label: 'How to check readiness for supervised strength training', url: '/blogs/strength-training-for-kids/' },
+      { label: 'Three agility games without a ladder', url: '/blogs/agility-drills-for-kids/' },
       { label: 'Balance and coordination games for family play', url: '/blogs/balance-coordination-games-kids/' },
       { label: 'Outdoor fitness games with little equipment', url: '/blogs/outdoor-fitness-games-kids-little-equipment/' },
       { label: 'Catching and throwing games for kids', url: '/blogs/catching-throwing-games-for-kids/' },

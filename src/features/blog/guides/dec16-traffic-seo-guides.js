@@ -384,6 +384,9 @@ export const dec16TrafficSeoGuides = [
       },
     ],
     reading: [
+      { label: 'Check the ball size for your child’s age', url: '/blogs/basketball-size-by-age-for-kids/' },
+      { label: 'Three dribbling games without a hoop', url: '/blogs/basketball-dribbling-drills-for-beginners/' },
+      { label: 'Practise a legal pivot and recognise a double dribble', url: '/blogs/basketball-travelling-double-dribble-pivot-foot/' },
       { label: 'LetsAimIt basketball coaching for kids in Bengaluru', url: '/bengaluru/basketball-coaching/' },
       { label: 'Beginner basketball skills: a parent’s guide to practice', url: '/blogs/beginner-basketball-skills/' },
       { label: 'Basketball shooting drills for kids in Bangalore', url: '/blogs/basketball-shooting-drills-for-kids-bangalore/' },
