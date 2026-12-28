@@ -225,6 +225,7 @@ export const choosingGuides = [
       },
     ],
     reading: [
+      { label: 'Compare two basketball fee quotes per class attended', url: '/blogs/basketball-coaching-fees-for-kids-bangalore/' },
       { label: 'Kids’ basketball coaching in Bangalore (Bengaluru) and trial request', url: '/bengaluru/basketball-coaching/' },
       { label: 'The current LetsAimIt programme', url: '/programme/' },
       { label: 'Coach Dhiraj’s published background and football credentials', url: '/coach/' },

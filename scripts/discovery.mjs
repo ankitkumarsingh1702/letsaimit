@@ -20,6 +20,8 @@ export const PAGE_CONTENT_SOURCES = {
   schools: ['src/features/schools/SchoolsPage.js'],
   events: ['src/features/events/EventsPage.js'],
   blogs: ['src/pages/Blogs.jsx', 'src/features/blog/blog-posts.js', 'src/features/blog/articles.js',
+    'src/features/blog/guides/basketball-parent-answers.js', 'src/features/blog/guides/football-parent-answers.js',
+    'src/features/blog/guides/fitness-parent-answers.js',
     'src/features/blog/guides/dec23-movement-guides.js', 'src/features/blog/guides/dec23-parent-decision-guides.js',
     'src/features/blog/guides/dec16-traffic-seo-guides.js',
     'src/features/blog/guides/dec04-community-guides.js',

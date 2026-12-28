@@ -78,8 +78,13 @@
     },
     {
       "path": "/blogs/",
-      "contentHash": "3157b6006b54ce4d308cc4af0221ec35a5f9ed54b7e923baf270a0d5b198a2fc",
-      "lastmod": "2026-12-24T03:20:45+00:00"
+      "contentHash": "d8156735ec72819a5057b1a3b7826b7b7343efc9202932d6f379bb980a80b90e",
+      "lastmod": "2026-12-28T20:03:01+00:00"
+    },
+    {
+      "path": "/blogs/agility-drills-for-kids/",
+      "contentHash": "d176ffa1d517a0af29a3e65aeb70981e2a6009fc47a95c9cdaed96d87a203692",
+      "lastmod": "2026-12-28T20:03:01+00:00"
     },
     {
       "path": "/blogs/asking-coach-one-practice-goal/",
@@ -97,14 +102,34 @@
       "lastmod": "2026-12-16T21:46:10+00:00"
     },
     {
+      "path": "/blogs/basketball-coaching-fees-for-kids-bangalore/",
+      "contentHash": "24447261652d0a2c426b60406bb5a59f30913f64227a0cdd526612660baadf51",
+      "lastmod": "2026-12-28T20:03:01+00:00"
+    },
+    {
       "path": "/blogs/basketball-coaching-sarjapur-road-chandapura-bangalore/",
       "contentHash": "65bfd86937c40a1e41d566b7898fa6b75134b4760e1ab69f309d01bf57719af2",
       "lastmod": "2026-12-25T06:07:08+00:00"
     },
     {
+      "path": "/blogs/basketball-dribbling-drills-for-beginners/",
+      "contentHash": "3ec7c09c1d918f5907cb458e79f71c13e0141bde74a5503197ee6893713b5882",
+      "lastmod": "2026-12-28T20:03:01+00:00"
+    },
+    {
       "path": "/blogs/basketball-shooting-drills-for-kids-bangalore/",
       "contentHash": "0862574680643cdb6544d71857d89af3b5d4060bcc50026568e97b036eb2613e",
       "lastmod": "2026-12-16T21:46:10+00:00"
+    },
+    {
+      "path": "/blogs/basketball-size-by-age-for-kids/",
+      "contentHash": "9c3a72c871907f6462b8d946aa684c2bf0af4255ebe41aa33d1daf115d776f99",
+      "lastmod": "2026-12-28T20:03:01+00:00"
+    },
+    {
+      "path": "/blogs/basketball-travelling-double-dribble-pivot-foot/",
+      "contentHash": "eca4c66743b588d8f99265e1d0a9477d947b2c718d9a2a8878f1240f8f14c33e",
+      "lastmod": "2026-12-28T20:03:01+00:00"
     },
     {
       "path": "/blogs/beginner-basketball-skills/",
@@ -128,8 +153,8 @@
     },
     {
       "path": "/blogs/choosing-basketball-coaching-bengaluru/",
-      "contentHash": "3729f5444762563f771696fc71fa7724a0f1c7710adffbe952cd5e6c43d3da73",
-      "lastmod": "2026-12-24T03:20:45+00:00"
+      "contentHash": "cf1118903ea6fca5281a8943fb50453fb6e2e46d361fbe98885ce9079d8b2d19",
+      "lastmod": "2026-12-28T20:03:01+00:00"
     },
     {
       "path": "/blogs/choosing-football-coaching-bengaluru/",
@@ -163,8 +188,8 @@
     },
     {
       "path": "/blogs/football-coaching-by-age-5-to-14-bangalore/",
-      "contentHash": "88ef0eca71c2209a2196fa410d996b07cd844e2fd5950f480258962f811702ba",
-      "lastmod": "2026-12-24T03:20:45+00:00"
+      "contentHash": "7dbf60908281aa7874f34f5eb44638a6782198803781614b1cf46e8bd84a22a7",
+      "lastmod": "2026-12-28T20:03:01+00:00"
     },
     {
       "path": "/blogs/football-coaching-fees-and-free-trial-bangalore/",
@@ -197,6 +222,16 @@
       "lastmod": "2026-12-16T21:46:10+00:00"
     },
     {
+      "path": "/blogs/football-size-by-age-for-kids-india/",
+      "contentHash": "34922f50780af025e39c2c1e0b9ab7a014f412d6f2c77b810fcfde48346dd9a1",
+      "lastmod": "2026-12-28T20:03:01+00:00"
+    },
+    {
+      "path": "/blogs/football-throw-in-goal-kick-or-corner/",
+      "contentHash": "410f414f7f4006c948c6f6aae0f4253232e3ae515dbfae40be7de681604f53e5",
+      "lastmod": "2026-12-28T20:03:01+00:00"
+    },
+    {
       "path": "/blogs/football-turn-taking-games-five-year-olds/",
       "contentHash": "c4893c1063f511f43600f8a88c4e0793272f69d621366abe0acfc44fb1cbf8b2",
       "lastmod": "2026-12-23T20:03:00+00:00"
@@ -218,8 +253,8 @@
     },
     {
       "path": "/blogs/how-to-learn-basketball-for-beginners-and-kids-bangalore/",
-      "contentHash": "8a11ed783b0ecbe9a5a5b2ff512e4afadcd5e4b71b23ce8bcc88c7d7491cb2ff",
-      "lastmod": "2026-12-24T03:20:45+00:00"
+      "contentHash": "e6c4f6ee91ae4c730970b236e1bce7184db6c55736c52eb3ad98c30a327079d5",
+      "lastmod": "2026-12-28T20:03:01+00:00"
     },
     {
       "path": "/blogs/how-to-play-football-basic-rules-for-beginners-and-kids/",
@@ -228,8 +263,8 @@
     },
     {
       "path": "/blogs/kids-fitness-programmes-bangalore/",
-      "contentHash": "d653c8b5227d4d2e780be207eda33427210370952ccedab2c38bb214250fc98a",
-      "lastmod": "2026-12-24T03:20:45+00:00"
+      "contentHash": "8dc7a47f21f4b91706c216659c3b2ec7c5811669aad05d34a10f07ab2657fdc7",
+      "lastmod": "2026-12-28T20:03:01+00:00"
     },
     {
       "path": "/blogs/kids-football-coaching-electronic-city-dommasandra-bangalore/",
@@ -247,6 +282,11 @@
       "lastmod": "2026-12-16T21:46:10+00:00"
     },
     {
+      "path": "/blogs/kids-running-classes-bangalore/",
+      "contentHash": "3973231c7fedd2d33767af1aea93d522aacb6c4514f06aa18afcba028aa6e498",
+      "lastmod": "2026-12-28T20:03:01+00:00"
+    },
+    {
       "path": "/blogs/letsaimit-parent-reviews-and-feedback/",
       "contentHash": "80da7594b0d0dfd8368e60607efe247f2280556e452e6c03bec8608d34b385ed",
       "lastmod": "2026-12-16T21:46:10+00:00"
@@ -255,6 +295,11 @@
       "path": "/blogs/movement-games-siblings-different-ages/",
       "contentHash": "255193aba5767f49884256635294f09ac72e44762e74a8b8cec7dc2abcf6c37b",
       "lastmod": "2026-12-23T20:03:00+00:00"
+    },
+    {
+      "path": "/blogs/offside-rule-in-football-for-kids/",
+      "contentHash": "d5d6189a2041f7d4e2fcc27ed14978181f07abc99ed3414ca01a0e1642cd06d9",
+      "lastmod": "2026-12-28T20:03:01+00:00"
     },
     {
       "path": "/blogs/outdoor-fitness-games-kids-little-equipment/",
@@ -285,6 +330,11 @@
       "path": "/blogs/society-sports-coaching-checklist/",
       "contentHash": "6cffb91fe135639361bde5a0c83dba368aca282b2611e142d2baeeb22ed75839",
       "lastmod": "2026-12-16T21:46:10+00:00"
+    },
+    {
+      "path": "/blogs/strength-training-for-kids/",
+      "contentHash": "e44448f99880363620deb4a91ae95ced2c9e183649e6f27cff5577d3920a10fd",
+      "lastmod": "2026-12-28T20:03:01+00:00"
     },
     {
       "path": "/blogs/thank-you-bengaluru-sports-parents-gratitude/",

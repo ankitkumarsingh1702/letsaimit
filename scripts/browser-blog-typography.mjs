@@ -22,13 +22,13 @@ const growthArticles=articles.filter(a=>a.publishedAt==='2026-12-23'&&/\/dec23-(
 assert.equal(growthArticles.length,10,'all ten working-query guides are connected to the real article inventory');
 assert.equal(new Set(growthArticles.map(a=>a.title)).size,10,'new guides have distinct parent-facing titles');
 const refreshedArticles=articles.filter(article=>article.coachingCta?.closing===true);
-assert.equal(refreshedArticles.length,4,'four researched existing articles explicitly enable the same closing action');
+assert.equal(refreshedArticles.length,14,'four refreshed articles and ten parent guides enable the closing action');
 const conversionArticles=[...growthArticles,...refreshedArticles];
 if(artifacts)await mkdir(artifacts,{recursive:true});
 const cacheDir=await mkdtemp(join(tmpdir(),'letsaimit-blog-type-'));
 const sourceSha=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
 const sourceDigests={};
-for(const path of ['src/main.jsx','src/components/Header.jsx','src/components/SocialDock.jsx','src/styles/type-scale.css','src/styles/home-typography.css','src/styles/blog-typography.css','src/styles/registration-typography.css','src/pages/BlogArticle.jsx','src/features/blog/blogs.css','src/features/blog/guides/dec23-movement-guides.js','src/features/blog/guides/dec23-parent-decision-guides.js','src/features/blog/guides/dec16-traffic-seo-guides.js','src/features/blog/guides/query-universe-guides.js','src/features/blog/guides/choosing-guides.js','src/components/ui.jsx','scripts/browser-blog-typography.mjs']){
+for(const path of ['src/main.jsx','src/components/Header.jsx','src/components/SocialDock.jsx','src/styles/type-scale.css','src/styles/home-typography.css','src/styles/blog-typography.css','src/styles/registration-typography.css','src/pages/BlogArticle.jsx','src/features/blog/blogs.css','src/features/blog/guides/basketball-parent-answers.js','src/features/blog/guides/football-parent-answers.js','src/features/blog/guides/fitness-parent-answers.js','src/features/blog/guides/dec23-movement-guides.js','src/features/blog/guides/dec23-parent-decision-guides.js','src/features/blog/guides/dec16-traffic-seo-guides.js','src/features/blog/guides/query-universe-guides.js','src/features/blog/guides/choosing-guides.js','src/components/ui.jsx','scripts/browser-blog-typography.mjs']){
   try{sourceDigests[path]=createHash('sha256').update(await readFile(join(root,path))).digest('hex');}catch(error){if(error.code!=='ENOENT')throw error;}
 }
 const server=await createServer({root,cacheDir,configFile:false,appType:'custom',plugins:[{

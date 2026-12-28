@@ -19,8 +19,8 @@ const text = node => typeof node === 'string' ? node : node.children.map(text).j
 test('ten additional editorial guides have their own native public contracts without replacing the working seed pages', () => {
   const added = articles.filter(article => article.publishedAt === '2026-12-23');
   assert.deepEqual(added.map(article => article.id), ids);
-  assert.equal(articles.length, 46);
-  assert.equal(PUBLIC_PAGES.length, 72);
+  assert.equal(articles.length, 56);
+  assert.equal(PUBLIC_PAGES.length, 82);
   assert.equal(new Set(articles.map(article => article.path)).size, articles.length);
   for (const article of added) {
     assert.equal(article.page, `blog-${article.id}`);

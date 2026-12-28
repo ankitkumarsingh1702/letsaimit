@@ -17,6 +17,16 @@ test("the public inventory is explicit and search permission belongs to producti
     "/", "/programme/", "/coach/", "/societies/", "/schools/",
     "/events/", "/blogs/",
     "/blogs/choosing-football-coaching-bengaluru/",
+    "/blogs/basketball-coaching-fees-for-kids-bangalore/",
+    "/blogs/basketball-size-by-age-for-kids/",
+    "/blogs/basketball-dribbling-drills-for-beginners/",
+    "/blogs/basketball-travelling-double-dribble-pivot-foot/",
+    "/blogs/football-size-by-age-for-kids-india/",
+    "/blogs/offside-rule-in-football-for-kids/",
+    "/blogs/football-throw-in-goal-kick-or-corner/",
+    "/blogs/kids-running-classes-bangalore/",
+    "/blogs/agility-drills-for-kids/",
+    "/blogs/strength-training-for-kids/",
     "/blogs/balance-coordination-games-kids/",
     "/blogs/running-stopping-games-for-kids/",
     "/blogs/outdoor-fitness-games-kids-little-equipment/",
@@ -132,7 +142,7 @@ test("FAQ and external reading references reflect visible content without claimi
 });
 
 test("local articles carry their complete public bodies and real publisher attribution", () => {
-  assert.equal(articles.length, 46);
+  assert.equal(articles.length, 56);
   for (const article of articles) {
     const meta = PAGE_META[article.page];
     assert.equal(meta.path, article.path);
