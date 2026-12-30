@@ -1957,3 +1957,30 @@ access, mail, migrations, workers, identity settings or payment flows.
 Local verification includes 16 synthetic claim/profile browser cases covering
 zero requests, siblings, retry, account isolation and profile navigation.
 Target builds and live evidence are recorded separately after verification.
+
+## 30 December 2026 — Coach Dhiraj Mishra kids' sports classes guide (UAT staged)
+
+**Staged for both; UAT authorized, pending production promotion.** Added one
+editorial parent guide at `/blogs/kids-sports-classes-bangalore-coach-dhiraj-mishra/`
+(`src/features/blog/guides/dec30-coach-dhiraj-guide.js`, functional source
+`8450dc6`) informed by live Search Console queries (`dhiraj mishra football coach`,
+`sports classes for kids near me`, `sports and fitness for kids in bangalore`,
+trial-before-enrolment and coach-verification searches). Public inventory is now
+**83** public pages (**57** guides), with a one-hop permanent `308` redirect in
+`vercel.json`, contextual inbound links from `/bengaluru/`,
+`/bengaluru/football-coaching/` and `/blogs/`, and preserved dates across the
+other 81 existing discovery entries (`deployment/discovery-baseline.json`).
+
+- **Preserved contracts:** No Supabase migration, Edge worker, analytics,
+  consent, OAuth, mail transport, billing or secret changes. Backend source
+  inventory remains 40 migrations / 6 workers (digest
+  `a586f0a27c1d48c20113a54161fbb186d597ac957fa70ed270a4a4e5f70b3943`).
+  U.S. Soccer licences remain explicitly scoped to football coaching; active
+  community locations remain Nambiar Ellegenza and Nambiar Bellezea with prior
+  confirmation required.
+- **Local checks:** `npm test` (**1,082/1,082** pass), `npm run test:indexing`
+  (**13/13** pass), production-origin build (**90** prerendered routes, **83**
+  public/indexable pages, **0** orphans) and `npm run verify:assets` (**68**
+  assets verified). UAT deployment and live HTTP checks follow PR merge to `uat`.
+  Production promotion and production indexing submission are **not** authorized
+  in this UAT release.

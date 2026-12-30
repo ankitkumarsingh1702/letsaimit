@@ -13,9 +13,11 @@ import { dec23ParentDecisionGuides } from './guides/dec23-parent-decision-guides
 import { basketballParentAnswers } from './guides/basketball-parent-answers.js';
 import { footballParentAnswers } from './guides/football-parent-answers.js';
 import { fitnessParentAnswers } from './guides/fitness-parent-answers.js';
+import { dec30CoachDhirajGuide } from './guides/dec30-coach-dhiraj-guide.js';
 
 const sourcedGuides = [
   ...choosingGuides.slice(0, 1).map(article => ({ ...article, contentSource: 'src/features/blog/guides/choosing-guides.js' })),
+  ...dec30CoachDhirajGuide.map(article => ({ ...article, contentSource: 'src/features/blog/guides/dec30-coach-dhiraj-guide.js' })),
   ...basketballParentAnswers.map(article => ({ ...article, contentSource: 'src/features/blog/guides/basketball-parent-answers.js' })),
   ...footballParentAnswers.map(article => ({ ...article, contentSource: 'src/features/blog/guides/football-parent-answers.js' })),
   ...fitnessParentAnswers.map(article => ({ ...article, contentSource: 'src/features/blog/guides/fitness-parent-answers.js' })),
