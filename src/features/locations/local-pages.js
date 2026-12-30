@@ -83,6 +83,7 @@ export const localPages = [
     ],
     links: [
       { path: '/blogs/choosing-football-coaching-bengaluru/', label: 'Choosing a football academy or coaching in Bangalore' },
+      { path: '/blogs/kids-sports-classes-bangalore-coach-dhiraj-mishra/', label: 'Inside Coach Dhiraj Mishra’s kids’ sports classes in Bangalore' },
       { path: '/blogs/football-coaching-sarjapur-road-chandapura-bangalore/', label: 'Football coaching near Sarjapur Road & Chandapura' },
       { path: '/blogs/kids-football-coaching-electronic-city-dommasandra-bangalore/', label: 'Kids’ football near Electronic City & Dommasandra' },
       { path: '/blogs/winter-and-holiday-football-camps-bangalore/', label: 'Winter & holiday football camps in Bangalore' },
@@ -198,6 +199,7 @@ export const localPages = [
     ],
     links: [
       { path: '/blogs/choosing-football-coaching-bengaluru/', label: 'Choosing a football academy or coaching in Bangalore: parent guide' },
+      { path: '/blogs/kids-sports-classes-bangalore-coach-dhiraj-mishra/', label: 'Inside Coach Dhiraj Mishra’s kids’ sports & football sessions' },
       { path: '/blogs/offside-rule-in-football-for-kids/', label: 'Explain offside with a paper pitch' },
       { path: '/blogs/football-throw-in-goal-kick-or-corner/', label: 'Throw-in, goal kick or corner? A touchline quiz' },
       { path: '/blogs/football-coaching-by-age-5-to-14-bangalore/', label: 'Football classes for 5-year-olds & ages 7–12' },
