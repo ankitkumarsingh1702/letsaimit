@@ -78,8 +78,8 @@
     },
     {
       "path": "/blogs/",
-      "contentHash": "d8156735ec72819a5057b1a3b7826b7b7343efc9202932d6f379bb980a80b90e",
-      "lastmod": "2026-12-28T20:03:01+00:00"
+      "contentHash": "d54c18e42814d1dad3c53e90f27f7db3c48a8f420cfadbb4864205ee5f2b9209",
+      "lastmod": "2026-12-30T17:00:00+00:00"
     },
     {
       "path": "/blogs/agility-drills-for-kids/",
@@ -285,6 +285,11 @@
       "path": "/blogs/kids-running-classes-bangalore/",
       "contentHash": "3973231c7fedd2d33767af1aea93d522aacb6c4514f06aa18afcba028aa6e498",
       "lastmod": "2026-12-28T20:03:01+00:00"
+    },
+    {
+      "path": "/blogs/kids-sports-classes-bangalore-coach-dhiraj-mishra/",
+      "contentHash": "cf6852b1bb938c1b3559b2b37494f7303483a41370de8fd496d39ffa8059716a",
+      "lastmod": "2026-12-30T17:00:00+00:00"
     },
     {
       "path": "/blogs/letsaimit-parent-reviews-and-feedback/",
